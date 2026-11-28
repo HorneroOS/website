@@ -11,10 +11,10 @@ const es = {
   eyebrowArch: 'x86_64 · KVM + VirGL + Live USB',
   heroTitle: 'Probá HorneroOS real sin tocar tu disco.',
   heroLede:
-    'Cada camino de esta página corre el sistema x86_64 real —Hyprland, Niri, Quickshell, Hornero Welcome, Hornero Apps y horneroctl— nunca una simulación en JavaScript. HorneroOS se usa a diario y está probado en al menos 3 computadoras físicas y en KVM: v0.2.0-preview42 ya publica el QCOW2 Desktop preinstalado y los paquetes AUR, mientras que la ISO instalable vigente sigue siendo v0.2.0-preview32.',
+    'Cada camino de esta página corre el sistema x86_64 real —Hyprland, Niri, Quickshell, Hornero Welcome, Hornero Apps y horneroctl— nunca una simulación en JavaScript. HorneroOS se usa a diario y está probado en al menos 3 computadoras físicas y en KVM: v0.2.0 publica tanto la ISO offline-capable instalable firmada (7.0 GB) como el QCOW2 Desktop preinstalado (2.0 GB) y los paquetes AUR con Signal Flight y Hornero Apps integrados.',
   ctaBrowser: 'En navegador / Self-host',
   ctaVm: 'VM local (60 FPS)',
-  ctaQcow2: 'Descargar QCOW2 (v0.2.0-preview42)',
+  ctaQcow2: 'Descargar QCOW2 (v0.2.0)',
   ctaUsb: 'Live USB en hardware',
   appleSiliconNoticeTitle: 'Solo x86_64 · Aviso para Apple Silicon (Macs M1–M4)',
   appleSiliconNoticeBody:
@@ -32,13 +32,13 @@ const es = {
       path: '2. VM local preinstalada',
       bestFor: 'Escritorio fluido a 60 FPS con teclado completo y tiempo ilimitado',
       fidelity: 'KVM + VirGL acelerado en Linux (software fallback en VirtualBox, UTM ARM y Hyper-V)',
-      status: 'QCOW2 v0.2.0-preview42 (2.6 GB, firmado con GPG) publicado hoy + launchers listos',
+      status: 'QCOW2 v0.2.0 (2.0 GB, firmado con GPG) publicado hoy + launchers listos',
     },
     {
       path: '3. Live USB en tu equipo',
       bestFor: 'Probar GPU, Wi-Fi, audio y pantallas reales antes de instalar',
       fidelity: 'Velocidad nativa de hardware (incluye entrada Safe Graphics)',
-      status: 'ISO firmada v0.2.0-preview32 disponible hoy · sin tocar el disco hasta confirmar Calamares',
+      status: 'ISO offline-capable firmada v0.2.0 (7.0 GB) disponible hoy · sin tocar el disco hasta confirmar Calamares',
     },
   ],
   browserEyebrow: 'Camino 01 · Navegador',
@@ -74,11 +74,11 @@ python3 -m hornero_playground --host 127.0.0.1 --port 8080 --dry-run --base-imag
 docker compose -f browser/streaming/docker-compose.yml up -d`,
   browserRepoLabel: 'Ver arquitectura e IaC en HorneroOS/playground',
   vmEyebrow: 'Camino 02 · Máquina virtual local',
-  vmTitle: 'VM local preinstalada (QCOW2 v0.2.0-preview42) o ISO verificada',
+  vmTitle: 'VM local preinstalada (QCOW2 v0.2.0) o ISO verificada',
   vmIntro:
     'Correr HorneroOS en una VM local te da tiempo ilimitado, atajos completos sin conflicto con el navegador y aceleración VirGL a 60 FPS en Linux KVM.',
-  vmDownloadEyebrow: 'Artefacto publicado y firmado · v0.2.0-preview42',
-  vmDownloadTitle: 'Descargá el QCOW2 Desktop preinstalado (v0.2.0-preview42)',
+  vmDownloadEyebrow: 'Artefacto publicado y firmado · v0.2.0',
+  vmDownloadTitle: 'Descargá el QCOW2 Desktop preinstalado (v0.2.0)',
   vmDownloadBody:
     'Imagen QEMU/KVM x86_64 preinstalada (UEFI OVMF, PipeWire, Hornero Signal, Hornero Apps y Hornero Welcome), comprimida con zstd y firmada con la clave GPG oficial de HorneroOS.',
   vmDownloadCta: (version: string, size: string): string =>
@@ -86,65 +86,65 @@ docker compose -f browser/streaming/docker-compose.yml up -d`,
   vmDownloadShaLabel: 'Checksum .sha256',
   vmDownloadSigLabel: 'Firma GPG .sig',
   vmDownloadManifestLabel: 'Manifiesto .manifest.json',
-  vmDownloadReleaseLabel: 'Release v0.2.0-preview42',
+  vmDownloadReleaseLabel: 'Release v0.2.0',
   vmDownloadQuickstartLabel: 'Inicio rápido en QEMU/KVM (descomprimir, verificar y bootear con overlay efímero)',
   vmDownloadQuickstartCmd: (name: string): string => `# 1. Verificá integridad y firma antes de descomprimir
 sha256sum -c ${name}.sha256
 gpg --verify ${name}.sig ${name}
 
-# 2. Descomprimí el disco QCOW2 (2.6 GB -> ~10 GB) y arrancá en KVM
+# 2. Descomprimí el disco QCOW2 (2.0 GB -> ~10 GB) y arrancá en KVM
 zstd -d ${name}
 ./launchers/qemu/hornero-vm-run.sh \\
   --image ${name.replace(/\.zst$/, '')} \\
   --ephemeral`,
   vmImageNote:
-    'Nota de artefactos: además del QCOW2 preinstalado v0.2.0-preview42 de arriba, podés bootear la ISO firmada v0.2.0-preview32 directo en QEMU, Quickemu, VMware o VirtualBox si querés probar el instalador Calamares.',
+    'Nota de artefactos: además del QCOW2 preinstalado v0.2.0 de arriba, podés bootear la ISO offline-capable firmada v0.2.0 (7.0 GB) directo en QEMU, Quickemu, VMware o VirtualBox si querés probar el instalador Calamares.',
   liveCapturesEyebrow: 'Capturas reales en KVM',
-  liveCapturesTitle: 'Capturas reales 1920×1080 en KVM UEFI Wayland (v0.2.0-preview42)',
+  liveCapturesTitle: 'Capturas reales 1920×1080 en KVM UEFI Wayland (v0.2.0)',
   liveCapturesIntro:
-    'Capturas reales sin edición tomadas dentro de la VM KVM UEFI de HorneroOS v0.2.0-preview42 (virtio-vga / Wayland / Quickshell), desde el greeter SDDM hasta el escritorio y las aplicaciones.',
+    'Capturas reales sin edición tomadas dentro de la VM KVM UEFI de HorneroOS v0.2.0 (virtio-vga / Wayland / Quickshell), desde el greeter SDDM hasta el escritorio y las aplicaciones.',
   liveCaptures: [
     {
       src: '/captures/showcase/vm-sddm-greeter-1080p.webp',
       badge: 'SDDM Greeter · 1080p KVM',
       title: 'Hornero Greeter en SDDM (QMP screendump)',
-      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de v0.2.0-preview42 mostrando HorizonField y canales de usuario.',
-      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0-preview42 mostrando el greeter SDDM Signal.',
+      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 mostrando HorizonField y canales de usuario.',
+      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0 mostrando el greeter SDDM Signal.',
     },
     {
       src: '/captures/showcase/vm-desktop-night-1080p.webp',
       badge: 'Signal Night · 1080p KVM',
       title: 'Escritorio Signal Night en vivo',
-      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de v0.2.0-preview42 en Signal Night con barra superior y wallpaper.',
-      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0-preview42 mostrando el escritorio Signal Night.',
+      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 en Signal Night con barra superior y wallpaper.',
+      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0 mostrando el escritorio Signal Night.',
     },
     {
       src: '/captures/showcase/vm-desktop-day-1080p.webp',
       badge: 'Signal Day · 1080p KVM',
       title: 'Escritorio Signal Day (cerámica blanca)',
-      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de v0.2.0-preview42 tras cambiar en vivo a Signal Day.',
-      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0-preview42 mostrando el escritorio Signal Day.',
+      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 tras cambiar en vivo a Signal Day.',
+      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0 mostrando el escritorio Signal Day.',
     },
     {
       src: '/captures/showcase/vm-welcome-arrival-1080p.webp',
       badge: 'Hornero Welcome · 1080p KVM',
       title: 'Signal Flight Arrival (escena 01 / 09)',
-      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de v0.2.0-preview42 con Hornero Welcome en primer arranque.',
-      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0-preview42 mostrando Hornero Welcome Arrival.',
+      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 con Hornero Welcome en primer arranque.',
+      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0 mostrando Hornero Welcome Arrival.',
     },
     {
       src: '/captures/showcase/vm-apps-discover-1080p.webp',
       badge: 'Hornero Apps · 1080p KVM',
       title: 'Hornero Apps Discover (271 apps)',
-      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de v0.2.0-preview42 mostrando el catálogo Hornero Apps.',
-      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0-preview42 mostrando Hornero Apps Discover.',
+      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 mostrando el catálogo Hornero Apps.',
+      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0 mostrando Hornero Apps Discover.',
     },
     {
       src: '/captures/showcase/vm-launcher-1080p.webp',
       badge: 'Launcher · 1080p KVM',
       title: 'Overlay Launcher en sesión Wayland',
-      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de v0.2.0-preview42 con el lanzador de Hornero Shell abierto.',
-      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0-preview42 mostrando el Launcher.',
+      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 con el lanzador de Hornero Shell abierto.',
+      alt: 'Captura real en vivo 1920x1080 KVM UEFI de HorneroOS v0.2.0 mostrando el Launcher.',
     },
   ],
   vmSizingTitle: 'Recursos recomendados',
@@ -194,8 +194,8 @@ zstd -d ${name}
   --verify-sha256 /ruta/a/horneroos.qcow2.sha256 \\
   --ephemeral
 
-# O bootear directo la ISO oficial v0.2.0-preview32:
-./launchers/qemu/hornero-vm-run.sh --iso /ruta/a/horneroos-2026.10-preview32-x86_64.iso`,
+# O bootear directo la ISO oficial v0.2.0:
+./launchers/qemu/hornero-vm-run.sh --iso /ruta/a/horneroos-2026.11-x86_64.iso`,
       caveat: 'Requiere /dev/kvm y qemu-system-x86_64 en Linux. Usá --dry-run para inspeccionar los argumentos antes de lanzar.',
     },
     {
@@ -214,7 +214,7 @@ boot="efi"
 gl="on"
 preallocation="metadata"
 # Si booteás la ISO viva en lugar de un disco preinstalado:
-# iso="horneroos/horneroos-2026.10-preview32-x86_64.iso"
+# iso="horneroos/horneroos-2026.11-x86_64.iso"
 EOF
 
 quickemu --vm horneroos.conf`,
@@ -227,7 +227,7 @@ quickemu --vm horneroos.conf`,
       summary:
         'Importá un dominio UEFI OVMF con video Virtio 3D en virt-manager o GNOME Boxes.',
       command: `./launchers/libvirt/hornero-libvirt-import.sh \\
-  --name horneroos-preview \\
+  --name horneroos \\
   --image /var/lib/libvirt/images/horneroos.qcow2 \\
   --gpu virgl`,
       caveat: 'Asegurate de seleccionar firmware UEFI (OVMF_CODE.4m.fd) y display Spice/GTK con OpenGL habilitado.',
@@ -272,20 +272,20 @@ export QT_QUICK_BACKEND=software`,
   usbEyebrow: 'Camino 03 · Tu hardware real',
   usbTitle: 'Live USB sin alterar tus discos',
   usbIntro:
-    'Arrancá la ISO oficial firmada v0.2.0-preview32 desde un pendrive para probar tu GPU, Wi-Fi, audio y pantallas en memoria antes de decidir instalar.',
+    'Arrancá la ISO offline-capable oficial firmada v0.2.0 desde un pendrive para probar tu GPU, Wi-Fi, audio y pantallas en memoria antes de decidir instalar.',
   usbSteps: [
     {
       n: '01',
       title: 'Descargá y verificá',
-      body: 'Bajá horneroos-2026.10-preview32-x86_64.iso (2.7 GB) y verificá su SHA-256 y firma GPG.',
-      cmd: `sha256sum horneroos-2026.10-preview32-x86_64.iso
-gpg --verify horneroos-2026.10-preview32-x86_64.iso.sig`,
+      body: 'Bajá horneroos-2026.11-x86_64.iso (7.0 GB) y verificá su SHA-256 y firma GPG.',
+      cmd: `sha256sum horneroos-2026.11-x86_64.iso
+gpg --verify horneroos-2026.11-x86_64.iso.sig`,
     },
     {
       n: '02',
       title: 'Grabá y arrancá (con Safe Graphics)',
       body: 'Confirmá el dispositivo con lsblk, escribí la ISO y desactivá Secure Boot si bloquea el arranque. Si tu GPU da pantalla negra, elegí Safe Graphics en el menú de arranque (nomodeset WLR_RENDERER=pixman).',
-      cmd: `sudo dd if=horneroos-2026.10-preview32-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync`,
+      cmd: `sudo dd if=horneroos-2026.11-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync`,
     },
     {
       n: '03',
@@ -331,10 +331,10 @@ const en: Messages = {
   eyebrowArch: 'x86_64 · KVM + VirGL + Live USB',
   heroTitle: 'Try real HorneroOS without touching your disk.',
   heroLede:
-    'Every path on this page boots real x86_64 HorneroOS — Hyprland, Niri, Quickshell, Hornero Welcome, Hornero Apps, and horneroctl — never a mocked JavaScript desktop. HorneroOS is daily-driven and tested on 3+ physical computers as well as KVM: v0.2.0-preview42 ships the preinstalled Desktop QCOW2 and AUR packages today, while the current install ISO remains v0.2.0-preview32.',
+    'Every path on this page boots real x86_64 HorneroOS — Hyprland, Niri, Quickshell, Hornero Welcome, Hornero Apps, and horneroctl — never a mocked JavaScript desktop. HorneroOS is daily-driven and tested on 3+ physical computers as well as KVM: v0.2.0 ships BOTH the signed offline-capable install ISO (7.0 GB) AND the signed preinstalled Desktop QCOW2 (2.0 GB) plus AUR packages, with Signal Flight and Hornero Apps built in.',
   ctaBrowser: 'Browser / Self-host',
   ctaVm: 'Local VM (60 FPS)',
-  ctaQcow2: 'Download QCOW2 (v0.2.0-preview42)',
+  ctaQcow2: 'Download QCOW2 (v0.2.0)',
   ctaUsb: 'Live USB on hardware',
   appleSiliconNoticeTitle: 'x86_64 only · Apple Silicon (M1–M4 Macs) notice',
   appleSiliconNoticeBody:
@@ -352,13 +352,13 @@ const en: Messages = {
       path: '2. Local preinstalled VM',
       bestFor: 'Smooth 60 FPS desktop with full keyboard shortcuts and unlimited time',
       fidelity: 'Hardware KVM + VirGL on Linux (software fallback on VirtualBox, ARM UTM & Hyper-V)',
-      status: 'v0.2.0-preview42 QCOW2 (2.6 GB, GPG-signed) published today + launchers ready',
+      status: 'v0.2.0 QCOW2 (2.0 GB, GPG-signed) published today + launchers ready',
     },
     {
       path: '3. Live USB on your hardware',
       bestFor: 'Testing real GPU, Wi-Fi, audio, and displays before installing',
       fidelity: 'Native hardware speed (includes Safe Graphics boot entry)',
-      status: 'Signed v0.2.0-preview32 ISO available today · nothing touches disk until Calamares confirms',
+      status: 'Signed offline-capable v0.2.0 ISO (7.0 GB) available today · nothing touches disk until Calamares confirms',
     },
   ],
   browserEyebrow: 'Path 01 · Browser',
@@ -394,11 +394,11 @@ python3 -m hornero_playground --host 127.0.0.1 --port 8080 --dry-run --base-imag
 docker compose -f browser/streaming/docker-compose.yml up -d`,
   browserRepoLabel: 'Inspect architecture & Terraform IaC on HorneroOS/playground',
   vmEyebrow: 'Path 02 · Local Virtual Machine',
-  vmTitle: 'Preinstalled Desktop QCOW2 (v0.2.0-preview42) or verified ISO',
+  vmTitle: 'Preinstalled Desktop QCOW2 (v0.2.0) or verified ISO',
   vmIntro:
     'Running HorneroOS in a local VM gives you unlimited time, full compositor keybindings without browser collisions, and 60 FPS VirGL acceleration on Linux KVM.',
-  vmDownloadEyebrow: 'Published & signed artifact · v0.2.0-preview42',
-  vmDownloadTitle: 'Download Preinstalled Desktop QCOW2 (v0.2.0-preview42)',
+  vmDownloadEyebrow: 'Published & signed artifact · v0.2.0',
+  vmDownloadTitle: 'Download Preinstalled Desktop QCOW2 (v0.2.0)',
   vmDownloadBody:
     'Preinstalled x86_64 QEMU/KVM desktop disk (UEFI OVMF, PipeWire, Hornero Signal, Hornero Apps, and Hornero Welcome), zstd-compressed and signed with the official HorneroOS GPG release key.',
   vmDownloadCta: (version: string, size: string): string =>
@@ -406,65 +406,65 @@ docker compose -f browser/streaming/docker-compose.yml up -d`,
   vmDownloadShaLabel: 'Checksum .sha256',
   vmDownloadSigLabel: 'GPG signature .sig',
   vmDownloadManifestLabel: 'Manifest .manifest.json',
-  vmDownloadReleaseLabel: 'Release v0.2.0-preview42',
+  vmDownloadReleaseLabel: 'Release v0.2.0',
   vmDownloadQuickstartLabel: 'Quickstart on QEMU/KVM (verify, decompress, and boot with ephemeral CoW overlay)',
   vmDownloadQuickstartCmd: (name: string): string => `# 1. Verify checksum and GPG signature before decompressing
 sha256sum -c ${name}.sha256
 gpg --verify ${name}.sig ${name}
 
-# 2. Decompress the QCOW2 image (2.6 GB -> ~10 GB) and boot in KVM
+# 2. Decompress the QCOW2 image (2.0 GB -> ~10 GB) and boot in KVM
 zstd -d ${name}
 ./launchers/qemu/hornero-vm-run.sh \\
   --image ${name.replace(/\.zst$/, '')} \\
   --ephemeral`,
   vmImageNote:
-    'Artifact note: alongside the published v0.2.0-preview42 preinstalled QCOW2 above, you can still boot the signed v0.2.0-preview32 ISO directly in QEMU, Quickemu, VMware, or VirtualBox to test the Calamares installer.',
+    'Artifact note: alongside the published v0.2.0 preinstalled QCOW2 above, you can also boot the signed offline-capable v0.2.0 ISO (7.0 GB) directly in QEMU, Quickemu, VMware, or VirtualBox to test the Calamares installer.',
   liveCapturesEyebrow: 'Real KVM captures',
-  liveCapturesTitle: 'Real live 1920×1080 UEFI KVM Wayland captures (v0.2.0-preview42)',
+  liveCapturesTitle: 'Real live 1920×1080 UEFI KVM Wayland captures (v0.2.0)',
   liveCapturesIntro:
-    'Unedited full-desktop captures taken directly inside the booted HorneroOS v0.2.0-preview42 UEFI KVM virtual machine (virtio-vga / Wayland / Quickshell), from SDDM login to the live desktop and apps.',
+    'Unedited full-desktop captures taken directly inside the booted HorneroOS v0.2.0 UEFI KVM virtual machine (virtio-vga / Wayland / Quickshell), from SDDM login to the live desktop and apps.',
   liveCaptures: [
     {
       src: '/captures/showcase/vm-sddm-greeter-1080p.webp',
       badge: 'SDDM Greeter · 1080p KVM',
       title: 'Hornero Greeter on SDDM (QMP screendump)',
-      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of v0.2.0-preview42 showing HorizonField and account channels.',
-      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0-preview42 showing the SDDM Signal greeter.',
+      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing HorizonField and account channels.',
+      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing the SDDM Signal greeter.',
     },
     {
       src: '/captures/showcase/vm-desktop-night-1080p.webp',
       badge: 'Signal Night · 1080p KVM',
       title: 'Live Signal Night desktop',
-      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of v0.2.0-preview42 in Signal Night with top bar and wallpaper.',
-      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0-preview42 showing the Signal Night desktop.',
+      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 in Signal Night with top bar and wallpaper.',
+      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing the Signal Night desktop.',
     },
     {
       src: '/captures/showcase/vm-desktop-day-1080p.webp',
       badge: 'Signal Day · 1080p KVM',
       title: 'Live Signal Day (white ceramic) desktop',
-      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of v0.2.0-preview42 after switching live to Signal Day.',
-      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0-preview42 showing the Signal Day desktop.',
+      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 after switching live to Signal Day.',
+      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing the Signal Day desktop.',
     },
     {
       src: '/captures/showcase/vm-welcome-arrival-1080p.webp',
       badge: 'Hornero Welcome · 1080p KVM',
       title: 'Signal Flight Arrival (scene 01 / 09)',
-      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of v0.2.0-preview42 running Hornero Welcome First Flight.',
-      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0-preview42 showing Hornero Welcome Arrival.',
+      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 running Hornero Welcome First Flight.',
+      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing Hornero Welcome Arrival.',
     },
     {
       src: '/captures/showcase/vm-apps-discover-1080p.webp',
       badge: 'Hornero Apps · 1080p KVM',
       title: 'Hornero Apps Discover (271 apps)',
-      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of v0.2.0-preview42 browsing the Hornero Apps catalog.',
-      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0-preview42 showing Hornero Apps Discover.',
+      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 browsing the Hornero Apps catalog.',
+      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing Hornero Apps Discover.',
     },
     {
       src: '/captures/showcase/vm-launcher-1080p.webp',
       badge: 'Launcher · 1080p KVM',
       title: 'Live Launcher overlay in Wayland session',
-      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of v0.2.0-preview42 with the Hornero Shell launcher open.',
-      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0-preview42 showing the live Launcher.',
+      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 with the Hornero Shell launcher open.',
+      alt: 'Real live 1920x1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing the live Launcher.',
     },
   ],
   vmSizingTitle: 'Recommended VM sizing',
@@ -514,8 +514,8 @@ zstd -d ${name}
   --verify-sha256 /path/to/horneroos.qcow2.sha256 \\
   --ephemeral
 
-# Or boot the official v0.2.0-preview32 Live ISO directly:
-./launchers/qemu/hornero-vm-run.sh --iso /path/to/horneroos-2026.10-preview32-x86_64.iso`,
+# Or boot the official v0.2.0 Live ISO directly:
+./launchers/qemu/hornero-vm-run.sh --iso /path/to/horneroos-2026.11-x86_64.iso`,
       caveat: 'Requires /dev/kvm and qemu-system-x86_64 on Linux. Pass --dry-run to inspect the generated QEMU command first.',
     },
     {
@@ -534,7 +534,7 @@ boot="efi"
 gl="on"
 preallocation="metadata"
 # If booting the Live ISO instead of a prebuilt disk:
-# iso="horneroos/horneroos-2026.10-preview32-x86_64.iso"
+# iso="horneroos/horneroos-2026.11-x86_64.iso"
 EOF
 
 quickemu --vm horneroos.conf`,
@@ -547,7 +547,7 @@ quickemu --vm horneroos.conf`,
       summary:
         'Import a UEFI OVMF domain with Virtio 3D acceleration for virt-manager or GNOME Boxes.',
       command: `./launchers/libvirt/hornero-libvirt-import.sh \\
-  --name horneroos-preview \\
+  --name horneroos \\
   --image /var/lib/libvirt/images/horneroos.qcow2 \\
   --gpu virgl`,
       caveat: 'Use UEFI firmware (OVMF_CODE.4m.fd) and a Spice/GTK OpenGL-enabled display.',
@@ -592,20 +592,20 @@ export QT_QUICK_BACKEND=software`,
   usbEyebrow: 'Path 03 · Your own hardware',
   usbTitle: 'Live USB without modifying your drives',
   usbIntro:
-    'Boot the signed v0.2.0-preview32 ISO from a USB stick to test real Wi-Fi, GPU, audio, and displays in RAM before deciding to install.',
+    'Boot the signed offline-capable v0.2.0 ISO from a USB stick to test real Wi-Fi, GPU, audio, and displays in RAM before deciding to install.',
   usbSteps: [
     {
       n: '01',
       title: 'Download & verify',
-      body: 'Grab horneroos-2026.10-preview32-x86_64.iso (2.7 GB) and verify its SHA-256 checksum and GPG signature.',
-      cmd: `sha256sum horneroos-2026.10-preview32-x86_64.iso
-gpg --verify horneroos-2026.10-preview32-x86_64.iso.sig`,
+      body: 'Grab horneroos-2026.11-x86_64.iso (7.0 GB) and verify its SHA-256 checksum and GPG signature.',
+      cmd: `sha256sum horneroos-2026.11-x86_64.iso
+gpg --verify horneroos-2026.11-x86_64.iso.sig`,
     },
     {
       n: '02',
       title: 'Write & boot (Safe Graphics ready)',
       body: 'Confirm your USB device with lsblk, write the image, and disable Secure Boot if blocked. If your GPU hits a black screen, pick Safe Graphics in the boot menu (nomodeset WLR_RENDERER=pixman).',
-      cmd: `sudo dd if=horneroos-2026.10-preview32-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync`,
+      cmd: `sudo dd if=horneroos-2026.11-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync`,
     },
     {
       n: '03',

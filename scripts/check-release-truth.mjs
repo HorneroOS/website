@@ -1,7 +1,7 @@
 // Regression guard against stale launch claims.
 //
-// The current published ISO is v0.2.0-preview32 (signed, Desktop +
-// Studio + Gaming Preview).
+// The current published ISO is v0.2.0 (signed, offline-capable Desktop +
+// Studio + Gaming).
 // These exact phrases claimed the opposite and kept coming back in copy, so
 // the build fails if they reappear in site-authored source. Historical
 // release records and generated product data are out of scope.
@@ -29,8 +29,14 @@ if (!releaseRecords.some((r) => r.version === download.version && r.status === '
   console.error(`src/data/download.json: ${download.version} is not a tagged release in releases.json`);
   process.exit(1);
 }
-if (!download.iso.name.includes(`preview${/preview(\d+)$/.exec(download.version)?.[1]}`)) {
-  console.error('src/data/download.json: ISO name does not match its version');
+const previewMatch = /preview(\d+)$/.exec(download.version);
+if (previewMatch) {
+  if (!download.iso.name.includes(`preview${previewMatch[1]}`)) {
+    console.error('src/data/download.json: ISO name does not match its version');
+    process.exit(1);
+  }
+} else if (/-preview\d+/.test(download.iso.name)) {
+  console.error('src/data/download.json: ISO name must not contain preview for a stable release');
   process.exit(1);
 }
 // A package-only release sits on top of the ISO: it must be a released record
@@ -80,14 +86,14 @@ for (const file of scanned) {
 
 for (const file of ['public/llms.txt', 'scripts/build-og.mjs', 'src/components/pages/InstallPage.astro']) {
   const text = readFileSync(file, 'utf8');
-  for (const match of text.matchAll(/horneroos-2026\.10-preview\d+-x86_64\.iso/g)) {
+  for (const match of text.matchAll(/horneroos-2026\.\d+(?:-preview\d+)?-x86_64\.iso/g)) {
     if (match[0] !== CURRENT_ISO) {
       console.error(`${file}: names a stale ISO (${match[0]}); current is ${CURRENT_ISO}`);
       failures += 1;
     }
   }
-  for (const match of text.matchAll(/v0\.2\.0-preview(\d+) ISO/g)) {
-    if (match[1] !== /preview(\d+)$/.exec(download.version)?.[1]) {
+  for (const match of text.matchAll(/v0\.2\.0(?:-preview\d+)? ISO/g)) {
+    if (match[0] !== `v${download.version} ISO`) {
       console.error(`${file}: stale current-release claim (${match[0]}); current is v${download.version}`);
       failures += 1;
     }

@@ -7,9 +7,11 @@
 Official website for HorneroOS, the Arch-based workstation operating-system
 family (Desktop · Studio · Gaming) for everyday use — used and maintained
 daily, with concrete, declared limitations: what it is, what it looks like,
-how to install it, and where it comes from. Published artifact names such
-as the current ISO `0.2.0-preview32` and package release `0.2.0-preview36`
-keep their real names; they are not a product-stage label.
+how to install it, and where it comes from. The current official release is
+`v0.2.0` (`horneroos-2026.11-x86_64.iso`, 7.0 GB offline-capable ISO, and
+`horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst`, 2.0 GB preinstalled Desktop
+QCOW2); earlier `previewNN` names in release history keep their real
+published artifact names and are not a product-stage label.
 
 <p align="center">
   <img src="https://www.horneroos.com/captures/cap-signal-01.png" alt="Hornero Shell Dashboard Performance tab over a cyberpunk wallpaper: CPU, GPU, memory, storage and network instruments" width="960">
@@ -71,7 +73,10 @@ npm run build
 - `/docs/` — HorneroOS/docs rendered at its pinned commit
 - `/search/` — Pagefind search over site content
 - `/roots` — project history, contributor credits and repository ownership map
-- `/install` — current ISO, package availability and provisional installer acceptance status
+- `/install` — current v0.2.0 offline-capable ISO, package availability and installer status
+- `/try` — Hornero Playground: self-hostable KVM + WebRTC browser stack, local VM launchers (v0.2.0 QCOW2), and Live USB
+- `/apps` — Hornero Apps: 271 verified applications, profiles, and trust policies
+- `/welcome` — Hornero Welcome (Signal Flight): First Flight, Explore Hornero, and What's New
 - `/companion` — the Hornero Companion experience
 
 Technical documentation is written in

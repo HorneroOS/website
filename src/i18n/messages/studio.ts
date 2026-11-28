@@ -40,7 +40,7 @@ const es = {
   chequeaTuStackCreativoCuando: ' chequea tu stack creativo cuando quieras. Mirá ',
   instalar: 'Instalar',
   paraDescargarlaLimitacionConcretaLa:
-    ' para descargarla (o probá el QCOW2 v0.2.0-preview42 en /try). Studio se usa a diario en equipos físicos reales; revisá la compatibilidad de tu interfaz de audio o GPU específica antes de producir.',
+    ' para descargarla (o probá el QCOW2 v0.2.0 en /try). Studio se usa a diario en equipos físicos reales; revisá la compatibilidad de tu interfaz de audio o GPU específica antes de producir.',
   unaSesionReal: 'Una sesión real',
   lasEspecializacionesYLasAplicaciones:
     'Las especializaciones y las aplicaciones individuales se eligen desde un único catálogo canónico, el mismo modelo que usan el diseño del instalador, ',
@@ -157,7 +157,7 @@ const en: Messages = {
   chequeaTuStackCreativoCuando: ' checks your creative stack whenever you want. See ',
   instalar: 'Install',
   paraDescargarlaLimitacionConcretaLa:
-    ' to download it (or try the v0.2.0-preview42 QCOW2 on /try). Studio is daily-driven on real physical computers; verify your specific audio interface and GPU drivers before production work.',
+    ' to download it (or try the v0.2.0 QCOW2 on /try). Studio is daily-driven on real physical computers; verify your specific audio interface and GPU drivers before production work.',
   unaSesionReal: 'A real session',
   lasEspecializacionesYLasAplicaciones:
     'Specializations and individual applications are selected from one canonical catalogue, the same model used by the installer design, by ',

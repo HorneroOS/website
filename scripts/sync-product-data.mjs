@@ -575,10 +575,11 @@ function releases(horneroDir, tags) {
       };
     });
   // Newest first: compare major.minor.patch, then the pre-release number
-  // (draft < preview2 < preview14).
+  // (draft < preview2 < preview14 < final).
   const key = (v) => {
     const [core, pre = ''] = v.version.split('-');
     const nums = core.split('.').map(Number);
+    if (!pre) return [...nums, Number.MAX_SAFE_INTEGER];
     const n = /(\d+)$/.exec(pre);
     return [...nums, pre.startsWith('draft') ? -1 : n ? Number(n[1]) : 0];
   };
