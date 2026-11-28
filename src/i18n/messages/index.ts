@@ -75,12 +75,12 @@ const es = {
   horneroAppsTitle: 'Hornero Apps',
   horneroAppsSummary: (totalApps: number): string =>
     `${totalApps} aplicaciones verificadas en 12 categorías, 10 colecciones, 9 perfiles y 6 backends con procedencia explícita.`,
-  horneroAppsAlt: 'Captura real en vivo 1920×1080 UEFI KVM Wayland de v0.2.0-preview42 mostrando Hornero Apps Discover.',
+  horneroAppsAlt: 'Captura real en vivo 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 mostrando Hornero Apps Discover.',
   explorarHorneroApps: 'Explorar Hornero Apps',
   horneroWelcomeTitle: 'Hornero Welcome · Signal Flight',
   horneroWelcomeSummary:
     'Recorrido guiado First Flight en 9 escenas, guía permanente Explore Hornero y novedades por versión con previews reversibles.',
-  horneroWelcomeAlt: 'Captura real en vivo 1920×1080 UEFI KVM Wayland de v0.2.0-preview42 mostrando Hornero Welcome Arrival.',
+  horneroWelcomeAlt: 'Captura real en vivo 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 mostrando Hornero Welcome Arrival.',
   conocerHorneroWelcome: 'Conocer Hornero Welcome',
   probarEnBrowserVmOLiveUsb: 'Probar en browser, VM o Live USB',
   estadoActualDesdeLosDatos: 'Estado actual, desde los datos de producto fijados',
@@ -310,12 +310,12 @@ const en: Messages = {
   horneroAppsTitle: 'Hornero Apps',
   horneroAppsSummary: (totalApps: number): string =>
     `${totalApps} verified applications across 12 categories, 10 collections, 9 profiles, and 6 backends with explicit provenance.`,
-  horneroAppsAlt: 'Real live 1920×1080 UEFI KVM Wayland capture of v0.2.0-preview42 showing Hornero Apps Discover.',
+  horneroAppsAlt: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing Hornero Apps Discover.',
   explorarHorneroApps: 'Explore Hornero Apps',
   horneroWelcomeTitle: 'Hornero Welcome · Signal Flight',
   horneroWelcomeSummary:
     'Guided 9-scene First Flight tour, permanent Explore Hornero discovery hub, and version-aware What’s New with reversible previews.',
-  horneroWelcomeAlt: 'Real live 1920×1080 UEFI KVM Wayland capture of v0.2.0-preview42 showing Hornero Welcome Arrival.',
+  horneroWelcomeAlt: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing Hornero Welcome Arrival.',
   conocerHorneroWelcome: 'Explore Hornero Welcome',
   probarEnBrowserVmOLiveUsb: 'Try in browser, VM, or Live USB',
   estadoActualDesdeLosDatos: 'Current status, from the pinned product data',

@@ -11,7 +11,7 @@ const es = {
   eyebrowArch: 'x86_64 · Arch + Flatpak + WebApp',
   heroTitle: 'Un solo lugar para software con procedencia real.',
   heroLede:
-    'Hornero Apps unifica repositorios oficiales de Arch, Flathub, canales firmados de proveedores, AppImages, Web Apps aisladas y AUR opt-in detrás de un catálogo declarativo firmado (catalog/apps.v1.json). Viene integrado de fábrica en la nueva ISO firmada v0.2.0-preview42 (3.3 GB), en el QCOW2 Desktop preinstalado v0.2.0-preview42 (2.6 GB) y en AUR (hornero-shell 1.6.0-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1), junto a Hornero Signal y Hornero Welcome.',
+    'Hornero Apps unifica repositorios oficiales de Arch, Flathub, canales firmados de proveedores, AppImages, Web Apps aisladas y AUR opt-in detrás de un catálogo declarativo firmado (catalog/apps.v1.json). Viene integrado de fábrica en la ISO offline-capable firmada v0.2.0 (7.0 GB), en el QCOW2 Desktop preinstalado v0.2.0 (2.0 GB) y en AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1), junto a Hornero Signal y Hornero Welcome.',
   ctaCatalog: 'Explorar el catálogo',
   ctaProfiles: 'Ver perfiles de trabajo',
   ctaDocs: 'Leer guía técnica',
@@ -27,10 +27,10 @@ const es = {
   captures: [
     {
       src: '/captures/showcase/vm-apps-discover-1080p.webp',
-      mode: 'KVM 1080p · v0.2.0-preview42',
+      mode: 'KVM 1080p · v0.2.0',
       title: 'Vista Discover en sesión KVM en vivo',
-      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de v0.2.0-preview42 mostrando Hornero Apps Discover y badges de procedencia.',
-      alt: 'Captura real en vivo 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0-preview42 mostrando Hornero Apps Discover.',
+      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 mostrando Hornero Apps Discover y badges de procedencia.',
+      alt: 'Captura real en vivo 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 mostrando Hornero Apps Discover.',
     },
     {
       src: '/captures/showcase/hornero-apps-ai-day.webp',
@@ -166,7 +166,7 @@ const en: Messages = {
   eyebrowArch: 'x86_64 · Arch + Flatpak + WebApp',
   heroTitle: 'One place for software with clear provenance.',
   heroLede:
-    'Hornero Apps unifies official Arch repositories, Flathub, signed vendor channels, AppImages, isolated Web Apps, and opt-in AUR behind a signed declarative catalog (catalog/apps.v1.json). Built into the new signed v0.2.0-preview42 ISO (3.3 GB), the signed v0.2.0-preview42 preinstalled Desktop QCOW2 (2.6 GB), and AUR (hornero-shell 1.6.0-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1) alongside Hornero Signal and Hornero Welcome.',
+    'Hornero Apps unifies official Arch repositories, Flathub, signed vendor channels, AppImages, isolated Web Apps, and opt-in AUR behind a signed declarative catalog (catalog/apps.v1.json). Built into the signed offline-capable v0.2.0 ISO (7.0 GB), the signed v0.2.0 preinstalled Desktop QCOW2 (2.0 GB), and AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1) alongside Hornero Signal and Hornero Welcome.',
   ctaCatalog: 'Explore catalog',
   ctaProfiles: 'Workstation profiles',
   ctaDocs: 'Read technical guide',
@@ -182,10 +182,10 @@ const en: Messages = {
   captures: [
     {
       src: '/captures/showcase/vm-apps-discover-1080p.webp',
-      mode: 'KVM 1080p · v0.2.0-preview42',
+      mode: 'KVM 1080p · v0.2.0',
       title: 'Discover view in live KVM session',
-      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of v0.2.0-preview42 showing Hornero Apps Discover and provenance badges.',
-      alt: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0-preview42 showing Hornero Apps Discover.',
+      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing Hornero Apps Discover and provenance badges.',
+      alt: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing Hornero Apps Discover.',
     },
     {
       src: '/captures/showcase/hornero-apps-ai-day.webp',

@@ -1,15 +1,15 @@
 {
-  "$comment": "The current published ISO the site offers (its preview42 name is the published artifact name, not a product-stage label). `version` must be a tagged release in product/releases.json (scripts/check-release-truth.mjs). Update this record in the same PR that publishes a new ISO; never point it at a candidate or an unpublished build. `packageRelease` (optional) names a newer package-only release (AUR updates, no new ISO): existing installs get it by updating; the ISO above stays the install medium. scripts/release-bump.mjs --package-only writes it and a new ISO bump drops it.",
-  "version": "0.2.0-preview42",
+  "$comment": "The current published ISO the site offers. `version` must be a tagged release in product/releases.json (scripts/check-release-truth.mjs). Update this record in the same PR that publishes a new ISO; never point it at a candidate or an unpublished build. `packageRelease` (optional) names a newer package-only release (AUR updates, no new ISO): existing installs get it by updating; the ISO above stays the install medium. scripts/release-bump.mjs --package-only writes it and a new ISO bump drops it.",
+  "version": "0.2.0",
   "iso": {
-    "name": "horneroos-2026.11-preview42-x86_64.iso",
-    "url": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-preview42-x86_64.iso",
-    "sha256": "9e494ab5f9783df6a5986385421ec0816b0033d3558d3323248a03e07f2e76a2",
-    "sizeLabel": "3.3 GB"
+    "name": "horneroos-2026.11-x86_64.iso",
+    "url": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso",
+    "sha256": "f2c6f8b5bf01efcdec9330cc8bb2a2851807bf9ccfd7612df7d599c7d4302f17",
+    "sizeLabel": "7.0 GB"
   },
-  "checksumUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-preview42-x86_64.iso.sha256",
-  "signatureUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-preview42-x86_64.iso.sig",
-  "releaseUrl": "https://github.com/HorneroOS/hornero/releases/tag/v0.2.0-preview42",
+  "checksumUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso.sha256",
+  "signatureUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso.sig",
+  "releaseUrl": "https://github.com/HorneroOS/hornero/releases/tag/v0.2.0",
   "keyFingerprint": "FCFBEE43925AB5429362278AE59EAB44AA2498DC",
   "keyPath": "packaging/keys/hornero-release.pub.asc"
 }

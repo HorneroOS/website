@@ -1,6 +1,6 @@
 {
   "$comment": "Feature ledger. Hand-authored claims live here, never in page copy. `stage` is what the project asserts: shipping (in a published release; needs releasedIn naming a released (tagged, or recorded as published) release in product/releases.json), main (merged to main, in no published release), experimental (merged and flagged experimental) or planned. scripts/check-feature-ledger.mjs fails the build when a 'shipping' feature names a release that does not exist or is not released. When a release is cut, the release PR flips the matching entries; edition and compositor maturity is derived from the pinned catalogue (src/data/features.ts), not listed here. System rollback stays planned: do not promote it without a shipped backend.",
-  "reviewedAgainst": "0.2.0-preview42",
+  "reviewedAgainst": "0.2.0",
   "features": [
     {
       "id": "signal",
@@ -452,14 +452,14 @@
     {
       "id": "hornero-apps",
       "stage": "shipping",
-      "releasedIn": "0.2.0-preview42",
+      "releasedIn": "0.2.0",
       "title": {
         "es": "Hornero Apps (271 apps verificadas)",
         "en": "Hornero Apps (271 verified apps)"
       },
       "summary": {
-        "es": "Tienda unificada y CLI horneroctl store sobre 12 categorías, 10 colecciones, 9 perfiles y 6 backends con procedencia explícita. Incluido en la ISO firmada v0.2.0-preview42 (3.3 GB), en el QCOW2 v0.2.0-preview42 (2.6 GB) y en AUR (hornero-shell 1.6.0-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1).",
-        "en": "Unified store and horneroctl store CLI across 12 categories, 10 collections, 9 profiles, and 6 backends with explicit provenance. Shipped in the signed v0.2.0-preview42 ISO (3.3 GB), the v0.2.0-preview42 QCOW2 (2.6 GB), and AUR (hornero-shell 1.6.0-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1)."
+        "es": "Tienda unificada y CLI horneroctl store sobre 12 categorías, 10 colecciones, 9 perfiles y 6 backends con procedencia explícita. Incluido en la ISO offline-capable firmada v0.2.0 (7.0 GB), en el QCOW2 v0.2.0 (2.0 GB) y en AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1).",
+        "en": "Unified store and horneroctl store CLI across 12 categories, 10 collections, 9 profiles, and 6 backends with explicit provenance. Shipped in the signed offline-capable v0.2.0 ISO (7.0 GB), the v0.2.0 QCOW2 (2.0 GB), and AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1)."
       },
       "evidence": [
         {
@@ -479,14 +479,14 @@
     {
       "id": "hornero-welcome",
       "stage": "shipping",
-      "releasedIn": "0.2.0-preview42",
+      "releasedIn": "0.2.0",
       "title": {
         "es": "Hornero Welcome (Signal Flight · 3 modos)",
         "en": "Hornero Welcome (Signal Flight · 3 modes)"
       },
       "summary": {
-        "es": "Rediseño en tres modos: First Flight (9 escenas), Explore Hornero y What’s New, con previews reversibles y práctica por eventos reales. Incluido en la ISO firmada v0.2.0-preview42 (3.3 GB), en el QCOW2 v0.2.0-preview42 (2.6 GB) y en AUR (hornero-shell 1.6.0-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1).",
-        "en": "Three-mode redesign: First Flight (9 scenes), Explore Hornero, and What’s New, with reversible previews and real-event practice. Shipped in the signed v0.2.0-preview42 ISO (3.3 GB), the v0.2.0-preview42 QCOW2 (2.6 GB), and AUR (hornero-shell 1.6.0-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1)."
+        "es": "Rediseño en tres modos: First Flight (9 escenas), Explore Hornero y What’s New, con previews reversibles y práctica por eventos reales. Incluido en la ISO offline-capable firmada v0.2.0 (7.0 GB), en el QCOW2 v0.2.0 (2.0 GB) y en AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1).",
+        "en": "Three-mode redesign: First Flight (9 scenes), Explore Hornero, and What’s New, with reversible previews and real-event practice. Shipped in the signed offline-capable v0.2.0 ISO (7.0 GB), the v0.2.0 QCOW2 (2.0 GB), and AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1)."
       },
       "evidence": [
         {
@@ -502,14 +502,14 @@
     {
       "id": "hornero-playground",
       "stage": "shipping",
-      "releasedIn": "0.2.0-preview42",
+      "releasedIn": "0.2.0",
       "title": {
         "es": "Hornero Playground (VM local QCOW2, Live USB y Browser KVM self-host)",
         "en": "Hornero Playground (Local VM QCOW2, Live USB & self-host Browser KVM)"
       },
       "summary": {
-        "es": "QCOW2 Desktop v0.2.0-preview42 firmado, launchers locales (QEMU/KVM, Quickemu, libvirt, VMware, VirtualBox, UTM), orquestador efímero KVM + WebRTC e IaC Terraform en HorneroOS/playground; el clúster público alojado queda en standby a la espera de proveedor.",
-        "en": "Signed v0.2.0-preview42 Desktop QCOW2, local VM launchers (QEMU/KVM, Quickemu, libvirt, VMware, VirtualBox, UTM), ephemeral KVM + WebRTC orchestrator, and Terraform IaC in HorneroOS/playground; the hosted public browser cluster stays on standby awaiting a provider."
+        "es": "QCOW2 Desktop v0.2.0 firmado (2.0 GB), launchers locales (QEMU/KVM, Quickemu, libvirt, VMware, VirtualBox, UTM), orquestador efímero KVM + WebRTC e IaC Terraform en HorneroOS/playground; el clúster público alojado queda en standby a la espera de proveedor.",
+        "en": "Signed v0.2.0 Desktop QCOW2 (2.0 GB), local VM launchers (QEMU/KVM, Quickemu, libvirt, VMware, VirtualBox, UTM), ephemeral KVM + WebRTC orchestrator, and Terraform IaC in HorneroOS/playground; the hosted public browser cluster stays on standby awaiting a provider."
       },
       "evidence": [
         {

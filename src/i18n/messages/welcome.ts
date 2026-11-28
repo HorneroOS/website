@@ -11,7 +11,7 @@ const es = {
   eyebrowCli: 'horneroctl welcome',
   heroTitle: 'Tu estación de partida, del primer vuelo al uso diario.',
   heroLede:
-    'Hornero Welcome reúne tres modos en una sola ventana serena de 1080×680: First Flight para el primer inicio, Explore Hornero como guía permanente de funciones y atajos, y What’s New tras cada actualización. Viene integrado de fábrica en la nueva ISO firmada v0.2.0-preview42 (3.3 GB), en el QCOW2 Desktop preinstalado v0.2.0-preview42 (2.6 GB) y en AUR (hornero-shell 1.6.0-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1) junto a Hornero Signal y Hornero Apps.',
+    'Hornero Welcome reúne tres modos en una sola ventana serena de 1080×680: First Flight para el primer inicio, Explore Hornero como guía permanente de funciones y atajos, y What’s New tras cada actualización. Viene integrado de fábrica en la ISO offline-capable firmada v0.2.0 (7.0 GB), en el QCOW2 Desktop preinstalado v0.2.0 (2.0 GB) y en AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1) junto a Hornero Signal y Hornero Apps.',
   ctaWalkthrough: 'Ver recorrido en video',
   ctaModes: 'Explorar los 3 modos',
   ctaDocs: 'Leer guía técnica',
@@ -24,9 +24,9 @@ const es = {
     },
     {
       src: '/captures/showcase/vm-welcome-arrival-1080p.webp',
-      badge: 'Signal Night · 1080p KVM (v0.2.0-preview42)',
-      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de v0.2.0-preview42 mostrando la escena Arrival en vivo.',
-      alt: 'Captura real en vivo 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0-preview42 mostrando Hornero Welcome Arrival.',
+      badge: 'Signal Night · 1080p KVM (v0.2.0)',
+      caption: 'Captura real live 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 mostrando la escena Arrival en vivo.',
+      alt: 'Captura real en vivo 1920×1080 UEFI KVM Wayland de HorneroOS v0.2.0 mostrando Hornero Welcome Arrival.',
     },
   ],
   videoEyebrow: 'Grabación real en vivo',
@@ -168,7 +168,7 @@ const en: Messages = {
   eyebrowCli: 'horneroctl welcome',
   heroTitle: 'Your starting deck, from first flight to everyday use.',
   heroLede:
-    'Hornero Welcome brings three modes together in a calm 1080×680 window: First Flight for initial arrival, Explore Hornero as a permanent feature and shortcut hub, and What’s New after upgrades. Built into the new signed v0.2.0-preview42 ISO (3.3 GB), the signed v0.2.0-preview42 preinstalled Desktop QCOW2 (2.6 GB), and AUR (hornero-shell 1.6.0-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1) alongside Hornero Signal and Hornero Apps.',
+    'Hornero Welcome brings three modes together in a calm 1080×680 window: First Flight for initial arrival, Explore Hornero as a permanent feature and shortcut hub, and What’s New after upgrades. Built into the signed offline-capable v0.2.0 ISO (7.0 GB), the signed v0.2.0 preinstalled Desktop QCOW2 (2.0 GB), and AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1) alongside Hornero Signal and Hornero Apps.',
   ctaWalkthrough: 'Watch walkthrough clip',
   ctaModes: 'Explore the 3 modes',
   ctaDocs: 'Read technical guide',
@@ -181,9 +181,9 @@ const en: Messages = {
     },
     {
       src: '/captures/showcase/vm-welcome-arrival-1080p.webp',
-      badge: 'Signal Night · 1080p KVM (v0.2.0-preview42)',
-      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of v0.2.0-preview42 showing the live Arrival scene.',
-      alt: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0-preview42 showing Hornero Welcome Arrival.',
+      badge: 'Signal Night · 1080p KVM (v0.2.0)',
+      caption: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing the live Arrival scene.',
+      alt: 'Real live 1920×1080 UEFI KVM Wayland capture of HorneroOS v0.2.0 showing Hornero Welcome Arrival.',
     },
   ],
   videoEyebrow: 'Live real capture',

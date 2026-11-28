@@ -1,10 +1,10 @@
 # HorneroOS
 
-> HorneroOS is an Arch-based workstation for building, creating and playing: Desktop, Studio and Gaming editions, the horneroctl system tool and Hornero Shell. Hyprland is the supported default compositor and Niri is experimental. Its design language is Hornero Signal.
+> HorneroOS is an Arch-based workstation for building, creating and playing: Desktop, Studio and Gaming editions, the horneroctl system tool and Hornero Shell. Both Hyprland (default) and Niri are supported Wayland compositors. Its design language is Hornero Signal.
 
 ## Status
 
-HorneroOS is an operating system for everyday use: used and maintained daily, with concrete, declared limitations. Desktop, Studio and Gaming (Supported maturity) install from the signed v0.2.0-preview42 ISO (`horneroos-2026.11-preview42-x86_64.iso`, 3.3 GB, VM-validated and tested on 3+ physical machines; ships Hornero Signal Flight, Hornero Apps, `hornero-shell 1.6.0-2`, `hornero-config 0.6.0-1`, and `horneroctl-bin 0.2.0_preview63-1`; LUKS and legacy BIOS are not validated on the ISO, hardware is not qualified as a whole, and OS rollback is still planned; see https://www.horneroos.com/install). A signed v0.2.0-preview42 Preinstalled Desktop QCOW2 (2.6 GB) is also published on https://www.horneroos.com/try, and Desktop is available as Arch AUR packages for existing Arch systems. Server and Agents are defined as composable editions with planned maturity and no installable image.
+HorneroOS is an operating system for everyday use: used and maintained daily, with concrete, declared limitations. Desktop, Studio and Gaming (Supported maturity) install from the signed offline-capable v0.2.0 ISO (`horneroos-2026.11-x86_64.iso`, 7.0 GB with 1,107-package offline-repo, Calamares 3.4.3, VM-validated and tested on 3+ physical machines; ships Hornero Signal Flight, Hornero Apps, `hornero-shell 1.6.1-2`, `hornero-config 0.6.0-1`, and `horneroctl-bin 0.2.0_preview63-1`; LUKS and legacy BIOS are not validated on the ISO, hardware is not qualified as a whole, and OS rollback is still planned; see https://www.horneroos.com/install). A signed v0.2.0 Preinstalled Desktop QCOW2 (`horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst`, 2.0 GB) is also published on https://www.horneroos.com/try, and Desktop is available as Arch AUR packages for existing Arch systems. Server and Agents are defined as composable editions with planned maturity and no installable image.
 
 The default language is Spanish (Argentina); English lives under /en/.
 

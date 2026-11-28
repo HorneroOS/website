@@ -46,9 +46,9 @@ const { values: opts } = parseArgs({
   },
 });
 
-const version = opts.version ?? fail('--version is required (for example 0.2.0-preview33)');
-if (!/^\d+\.\d+\.\d+-preview\d+$/.test(version)) fail(`--version ${version} is not <x.y.z>-preview<N>`);
-const preview = /preview(\d+)$/.exec(version)[1];
+const version = opts.version ?? fail('--version is required (for example 0.2.0 or 0.2.0-preview33)');
+if (!/^\d+\.\d+\.\d+(?:-preview\d+)?$/.test(version)) fail(`--version ${version} is not <x.y.z> or <x.y.z>-preview<N>`);
+const preview = /preview(\d+)$/.exec(version)?.[1] ?? null;
 
 const DOWNLOAD = 'src/data/download.json';
 const FEATURES = 'src/data/features.json';
@@ -141,8 +141,13 @@ if (opts['iso-file']) {
 if (!sha256 || !/^[0-9a-f]{64}$/.test(sha256)) fail('a 64-hex --sha256 (or --iso-file) is required');
 if (!sizeLabel) fail('--size (or --iso-file) is required');
 
-const isoName = opts['iso-name'] ?? previous.iso.name.replace(/preview\d+/, `preview${preview}`);
-if (!isoName.includes(`preview${preview}`)) fail(`ISO name ${isoName} does not contain preview${preview}`);
+const isoName =
+  opts['iso-name'] ??
+  (preview
+    ? previous.iso.name.replace(/preview\d+/, `preview${preview}`)
+    : previous.iso.name.replace(/-preview\d+/, ''));
+if (preview && !isoName.includes(`preview${preview}`)) fail(`ISO name ${isoName} does not contain preview${preview}`);
+if (!preview && /-preview\d+/.test(isoName)) fail(`ISO name ${isoName} must not contain preview for stable release ${version}`);
 
 const swap = (url) => url.replace(previous.iso.name, isoName);
 const next = {
@@ -163,7 +168,7 @@ for (const file of TEXT_TARGETS) {
   const before = readFileSync(file, 'utf8');
   const after = before
     .replaceAll(previous.iso.name, isoName)
-    .replace(/v(\d+\.\d+\.\d+)-preview\d+ ISO/g, `v$1-preview${preview} ISO`);
+    .replace(/v(\d+\.\d+\.\d+)(?:-preview\d+)? ISO/g, `v${version} ISO`);
   if (after !== before) edits.set(file, after);
 }
 const truth = readFileSync('scripts/check-release-truth.mjs', 'utf8');
