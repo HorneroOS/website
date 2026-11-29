@@ -14,7 +14,7 @@ const es = {
   verLosModos: 'Ver los modos',
   ajustesEnElCentroDe: 'Ajustes en el Centro de control',
   layoutsTemasExtensionesYEl:
-    'Layouts, temas, extensiones y el companion se ajustan desde el Centro de control y desde horneroctl, con el estado de cada cosa salido del registro del proyecto. Cambiar archivos a mano sigue siendo posible, pero no hace falta para los ajustes del escritorio.',
+    'Layouts, temas, extensiones, Hornero Clipboard (gestor nativo de portapapeles en Signal Bezel que reemplaza a CopyQ), Polkit nativo y el companion se ajustan desde el Centro de control y desde horneroctl (incluidos horneroctl update y doctor --all --fix sobre defaults de workstation en sysctl/oomd), con el estado de cada cosa salido del registro del proyecto. Cambiar archivos a mano sigue siendo posible, pero no hace falta para los ajustes del escritorio.',
   verElDesktop: 'Ver el Desktop',
   espanolRioplatenseEIngles: 'Español rioplatense e inglés',
   esteSitioSeEscribePrimero:
@@ -34,10 +34,22 @@ const es = {
   queHaceHorneroos: 'Qué hace HorneroOS',
   comparacionSistemasOperativosYShells: 'Comparación: sistemas operativos y shells',
   losProyectosDeEstaTabla:
-    'Los proyectos de esta tabla no son todos la misma clase de cosa. Omarchy, CachyOS y Ryoku son sistemas operativos; Caelestia Shell y Dux Modular Shell son shells de escritorio que corren sobre un sistema ya instalado. Cada fila enlaza a su fuente primaria.',
+    'Los proyectos de esta tabla no son todos la misma clase de cosa. Omarchy, CachyOS, Ryoku, Bazzite y Pop!_OS COSMIC son sistemas operativos; Caelestia Shell y Dux Modular Shell son shells de escritorio que corren sobre un sistema ya instalado. Cada fila enlaza a su fuente primaria.',
+  switchingTitle: '¿Venís de Windows, macOS o Linux?',
+  switchingBody:
+    'Consultá las guías oficiales de migración y compatibilidad antes de instalar: diferencias de particionado UEFI, arranque seguro, alternativas de apps, qué esperar en Macs Apple Silicon (x86_64 solamente) e instalación no destructiva sobre un Arch existente.',
+  switchingGuidesLabel: 'Guía de inicio y migración',
+  switchingLaunchLabel: 'Guía de lanzamiento (Windows, Mac y Arch)',
+  switchingArchLabel: 'Instalar sobre Arch existente',
+  switchingWinMacGuideLabel: 'Migrar desde macOS o Windows',
+  switchingLinuxGuideLabel: 'Migrar desde otra distro Linux',
+  orgsLinkLabel: 'HorneroOS para organizaciones',
+  orgsTitle: 'Estándar compartido para organizaciones y equipos',
+  orgsBody:
+    'Adoptá HorneroOS upstream con un overlay liviano de manifiestos de apps, políticas de store y perfiles por rol — sin mantener un fork privado ni quitarle libertad de personalización a cada persona.',
   limitesYEstado: 'Límites y estado',
   laIsoActualEsLa:
-    'La versión actual es la v0.2.0 tanto para la ISO instalable offline-capable firmada (7.0 GB, repo offline de 1.107 paquetes) como para el QCOW2 Desktop preinstalado (2.0 GB) y los paquetes AUR, probados en uso diario sobre al menos 3 computadoras físicas y en KVM. Desktop, Studio, Gaming, Hyprland y Niri están soportados; LUKS y BIOS heredado no están validados en la ISO actual y el rollback de SO sigue planificado.',
+    'La versión actual es la v0.2.0 tanto para la ISO instalable offline-capable firmada (7.0 GB, repo offline de 1.107 paquetes) como para el QCOW2 Desktop preinstalado (2.0 GB) y los paquetes AUR, probados en uso diario sobre al menos 3 computadoras físicas y en KVM. Desktop, Studio, Gaming, Hyprland y Niri están soportados; la instalación UEFI sin cifrado y los menús de arranque en vivo UEFI y BIOS están validados, mientras que la instalación automatizada en BIOS heredado y el cifrado LUKS siguen como caminos avanzados sin validación y el rollback atómico de SO sigue planificado.',
   elSitioMuestraUnaSeleccion: (v0: string | number | null | undefined): string =>
     `El sitio muestra una selección curada de ${v0} capturas tomadas de un host real; el resto del archivo queda guardado sin mostrarse.`,
   verElShowroom: 'Ver el showroom',
@@ -61,7 +73,7 @@ const en: Messages = {
   verLosModos: 'See the modes',
   ajustesEnElCentroDe: 'Settings in the Control Center',
   layoutsTemasExtensionesYEl:
-    'Layouts, themes, extensions and the companion are adjusted from the Control Center and from horneroctl, with each status taken from the project ledger. Editing files by hand stays possible, but the desktop settings do not require it.',
+    'Layouts, themes, extensions, Hornero Clipboard (100% native Signal Bezel clipboard manager replacing CopyQ), Native Polkit, and the companion are managed from Control Center and horneroctl (including horneroctl update and doctor --all --fix on top of workstation sysctl/oomd defaults), with each status taken from the project ledger. Editing files by hand stays possible, but the desktop settings do not require it.',
   verElDesktop: 'See the Desktop',
   espanolRioplatenseEIngles: 'Rioplatense Spanish and English',
   esteSitioSeEscribePrimero:
@@ -80,10 +92,22 @@ const en: Messages = {
   queHaceHorneroos: 'What HorneroOS does',
   comparacionSistemasOperativosYShells: 'Comparison: operating systems and shells',
   losProyectosDeEstaTabla:
-    'The projects in this table are not all the same kind of thing. Omarchy, CachyOS and Ryoku are operating systems; Caelestia Shell and Dux Modular Shell are desktop shells that run on an already installed system. Every row links to its primary source.',
+    'The projects in this table are not all the same kind of thing. Omarchy, CachyOS, Ryoku, Bazzite, and Pop!_OS COSMIC are operating systems; Caelestia Shell and Dux Modular Shell are desktop shells that run on an already installed system. Every row links to its primary source.',
+  switchingTitle: 'Switching from Windows, macOS, or Linux?',
+  switchingBody:
+    'Read the official migration and compatibility guides before installing: UEFI partitioning notes, Secure Boot, application equivalents, Apple Silicon Mac limitations (x86_64 only), and non-destructive installation on an existing Arch Linux system.',
+  switchingGuidesLabel: 'Getting-started & migration hub',
+  switchingLaunchLabel: 'Launch guide (Windows, Mac & Arch)',
+  switchingArchLabel: 'Install on existing Arch',
+  switchingWinMacGuideLabel: 'Migrating from macOS or Windows',
+  switchingLinuxGuideLabel: 'Migrating from another Linux distro',
+  orgsLinkLabel: 'HorneroOS for Organizations',
+  orgsTitle: 'Shared workstation standard for organizations & teams',
+  orgsBody:
+    'Adopt upstream HorneroOS with a lightweight overlay of app manifests, store policies, and role profiles — without maintaining a private Linux fork or locking down employee customization.',
   limitesYEstado: 'Limits and status',
   laIsoActualEsLa:
-    'The current release is v0.2.0 across the signed offline-capable installable ISO (7.0 GB, 1,107-package offline-repo), the signed preinstalled Desktop QCOW2 (2.0 GB), and AUR packages, daily-driven and tested on 3+ physical computers and in KVM. Desktop, Studio, Gaming, Hyprland, and Niri are supported; LUKS and legacy BIOS are not validated on the current ISO and OS rollback is still planned.',
+    'The current release is v0.2.0 across the signed offline-capable installable ISO (7.0 GB, 1,107-package offline-repo), the signed preinstalled Desktop QCOW2 (2.0 GB), and AUR packages, daily-driven and tested on 3+ physical computers and in KVM. Desktop, Studio, Gaming, Hyprland, and Niri are supported; unencrypted UEFI installation and both UEFI and Legacy BIOS live boot menus are validated, while automated Legacy BIOS disk installation and LUKS remain advanced/unvalidated paths and atomic OS rollback is still planned.',
   elSitioMuestraUnaSeleccion: (v0: string | number | null | undefined): string =>
     `The site shows a curated selection of ${v0} captures taken on a real host; the rest of the archive stays kept, unshown.`,
   verElShowroom: 'See the showroom',

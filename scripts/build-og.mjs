@@ -212,6 +212,16 @@ const cards = {
       <li><b>03</b><span>Live USB (Safe Graphics)</span></li>
     </ol><p class="cap"><b>Real x86_64 OS</b> never a mocked JS desktop</p>`,
   },
+  organizations: {
+    eyebrow: 'Organizations',
+    title: 'HorneroOS for Organizations.',
+    line: 'Shared upstream OS + lightweight org overlay: reproducible provisioning, team profiles, and voluntary GitHub Sponsors.',
+    panel: `<ol class="ledger steps">
+      <li><b>01</b><span>Shared upstream, zero OS fork</span></li>
+      <li><b>02</b><span>horneroctl store &amp; profiles</span></li>
+      <li><b>03</b><span>Full user freedom in $HOME</span></li>
+    </ol><p class="cap"><b>HorneroOS/org-template</b> voluntary GitHub Sponsors</p>`,
+  },
 };
 
 // Hornero Signal Bezel, Signal Night values (RFC 0001 §3.2, amendment 2).

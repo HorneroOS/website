@@ -92,7 +92,7 @@ const description = m.laPantallaDeLoginDe;
         <p class="intro-copy status-note">{m.estadoEsteDisenoEstaEn(short(greeterPin.sha))}</p>
       </header>
       <div class="greeter-hero-capture">
-        <CaptureFigure slot="CAP-LOCK-01" locale={locale} eager />
+        <CaptureFigure slot="CAP-GREETER-01" locale={locale} eager />
       </div>
     </div>
 
@@ -251,7 +251,7 @@ const description = m.laPantallaDeLoginDe;
   <CaptureGallery
     route="/greeter"
     locale={locale}
-    exclude={['CAP-LOCK-01']}
+    exclude={['CAP-GREETER-01']}
     id="greeter-captures"
     heading={m.elGreeterSignalYLa}
     intro={m.estasSonLasCapturasReales}

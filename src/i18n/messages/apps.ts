@@ -4,7 +4,7 @@ import type { Locale } from '../ui';
 const es = {
   pageTitle: 'Hornero Apps | Catálogo verificado de aplicaciones para HorneroOS',
   pageDescription:
-    'Descubrí, inspeccioná e instalá 271 aplicaciones verificadas en 12 categorías, 10 colecciones y 9 perfiles de estación de trabajo con procedencia explícita.',
+    'Descubrí, inspeccioná e instalá 287 aplicaciones verificadas en 12 categorías, 10 colecciones y 9 perfiles de estación de trabajo con procedencia explícita.',
   socialAlt: 'Hornero Apps: catálogo verificado de aplicaciones, perfiles y políticas para HorneroOS.',
   eyebrowApps: 'Hornero Apps',
   eyebrowCli: 'horneroctl store',
@@ -151,6 +151,7 @@ const es = {
     { label: 'ADR: Arquitectura de Hornero Apps', href: '/docs/architecture/adr-hornero-apps/' },
     { label: 'Modelo de amenazas', href: '/docs/architecture/hornero-apps-threat-model/' },
     { label: 'Explorar Hornero Welcome', href: '/welcome' },
+    { label: 'HorneroOS para organizaciones (manifiestos y políticas)', href: '/organizations' },
   ],
 };
 
@@ -159,7 +160,7 @@ export type Messages = typeof es;
 const en: Messages = {
   pageTitle: 'Hornero Apps | Verified application catalog for HorneroOS',
   pageDescription:
-    'Discover, inspect, and install 271 verified applications across 12 categories, 10 collections, and 9 workstation profiles with explicit provenance.',
+    'Discover, inspect, and install 287 verified applications across 12 categories, 10 collections, and 9 workstation profiles with explicit provenance.',
   socialAlt: 'Hornero Apps: verified application catalog, workstation profiles, and trust policies for HorneroOS.',
   eyebrowApps: 'Hornero Apps',
   eyebrowCli: 'horneroctl store',
@@ -306,6 +307,7 @@ const en: Messages = {
     { label: 'ADR: Hornero Apps architecture', href: '/docs/architecture/adr-hornero-apps/' },
     { label: 'Hornero Apps threat model', href: '/docs/architecture/hornero-apps-threat-model/' },
     { label: 'Explore Hornero Welcome', href: '/welcome' },
+    { label: 'HorneroOS for Organizations (manifests & policies)', href: '/organizations' },
   ],
 };
 

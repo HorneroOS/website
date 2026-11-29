@@ -1,7 +1,7 @@
 {
   "version": 1,
   "verified_at": "2026-11-28",
-  "total_apps": 271,
+  "total_apps": 287,
   "categories": [
     {
       "id": "ai-assistants",
@@ -690,6 +690,46 @@
       ],
       "known_limitations": "",
       "homepage": "https://aider.chat/"
+    },
+    {
+      "id": "alacritty",
+      "name": "Alacritty",
+      "publisher": "Alacritty Contributors",
+      "summary": "Cross-platform OpenGL GPU-accelerated terminal emulator",
+      "summary_es": "Emulador de terminal acelerado por OpenGL multiplataforma",
+      "category": "development",
+      "tags": [
+        "terminal",
+        "wayland",
+        "gpu",
+        "development",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "Apache-2.0",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "alacritty",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package with native Wayland support.",
+          "recommended_reason_es": "Paquete oficial en Arch extra con soporte nativo Wayland."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://alacritty.org"
     },
     {
       "id": "alpaca",
@@ -1957,6 +1997,46 @@
       "homepage": "https://www.usebruno.com/"
     },
     {
+      "id": "btop",
+      "name": "btop",
+      "publisher": "Jakob P. Liljenberg",
+      "summary": "Resource monitor showing CPU, memory, disks, network, and GPU",
+      "summary_es": "Monitor de recursos para CPU, memoria, discos, red y GPU",
+      "category": "utilities",
+      "tags": [
+        "cli",
+        "monitor",
+        "system",
+        "terminal",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "Apache-2.0",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "cli",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "btop",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package for system resource monitoring.",
+          "recommended_reason_es": "Paquete oficial en Arch extra para monitoreo de recursos del sistema."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://github.com/aristocratos/btop"
+    },
+    {
       "id": "calibre",
       "name": "Calibre",
       "publisher": "Kovid Goyal",
@@ -2246,6 +2326,55 @@
       ],
       "known_limitations": "",
       "homepage": "https://cherry-ai.com/"
+    },
+    {
+      "id": "chiaki-ng",
+      "name": "Chiaki-ng",
+      "publisher": "streetpea",
+      "summary": "Open-source PlayStation Remote Play client",
+      "summary_es": "Cliente de código abierto para PlayStation Remote Play",
+      "category": "gaming",
+      "tags": [
+        "gaming",
+        "streaming",
+        "playstation",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "AGPL-3.0-only",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "flatpak",
+      "sources": [
+        {
+          "backend": "flatpak",
+          "provenance": "flathub_verified",
+          "package_id": "io.github.streetpea.Chiaki4deck",
+          "remote": "flathub",
+          "verified": true,
+          "sandboxed": true,
+          "recommended_reason": "Verified Flathub Flatpak with controller and hardware decode support.",
+          "recommended_reason_es": "Flatpak verificado en Flathub con soporte para controles y decodificación por hardware."
+        },
+        {
+          "backend": "aur",
+          "provenance": "community_package",
+          "package_id": "chiaki-ng",
+          "remote": "aur",
+          "verified": false,
+          "sandboxed": false,
+          "recommended_reason": "Community-maintained AUR recipe (chiaki-ng); opt-in only.",
+          "recommended_reason_es": "Receta comunitaria en AUR (chiaki-ng); requiere habilitación explícita."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://streetpea.github.io/chiaki-ng/"
     },
     {
       "id": "chromium",
@@ -3432,6 +3561,55 @@
       "homepage": "https://www.duckstation.org/"
     },
     {
+      "id": "easyeffects",
+      "name": "Easy Effects",
+      "publisher": "Wellington Wallace",
+      "summary": "Audio effects and equalizer for PipeWire applications",
+      "summary_es": "Efectos de audio y ecualizador para aplicaciones PipeWire",
+      "category": "multimedia",
+      "tags": [
+        "audio",
+        "pipewire",
+        "equalizer",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "GPL-3.0-only",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "easyeffects",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package with full PipeWire and LADSPA/LV2 plugin access.",
+          "recommended_reason_es": "Paquete oficial en Arch extra con acceso completo a PipeWire y plugins LADSPA/LV2."
+        },
+        {
+          "backend": "flatpak",
+          "provenance": "flathub_verified",
+          "package_id": "com.github.wwmm.easyeffects",
+          "remote": "flathub",
+          "verified": true,
+          "sandboxed": true,
+          "recommended_reason": "Verified Flathub Flatpak with user-scope sandboxing.",
+          "recommended_reason_es": "Flatpak verificado en Flathub con aislamiento por usuario."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://github.com/wwmm/easyeffects"
+    },
+    {
       "id": "eclipse",
       "name": "Eclipse",
       "publisher": "Eclipse Foundation",
@@ -4490,6 +4668,46 @@
       ],
       "known_limitations": "",
       "homepage": "https://www.geogebra.org"
+    },
+    {
+      "id": "ghostty",
+      "name": "Ghostty",
+      "publisher": "Mitchell Hashimoto",
+      "summary": "Fast GPU-accelerated native Wayland terminal emulator",
+      "summary_es": "Emulador de terminal rápido con aceleración GPU y Wayland nativo",
+      "category": "development",
+      "tags": [
+        "terminal",
+        "wayland",
+        "gpu",
+        "development",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "MIT",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "ghostty",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package with native GTK4/Wayland support.",
+          "recommended_reason_es": "Paquete oficial en Arch extra con soporte nativo GTK4/Wayland."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://ghostty.org"
     },
     {
       "id": "gimp",
@@ -5722,6 +5940,55 @@
       "homepage": "https://helix-editor.com/"
     },
     {
+      "id": "helvum",
+      "name": "Helvum",
+      "publisher": "PipeWire Contributors",
+      "summary": "GTK patchbay for PipeWire audio and MIDI routing",
+      "summary_es": "Panel de conexiones GTK para enrutamiento PipeWire",
+      "category": "creative-studio",
+      "tags": [
+        "audio",
+        "pipewire",
+        "studio",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "GPL-3.0-only",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "helvum",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package for PipeWire graph routing.",
+          "recommended_reason_es": "Paquete oficial en Arch extra para enrutamiento del grafo PipeWire."
+        },
+        {
+          "backend": "flatpak",
+          "provenance": "flathub_community",
+          "package_id": "org.pipewire.Helvum",
+          "remote": "flathub",
+          "verified": false,
+          "sandboxed": true,
+          "recommended_reason": "Community-packaged Flathub Flatpak.",
+          "recommended_reason_es": "Flatpak comunitario en Flathub."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://gitlab.freedesktop.org/pipewire/helvum"
+    },
+    {
       "id": "hermes-agent",
       "name": "Hermes Agent (Nous Research / Hornero Javi)",
       "publisher": "Nous Research",
@@ -5877,6 +6144,46 @@
       ],
       "known_limitations": "",
       "homepage": "https://inkscape.org"
+    },
+    {
+      "id": "input-remapper",
+      "name": "Input Remapper",
+      "publisher": "Sezanzeb",
+      "summary": "Remap buttons, axes, and macros across Wayland and X11 devices",
+      "summary_es": "Reasigna botones, ejes y macros en dispositivos bajo Wayland y X11",
+      "category": "utilities",
+      "tags": [
+        "input",
+        "controller",
+        "remapping",
+        "wayland",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "GPL-3.0-or-later",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "community_maintained",
+      "recommended_source": "aur",
+      "sources": [
+        {
+          "backend": "aur",
+          "provenance": "community_package",
+          "package_id": "input-remapper",
+          "remote": "aur",
+          "verified": false,
+          "sandboxed": false,
+          "recommended_reason": "Community-maintained AUR recipe (input-remapper); opt-in only.",
+          "recommended_reason_es": "Receta comunitaria en AUR (input-remapper); requiere habilitación explícita."
+        }
+      ],
+      "known_limitations": "Community-maintained AUR recipe; requires enabling input-remapper.service.",
+      "homepage": "https://github.com/sezanzeb/input-remapper"
     },
     {
       "id": "insomnia",
@@ -6624,6 +6931,46 @@
       "homepage": "https://kiro.dev/"
     },
     {
+      "id": "kitty",
+      "name": "Kitty",
+      "publisher": "Kovid Goyal",
+      "summary": "Fast featureful GPU-based terminal emulator",
+      "summary_es": "Emulador de terminal rápido y extensible acelerado por GPU",
+      "category": "development",
+      "tags": [
+        "terminal",
+        "wayland",
+        "gpu",
+        "development",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "GPL-3.0-only",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "kitty",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package and default HorneroOS Desktop terminal.",
+          "recommended_reason_es": "Paquete oficial en Arch extra y terminal predeterminada de HorneroOS Desktop."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://sw.kovidgoyal.net/kitty/"
+    },
+    {
       "id": "kiwix",
       "name": "Kiwix",
       "publisher": "The Kiwix Foundation",
@@ -7251,6 +7598,55 @@
       "homepage": "https://losslesscut.app/"
     },
     {
+      "id": "ludusavi",
+      "name": "Ludusavi",
+      "publisher": "Matthew Kennerly",
+      "summary": "Backup and restore tool for PC game save files",
+      "summary_es": "Herramienta de respaldo para partidas guardadas de PC",
+      "category": "gaming",
+      "tags": [
+        "gaming",
+        "backup",
+        "saves",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "MIT",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "flatpak",
+      "sources": [
+        {
+          "backend": "flatpak",
+          "provenance": "flathub_verified",
+          "package_id": "com.github.mtkennerly.ludusavi",
+          "remote": "flathub",
+          "verified": true,
+          "sandboxed": true,
+          "recommended_reason": "Verified Flathub Flatpak with user-scope sandboxing.",
+          "recommended_reason_es": "Flatpak verificado en Flathub con aislamiento por usuario."
+        },
+        {
+          "backend": "aur",
+          "provenance": "community_package",
+          "package_id": "ludusavi",
+          "remote": "aur",
+          "verified": false,
+          "sandboxed": false,
+          "recommended_reason": "Community-maintained AUR recipe (ludusavi); opt-in only.",
+          "recommended_reason_es": "Receta comunitaria en AUR (ludusavi); requiere habilitación explícita."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://github.com/mtkennerly/ludusavi"
+    },
+    {
       "id": "lutris",
       "name": "Lutris",
       "publisher": "Lutris Team",
@@ -7699,6 +8095,56 @@
       ],
       "known_limitations": "",
       "homepage": "https://chat.mistral.ai"
+    },
+    {
+      "id": "mixxx",
+      "name": "Mixxx",
+      "publisher": "Mixxx Development Team",
+      "summary": "Open-source DJ mixing and live performance software",
+      "summary_es": "Software libre para mezcla de DJ y presentaciones en vivo",
+      "category": "creative-studio",
+      "tags": [
+        "audio",
+        "dj",
+        "music",
+        "studio",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "GPL-2.0-or-later",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "mixxx",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package with native PipeWire/JACK audio.",
+          "recommended_reason_es": "Paquete oficial en Arch extra con audio PipeWire/JACK nativo."
+        },
+        {
+          "backend": "flatpak",
+          "provenance": "flathub_verified",
+          "package_id": "org.mixxx.Mixxx",
+          "remote": "flathub",
+          "verified": true,
+          "sandboxed": true,
+          "recommended_reason": "Verified Flathub Flatpak with user-scope sandboxing.",
+          "recommended_reason_es": "Flatpak verificado en Flathub con aislamiento por usuario."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://www.mixxx.org"
     },
     {
       "id": "mods",
@@ -8373,6 +8819,46 @@
       ],
       "known_limitations": "",
       "homepage": "https://obsproject.com"
+    },
+    {
+      "id": "obs-vkcapture",
+      "name": "OBS VkCapture",
+      "publisher": "David Rosca",
+      "summary": "OBS Studio Vulkan and OpenGL game capture plugin",
+      "summary_es": "Plugin de captura de juegos Vulkan y OpenGL para OBS",
+      "category": "creative-studio",
+      "tags": [
+        "streaming",
+        "obs",
+        "gaming",
+        "vulkan",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "GPL-2.0-or-later",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "community_maintained",
+      "recommended_source": "aur",
+      "sources": [
+        {
+          "backend": "aur",
+          "provenance": "community_package",
+          "package_id": "obs-vkcapture",
+          "remote": "aur",
+          "verified": false,
+          "sandboxed": false,
+          "recommended_reason": "Community-maintained AUR recipe (obs-vkcapture); opt-in only.",
+          "recommended_reason_es": "Receta comunitaria en AUR (obs-vkcapture); requiere habilitación explícita."
+        }
+      ],
+      "known_limitations": "Community-maintained AUR recipe; requires obs-studio.",
+      "homepage": "https://github.com/nowrep/obs-vkcapture"
     },
     {
       "id": "obsidian",
@@ -9677,6 +10163,16 @@
           "sandboxed": true,
           "recommended_reason": "Verified Flathub Flatpak (org.ppsspp.PPSSPP) with user-scope sandboxing.",
           "recommended_reason_es": "Flatpak verificado en Flathub (org.ppsspp.PPSSPP) con aislamiento por usuario."
+        },
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "ppsspp",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package (ppsspp) with native Wayland/Qt support.",
+          "recommended_reason_es": "Paquete oficial en Arch extra (ppsspp) con soporte nativo Wayland/Qt."
         }
       ],
       "known_limitations": "",
@@ -9823,6 +10319,56 @@
       "homepage": "https://protonplus.vysp3r.com"
     },
     {
+      "id": "protontricks",
+      "name": "Protontricks",
+      "publisher": "Janne Pulkkinen",
+      "summary": "Run Winetricks commands and manage Steam Proton prefixes",
+      "summary_es": "Ejecuta Winetricks y administra prefijos Proton de Steam",
+      "category": "gaming",
+      "tags": [
+        "gaming",
+        "proton",
+        "steam",
+        "wine",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "GPL-3.0-only",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "protontricks",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package with direct access to native Steam prefixes.",
+          "recommended_reason_es": "Paquete oficial en Arch extra con acceso directo a prefijos nativos de Steam."
+        },
+        {
+          "backend": "flatpak",
+          "provenance": "flathub_verified",
+          "package_id": "com.github.Matoking.protontricks",
+          "remote": "flathub",
+          "verified": true,
+          "sandboxed": true,
+          "recommended_reason": "Verified Flathub Flatpak for Flatpak Steam setups.",
+          "recommended_reason_es": "Flatpak verificado en Flathub para instalaciones de Steam en Flatpak."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://github.com/Matoking/protontricks"
+    },
+    {
       "id": "protonup-qt",
       "name": "ProtonUp-Qt",
       "publisher": "DavidoTek",
@@ -9906,6 +10452,16 @@
           "sandboxed": true,
           "recommended_reason": "Community-packaged Flathub Flatpak (com.jetbrains.PyCharm-Professional, publisher not verified).",
           "recommended_reason_es": "Flatpak comunitario en Flathub (com.jetbrains.PyCharm-Professional, publicador no verificado)."
+        },
+        {
+          "backend": "aur",
+          "provenance": "community_package",
+          "package_id": "pycharm",
+          "remote": "aur",
+          "verified": false,
+          "sandboxed": false,
+          "recommended_reason": "Community-maintained AUR recipe (pycharm); opt-in only.",
+          "recommended_reason_es": "Receta comunitaria en AUR (pycharm); requiere habilitación explícita."
         }
       ],
       "known_limitations": "Community-maintained source; verify maintainer and PKGBUILD/manifest before installing.",
@@ -10008,6 +10564,55 @@
       ],
       "known_limitations": "",
       "homepage": "https://qgis.org"
+    },
+    {
+      "id": "qpwgraph",
+      "name": "qpwgraph",
+      "publisher": "Rui Nuno Capela",
+      "summary": "Qt graph manager and patchbay for PipeWire",
+      "summary_es": "Gestor gráfico Qt de conexiones para PipeWire",
+      "category": "creative-studio",
+      "tags": [
+        "audio",
+        "pipewire",
+        "studio",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "GPL-2.0-or-later",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "qpwgraph",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package included in HorneroOS Studio.",
+          "recommended_reason_es": "Paquete oficial en Arch extra incluido en HorneroOS Studio."
+        },
+        {
+          "backend": "flatpak",
+          "provenance": "flathub_verified",
+          "package_id": "org.rncbc.qpwgraph",
+          "remote": "flathub",
+          "verified": true,
+          "sandboxed": true,
+          "recommended_reason": "Verified Flathub Flatpak with user-scope sandboxing.",
+          "recommended_reason_es": "Flatpak verificado en Flathub con aislamiento por usuario."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://gitlab.freedesktop.org/rncbc/qpwgraph"
     },
     {
       "id": "qtractor",
@@ -11450,6 +12055,46 @@
       "homepage": "https://app.lizardbyte.dev/Sunshine"
     },
     {
+      "id": "surge-xt",
+      "name": "Surge XT",
+      "publisher": "Surge Synth Team",
+      "summary": "Open-source hybrid subtractive and wavetable synthesizer",
+      "summary_es": "Sintetizador híbrido sustractivo y wavetable de código abierto",
+      "category": "creative-studio",
+      "tags": [
+        "audio",
+        "synthesizer",
+        "music",
+        "studio",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "GPL-3.0-only",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "surge-xt",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package shipping standalone and LV2/VST3/CLAP plugins.",
+          "recommended_reason_es": "Paquete oficial en Arch extra con versión standalone y plugins LV2/VST3/CLAP."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://surge-synthesizer.github.io"
+    },
+    {
       "id": "syncthing",
       "name": "Syncthing",
       "publisher": "Syncthing Foundation",
@@ -12559,6 +13204,55 @@
       "homepage": "https://vscodium.com/"
     },
     {
+      "id": "warehouse",
+      "name": "Warehouse",
+      "publisher": "Heliguy",
+      "summary": "Versatile toolbox for managing Flatpak apps, remotes, and data",
+      "summary_es": "Caja de herramientas para gestionar apps, remotos y datos Flatpak",
+      "category": "utilities",
+      "tags": [
+        "flatpak",
+        "utilities",
+        "management",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "GPL-3.0-only",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "native",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "warehouse",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package for Flatpak lifecycle management.",
+          "recommended_reason_es": "Paquete oficial en Arch extra para administrar Flatpaks."
+        },
+        {
+          "backend": "flatpak",
+          "provenance": "flathub_verified",
+          "package_id": "io.github.flattool.Warehouse",
+          "remote": "flathub",
+          "verified": true,
+          "sandboxed": true,
+          "recommended_reason": "Verified Flathub Flatpak with user-scope sandboxing.",
+          "recommended_reason_es": "Flatpak verificado en Flathub con aislamiento por usuario."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://github.com/flattool/warehouse"
+    },
+    {
       "id": "webstorm",
       "name": "WebStorm",
       "publisher": "JetBrains s.r.o.",
@@ -12739,6 +13433,46 @@
       ],
       "known_limitations": "",
       "homepage": "https://xournalpp.github.io/"
+    },
+    {
+      "id": "yazi",
+      "name": "Yazi",
+      "publisher": "sxyazi",
+      "summary": "Blazing fast terminal file manager written in Rust",
+      "summary_es": "Gestor de archivos en terminal ultrarrápido escrito en Rust",
+      "category": "utilities",
+      "tags": [
+        "cli",
+        "files",
+        "terminal",
+        "rust",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "MIT",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "cli",
+      "maturity": "stable",
+      "status": "installable_validated",
+      "recommended_source": "arch_native",
+      "sources": [
+        {
+          "backend": "arch_native",
+          "provenance": "arch_official",
+          "package_id": "yazi",
+          "remote": "extra",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Official Arch extra package for terminal file management.",
+          "recommended_reason_es": "Paquete oficial en Arch extra para gestión de archivos en terminal."
+        }
+      ],
+      "known_limitations": "",
+      "homepage": "https://yazi-rs.github.io"
     },
     {
       "id": "zed",

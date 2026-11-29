@@ -2,6 +2,7 @@
 // README.md ("Layout"). Pages inside an area follow their index.
 export const docsAreas = [
   { id: 'getting-started', label: 'Getting started' },
+  { id: 'organizations', label: 'Organizations' },
   { id: 'desktop', label: 'Desktop' },
   { id: 'applications', label: 'Apps & workflows' },
   { id: 'hardware', label: 'Hardware' },

@@ -1,6 +1,6 @@
 {
   "$comment": "Hand-authored comparison for /why-horneroos. Category discipline: an operating system (distribution) is not a desktop shell, and a shell is not dotfiles. Every row names its primary source and the date it was checked. Vendor performance claims are attributed to their source, never repeated as HorneroOS results. Unknowns stay labelled instead of being guessed.",
-  "verifiedOn": "2026-11-26",
+  "verifiedOn": "2026-11-29",
   "matrix": [
     {
       "id": "architecture",
@@ -55,8 +55,8 @@
         "en": "Installer & rollback"
       },
       "horneroos": {
-        "es": "Autodetección de hardware/VM, Zram + microcódigo, LUKS2 y Boot Trial con snapshots Btrfs arrancables y auto-rollback (95-hornero-boot-trial.hook + hornero-boot-confirm.service).",
-        "en": "Hardware & VM auto-detection, Zram + CPU microcode, LUKS2, and bootable Btrfs Snapshot Boot Trial & Auto-Rollback (95-hornero-boot-trial.hook + hornero-boot-confirm.service)."
+        "es": "Calamares 3.4.3 en UEFI (sin cifrado), Zram + microcódigo, layout Btrfs /@snapshots y snapshots de configuración/Chromatic; LUKS, BIOS heredado automático y rollback atómico de SO siguen como caminos no validados/planificados.",
+        "en": "Calamares 3.4.3 on UEFI (unencrypted), Zram + CPU microcode, Btrfs /@snapshots layout, and config/Chromatic snapshots; LUKS, automated legacy BIOS install, and atomic OS rollback remain unvalidated/planned."
       },
       "omarchy": {
         "es": "Instalador automatizado de disco completo con cifrado.",
@@ -222,6 +222,50 @@
       "note": {
         "es": "HorneroOS lo estudió como referencia de diseño. Sus conteos de ajustes no se verificaron en esta revisión y no se repiten acá.",
         "en": "HorneroOS studied it as a design reference. Its settings counts were not verified in this pass and are not repeated here."
+      }
+    },
+    {
+      "id": "bazzite",
+      "name": "Bazzite",
+      "category": "os",
+      "version": {
+        "es": "verificado 2026-11-29",
+        "en": "checked 2026-11-29"
+      },
+      "href": "https://bazzite.gg/",
+      "what": {
+        "es": "Sistema operativo basado en imágenes OCI sobre Fedora Atomic / Universal Blue, enfocado en gaming para escritorio y consolas portátiles.",
+        "en": "An OCI image-based operating system built on Fedora Atomic / Universal Blue, focused on desktop and handheld gaming."
+      },
+      "install": {
+        "es": "Se instala como sistema inmutable basado en rpm-ostree/bootc con imágenes separadas por GPU y escritorio (KDE o GNOME), según su sitio.",
+        "en": "Installs as an rpm-ostree/bootc image-based system with GPU- and desktop-specific images (KDE or GNOME), per its site."
+      },
+      "note": {
+        "es": "Referencia de arquitectura inmutable y experiencia gamer. HorneroOS opta por base Arch componible con Wayland compositors propios en lugar de imágenes ostree.",
+        "en": "Reference for image-based atomic updates and gaming readiness. HorneroOS chooses a composable Arch base with its own Wayland compositors rather than ostree images."
+      }
+    },
+    {
+      "id": "pop-os-cosmic",
+      "name": "Pop!_OS COSMIC",
+      "category": "os",
+      "version": {
+        "es": "verificado 2026-11-29",
+        "en": "checked 2026-11-29"
+      },
+      "href": "https://system76.com/pop",
+      "what": {
+        "es": "Sistema operativo de System76 basado en Ubuntu con el entorno de escritorio COSMIC escrito en Rust.",
+        "en": "System76’s Ubuntu-based operating system paired with the Rust-written COSMIC desktop environment."
+      },
+      "install": {
+        "es": "Se instala como sistema completo con variantes estándar y NVIDIA desde system76.com/pop.",
+        "en": "Installs as a complete system with standard and NVIDIA ISO variants from system76.com/pop."
+      },
+      "note": {
+        "es": "Referencia de escritorio propio integrado y flujos de trabajo con tiling. HorneroOS se apoya en Arch, Hyprland/Niri y horneroctl.",
+        "en": "Reference for a first-party integrated desktop with tiling workflows. HorneroOS builds on Arch, Hyprland/Niri, and horneroctl."
       }
     },
     {

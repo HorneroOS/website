@@ -87,7 +87,7 @@ const es = {
   alternativaPorTerminal: 'Alternativa por terminal:',
   requiere: 'Requiere ',
   horneroctlEnEstaRevision: 'horneroctl en esta revisión',
-  oPosteriorPreview29NoSoporta: 'o posterior; el horneroctl de la ISO preview32 es el mínimo con ',
+  oPosteriorPreview29NoSoporta: 'o posterior; las ISOs actuales (como v0.2.0) incluyen el mínimo requerido para ',
   ningunaExtensionCoincideProbaCon: 'Ninguna extensión coincide. Probá con otra búsqueda o ajustá los filtros.',
   escribiUnaExtension: 'Escribí una extensión',
   lasSuperficiesYLaCompatibilidad:
@@ -184,7 +184,7 @@ const en: Messages = {
   alternativaPorTerminal: 'Terminal alternative:',
   requiere: 'Requires ',
   horneroctlEnEstaRevision: 'horneroctl at this revision',
-  oPosteriorPreview29NoSoporta: 'or later; the preview32 ISO horneroctl is the minimum with ',
+  oPosteriorPreview29NoSoporta: 'or later; current ISOs (such as v0.2.0) include the minimum horneroctl needed for ',
   ningunaExtensionCoincideProbaCon: 'No extensions match. Try another search or adjust the filters.',
   escribiUnaExtension: 'Write an extension',
   lasSuperficiesYLaCompatibilidad:

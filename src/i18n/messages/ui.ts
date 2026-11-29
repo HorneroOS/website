@@ -8,6 +8,7 @@ const es = {
   brandTagline: 'Estación de trabajo · base Arch',
   navSystem: 'Sistema',
   navWhy: 'Por qué HorneroOS',
+  navOrganizations: 'Organizaciones',
   navEditionsOverview: 'Todas las ediciones',
   navDesktopEdition: 'Edición Desktop',
   footerPositioning:
@@ -78,6 +79,7 @@ const es = {
   navSearch: 'Buscar',
   footerProjectMap: 'Mapa del proyecto',
   footerContribute: 'Contribuir',
+  footerSponsor: 'Patrocinar en GitHub',
   footerFineA:
     'El escritorio personal del que nació HorneroOS está en uso diario desde 2018, según cuenta su maintainer (',
   footerFineB: '), y su configuración es pública desde 2019 (',
@@ -93,6 +95,7 @@ const en: Messages = {
   brandTagline: 'Workstation · Arch-based',
   navSystem: 'System',
   navWhy: 'Why HorneroOS',
+  navOrganizations: 'Organizations',
   navEditionsOverview: 'All editions',
   navDesktopEdition: 'Desktop edition',
   footerPositioning:
@@ -163,6 +166,7 @@ const en: Messages = {
   navSearch: 'Search',
   footerProjectMap: 'Project map',
   footerContribute: 'Contribute',
+  footerSponsor: 'Sponsor on GitHub',
   footerFineA:
     'The personal desktop HorneroOS grew out of has been in daily use since 2018, by the maintainer’s account (',
   footerFineB: '), and its configuration has been public since 2019 (',

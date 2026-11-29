@@ -1,0 +1,934 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {
+  appsCatalog,
+  extensionCatalogue,
+  layouts,
+  themes,
+} from '../../data/product';
+import { localizePath, type Locale } from '../../i18n/ui';
+import { messages } from '../../i18n/messages/organizations';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const m = messages[locale];
+const L = (path: string) => localizePath(path, locale);
+
+const officialPlugins = extensionCatalogue.plugins.filter((p) => p.trust === 'official');
+const pageUrl = Astro.site ? new URL(L('/organizations/'), Astro.site).toString() : undefined;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: m.pageTitle,
+      description: m.pageDescription,
+      url: pageUrl,
+      inLanguage: locale === 'es' ? 'es-AR' : 'en',
+      isPartOf: {
+        '@type': 'WebSite',
+        name: 'HorneroOS',
+        url: Astro.site ? Astro.site.toString() : 'https://www.horneroos.com',
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: m.faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
+    },
+  ],
+};
+
+const readouts = [
+  { label: m.telemetryApps, value: String(appsCatalog.total_apps), href: L('/apps') },
+  { label: m.telemetryProfiles, value: String(appsCatalog.profiles.length), href: L('/apps#profiles') },
+  { label: m.telemetryPlugins, value: String(officialPlugins.length), href: L('/extensions') },
+  {
+    label: m.telemetryLayouts,
+    value: m.telemetryLayoutsValue(layouts.length, themes.length),
+    href: L('/layouts'),
+  },
+];
+---
+
+<SiteLayout
+  title={m.pageTitle}
+  description={m.pageDescription}
+  socialImage="/og/organizations.png"
+  socialImageAlt={m.socialAlt}
+  structuredData={structuredData}
+>
+  <section class="section org-hero" aria-labelledby="org-title">
+    <p class="plate-id">
+      <strong>{m.plateKicker}</strong>
+      <span>{m.plateScope}</span>
+      <span>{m.plateStack}</span>
+    </p>
+    <h1 id="org-title">{m.heroTitle}</h1>
+    <p class="lede">{m.heroLede}</p>
+    <p class="cta-row">
+      <a class="cta primary" href="#adoption-journey">{m.ctaAdopt}</a>
+      <a
+        class="cta secondary"
+        href="https://github.com/sponsors/ulises-jeremias"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        {m.ctaSponsor} <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        class="cta secondary"
+        href="https://github.com/HorneroOS/org-template"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        {m.ctaOrgTemplate} <span aria-hidden="true">↗</span>
+      </a>
+      <a class="cta secondary" href={L('/docs/organizations/')}>
+        {m.ctaDocs}
+      </a>
+    </p>
+    <dl class="org-telemetry" aria-label={m.plateKicker}>
+      {readouts.map((item) => (
+        <div>
+          <dt>{item.label}</dt>
+          <dd>
+            <a href={item.href}>{item.value}</a>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="value-title">
+    <header class="org-section-head">
+      <p class="eyebrow">
+        <b>{m.valueEyebrow}</b>
+        <span>{m.valueSub}</span>
+      </p>
+      <h2 id="value-title">{m.valueTitle}</h2>
+      <p class="muted-copy">{m.valueLede}</p>
+    </header>
+    <ul class="value-grid" role="list">
+      {m.valuePoints.map((point) => (
+        <li class="value-item">
+          <h3>{point.title}</h3>
+          <p>{point.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="archetypes-title">
+    <header class="org-section-head">
+      <p class="eyebrow">
+        <b>{m.archetypesEyebrow}</b>
+        <span>{m.archetypesSub}</span>
+      </p>
+      <h2 id="archetypes-title">{m.archetypesTitle}</h2>
+      <p class="muted-copy">{m.archetypesLede}</p>
+    </header>
+    <ol class="archetype-list" role="list">
+      {m.archetypes.map((team) => (
+        <li class="archetype-row">
+          <div class="archetype-id">
+            <span class="archetype-n" aria-hidden="true">{team.id}</span>
+            <div>
+              <h3>{team.name}</h3>
+              <span class="archetype-edition">{team.edition}</span>
+            </div>
+          </div>
+          <p>{team.summary}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="arch-title">
+    <header class="org-section-head">
+      <p class="eyebrow">
+        <b>{m.archEyebrow}</b>
+        <span>{m.archSub}</span>
+      </p>
+      <h2 id="arch-title">{m.archTitle}</h2>
+      <p class="muted-copy">{m.archLede}</p>
+    </header>
+
+    <div class="arch-split">
+      <article class="arch-layer arch-upstream">
+        <div class="arch-layer-head">
+          <h3>{m.archUpstreamTitle}</h3>
+          <span class="arch-tag tag-phosphor">{m.archUpstreamTag}</span>
+        </div>
+        <ul>
+          {m.archUpstreamItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+      <article class="arch-layer arch-overlay">
+        <div class="arch-layer-head">
+          <h3>{m.archOverlayTitle}</h3>
+          <span class="arch-tag tag-signal">{m.archOverlayTag}</span>
+        </div>
+        <ul>
+          {m.archOverlayItems.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </article>
+    </div>
+
+    <div class="table-wrap" tabindex="0">
+      <table class="org-compare-table">
+        <thead>
+          <tr>
+            {m.compareHeaders.map((header) => (
+              <th scope="col">{header}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {m.compareRows.map((row) => (
+            <tr>
+              <th scope="row">{row.dim}</th>
+              <td class="compare-shared">{row.shared}</td>
+              <td>{row.fork}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="prov-title">
+    <header class="org-section-head">
+      <p class="eyebrow">
+        <b>{m.provEyebrow}</b>
+        <span>{m.provSub}</span>
+      </p>
+      <h2 id="prov-title">{m.provTitle}</h2>
+      <p class="muted-copy">{m.provLede}</p>
+    </header>
+
+    <ol class="prov-list" role="list">
+      {m.provCommands.map((step) => (
+        <li class="prov-item">
+          <div class="prov-head">
+            <h3>{step.title}</h3>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-cmd={step.command}
+              data-label-copy={m.copyLabel}
+              data-label-copied={m.copiedLabel}
+              aria-label={`${m.copyLabel}: ${step.title}`}
+            >
+              {m.copyLabel}
+            </button>
+          </div>
+          <p>{step.summary}</p>
+          <pre tabindex="0"><code>{step.command}</code></pre>
+        </li>
+      ))}
+    </ol>
+
+    <div class="org-captures">
+      <h3>{m.capturesHeading}</h3>
+      <div class="capture-grid">
+        {m.captures.map((shot) => (
+          <figure class="capture-card">
+            <div class="capture-bar">
+              <span class="capture-mode">{shot.badge}</span>
+              <span class="capture-res">1920×1080</span>
+            </div>
+            <img src={shot.src} alt={shot.alt} width="1920" height="1080" loading="lazy" />
+            <figcaption>
+              <strong>{shot.title}</strong>
+              <span>{shot.caption}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section sponsor-section" id="sponsor" aria-labelledby="sponsor-title">
+    <div class="sponsor-plate">
+      <header class="org-section-head">
+        <p class="eyebrow">
+          <b>{m.sponsorEyebrow}</b>
+          <span>{m.sponsorSub}</span>
+        </p>
+        <h2 id="sponsor-title">{m.sponsorTitle}</h2>
+        <p class="muted-copy">{m.sponsorLede}</p>
+      </header>
+      <p class="sponsor-honesty" role="note">{m.sponsorNote}</p>
+      <h3 class="sponsor-areas-title">{m.sponsorAreasTitle}</h3>
+      <ul class="sponsor-areas" role="list">
+        {m.sponsorAreas.map((area) => (
+          <li>{area}</li>
+        ))}
+      </ul>
+      <p class="cta-row">
+        <a
+          class="cta primary"
+          href="https://github.com/sponsors/ulises-jeremias"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {m.sponsorCtas.sponsor} <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          class="cta secondary"
+          href="https://github.com/HorneroOS/hornero/discussions"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {m.sponsorCtas.discuss} <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          class="cta secondary"
+          href="https://github.com/HorneroOS/org-template"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {m.sponsorCtas.template} <span aria-hidden="true">↗</span>
+        </a>
+        <a class="cta secondary" href={L('/install')}>
+          {m.sponsorCtas.provisioning}
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="adoption-journey" aria-labelledby="journey-title">
+    <header class="org-section-head">
+      <p class="eyebrow">
+        <b>{m.journeyEyebrow}</b>
+        <span>{m.journeySub}</span>
+      </p>
+      <h2 id="journey-title">{m.journeyTitle}</h2>
+    </header>
+    <ol class="org-journey" role="list">
+      {m.journeySteps.map((step) => (
+        <li>
+          <span class="step-n" aria-hidden="true">{step.n}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+          {step.external ? (
+            <a href={step.href} rel="noopener noreferrer" target="_blank">
+              {step.link} <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <a href={L(step.href)}>{step.link}</a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="org-faq-title">
+    <header class="org-section-head">
+      <p class="eyebrow">
+        <b>{m.faqEyebrow}</b>
+        <span>HorneroOS</span>
+      </p>
+      <h2 id="org-faq-title">{m.faqTitle}</h2>
+    </header>
+    <dl class="org-faq">
+      {m.faqs.map((item) => (
+        <div>
+          <dt>{item.q}</dt>
+          <dd>{item.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</SiteLayout>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-copy-cmd]').forEach((btn) => {
+      let timer = null;
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy-cmd') || '';
+        if (!text) return;
+        const copyLabel = btn.getAttribute('data-label-copy') || 'Copy';
+        const copiedLabel = btn.getAttribute('data-label-copied') || 'Copied';
+        let ok = false;
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          }
+        } catch {
+          ok = false;
+        }
+        if (!ok) {
+          try {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            document.execCommand('copy');
+            area.remove();
+            ok = true;
+          } catch {
+            ok = false;
+          }
+        }
+        if (ok) {
+          btn.textContent = copiedLabel;
+          btn.setAttribute('data-copied', 'true');
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(() => {
+            btn.textContent = copyLabel;
+            btn.removeAttribute('data-copied');
+          }, 1600);
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .org-hero h1 {
+    max-width: 19ch;
+    font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+
+  .org-telemetry {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .org-telemetry > div {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.8rem 1rem 0.2rem 0;
+  }
+
+  .org-telemetry > div + div {
+    padding-left: 1rem;
+    border-left: 1px solid var(--rule);
+  }
+
+  .org-telemetry dt {
+    color: var(--ink-muted);
+    font: 500 0.68rem var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .org-telemetry dd {
+    margin: 0;
+  }
+
+  .org-telemetry dd a {
+    display: inline-block;
+    padding: 0.1rem 0.45rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    color: var(--ink);
+    font: 500 0.92rem var(--font-mono);
+    text-decoration: none;
+  }
+
+  .org-telemetry dd a:hover {
+    color: var(--cue);
+    text-decoration: underline;
+  }
+
+  .org-section-head {
+    display: grid;
+    gap: 0.55rem;
+    margin-bottom: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .org-section-head h2 {
+    max-width: 24ch;
+    font-size: var(--step-3);
+    line-height: 1.04;
+  }
+
+  .muted-copy {
+    max-width: 72ch;
+    color: var(--ink-muted);
+  }
+
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .value-item {
+    display: grid;
+    align-content: start;
+    gap: 0.45rem;
+    padding: 1rem 1.05rem;
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .value-item h3 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+
+  .value-item p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .archetype-list {
+    display: grid;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule);
+  }
+
+  .archetype-row {
+    display: grid;
+    grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+    gap: 0.75rem 2rem;
+    align-items: start;
+    padding-block: 1.05rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .archetype-id {
+    display: flex;
+    gap: 0.85rem;
+    align-items: baseline;
+  }
+
+  .archetype-n {
+    color: var(--signal);
+    font: 600 0.82rem var(--font-mono);
+  }
+
+  .archetype-id h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .archetype-edition {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--cue);
+    font: 500 0.74rem var(--font-mono);
+  }
+
+  .archetype-row p {
+    margin: 0;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .arch-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .arch-layer {
+    display: grid;
+    align-content: start;
+    gap: 0.8rem;
+    padding: 1.15rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .arch-upstream {
+    border-top: 3px solid var(--phosphor);
+  }
+
+  .arch-overlay {
+    border-top: 3px solid var(--signal);
+  }
+
+  .arch-layer-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .arch-layer-head h3 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+
+  .arch-tag {
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-small);
+    font: 600 0.7rem var(--font-mono);
+    text-transform: uppercase;
+  }
+
+  .tag-phosphor {
+    border: 1px solid var(--phosphor);
+    background: var(--phosphor-well);
+    color: var(--on-phosphor-well);
+  }
+
+  .tag-signal {
+    border: 1px solid var(--signal);
+    background: var(--signal-well);
+    color: var(--on-signal-well);
+  }
+
+  .arch-layer ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.45rem;
+    color: var(--ink-muted);
+  }
+
+  .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .org-compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.94rem;
+  }
+
+  .org-compare-table th,
+  .org-compare-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+
+  .org-compare-table thead th {
+    background: var(--sunken);
+    color: var(--signal);
+    font: 600 0.74rem var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .org-compare-table tbody tr:last-child th,
+  .org-compare-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .compare-shared {
+    border-inline-start: 2px solid var(--phosphor);
+    background: color-mix(in srgb, var(--phosphor) 6%, transparent);
+  }
+
+  .prov-list {
+    display: grid;
+    gap: 0.9rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .prov-item {
+    display: grid;
+    gap: 0.55rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+    min-width: 0;
+  }
+
+  .prov-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .prov-head h3 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+
+  .prov-item p {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .prov-item pre {
+    margin: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--signal);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    font-size: 0.82rem;
+  }
+
+  .copy-btn {
+    min-height: 2rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-small);
+    background: var(--raised);
+    color: var(--ink);
+    font: 500 0.72rem var(--font-mono);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--signal);
+    color: var(--signal);
+  }
+
+  .copy-btn[data-copied='true'] {
+    border-color: var(--phosphor);
+    background: var(--phosphor-well);
+    color: var(--on-phosphor-well);
+  }
+
+  .org-captures {
+    margin-top: 2rem;
+  }
+
+  .org-captures h3 {
+    margin: 0 0 1rem;
+    font-size: var(--step-1);
+  }
+
+  .capture-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .capture-card {
+    display: grid;
+    margin: 0;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--panel);
+    overflow: hidden;
+  }
+
+  .capture-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--sunken);
+    font: 500 0.7rem var(--font-mono);
+  }
+
+  .capture-mode {
+    color: var(--signal);
+  }
+
+  .capture-res {
+    color: var(--ink-muted);
+  }
+
+  .capture-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .capture-card figcaption {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.88rem;
+  }
+
+  .capture-card figcaption span {
+    color: var(--ink-muted);
+  }
+
+  .sponsor-plate {
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--rule-strong);
+    border-left: 3px solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .sponsor-plate .org-section-head {
+    padding-top: 0;
+    border-top: 0;
+    margin-bottom: 1rem;
+  }
+
+  .sponsor-honesty {
+    margin: 0 0 1.25rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--cue);
+    border-left: 3px solid var(--cue);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    color: var(--ink);
+    max-width: 72ch;
+  }
+
+  .sponsor-areas-title {
+    margin: 0 0 0.75rem;
+    font-size: var(--step-1);
+  }
+
+  .sponsor-areas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 1.5rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sponsor-areas li {
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--rule-strong);
+    color: var(--ink-muted);
+  }
+
+  .org-journey {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .org-journey li {
+    display: grid;
+    align-content: start;
+    gap: 0.55rem;
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .step-n {
+    color: var(--signal);
+    font: 600 0.8rem var(--font-mono);
+  }
+
+  .org-journey h3 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+
+  .org-journey p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+
+  .org-faq {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .org-faq > div {
+    display: grid;
+    grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);
+    gap: 0.6rem 2rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .org-faq dt {
+    font: 600 1.08rem var(--font-display);
+  }
+
+  .org-faq dd {
+    margin: 0;
+    color: var(--ink-muted);
+    max-width: 72ch;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 1000px) {
+    .value-grid,
+    .capture-grid,
+    .org-journey {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .arch-split,
+    .sponsor-areas {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .org-telemetry {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .org-telemetry > div:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .org-telemetry > div:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+
+    .value-grid,
+    .capture-grid,
+    .org-journey,
+    .archetype-row,
+    .org-faq > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

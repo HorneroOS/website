@@ -454,8 +454,8 @@
       "stage": "shipping",
       "releasedIn": "0.2.0",
       "title": {
-        "es": "Hornero Apps (271 apps verificadas)",
-        "en": "Hornero Apps (271 verified apps)"
+        "es": "Hornero Apps (287 apps verificadas)",
+        "en": "Hornero Apps (287 verified apps)"
       },
       "summary": {
         "es": "Tienda unificada y CLI horneroctl store sobre 12 categorías, 10 colecciones, 9 perfiles y 6 backends con procedencia explícita. Incluido en la ISO offline-capable firmada v0.2.0 (7.0 GB), en el QCOW2 v0.2.0 (2.0 GB) y en AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1).",

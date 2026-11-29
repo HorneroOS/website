@@ -46,6 +46,17 @@ for (const app of apps) {
 const orderedApps = [...apps].sort(
   (a, b) => Number(b.featured) - Number(a.featured) || a.name.localeCompare(b.name),
 );
+const pageUrl = Astro.site ? new URL(L('/apps/'), Astro.site).toString() : undefined;
+const appsStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Hornero Apps',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Arch Linux (x86_64)',
+  description: m.pageDescription,
+  url: pageUrl,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
 ---
 
 <SiteLayout
@@ -53,6 +64,7 @@ const orderedApps = [...apps].sort(
   description={m.pageDescription}
   socialImage="/og/apps.png"
   socialImageAlt={m.socialAlt}
+  structuredData={appsStructuredData}
 >
   <section class="section apps-hero" aria-labelledby="apps-title">
     <p class="plate-id">

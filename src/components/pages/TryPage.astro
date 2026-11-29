@@ -20,6 +20,30 @@ const vmImage = playgroundData.vmImage;
 
 type TierId = keyof typeof m.vmTierLabels;
 type EntryId = keyof typeof m.vmEntryNotes;
+const pageUrl = Astro.site ? new URL(L('/try/'), Astro.site).toString() : undefined;
+const tryStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      name: m.pageTitle,
+      description: m.pageDescription,
+      url: pageUrl,
+      inLanguage: locale === 'es' ? 'es-AR' : 'en',
+    },
+    {
+      '@type': 'HowTo',
+      name: m.heroTitle,
+      description: m.pageDescription,
+      step: m.comparisonRows.map((row, index) => ({
+        '@type': 'HowToStep',
+        position: index + 1,
+        name: row.path,
+        text: `${row.bestFor} — ${row.fidelity}`,
+      })),
+    },
+  ],
+};
 ---
 
 <SiteLayout
@@ -27,6 +51,7 @@ type EntryId = keyof typeof m.vmEntryNotes;
   description={m.pageDescription}
   socialImage="/og/try.png"
   socialImageAlt={m.socialAlt}
+  structuredData={tryStructuredData}
 >
   <section class="section try-hero" aria-labelledby="try-title">
     <p class="plate-id">

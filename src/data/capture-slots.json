@@ -2018,12 +2018,12 @@
         "es": "El greeter Signal, pantalla real"
       },
       "description": {
-        "en": "The real Hornero Signal greeter on Signal Night: the generative Pampa horizon, the centred clock, Javi's greeting and the sign-in module with accounts as channels and the demo user tuned; no recreation.",
-        "es": "El greeter real de Hornero Signal en Signal Night: el horizonte generativo de la pampa, el reloj al centro, el saludo de Javi y el módulo de ingreso con las cuentas como canales y el usuario de demostración sintonizado; sin recreación."
+        "en": "The real Hornero Signal greeter on Signal Night: the generative Pampa horizon, the centred clock, Javi's greeting and the sign-in module with accounts as channels and the hornero user tuned.",
+        "es": "El greeter real de Hornero Signal en Signal Night: el horizonte generativo de la pampa, el reloj al centro, el saludo de Javi y el módulo de ingreso con las cuentas como canales y el usuario hornero sintonizado."
       },
       "alt": {
-        "en": "The real Hornero Signal greeter on Signal Night: the generative Pampa horizon, the centred clock, Javi's greeting and the sign-in module with accounts as channels and the demo user tuned; no recreation.",
-        "es": "El greeter real de Hornero Signal en Signal Night: el horizonte generativo de la pampa, el reloj al centro, el saludo de Javi y el módulo de ingreso con las cuentas como canales y el usuario de demostración sintonizado; sin recreación."
+        "en": "HorneroOS v0.2.0 SDDM Signal greeter in Signal Night showing the generative Pampa horizon, 18:20 clock, Javi's greeting, CH 01 hornero account channel, CH 02 Other, and Hyprland session selector.",
+        "es": "Greeter SDDM Signal de HorneroOS v0.2.0 en Signal Night con el horizonte generativo de la pampa, el reloj 18:20, el saludo de Javi, el canal CH 01 hornero, CH 02 Otro y el selector de sesión Hyprland."
       },
       "pages": [
         "/greeter"
@@ -2044,9 +2044,21 @@
         "On real hardware use a second TTY: `sudo -u sddm` environments differ; prefer the VM."
       ],
       "privacy": "Demo user only.",
-      "status": "pending",
-      "file": null,
-      "curation": "DEFER"
+      "status": "captured",
+      "file": "cap-greeter-01.png",
+      "curation": "FEATURE",
+      "sha256": "251174ddd56b34a6e0ddadafa9d8af085df9ade5ad2acb5a88d8e166a8ee20fb",
+      "capturedAt": "2026-11-29",
+      "source": {
+        "en": "UEFI KVM capture on HorneroOS v0.2.0 QCOW2",
+        "es": "UEFI KVM capture on HorneroOS v0.2.0 QCOW2"
+      },
+      "pins": {
+        "shell": "1.6.1-2",
+        "config": "0.6.0-1",
+        "greeter": "1.3.0-1",
+        "horneroctl": "0.2.0_preview63-1"
+      }
     },
     {
       "id": "CAP-HERO-01",
@@ -2239,16 +2251,16 @@
       "session": "S12",
       "kind": "screenshot",
       "title": {
-        "en": "Live ISO desktop",
-        "es": "Escritorio de la ISO en vivo"
+        "en": "Live ISO desktop & Calamares 3.4.3 Welcome",
+        "es": "Escritorio de la ISO en vivo y bienvenida de Calamares 3.4.3"
       },
       "description": {
-        "en": "The live ISO desktop on first boot with the installer launcher visible.",
-        "es": "El escritorio de la ISO en vivo en el primer arranque con el lanzador del instalador visible."
+        "en": "The HorneroOS v0.2.0 live ISO Wayland desktop on first boot with Hornero Welcome and the Calamares 3.4.3 installer Welcome step open.",
+        "es": "El escritorio Wayland de la ISO en vivo de HorneroOS v0.2.0 en el primer arranque con Hornero Welcome y el paso de bienvenida del instalador Calamares 3.4.3 abierto."
       },
       "alt": {
-        "en": "The live ISO desktop on first boot with the installer launcher visible.",
-        "es": "El escritorio de la ISO en vivo en el primer arranque con el lanzador del instalador visible."
+        "en": "HorneroOS v0.2.0 live ISO desktop in UEFI KVM showing Hornero Welcome on the left and the Calamares 3.4.3 Welcome window (Desktop, Studio, Gaming v0.2.0) on the right.",
+        "es": "Escritorio de la ISO en vivo de HorneroOS v0.2.0 en KVM UEFI con Hornero Welcome a la izquierda y la ventana de bienvenida de Calamares 3.4.3 (Desktop, Studio, Gaming v0.2.0) a la derecha."
       },
       "pages": [
         "/install"
@@ -2268,9 +2280,68 @@
         "Use a throw-away virtual disk and the demo user name `demo`."
       ],
       "privacy": "Demo user, demo hostname; no real network name.",
-      "status": "pending",
-      "file": null,
-      "curation": "DEFER"
+      "status": "captured",
+      "file": "cap-install-08.png",
+      "curation": "FEATURE",
+      "sha256": "d5444bbde2feff2e257bc72b0ec436b9ccb4152d2705d4091e5dadb491eff460",
+      "capturedAt": "2026-11-29",
+      "source": {
+        "en": "UEFI KVM capture on HorneroOS v0.2.0 live ISO",
+        "es": "UEFI KVM capture on HorneroOS v0.2.0 live ISO"
+      },
+      "pins": {
+        "shell": "1.6.1-2",
+        "config": "0.6.0-1",
+        "horneroctl": "0.2.0_preview63-1",
+        "calamares": "3.4.3"
+      }
+    },
+    {
+      "id": "CAP-INSTALL-09",
+      "priority": "P1",
+      "session": "S12",
+      "kind": "screenshot",
+      "title": {
+        "en": "Live ISO UEFI boot menu",
+        "es": "Menú de arranque UEFI de la ISO en vivo"
+      },
+      "description": {
+        "en": "The HorneroOS v0.2.0 UEFI bootloader menu showing standard and Safe Graphics live installer entries.",
+        "es": "El menú de arranque UEFI de HorneroOS v0.2.0 con las entradas del instalador estándar y Safe Graphics."
+      },
+      "alt": {
+        "en": "HorneroOS v0.2.0 UEFI live ISO boot menu in KVM showing HorneroOS installer (UEFI), HorneroOS installer (UEFI, Safe Graphics), and Reboot Into Firmware Interface.",
+        "es": "Menú de arranque UEFI de la ISO en vivo de HorneroOS v0.2.0 en KVM con HorneroOS installer (UEFI), HorneroOS installer (UEFI, Safe Graphics) y Reboot Into Firmware Interface."
+      },
+      "pages": [
+        "/install"
+      ],
+      "section": "Install, boot menu",
+      "aspect": "16:10",
+      "width": 1280,
+      "height": 800,
+      "scale2x": false,
+      "format": "PNG master (lossless)",
+      "theme": "Installer",
+      "mode": "n/a",
+      "layout": "n/a",
+      "wallpaper": "none",
+      "setup": [
+        "Boot the current release ISO in UEFI KVM and capture the systemd-boot menu before the 10-second countdown completes."
+      ],
+      "privacy": "Bootloader screen only; no user data.",
+      "status": "captured",
+      "file": "cap-install-09.png",
+      "curation": "SUPPORT",
+      "sha256": "e480fee07ad11aed8a1c2cb42adbb559a7321c376aeeea45072508aaf1e0490e",
+      "capturedAt": "2026-11-29",
+      "source": {
+        "en": "UEFI KVM capture on HorneroOS v0.2.0 live ISO",
+        "es": "UEFI KVM capture on HorneroOS v0.2.0 live ISO"
+      },
+      "pins": {
+        "iso": "horneroos-2026.11-x86_64.iso"
+      }
     },
     {
       "id": "CAP-JAVI-01",

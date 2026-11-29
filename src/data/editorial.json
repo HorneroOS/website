@@ -424,15 +424,48 @@
         "format": "hero",
         "render": "manual",
         "slots": [
+          "CAP-GREETER-01"
+        ],
+        "caption": {
+          "en": "The Signal SDDM greeter on HorneroOS v0.2.0 (generative HorizonField)",
+          "es": "El greeter Signal SDDM en HorneroOS v0.2.0 (HorizonField generativo)"
+        }
+      },
+      {
+        "format": "support",
+        "render": "gallery",
+        "slots": [
           "CAP-LOCK-01"
         ],
         "caption": {
-          "en": "The Signal lock screen (greeter capture still pending)",
-          "es": "La pantalla de bloqueo Signal (la captura del greeter sigue pendiente)"
+          "en": "The Signal lock screen",
+          "es": "La pantalla de bloqueo Signal"
         }
       }
     ],
     "/install": [
+      {
+        "format": "pair",
+        "render": "gallery",
+        "slots": [
+          "CAP-INSTALL-09",
+          "CAP-INSTALL-08"
+        ],
+        "caption": {
+          "en": "Boot menu and live ISO desktop with Calamares 3.4.3 (v0.2.0 UEFI KVM)",
+          "es": "Menú de arranque y escritorio de la ISO en vivo con Calamares 3.4.3 (v0.2.0 UEFI KVM)"
+        },
+        "captions": {
+          "CAP-INSTALL-09": {
+            "en": "UEFI live ISO boot menu (v0.2.0)",
+            "es": "Menú de arranque UEFI de la ISO en vivo (v0.2.0)"
+          },
+          "CAP-INSTALL-08": {
+            "en": "Live ISO desktop with Hornero Welcome and Calamares 3.4.3 Welcome (v0.2.0)",
+            "es": "Escritorio de la ISO en vivo con Hornero Welcome y bienvenida de Calamares 3.4.3 (v0.2.0)"
+          }
+        }
+      },
       {
         "format": "support",
         "render": "gallery",
@@ -440,8 +473,8 @@
           "CAP-CC-10"
         ],
         "caption": {
-          "en": "Updates and rollback after install",
-          "es": "Actualizaciones y rollback tras instalar"
+          "en": "Updates, backups, and configuration snapshots after install",
+          "es": "Actualizaciones, backups y snapshots de configuración tras instalar"
         }
       }
     ],
@@ -565,7 +598,10 @@
         "CAP-EXT-01",
         "CAP-TERM-06",
         "CAP-TERM-05",
+        "CAP-GREETER-01",
         "CAP-LOCK-01",
+        "CAP-INSTALL-09",
+        "CAP-INSTALL-08",
         "CAP-CC-10",
         "CAP-CLIP-03",
         "CAP-HERO-01",

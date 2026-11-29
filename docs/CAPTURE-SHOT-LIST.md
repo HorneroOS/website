@@ -3,16 +3,16 @@
 > Generated from `src/data/capture-slots.json` by `node scripts/gen-shot-list.mjs`. Do not edit by hand:
 > change the data file and regenerate. `npm run check:captures` fails when this file is stale.
 
-The site shows a curated selection of real captures (46 distinct images placed by
-`src/data/editorial.json`). Inventory: **104 slots** — 56 captured,
-40 archived (asset kept, never rendered), 8 pending. Pending slots
-never render publicly; this file is the definitive list of the **8 deferred captures**
-(5 P0, 3 P1, 0 P2) still worth shooting, in 5 sessions.
+The site shows a curated selection of real captures (49 distinct images placed by
+`src/data/editorial.json`). Inventory: **105 slots** — 59 captured,
+40 archived (asset kept, never rendered), 6 pending. Pending slots
+never render publicly; this file is the definitive list of the **6 deferred captures**
+(3 P0, 3 P1, 0 P2) still worth shooting, in 5 sessions.
 Cancelled slot declarations and every keep/archive decision are recorded in docs/IMAGE_CURATION.md.
 
 | Priority | Meaning | Slots |
 | --- | --- | --- |
-| P0 | Launch-critical: a page looks broken or dishonest without it | 5 |
+| P0 | Launch-critical: a page looks broken or dishonest without it | 3 |
 | P1 | Important: makes the page convincing | 3 |
 | P2 | Complementary: depth for people who keep reading | 0 |
 
@@ -70,7 +70,7 @@ Send the files to the maintainer who runs the ingest, or open a PR containing th
 | [S05 Control Center tour](#session-s05-control-center-tour) | Host, demo user | 1 | 75 min |
 | [S07 Extensions and instrument deck](#session-s07-extensions-and-instrument-deck) | Host, demo user | 1 | 45 min |
 | [S09 Modes, Studio and Gaming](#session-s09-modes-studio-and-gaming) | Host, demo user, Studio and Gaming installed | 1 | 90 min |
-| [S12 Greeter, boot, installer and updates](#session-s12-greeter-boot-installer-and-updates) | QA VM or a fresh install | 4 | 120 min |
+| [S12 Greeter, boot, installer and updates](#session-s12-greeter-boot-installer-and-updates) | QA VM or a fresh install | 2 | 120 min |
 
 Run the sessions in order: S01 sets the arrangement and wallpapers that S02 to S09 reuse.
 
@@ -164,29 +164,12 @@ Where: Host, demo user, Studio and Gaming installed. About 90 minutes, 1 slots.
 
 ## Session S12: Greeter, boot, installer and updates
 
-Where: QA VM or a fresh install. About 120 minutes, 4 slots.
+Where: QA VM or a fresh install. About 120 minutes, 2 slots.
 
 | Slot | Priority | Kind | Shown on |
 | --- | --- | --- | --- |
-| CAP-GREETER-01 | P0 | screenshot | /greeter |
 | CAP-INSTALL-01 | P0 | screenshot | /install |
 | CAP-INSTALL-02 | P0 | screenshot | /install |
-| CAP-INSTALL-08 | P0 | screenshot | /install |
-
-### CAP-GREETER-01 The Signal greeter, real screen
-
-- **Priority:** P0 (launch-critical).
-- **Page and section:** /greeter · Greeter, Signal Night hero.
-- **On screen:** The real Hornero Signal greeter on Signal Night: the generative Pampa horizon, the centred clock, Javi's greeting and the sign-in module with accounts as channels and the demo user tuned; no recreation.
-- **Spec:** 16:9, 1920x1080 (also a 2x master), PNG master (lossless).
-- **State:** theme Signal Night (greeter), mode n/a, layout n/a, wallpaper Generative horizon (no wallpaper).
-- **Setup:**
-  1. Preferred: the QA VM or a fresh install with the released Signal greeter (`hornero-qa` images), log out to SDDM and capture from the host with the VM screenshot tool.
-  2. Leave theme.conf at its defaults (colorScheme=auto on a dark platform, background=horizon, mascot=true); the demo user must be the tuned channel.
-  3. On real hardware use a second TTY: `sudo -u sddm` environments differ; prefer the VM.
-- **Privacy:** Demo user only.
-- **Alt text (EN):** The real Hornero Signal greeter on Signal Night: the generative Pampa horizon, the centred clock, Javi's greeting and the sign-in module with accounts as channels and the demo user tuned; no recreation.
-- **Alt text (ES):** El greeter real de Hornero Signal en Signal Night: el horizonte generativo de la pampa, el reloj al centro, el saludo de Javi y el módulo de ingreso con las cuentas como canales y el usuario de demostración sintonizado; sin recreación.
 
 ### CAP-INSTALL-01 Installer: welcome
 
@@ -215,20 +198,6 @@ Where: QA VM or a fresh install. About 120 minutes, 4 slots.
 - **Privacy:** Demo user, demo hostname; no real network name.
 - **Alt text (EN):** The edition and compositor picker with Desktop, Studio and Gaming and Hyprland selected.
 - **Alt text (ES):** El selector de edición y compositor con Desktop, Studio y Gaming e Hyprland seleccionado.
-
-### CAP-INSTALL-08 Live ISO desktop
-
-- **Priority:** P0 (launch-critical).
-- **Page and section:** /install · Install, live session.
-- **On screen:** The live ISO desktop on first boot with the installer launcher visible.
-- **Spec:** 16:9, 1920x1080 (also a 2x master), PNG master (lossless).
-- **State:** theme Installer, mode n/a, layout n/a, wallpaper buenos-aires-nocturno.
-- **Setup:**
-  1. Run the current release ISO in the QA VM (`uv run hornero-qa ...`, one VM at a time) at 1920x1080 and capture with the QA screenshot tool.
-  2. Use a throw-away virtual disk and the demo user name `demo`.
-- **Privacy:** Demo user, demo hostname; no real network name.
-- **Alt text (EN):** The live ISO desktop on first boot with the installer launcher visible.
-- **Alt text (ES):** El escritorio de la ISO en vivo en el primer arranque con el lanzador del instalador visible.
 
 ## Notes for the maintainer
 
