@@ -4,12 +4,13 @@
 
 ## Status
 
-HorneroOS is an operating system for everyday use: used and maintained daily, with concrete, declared limitations. Desktop, Studio and Gaming (Supported maturity) install from the signed offline-capable v0.2.0 ISO (`horneroos-2026.11-x86_64.iso`, 7.0 GB with 1,107-package offline-repo, Calamares 3.4.3, VM-validated and tested on 3+ physical machines; ships Hornero Signal Flight, Hornero Apps, `hornero-shell 1.6.1-2`, `hornero-config 0.6.0-1`, and `horneroctl-bin 0.2.0_preview63-1`; unencrypted UEFI install and both UEFI and Legacy BIOS live boot menus are validated, automated Legacy BIOS disk install and LUKS remain advanced/unvalidated paths, hardware is not qualified as a whole, and atomic OS rollback is still planned; see https://www.horneroos.com/install). A signed v0.2.0 Preinstalled Desktop QCOW2 (`horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst`, 2.0 GB) is also published on https://www.horneroos.com/try, and Desktop is available as Arch AUR packages for existing Arch systems. Server and Agents are defined as composable editions with planned maturity and no installable image.
+HorneroOS is an operating system for everyday use: used and maintained daily, with concrete, declared limitations. Desktop, Studio and Gaming (Supported maturity) install from the signed offline-capable v0.2.0 ISO (`horneroos-2026.11-x86_64.iso`, 7.0 GB with 1,107-package offline-repo, Calamares 3.4.3, VM-validated and tested on 3+ physical machines; ships Hornero Signal Flight, Hornero Apps, `hornero-shell 1.6.1-2`, `hornero-config 0.6.0-1`, and `horneroctl-bin 0.2.0_preview63-1`; current AUR packages ship `hornero-shell 1.8.0`, `hornero-config 0.8.0`, `horneroctl-bin 1:0.2.0-1`, and `hornero-greeter 1.4.0` with Hornero Clipboard replacing CopyQ, Native Polkit, workstation sysctl/oomd defaults, `horneroctl update`, `horneroctl doctor --all --fix`, and Niri session parity; unencrypted UEFI install and both UEFI and Legacy BIOS live boot menus are validated, automated Legacy BIOS disk install and LUKS remain advanced/unvalidated paths, hardware is not qualified as a whole, and atomic OS rollback is still planned; see https://www.horneroos.com/install). A signed v0.2.0 Preinstalled Desktop QCOW2 (`horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst`, 2.0 GB) is also published on https://www.horneroos.com/try, and Desktop is available as Arch AUR packages for existing Arch systems. Server and Agents are defined as composable editions with planned maturity and no installable image.
 
 The default language is Spanish (Argentina); English lives under /en/.
 
 - Official site: https://www.horneroos.com
 - Organizations (shared upstream + org overlay, team provisioning & voluntary sponsorship): https://www.horneroos.com/organizations/ (EN: https://www.horneroos.com/en/organizations/)
+- Organizations handbook: https://www.horneroos.com/docs/organizations/ (EN: https://www.horneroos.com/en/docs/organizations/)
 - Why HorneroOS (comparison and FAQ): https://www.horneroos.com/en/why-horneroos
 - Editions: https://www.horneroos.com/editions
 - Studio: https://www.horneroos.com/studio
@@ -39,7 +40,7 @@ The default language is Spanish (Argentina); English lives under /en/.
 - `/install` — download the signed ISO, browser & OS verification, and requirements
 - `/install/arch` — install the HorneroOS desktop as AUR packages on an existing Arch system
 - `/try` — Hornero Playground: self-hostable KVM + WebRTC browser stack, local VM launchers, and Live USB
-- `/apps` — Hornero Apps: 271 verified applications, 12 categories, 10 collections, 9 profiles, and trust policies
+- `/apps` — Hornero Apps: 287 verified applications, 12 categories, 10 collections, 9 profiles, and trust policies
 - `/welcome` — Hornero Welcome (Signal Flight): First Flight, Explore Hornero, and What's New
 - `/editions` — Desktop, Studio and Gaming for everyday use (Supported); Server and Agents planned
 - `/desktop` — the Desktop edition and its settings
@@ -57,5 +58,6 @@ The default language is Spanish (Argentina); English lives under /en/.
 - `/roots` — where each piece comes from
 - `/showroom` — real desktop captures with provenance
 - `/docs/` — the user and contributor handbook
+- `/docs/organizations/` (and `/en/docs/organizations/`) — HorneroOS for Organizations handbook
 - `/docs/getting-started/` — installation, launch, and migration handbook
 - `/docs/hardware/` — tested hardware, hybrid NVIDIA, and Studio audio compatibility

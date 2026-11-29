@@ -224,6 +224,19 @@ const keys = [
     </p>
   </section>
 
+  <section class="section" aria-labelledby="sysint-title">
+    <h2 id="sysint-title">{m.systemIntegrationTitle}</h2>
+    <p class="desk-copy">{m.systemIntegrationLead}</p>
+    <ul class="desk-comps" role="list">
+      {m.systemIntegrationItems.map((item) => (
+        <li>
+          <strong>{item.title}</strong>
+          <span>{item.text}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
   <section class="section" aria-labelledby="more-title">
     <h2 id="more-title">{m.yDespuesStudioOGaming}</h2>
     <p class="desk-copy">{m.studioYGamingSonDesktop}</p>

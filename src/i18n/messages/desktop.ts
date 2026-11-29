@@ -35,6 +35,23 @@ const es = {
   todasLasEdiciones: 'Todas las ediciones',
   defaultCompositor: 'El compositor por defecto.',
   niriCompositor: 'Compositor Wayland alternativo soportado y probado en hardware físico.',
+  systemIntegrationTitle: 'Portapapeles nativo, Polkit y defaults de workstation',
+  systemIntegrationLead:
+    'La shell y la configuración base resuelven el uso diario sin piezas externas heredadas ni mantenimiento manual.',
+  systemIntegrationItems: [
+    {
+      title: 'Hornero Clipboard',
+      text: 'Gestor de portapapeles 100 % nativo en Signal Bezel con texto, vistas previas de imágenes PNG, muestras de color, enlaces, fijado persistente y pausa de privacidad — reemplaza a CopyQ. El launcher también resuelve matemática en línea.',
+    },
+    {
+      title: 'Polkit nativo',
+      text: 'Prompts de autenticación integrados directamente en la shell (con respaldo automático cuando la shell no corre) y trazabilidad de ancestría para agentes.',
+    },
+    {
+      title: 'Defaults de workstation y mantenimiento',
+      text: 'Tunings base de sysctl y systemd-oomd, prioridad en tiempo real (rtkit), VRR/tearing en Gaming, USB audio en Studio, además de horneroctl update y horneroctl doctor --all --fix.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -72,6 +89,23 @@ const en: Messages = {
   todasLasEdiciones: 'All editions',
   defaultCompositor: 'The default compositor.',
   niriCompositor: 'Supported alternative Wayland compositor tested on physical hardware.',
+  systemIntegrationTitle: 'Native clipboard, Polkit, and workstation defaults',
+  systemIntegrationLead:
+    'The shell and base configuration handle everyday workstation workflows without legacy third-party daemons or manual tuning.',
+  systemIntegrationItems: [
+    {
+      title: 'Hornero Clipboard',
+      text: '100% native Signal Bezel clipboard manager with text, PNG image previews, colour swatches, links, persistent pinning, and privacy pause — replacing CopyQ. The launcher also evaluates inline math.',
+    },
+    {
+      title: 'Native Polkit',
+      text: 'Privilege authentication prompts built directly into the shell (with automatic fallback when the shell is not running) and agent-ancestry attribution.',
+    },
+    {
+      title: 'Workstation defaults & maintenance',
+      text: 'Baseline sysctl and systemd-oomd tuning, real-time scheduling (rtkit), Gaming VRR/tearing support, Studio USB audio defaults, plus horneroctl update and horneroctl doctor --all --fix.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

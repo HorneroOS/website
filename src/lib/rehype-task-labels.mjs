@@ -1,6 +1,9 @@
 // GFM task lists render `<input type="checkbox" disabled>` with no accessible
 // name, which fails axe `label`. Name each checkbox from its list item text so
 // the docs checklists (for example the interaction contract) stay accessible.
+// Also mark Markdown tables keyboard-focusable (`tabindex="0"`) because
+// DocsPage renders `.prose table` with `overflow-x: auto`, which requires a
+// focusable container to satisfy axe `scrollable-region-focusable`.
 const textOf = (node) => {
   if (node.type === 'text') return node.value;
   if (node.tagName === 'input' || node.tagName === 'ul' || node.tagName === 'ol') return '';
@@ -10,6 +13,12 @@ const textOf = (node) => {
 export default function rehypeTaskLabels() {
   return (tree) => {
     const walk = (node) => {
+      if (node.tagName === 'table') {
+        node.properties ??= {};
+        if (node.properties.tabIndex === undefined && node.properties.tabindex === undefined) {
+          node.properties.tabIndex = 0;
+        }
+      }
       if (node.tagName === 'li') {
         const input = (node.children ?? []).find(
           (c) => c.tagName === 'input' && c.properties?.type === 'checkbox',

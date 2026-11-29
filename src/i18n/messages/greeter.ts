@@ -16,7 +16,7 @@ const es = {
   elFondoNoEsUna:
     'El fondo no es una foto: es un horizonte de la pampa dibujado en código (HorizonField) —un sol a medio salir en franjas, un molino, un alambrado y una escala de instrumento sobre el horizonte— que se pinta una vez y queda quieto salvo el reloj. No se incluye ninguna foto ni video de terceros.',
   estadoEsteDisenoEstaEn: (v0: string | number | null | undefined): string =>
-    `Estado: publicado. El tema Signal salió en hornero-greeter 1.2.0 para SDDM (1.3.0 en v0.2.0), y el mismo diseño corre como programa nativo para greetd en hornero-greeter-greetd (pin ${v0}), validado en un asiento real: contraseña incorrecta y correcta, selección de sesión y energía. La captura de arriba corresponde a una máquina virtual UEFI KVM real de HorneroOS v0.2.0.`,
+    `Estado: publicado. El tema Signal salió en hornero-greeter 1.2.0 para SDDM (1.3.0 en la ISO v0.2.0; 1.4.0 en AUR con prioridad de sesión Niri y paridad greetd), y el mismo diseño corre como programa nativo para greetd en hornero-greeter-greetd (pin ${v0}), validado en un asiento real: contraseña incorrecta y correcta, selección de sesión y energía. La captura de arriba corresponde a una máquina virtual UEFI KVM real de HorneroOS v0.2.0.`,
   unGreeterPropioEnSignal: 'Un greeter propio, en Signal',
   cadaPiezaSaleDelCodigo:
     'Cada pieza sale del código pineado del greeter; esta página no la recrea en el navegador ni la dibuja como si fuera una captura.',
@@ -91,7 +91,7 @@ const en: Messages = {
   elFondoNoEsUna:
     'The background is not a photograph: it is a Pampa horizon drawn in code (HorizonField) — a striped half-set sun, a windmill, a wire fence and an instrument scale along the horizon — painted once and still except for the clock. No third-party photo or video is bundled.',
   estadoEsteDisenoEstaEn: (v0: string | number | null | undefined): string =>
-    `Status: shipped. The Signal theme was released in hornero-greeter 1.2.0 for SDDM (1.3.0 in v0.2.0), and the same design runs as a native greetd program in hornero-greeter-greetd (pin ${v0}), validated on a real seat: wrong and right password, session selection and power. The capture above comes from a real HorneroOS v0.2.0 UEFI KVM boot.`,
+    `Status: shipped. The Signal theme was released in hornero-greeter 1.2.0 for SDDM (1.3.0 in the v0.2.0 ISO; 1.4.0 in AUR with Niri session priority and greetd parity), and the same design runs as a native greetd program in hornero-greeter-greetd (pin ${v0}), validated on a real seat: wrong and right password, session selection and power. The capture above comes from a real HorneroOS v0.2.0 UEFI KVM boot.`,
   unGreeterPropioEnSignal: 'A greeter of its own, on Signal',
   cadaPiezaSaleDelCodigo:
     'Every piece comes from the pinned greeter source; this page does not recreate it in the browser or draw it as if it were a screenshot.',

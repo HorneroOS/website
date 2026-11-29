@@ -14,7 +14,7 @@ const es = {
   verLosModos: 'Ver los modos',
   ajustesEnElCentroDe: 'Ajustes en el Centro de control',
   layoutsTemasExtensionesYEl:
-    'Layouts, temas, extensiones y el companion se ajustan desde el Centro de control y desde horneroctl, con el estado de cada cosa salido del registro del proyecto. Cambiar archivos a mano sigue siendo posible, pero no hace falta para los ajustes del escritorio.',
+    'Layouts, temas, extensiones, Hornero Clipboard (gestor nativo de portapapeles en Signal Bezel que reemplaza a CopyQ), Polkit nativo y el companion se ajustan desde el Centro de control y desde horneroctl (incluidos horneroctl update y doctor --all --fix sobre defaults de workstation en sysctl/oomd), con el estado de cada cosa salido del registro del proyecto. Cambiar archivos a mano sigue siendo posible, pero no hace falta para los ajustes del escritorio.',
   verElDesktop: 'Ver el Desktop',
   espanolRioplatenseEIngles: 'Español rioplatense e inglés',
   esteSitioSeEscribePrimero:
@@ -73,7 +73,7 @@ const en: Messages = {
   verLosModos: 'See the modes',
   ajustesEnElCentroDe: 'Settings in the Control Center',
   layoutsTemasExtensionesYEl:
-    'Layouts, themes, extensions and the companion are adjusted from the Control Center and from horneroctl, with each status taken from the project ledger. Editing files by hand stays possible, but the desktop settings do not require it.',
+    'Layouts, themes, extensions, Hornero Clipboard (100% native Signal Bezel clipboard manager replacing CopyQ), Native Polkit, and the companion are managed from Control Center and horneroctl (including horneroctl update and doctor --all --fix on top of workstation sysctl/oomd defaults), with each status taken from the project ledger. Editing files by hand stays possible, but the desktop settings do not require it.',
   verElDesktop: 'See the Desktop',
   espanolRioplatenseEIngles: 'Rioplatense Spanish and English',
   esteSitioSeEscribePrimero:
