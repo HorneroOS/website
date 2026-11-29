@@ -24,7 +24,7 @@ const es = {
   descarga: 'Descarga',
   descargaHorneroos: 'Descargá HorneroOS',
   unaIsoX8664Instala:
-    'Una ISO x86_64 instala HorneroOS Desktop, la edición Studio con especializaciones creativas a elección, o la edición Gaming. La ISO instalable oficial vigente es v0.2.0 (7.0 GB offline-capable con repo offline de 1.107 paquetes, Calamares 3.4.3, firmada, con Signal Flight, Hornero Apps, hornero-shell 1.6.1-2, hornero-config 0.6.0-1 y horneroctl-bin 0.2.0_preview63-1 integrados; LUKS y BIOS heredado siguen sin validación en esta ISO). HorneroOS se usa a diario y está probado en al menos 3 computadoras físicas y en KVM, junto al QCOW2 Desktop preinstalado v0.2.0 (2.0 GB) y los paquetes AUR.',
+    'Una ISO x86_64 instala HorneroOS Desktop, la edición Studio con especializaciones creativas a elección, o la edición Gaming. La ISO instalable oficial vigente es v0.2.0 (7.0 GB offline-capable con repo offline de 1.107 paquetes, Calamares 3.4.3, firmada, con Signal Flight, Hornero Apps, hornero-shell 1.6.1-2, hornero-config 0.6.0-1 y horneroctl-bin 0.2.0_preview63-1 integrados; la instalación UEFI sin cifrado y los menús de arranque UEFI y BIOS están validados, mientras que la instalación automatizada en BIOS heredado y LUKS siguen como caminos avanzados sin validación). HorneroOS se usa a diario y está probado en al menos 3 computadoras físicas y en KVM, junto al QCOW2 Desktop preinstalado v0.2.0 (2.0 GB) y los paquetes AUR.',
   appleSiliconNoticeTitle: 'Solo x86_64 · Aviso para Apple Silicon (Macs M1–M4)',
   appleSiliconNoticeBody:
     'Esta ISO de 7.0 GB funciona únicamente en procesadores x86_64. En Macs con Apple Silicon (M1–M4), Hypervisor.framework no virtualiza x86_64 por hardware (UTM cae a emulación CPU QEMU TCG lenta; ARM64 nativo y Parallels FEX no están soportados). Si querés evaluar antes de descargar, mirá las opciones de VM y QCOW2.',
@@ -65,10 +65,52 @@ const es = {
   delArchivoAlEscritorioY: 'Del archivo al escritorio, y después',
   verifica: 'Verificá',
   antesDeGrabarLaIso:
-    'Antes de grabar la ISO, compará el resultado de sha256sum con el checksum publicado y verificá la firma.',
+    'Antes de grabar la ISO, verificá el checksum SHA-256 y la firma GPG con el comando de tu sistema o soltando el archivo en el verificador local.',
+  copyLabel: 'Copiar',
+  copiedLabel: 'Copiado',
+  copyShaAria: 'Copiar checksum SHA-256',
+  copyFingerprintAria: 'Copiar huella GPG',
+  copyVerifyCmdAria: 'Copiar comando de verificación',
+  verifierEyebrow: 'Verificador de integridad',
+  verifierHeading: 'Verificá tu descarga antes de grabar el USB',
+  verifierIntro:
+    'Elegí tu sistema operativo para copiar la verificación por consola, o verificá el archivo SHA-256 directo en tu navegador sin subir datos a ningún servidor.',
+  osTabsLabel: 'Comandos de verificación por sistema operativo',
+  osTabs: (isoName: string, sha256: string) => [
+    {
+      id: 'linux',
+      label: 'Linux',
+      note: 'Importa la clave pública oficial de HorneroOS y verifica el checksum SHA-256 y la firma GPG desacoplada.',
+      command: `curl -fsSL https://raw.githubusercontent.com/HorneroOS/hornero/main/packaging/keys/hornero-release.pub.asc | gpg --import\nsha256sum -c ${isoName}.sha256\ngpg --verify ${isoName}.sig ${isoName}`,
+    },
+    {
+      id: 'windows',
+      label: 'Windows PowerShell',
+      note: 'Calcula el hash SHA-256 nativo en PowerShell y lo compara contra el valor oficial publicado (podés validar la firma GPG con Gpg4win).',
+      command: `(Get-FileHash .\\${isoName} -Algorithm SHA256).Hash -eq "${sha256.toUpperCase()}"`,
+    },
+    {
+      id: 'macos',
+      label: 'macOS',
+      note: 'Calcula el SHA-256 con shasum y, si tenés gnupg instalado (brew install gnupg), valida también la firma GPG.',
+      command: `shasum -a 256 ${isoName}\ncurl -fsSL https://raw.githubusercontent.com/HorneroOS/hornero/main/packaging/keys/hornero-release.pub.asc | gpg --import && gpg --verify ${isoName}.sig ${isoName}`,
+    },
+  ],
+  dropTitle: 'Verificador local SHA-256 (100 % en el navegador · cero red)',
+  dropHint:
+    'Arrastrá el archivo .iso descargado acá o seleccionalo manualmente. El cálculo corre en tu equipo con WebCrypto / lectura local en bloques; ningún byte sale del navegador.',
+  dropButton: 'Elegir archivo .iso',
+  dropClient: {
+    reading: 'Calculando SHA-256 local ({pct}%)…',
+    match: 'Coincide con el SHA-256 oficial de HorneroOS ({hash}).',
+    mismatch: 'No coincide. Calculado: {hash} · Esperado: {expected}. No grabes este archivo.',
+    error: 'No se pudo leer el archivo seleccionado en este navegador.',
+    expectedLabel: 'SHA-256 esperado:',
+  },
+  orgsCtaLabel: '¿Desplegás en equipo? Mirá HorneroOS para organizaciones',
   instala: 'Instalá',
   elegiLaEdicionLasEspecializaciones:
-    'Elegí la edición, las especializaciones y el compositor (Hyprland o Niri). Tené en cuenta que LUKS y BIOS heredado no están validados sobre esta ISO: si tu setup depende de eso, probalo primero en VM o en un equipo que puedas reinstalar.',
+    'Elegí la edición, las especializaciones y el compositor (Hyprland o Niri). La instalación UEFI sin cifrado y los menús de arranque en vivo UEFI/BIOS están validados; si dependés de BIOS heredado automático o cifrado LUKS, probalo primero en VM o en un equipo que puedas reinstalar.',
   actualiza: 'Actualizá',
   despuesDeInstalarLasNovedades:
     'Después de instalar, las novedades llegan como paquetes, no como una ISO nueva. Los paquetes de HorneroOS vienen del AUR, así que se actualizan con un ayudante de AUR como yay (la ISO no instala ninguno). Antes, guardá tu configuración y mirá qué hay pendiente:',
@@ -90,13 +132,13 @@ const es = {
     'Lo que está en main llega con una release futura, cuando el registro del proyecto lo marque como lanzado; lo planificado todavía no existe.',
   comoSeVeInstalarHorneroos: 'Cómo se ve instalar HorneroOS',
   todaviaNoPublicamosCapturasDel:
-    'Todavía no publicamos capturas del instalador: los pasos quedan en texto hasta que exista una captura real de Calamares. Lo que sí se ve es el día después: actualizaciones y rollback.',
+    'Capturas reales en KVM UEFI de HorneroOS v0.2.0: el menú de arranque de la ISO, la sesión en vivo con Hornero Welcome y el paso de bienvenida de Calamares 3.4.3, más el panel de Actualizaciones y backups tras instalar.',
   comoEstaLaInstalacion: 'Cómo está la instalación',
   imagenDeInstalacion: 'Imagen de instalación',
   instalador: 'Instalador',
   provisorio: 'Provisorio',
   laBuildDeCalamaresPaso:
-    'La build de Calamares pasó la validación de esta ISO (Desktop, Studio y Gaming, UEFI); LUKS y BIOS heredado no se ejecutaron sobre esta ISO. El instalador a medida de Panda Foss sigue siendo el camino oficial futuro.',
+    'La build de Calamares pasó la validación UEFI sin cifrado de esta ISO (Desktop, Studio y Gaming), junto a los menús de arranque en vivo UEFI y BIOS; la instalación automatizada en BIOS heredado y LUKS siguen sin validación completa. El instalador a medida de Panda Foss sigue siendo el camino oficial futuro.',
   paquetesDeEscritorio: 'Paquetes de escritorio',
   disponible: 'Disponible',
   cuatroPaquetesDeAurPara: 'Cuatro paquetes de AUR, para quienes ya corren Arch Linux.',
@@ -160,7 +202,7 @@ const en: Messages = {
   descarga: 'Download',
   descargaHorneroos: 'Download HorneroOS',
   unaIsoX8664Instala:
-    'One x86_64 ISO installs HorneroOS Desktop, the Studio edition with selectable creative specializations, or the Gaming edition. The current signed install ISO is v0.2.0 (7.0 GB offline-capable with 1,107-package offline-repo, Calamares 3.4.3, Signal Flight, Hornero Apps, hornero-shell 1.6.1-2, hornero-config 0.6.0-1, and horneroctl-bin 0.2.0_preview63-1; LUKS and legacy BIOS remain uncovered on this ISO). HorneroOS is daily-driven and tested on 3+ physical computers and in KVM, alongside the signed v0.2.0 preinstalled Desktop QCOW2 (2.0 GB) and AUR packages.',
+    'One x86_64 ISO installs HorneroOS Desktop, the Studio edition with selectable creative specializations, or the Gaming edition. The current signed install ISO is v0.2.0 (7.0 GB offline-capable with 1,107-package offline-repo, Calamares 3.4.3, Signal Flight, Hornero Apps, hornero-shell 1.6.1-2, hornero-config 0.6.0-1, and horneroctl-bin 0.2.0_preview63-1; unencrypted UEFI installation and both UEFI and Legacy BIOS live boot menus are validated, while automated Legacy BIOS disk install and LUKS remain advanced/unvalidated paths). HorneroOS is daily-driven and tested on 3+ physical computers and in KVM, alongside the signed v0.2.0 preinstalled Desktop QCOW2 (2.0 GB) and AUR packages.',
   appleSiliconNoticeTitle: 'x86_64 only · Apple Silicon (M1–M4 Macs) notice',
   appleSiliconNoticeBody:
     'This 7.0 GB ISO targets x86_64 PCs only. On Apple Silicon Macs (M1–M4), Hypervisor.framework cannot hardware-virtualize x86_64 (UTM falls back to slow QEMU TCG CPU emulation; native ARM64 and Parallels FEX are unsupported). Read the compatibility notes before downloading.',
@@ -200,10 +242,52 @@ const en: Messages = {
   delArchivoAlEscritorioY: 'From file to desktop, and after',
   verifica: 'Verify',
   antesDeGrabarLaIso:
-    'Before you write the ISO, compare the sha256sum output with the published checksum and verify the signature.',
+    'Before writing the ISO, verify its SHA-256 checksum and GPG signature with your OS command or by dropping the file into the local verifier below.',
+  copyLabel: 'Copy',
+  copiedLabel: 'Copied',
+  copyShaAria: 'Copy SHA-256 checksum',
+  copyFingerprintAria: 'Copy GPG key fingerprint',
+  copyVerifyCmdAria: 'Copy verification command',
+  verifierEyebrow: 'Integrity verifier',
+  verifierHeading: 'Verify your download before flashing a USB',
+  verifierIntro:
+    'Pick your operating system to copy the terminal check, or verify the SHA-256 directly in your browser with zero network upload.',
+  osTabsLabel: 'Verification commands by operating system',
+  osTabs: (isoName: string, sha256: string) => [
+    {
+      id: 'linux',
+      label: 'Linux',
+      note: 'Imports the official HorneroOS release public key, checks the SHA-256 checksum, and verifies the detached GPG signature.',
+      command: `curl -fsSL https://raw.githubusercontent.com/HorneroOS/hornero/main/packaging/keys/hornero-release.pub.asc | gpg --import\nsha256sum -c ${isoName}.sha256\ngpg --verify ${isoName}.sig ${isoName}`,
+    },
+    {
+      id: 'windows',
+      label: 'Windows PowerShell',
+      note: 'Computes the built-in PowerShell SHA-256 hash and compares it directly against the published value (use Gpg4win for gpg --verify).',
+      command: `(Get-FileHash .\\${isoName} -Algorithm SHA256).Hash -eq "${sha256.toUpperCase()}"`,
+    },
+    {
+      id: 'macos',
+      label: 'macOS',
+      note: 'Computes SHA-256 with shasum and, with gnupg installed (brew install gnupg), verifies the GPG signature as well.',
+      command: `shasum -a 256 ${isoName}\ncurl -fsSL https://raw.githubusercontent.com/HorneroOS/hornero/main/packaging/keys/hornero-release.pub.asc | gpg --import && gpg --verify ${isoName}.sig ${isoName}`,
+    },
+  ],
+  dropTitle: 'Local SHA-256 file verifier (100% client-side · zero network)',
+  dropHint:
+    'Drop the downloaded .iso file here or pick it manually. Hashing runs locally in your browser via WebCrypto / chunked reading; zero bytes leave your machine.',
+  dropButton: 'Choose .iso file',
+  dropClient: {
+    reading: 'Computing local SHA-256 ({pct}%)…',
+    match: 'Matches the official HorneroOS SHA-256 ({hash}).',
+    mismatch: 'Mismatch. Computed: {hash} · Expected: {expected}. Do not flash this file.',
+    error: 'Could not read the selected file in this browser.',
+    expectedLabel: 'Expected SHA-256:',
+  },
+  orgsCtaLabel: 'Provisioning a team? See HorneroOS for Organizations',
   instala: 'Install',
   elegiLaEdicionLasEspecializaciones:
-    'Pick the edition, specializations, and compositor (Hyprland or Niri). Note that LUKS and legacy BIOS were not validated on this ISO: if your setup depends on them, test in a virtual machine or on a system you can reinstall.',
+    'Pick the edition, specializations, and compositor (Hyprland or Niri). Unencrypted UEFI installation and both UEFI and Legacy BIOS live boot menus are validated; if your setup depends on automated Legacy BIOS disk install or LUKS, test in a VM or on a machine you can reinstall.',
   actualiza: 'Update',
   despuesDeInstalarLasNovedades:
     'After installing, new work arrives as packages, not as a new ISO. HorneroOS packages come from the AUR, so you update them with an AUR helper such as yay (the ISO does not install one). First save your configuration and see what is pending:',
@@ -225,13 +309,13 @@ const en: Messages = {
     'What is on main arrives with a future release, when the project ledger marks it as released; what is planned does not exist yet.',
   comoSeVeInstalarHorneroos: 'What installing HorneroOS looks like',
   todaviaNoPublicamosCapturasDel:
-    'We do not publish installer captures yet: the steps stay as text until a real Calamares capture exists. What you can see is the day after: updates and rollback.',
+    'Real UEFI KVM captures of HorneroOS v0.2.0: the live ISO boot menu, the live session with Hornero Welcome and the Calamares 3.4.3 Welcome step, plus the post-install Updates & backups pane.',
   comoEstaLaInstalacion: 'Where installation stands',
   imagenDeInstalacion: 'Install image',
   instalador: 'Installer',
   provisorio: 'Provisional',
   laBuildDeCalamaresPaso:
-    "The Calamares build passed validation for this ISO (Desktop, Studio and Gaming, UEFI); LUKS and legacy BIOS were not run on this ISO. Panda Foss's custom installer remains the future official path.",
+    "The Calamares build passed unencrypted UEFI validation for this ISO (Desktop, Studio and Gaming), alongside UEFI and Legacy BIOS live boot menus; automated Legacy BIOS disk install and LUKS remain unvalidated paths. Panda Foss's custom installer remains the future official path.",
   paquetesDeEscritorio: 'Desktop packages',
   disponible: 'Available',
   cuatroPaquetesDeAurPara: 'Four AUR packages, for people who already run Arch Linux.',

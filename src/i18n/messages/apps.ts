@@ -151,6 +151,7 @@ const es = {
     { label: 'ADR: Arquitectura de Hornero Apps', href: '/docs/architecture/adr-hornero-apps/' },
     { label: 'Modelo de amenazas', href: '/docs/architecture/hornero-apps-threat-model/' },
     { label: 'Explorar Hornero Welcome', href: '/welcome' },
+    { label: 'HorneroOS para organizaciones (manifiestos y políticas)', href: '/organizations' },
   ],
 };
 
@@ -306,6 +307,7 @@ const en: Messages = {
     { label: 'ADR: Hornero Apps architecture', href: '/docs/architecture/adr-hornero-apps/' },
     { label: 'Hornero Apps threat model', href: '/docs/architecture/hornero-apps-threat-model/' },
     { label: 'Explore Hornero Welcome', href: '/welcome' },
+    { label: 'HorneroOS for Organizations (manifests & policies)', href: '/organizations' },
   ],
 };
 

@@ -18,7 +18,7 @@ const es = {
     'Una shell no es un sistema operativo, y unos dotfiles no son ninguno de los dos: la columna Tipo dice qué se instala en cada caso. Lo que esta revisión no verificó queda dicho en la fila, no adivinado.',
   matrizCapacidades: 'Matriz de capacidades entre sistemas operativos',
   matrizCapacidadesCaption:
-    'Comparación directa de capacidades de arquitectura, CLI, instalador, plugins, IA local y temas entre HorneroOS, Omarchy, CachyOS y Ryoku.',
+    'Comparación directa de capacidades de arquitectura, CLI, instalador, plugins, IA local y temas entre HorneroOS, Omarchy, CachyOS y Ryoku (Bazzite y Pop!_OS COSMIC figuran en la tabla general).',
   capacidad: 'Capacidad',
 };
 
@@ -39,7 +39,7 @@ const en: Messages = {
     'A shell is not an operating system, and dotfiles are neither: the Type column says what gets installed in each case. What this pass did not verify is stated in the row, not guessed.',
   matrizCapacidades: 'Operating system capability matrix',
   matrizCapacidadesCaption:
-    'Direct capability comparison across architecture, CLI performance, installer & rollback, plugin ecosystem, local AI isolation, and theming between HorneroOS, Omarchy, CachyOS, and Ryoku.',
+    'Direct capability comparison across architecture, CLI performance, installer & rollback, plugin ecosystem, local AI isolation, and theming between HorneroOS, Omarchy, CachyOS, and Ryoku (with Bazzite and Pop!_OS COSMIC in the overview table).',
   capacidad: 'Capability',
 };
 

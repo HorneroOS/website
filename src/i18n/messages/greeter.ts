@@ -16,7 +16,7 @@ const es = {
   elFondoNoEsUna:
     'El fondo no es una foto: es un horizonte de la pampa dibujado en código (HorizonField) —un sol a medio salir en franjas, un molino, un alambrado y una escala de instrumento sobre el horizonte— que se pinta una vez y queda quieto salvo el reloj. No se incluye ninguna foto ni video de terceros.',
   estadoEsteDisenoEstaEn: (v0: string | number | null | undefined): string =>
-    `Estado: publicado. El tema Signal salió en hornero-greeter 1.2.0 para SDDM, y el mismo diseño corre como programa nativo para greetd en hornero-greeter-greetd 0.1.1 (pin ${v0}), validado en un asiento real: contraseña incorrecta y correcta, selección de sesión y energía. Esta página todavía no muestra una captura del login — la de abajo es la pantalla de bloqueo, rotulada como tal — hasta que la captura prevista se tome como asset del sitio.`,
+    `Estado: publicado. El tema Signal salió en hornero-greeter 1.2.0 para SDDM (1.3.0 en v0.2.0), y el mismo diseño corre como programa nativo para greetd en hornero-greeter-greetd (pin ${v0}), validado en un asiento real: contraseña incorrecta y correcta, selección de sesión y energía. La captura de arriba corresponde a una máquina virtual UEFI KVM real de HorneroOS v0.2.0.`,
   unGreeterPropioEnSignal: 'Un greeter propio, en Signal',
   cadaPiezaSaleDelCodigo:
     'Cada pieza sale del código pineado del greeter; esta página no la recrea en el navegador ni la dibuja como si fuera una captura.',
@@ -42,7 +42,7 @@ const es = {
   elRepositorioDelGreeterPublica:
     'El repositorio del greeter publica renders del tema real (sddm-greeter-qt6 --test-mode en la plataforma offscreen de Qt, con cuentas y sesiones de prueba): Signal Night, Signal Day, alto contraste con texto grande, 1366×768 y 1920×1080, la placa secundaria y los estados de error. Corresponden al diseño publicado desde 1.2.0 y son la referencia de diseño vigente, pero no son capturas de un login real, así que este sitio los enlaza en vez de mostrarlos como capturas.',
   laListaCompletaDeRenders:
-    'La lista completa de renders (con tamaños) vive en el repositorio del greeter pineado; esta página no muestra ninguna imagen del greeter hasta que la captura prevista de un login real se tome como asset del sitio (el login real ya está validado en VM: ver el estado arriba).',
+    'La lista completa de renders (con tamaños) vive en el repositorio del greeter pineado, junto a la captura real de SDDM en v0.2.0 que abre esta página y la de la pantalla de bloqueo abajo.',
   verLosRendersEnEl: 'Ver los renders en el repositorio',
   detallesTecnicos: 'Detalles técnicos',
   unTemaSddmEnQt6:
@@ -73,7 +73,7 @@ const es = {
   comoSeHicieronLosRenders: 'Cómo se hicieron los renders',
   elGreeterSignalYLa: 'El greeter Signal y la pantalla de bloqueo, de verdad',
   estasSonLasCapturasReales:
-    'Estas son las capturas reales previstas del greeter Signal (paletas, sesiones y energía, dos monitores) y de la pantalla de bloqueo. El diseño ya está publicado y el login real validado en VM; falta tomarlas como assets del sitio, y hasta entonces cada espacio dice qué va a mostrar.',
+    'Capturas reales de la pantalla de bloqueo Signal y del greeter SDDM en HorneroOS v0.2.0.',
 };
 
 export type Messages = typeof es;
@@ -91,7 +91,7 @@ const en: Messages = {
   elFondoNoEsUna:
     'The background is not a photograph: it is a Pampa horizon drawn in code (HorizonField) — a striped half-set sun, a windmill, a wire fence and an instrument scale along the horizon — painted once and still except for the clock. No third-party photo or video is bundled.',
   estadoEsteDisenoEstaEn: (v0: string | number | null | undefined): string =>
-    `Status: shipped. The Signal theme was released in hornero-greeter 1.2.0 for SDDM, and the same design runs as a native greetd program in hornero-greeter-greetd 0.1.1 (pin ${v0}), validated on a real seat: wrong and right password, session selection and power. This page still shows no login capture — the one below is the lock screen, labelled as such — until the planned capture is taken as a site asset.`,
+    `Status: shipped. The Signal theme was released in hornero-greeter 1.2.0 for SDDM (1.3.0 in v0.2.0), and the same design runs as a native greetd program in hornero-greeter-greetd (pin ${v0}), validated on a real seat: wrong and right password, session selection and power. The capture above comes from a real HorneroOS v0.2.0 UEFI KVM boot.`,
   unGreeterPropioEnSignal: 'A greeter of its own, on Signal',
   cadaPiezaSaleDelCodigo:
     'Every piece comes from the pinned greeter source; this page does not recreate it in the browser or draw it as if it were a screenshot.',
@@ -117,7 +117,7 @@ const en: Messages = {
   elRepositorioDelGreeterPublica:
     'The greeter repository publishes renders of the real theme (sddm-greeter-qt6 --test-mode on Qt offscreen platform, with fixture accounts and sessions): Signal Night, Signal Day, high contrast with large text, 1366×768 and 1920×1080, the secondary plate and the error states. They match the design shipped since 1.2.0 and are the current design reference, but they are not captures of a real login, so this site links to them instead of showing them as captures.',
   laListaCompletaDeRenders:
-    'The full render list (with sizes) lives in the pinned greeter repository; this page shows no image of the greeter until the planned real-login capture is taken as a site asset (the real login itself is already validated in a VM: see the status above).',
+    'The full render list (with sizes) lives in the pinned greeter repository, alongside the real v0.2.0 SDDM capture at the top of this page and the lock screen capture below.',
   verLosRendersEnEl: 'See the renders in the repository',
   detallesTecnicos: 'Technical details',
   unTemaSddmEnQt6:
@@ -148,7 +148,7 @@ const en: Messages = {
   comoSeHicieronLosRenders: 'How the renders were made',
   elGreeterSignalYLa: 'The real Signal greeter and lock screen',
   estasSonLasCapturasReales:
-    'These are the planned real captures of the Signal greeter (palettes, sessions and power, two monitors) and of the lock screen. The design is released and the real login is validated in a VM; the captures still need to be taken as site assets, and until then each slot says what it will show.',
+    'Real captures of the Signal lock screen and the v0.2.0 SDDM greeter.',
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

@@ -54,6 +54,7 @@ const enHref = localizePath(pathForSwitch, 'en');
 // for the current locale; labels come from the shared chrome dictionary.
 const systemLinks: NavLink[] = [
   { href: L('/why-horneroos'), label: t(locale, 'navWhy') },
+  { href: L('/organizations'), label: t(locale, 'navOrganizations') },
   { href: L('/try'), label: t(locale, 'navTry') },
   { href: L('/editions'), label: t(locale, 'navEditionsOverview') },
   { href: L('/desktop'), label: t(locale, 'navDesktopEdition') },
@@ -340,6 +341,7 @@ const community = {
             <li><a href={community.org}>GitHub</a></li>
             <li><a href={community.discord} rel="noopener">{t(locale, 'discordJoin')}</a></li>
             <li><a href="https://github.com/HorneroOS/.github/blob/main/CONTRIBUTING.md">{t(locale, 'footerContribute')}</a></li>
+            <li><a href="https://github.com/sponsors/ulises-jeremias">{t(locale, 'footerSponsor')}</a></li>
             <li><a href={community.bug}>{t(locale, 'reportBug')}</a></li>
             <li><a href={community.siteIssue}>{t(locale, 'reportSiteIssue')}</a></li>
           </ul>

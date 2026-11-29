@@ -544,6 +544,45 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
     </div>
   </section>
 
+  <section class="section orgs-band" aria-labelledby="orgs-title">
+    <div class="orgs-plate">
+      <header class="section-head">
+        <p class="eyebrow">
+          <b>{m.orgsEyebrow}</b>
+          <span>{m.orgsSub}</span>
+        </p>
+        <h2 id="orgs-title">{m.orgsTitle}</h2>
+        <p>{m.orgsLede}</p>
+      </header>
+      <ul class="orgs-bullets" role="list">
+        {m.orgsBullets.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <div class="cta-row">
+        <a href={L('/organizations')} class="cta primary">
+          {m.orgsCtaPrimary}
+        </a>
+        <a
+          href="https://github.com/sponsors/ulises-jeremias"
+          class="cta secondary"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {m.orgsCtaSponsor} <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="https://github.com/HorneroOS/org-template"
+          class="cta secondary"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {m.orgsCtaTemplate} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section open" aria-labelledby="open-title">
     <header class="section-head">
       <p class="eyebrow">
@@ -1344,6 +1383,45 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
 
   .journey p {
     color: var(--ink-muted);
+  }
+
+  /* ------------------------------------------------------ orgs band --- */
+  .orgs-plate {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--rule-strong);
+    border-left: 3px solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .orgs-plate .section-head {
+    padding-top: 0;
+    border-top: 0;
+    margin-bottom: 0;
+  }
+
+  .orgs-bullets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .orgs-bullets li {
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--phosphor);
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+
+  @media (max-width: 860px) {
+    .orgs-bullets {
+      grid-template-columns: 1fr;
+    }
   }
 
   /* ------------------------------------------------------------ open --- */

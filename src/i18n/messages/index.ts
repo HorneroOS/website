@@ -35,16 +35,16 @@ const es = {
   compositor: 'Compositor',
   unaHerramientaDeSistemaPara:
     'CLI nativa escrita en V 0.5.2: diagnóstico seguro para la privacidad con horneroctl hardware rollcall en menos de 5 ms, gestor horneroctl apps webapp / tui, verificación criptográfica Ed25519/SHA256 con vlib, salida --json y vista previa --dry-run.',
-  instaladorYRollback: 'Instalador completo y Boot Trial',
+  instaladorYRollback: 'Instalador Calamares y recuperación',
   instaladorYRollbackDesc:
-    'Autodetección de hardware y máquinas virtuales, Zram + microcódigo de CPU, cifrado LUKS2 y Boot Trial con snapshots Btrfs arrancables y auto-rollback (95-hornero-boot-trial.hook + hornero-boot-confirm.service).',
+    'Calamares 3.4.3 validado en UEFI sin cifrado (Zram + microcódigo, layout Btrfs /@snapshots), snapshots de configuración y Chromatic, más horneroctl recovery doctor; el rollback atómico de SO sigue planificado.',
   iaLocalYSeguridad: 'IA local aislada y atribución Polkit',
   iaLocalYSeguridadDesc:
     'Aislamiento de recursos mediante app-models.slice (CPUWeight=20) y app-agents.slice, más atribución de ancestría de agentes de código en prompts Polkit con insignia AI AGENT.',
   ecosistemaYChromatic: '35+ plugins firmados y Hornero Chromatic',
   ecosistemaYChromaticDesc:
     'Más de 35 plugins PluginKit 3 firmados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y temas unificados Hornero Chromatic en Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.',
-  verMatrizComparativa: 'Comparar contra Omarchy, CachyOS y Ryoku',
+  verMatrizComparativa: 'Comparar contra Omarchy, CachyOS, Ryoku, Bazzite y Pop!_OS',
   actualizaciones: 'Actualizaciones',
   lasConsultasDeActualizacionSolo:
     'Las consultas de actualización solo miran: listan repositorios y AUR por separado y no instalan nada. Actualizar el sistema es un paso explícito.',
@@ -166,7 +166,20 @@ const es = {
   plannedNote: (names: string[]): string =>
     `${names.join(' y ')} están planificadas: todavía no tienen imagen instalable.`,
   limitsNote: (candidateVersion: string | null | undefined): string =>
-    `Es un sistema para uso diario, probado en al menos 3 equipos físicos y en KVM: LUKS y BIOS heredado no están validados en la ISO actual y el rollback de SO sigue planificado${candidateVersion ? `; ${candidateVersion} se está preparando` : ''}. Si ya usás Arch, el escritorio también se instala como paquetes.`,
+    `Es un sistema para uso diario, probado en al menos 3 equipos físicos y en KVM: la instalación UEFI sin cifrado y los menús de arranque UEFI/BIOS están validados; BIOS heredado automático y LUKS siguen como caminos avanzados sin validación y el rollback atómico de SO sigue planificado${candidateVersion ? `; ${candidateVersion} se está preparando` : ''}. Si ya usás Arch, el escritorio también se instala como paquetes.`,
+  orgsEyebrow: 'Organizaciones',
+  orgsSub: 'Upstream compartido · sin fork privado',
+  orgsTitle: 'HorneroOS para organizaciones y equipos.',
+  orgsLede:
+    'Estandarizá estaciones de trabajo para ingeniería, IA, diseño, audiovisual, audio, ciencia de datos o trabajo general usando el HorneroOS upstream y un repositorio liviano de organización (manifiestos, políticas de origen y perfiles portables), sin obligar a todo el equipo a usar el mismo layout, tema o compositor.',
+  orgsBullets: [
+    'Aprovisionamiento reproducible con horneroctl store manifest apply, store policy set y seed-user.sh',
+    'Perfiles portables de 5 dominios y Web Apps aisladas sin perder libertad personal en $HOME',
+    'Colaboración directa con quienes mantienen el sistema operativo vía GitHub Sponsors (siempre voluntario)',
+  ],
+  orgsCtaPrimary: 'Explorar HorneroOS para organizaciones',
+  orgsCtaSponsor: 'Patrocinar en GitHub',
+  orgsCtaTemplate: 'Ver org-template',
   terminalDeck: {
     heading: 'Consola interactiva horneroctl',
     tablistLabel: 'Comandos de horneroctl',
@@ -185,7 +198,7 @@ const es = {
           { tone: 'phosphor', text: '  [OK] CPU       AMD Ryzen 9 7950X · microcode loaded' },
           { tone: 'phosphor', text: '  [OK] GPU       NVIDIA RTX 3060 · Vulkan 1.4 / Wayland DRM' },
           { tone: 'phosphor', text: '  [OK] SESSION   Hyprland + Quickshell (Signal Night · 144 Hz)' },
-          { tone: 'signal', text: '  [OK] STORAGE   Btrfs + Zram 16G · LUKS2 verified' },
+          { tone: 'signal', text: '  [OK] STORAGE   Btrfs + Zram 16G · UEFI' },
           { tone: 'muted', text: '  host-id & serials redacted · --json ready' },
         ],
       },
@@ -221,15 +234,15 @@ const es = {
       {
         id: 'recovery',
         label: 'recovery',
-        command: 'horneroctl boot-trial status',
-        summary: 'Snapshots Btrfs arrancables con prueba de arranque y auto-rollback automático si el nuevo kernel no confirma.',
+        command: 'horneroctl recovery doctor',
+        summary: 'Diagnóstico de recuperación de solo lectura + snapshots locales de configuración y Chromatic (el rollback atómico de SO sigue planificado).',
         lines: [
-          { tone: 'cue', text: 'HORNEROCTL // BTRFS BOOT TRIAL & RECOVERY' },
-          { tone: 'phosphor', text: '  [ARMED] HOOK     95-hornero-boot-trial.hook (pacman)' },
-          { tone: 'phosphor', text: '  [OK]    SERVICE  hornero-boot-confirm.service (verified)' },
-          { tone: 'signal', text: '  [SNAP]  CURRENT  @hornero-2026-11-26_pre-upgrade (ro)' },
-          { tone: 'cue', text: '  [SAFE]  FALLBACK auto-rollback enabled · 180s watchdog' },
-          { tone: 'muted', text: '  run `horneroctl boot-trial confirm` or reboot to revert' },
+          { tone: 'cue', text: 'HORNEROCTL // RECOVERY DOCTOR  [read-only]' },
+          { tone: 'signal', text: '  [INFO] snapshot-backend  none (OS rollback planned)' },
+          { tone: 'phosphor', text: '  [OK]   root-filesystem   btrfs (/@snapshots layout)' },
+          { tone: 'phosphor', text: '  [OK]   config-snapshots  horneroctl config snapshot ready' },
+          { tone: 'cue', text: '  [OK]   chromatic-undo    horneroctl appearance chromatic rollback' },
+          { tone: 'muted', text: '  run `horneroctl config snapshot create --yes` before upgrading' },
         ],
       },
     ],
@@ -270,16 +283,16 @@ const en: Messages = {
   compositor: 'Compositor',
   unaHerramientaDeSistemaPara:
     'Native V 0.5.2 CLI: sub-5ms privacy-safe diagnostics with horneroctl hardware rollcall, horneroctl apps webapp / tui manager, native vlib Ed25519/SHA256 verification, --json output, and --dry-run previews.',
-  instaladorYRollback: 'Complete installer & Boot Trial',
+  instaladorYRollback: 'Calamares installer & recovery readiness',
   instaladorYRollbackDesc:
-    'Hardware and VM auto-detection, Zram + CPU microcode, LUKS2 encryption, and Bootable Btrfs Snapshot Boot Trial & Auto-Rollback (95-hornero-boot-trial.hook + hornero-boot-confirm.service).',
+    'Calamares 3.4.3 validated for unencrypted UEFI installs (Zram + CPU microcode, Btrfs /@snapshots layout), config and Chromatic snapshots, plus read-only horneroctl recovery doctor; atomic OS rollback remains planned.',
   iaLocalYSeguridad: 'Local AI isolation & Polkit attribution',
   iaLocalYSeguridadDesc:
     'Systemd cgroup isolation via app-models.slice (CPUWeight=20) and app-agents.slice, plus Coding-Agent Ancestry Attribution on Polkit prompts with an AI AGENT badge.',
   ecosistemaYChromatic: '35+ signed plugins & Hornero Chromatic',
   ecosistemaYChromaticDesc:
     '35+ signed PluginKit 3 plugins (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and unified Hornero Chromatic theming across Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt.',
-  verMatrizComparativa: 'Compare against Omarchy, CachyOS & Ryoku',
+  verMatrizComparativa: 'Compare against Omarchy, CachyOS, Ryoku, Bazzite & Pop!_OS',
   actualizaciones: 'Updates',
   lasConsultasDeActualizacionSolo:
     'Update checks only look: they list repository and AUR packages separately and install nothing. Upgrading the system is an explicit step.',
@@ -400,7 +413,20 @@ const en: Messages = {
     `Desktop plus ${count} creative specializations you pick at install time. Audio runs ${audioDefault} by default; ${audioOptIn.join(' and ')} only when you opt in.`,
   plannedNote: (names: string[]): string => `${names.join(' and ')} are planned: they have no installable image yet.`,
   limitsNote: (candidateVersion: string | null | undefined): string =>
-    `It is an everyday-use system tested on 3+ physical computers and in KVM: LUKS and legacy BIOS are not validated on the current ISO and OS rollback is still planned${candidateVersion ? `; ${candidateVersion} is in preparation` : ''}. If you already run Arch, the desktop also installs as packages.`,
+    `It is an everyday-use system tested on 3+ physical computers and in KVM: unencrypted UEFI install and both UEFI and Legacy BIOS live boot menus are validated; automated Legacy BIOS disk install and LUKS remain advanced/unvalidated paths, and atomic OS rollback is still planned${candidateVersion ? `; ${candidateVersion} is in preparation` : ''}. If you already run Arch, the desktop also installs as packages.`,
+  orgsEyebrow: 'Organizations',
+  orgsSub: 'Shared upstream · zero private fork',
+  orgsTitle: 'HorneroOS for organizations & teams.',
+  orgsLede:
+    'Standardize workstations across software engineering, AI, creative studios, audiovisual, audio, research, and general roles using upstream HorneroOS plus a lightweight org overlay repo — without forcing identical layouts, themes, or compositors on employees.',
+  orgsBullets: [
+    'Reproducible provisioning with horneroctl store manifest apply, store policy set, and seed-user.sh',
+    'Portable 5-domain workspace profiles and isolated Web Apps with full user freedom in $HOME',
+    'Direct maintainer collaboration via voluntary GitHub Sponsors',
+  ],
+  orgsCtaPrimary: 'Explore HorneroOS for Organizations',
+  orgsCtaSponsor: 'Sponsor on GitHub',
+  orgsCtaTemplate: 'Explore org-template',
   terminalDeck: {
     heading: 'Interactive horneroctl deck',
     tablistLabel: 'horneroctl commands',
@@ -419,7 +445,7 @@ const en: Messages = {
           { tone: 'phosphor', text: '  [OK] CPU       AMD Ryzen 9 7950X · microcode loaded' },
           { tone: 'phosphor', text: '  [OK] GPU       NVIDIA RTX 3060 · Vulkan 1.4 / Wayland DRM' },
           { tone: 'phosphor', text: '  [OK] SESSION   Hyprland + Quickshell (Signal Night · 144 Hz)' },
-          { tone: 'signal', text: '  [OK] STORAGE   Btrfs + Zram 16G · LUKS2 verified' },
+          { tone: 'signal', text: '  [OK] STORAGE   Btrfs + Zram 16G · UEFI' },
           { tone: 'muted', text: '  host-id & serials redacted · --json ready' },
         ],
       },
@@ -455,15 +481,15 @@ const en: Messages = {
       {
         id: 'recovery',
         label: 'recovery',
-        command: 'horneroctl boot-trial status',
-        summary: 'Bootable Btrfs snapshots with Boot Trial and automatic rollback if a new upgrade fails to confirm.',
+        command: 'horneroctl recovery doctor',
+        summary: 'Read-only OS recovery diagnostics plus local config and Chromatic snapshots (atomic OS rollback remains planned).',
         lines: [
-          { tone: 'cue', text: 'HORNEROCTL // BTRFS BOOT TRIAL & RECOVERY' },
-          { tone: 'phosphor', text: '  [ARMED] HOOK     95-hornero-boot-trial.hook (pacman)' },
-          { tone: 'phosphor', text: '  [OK]    SERVICE  hornero-boot-confirm.service (verified)' },
-          { tone: 'signal', text: '  [SNAP]  CURRENT  @hornero-2026-11-26_pre-upgrade (ro)' },
-          { tone: 'cue', text: '  [SAFE]  FALLBACK auto-rollback enabled · 180s watchdog' },
-          { tone: 'muted', text: '  run `horneroctl boot-trial confirm` or reboot to revert' },
+          { tone: 'cue', text: 'HORNEROCTL // RECOVERY DOCTOR  [read-only]' },
+          { tone: 'signal', text: '  [INFO] snapshot-backend  none (OS rollback planned)' },
+          { tone: 'phosphor', text: '  [OK]   root-filesystem   btrfs (/@snapshots layout)' },
+          { tone: 'phosphor', text: '  [OK]   config-snapshots  horneroctl config snapshot ready' },
+          { tone: 'cue', text: '  [OK]   chromatic-undo    horneroctl appearance chromatic rollback' },
+          { tone: 'muted', text: '  run `horneroctl config snapshot create --yes` before upgrading' },
         ],
       },
     ],
