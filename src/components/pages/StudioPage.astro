@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
+import StudioExplorer from '../StudioExplorer.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
 import AppLogo from '../../components/AppLogo.astro';
@@ -297,6 +299,8 @@ const stats = m.stats(
   </section>
 
   <CaptureGallery route="/studio" locale={locale} exclude={['CAP-MODE-05']} />
+  <StudioExplorer locale={locale} />
+  <EcosystemBatch2Nav locale={locale} current="/studio" />
 </SiteLayout>
 
 <style>

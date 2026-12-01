@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
+import ShowroomExplorer from '../ShowroomExplorer.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { editorial, getSlot, showroomGroups, slotCounts } from '../../data/captures';
@@ -70,6 +72,8 @@ const curationDoc = 'https://github.com/HorneroOS/website/blob/main/docs/IMAGE_C
       </div>
     </section>
   ))}
+  <ShowroomExplorer locale={locale} />
+  <EcosystemBatch2Nav locale={locale} current="/showroom" />
 </SiteLayout>
 
 <style>

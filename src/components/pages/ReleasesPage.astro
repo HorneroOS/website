@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
+import ReleaseExplorer from '../ReleaseExplorer.astro';
 import SourcePlate from '../../components/SourcePlate.astro';
 import {
   candidate,
@@ -126,6 +128,8 @@ const config = pins.config.repo;
       </li>
     ))}
   </ol>
+  <ReleaseExplorer locale={locale} />
+  <EcosystemBatch2Nav locale={locale} current="/releases" />
 </SiteLayout>
 
 <style>

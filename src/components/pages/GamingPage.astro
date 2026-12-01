@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
+import GamingExplorer from '../GamingExplorer.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
 import AppLogo from '../../components/AppLogo.astro';
@@ -215,6 +217,8 @@ const stats = gamingCatalogue
   </section>
 
   <CaptureGallery route="/gaming" locale={locale} exclude={['CAP-CC-14']} />
+  <GamingExplorer locale={locale} />
+  <EcosystemBatch2Nav locale={locale} current="/gaming" />
 </SiteLayout>
 
 <style>
