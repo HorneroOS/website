@@ -29,6 +29,11 @@ const es = {
   elSelectorDeLayoutsReordena:
     'El selector de layouts reordena barras y rieles sin tocar tus aplicaciones ni tu tema. ',
   compositores: 'Compositores',
+  matrizCompositores:
+    'Matriz de 7 compositores desde el catálogo fijado: Hyprland y Niri soportados; MangoWC, Sway, Scroll, MiracleWM y labwc planificados, sin sesiones vivas ni capacidades afirmadas hasta que QA los promueva en el catálogo.',
+  capacidades: 'Capacidades',
+  sinCapacidades: 'Sin capacidades afirmadas todavía.',
+  matrizJson: 'Matriz en JSON (endpoint de validación)',
   elegirOResolverProblemasCon: 'Elegir o resolver problemas con un compositor',
   yDespuesStudioOGaming: 'Y después, Studio o Gaming',
   studioYGamingSonDesktop: 'Studio y Gaming son Desktop con un oficio: se eligen al instalar desde la misma ISO.',
@@ -82,6 +87,11 @@ const en: Messages = {
   elSelectorDeLayoutsReordena:
     'The layout picker rearranges bars and rails without touching your applications or theme. ',
   compositores: 'Compositors',
+  matrizCompositores:
+    'Seven-compositor matrix from the pinned catalogue: Hyprland and Niri supported; MangoWC, Sway, Scroll, MiracleWM and labwc planned, with no live sessions or capabilities asserted until QA promotes them in the catalogue.',
+  capacidades: 'Capabilities',
+  sinCapacidades: 'No capabilities asserted yet.',
+  matrizJson: 'Matrix as JSON (validation endpoint)',
   elegirOResolverProblemasCon: 'Choose or troubleshoot a compositor',
   yDespuesStudioOGaming: 'And then Studio or Gaming',
   studioYGamingSonDesktop:

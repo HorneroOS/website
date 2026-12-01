@@ -12,6 +12,7 @@ import {
   themes,
   type Maturity,
 } from '../../data/product';
+import { compositorName as compositorNameFromData } from '../../data/compositors';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/editions';
 
@@ -48,7 +49,7 @@ const rows = familyOrder.map((id) => {
     compositors,
   };
 });
-const compositorName = (id: string) => (id === 'hyprland' ? 'Hyprland' : id === 'niri' ? 'Niri' : id);
+const compositorName = (id: string) => compositorNameFromData(id);
 
 const yes = m.si;
 const no = '—';
