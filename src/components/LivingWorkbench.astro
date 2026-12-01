@@ -1,0 +1,198 @@
+---
+import { messages } from '../i18n/messages/index';
+import type { Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  layoutsCount: number;
+  themesCount: number;
+  pluginsCount: number;
+}
+const { locale, layoutsCount, themesCount, pluginsCount } = Astro.props;
+const w = messages[locale].workbench;
+const apps = ['Kitty', 'Yazi', 'Btop', 'Firefox', 'REAPER', 'Blender', 'Steam', 'Hornero Apps'];
+const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
+---
+
+<section class="wb" data-wb aria-labelledby="wb-title">
+  <header class="wb-head">
+    <p class="wb-eyebrow"><b>{w.eyebrow}</b><span>{w.demoNote}</span></p>
+    <h2 id="wb-title">{w.title}</h2>
+    <p>{w.lede(layoutsCount, themesCount, pluginsCount)}</p>
+  </header>
+
+  <div class="wb-tabs" role="tablist" aria-label={w.title}>
+    {
+      w.tabs.map((tab, i) => (
+        <button type="button" role="tab" id={`wb-tab-${tab.id}`} aria-controls={`wb-panel-${tab.id}`} aria-selected={i === 0 ? 'true' : 'false'} data-wb-tab={tab.id} tabindex={i === 0 ? 0 : -1}>
+          {tab.label}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="wb-panel" role="tabpanel" id="wb-panel-motion" aria-labelledby="wb-tab-motion" data-wb-panel="motion">
+    <h3>{w.motionTitle}</h3>
+    <p>{w.motionLede}</p>
+    <div class="wb-controls" role="group" aria-label={w.motionTitle}>
+      {
+        w.motionProfiles.map((p) => (
+          <button type="button" data-motion={p.id} data-ms={p.ms} aria-pressed={p.id === 'standard' ? 'true' : 'false'}>
+            {p.label} · {p.ms} ms
+          </button>
+        ))
+      }
+    </div>
+    <div class="wb-stage" data-motion-stage data-motion-ms="240">
+      <span class="wb-dot" aria-hidden="true"></span>
+      <span class="wb-track" aria-hidden="true"></span>
+    </div>
+    <p class="wb-readout" data-motion-readout aria-live="polite">{w.motionReadout('Standard', 240)}</p>
+    <p class="wb-note">{w.zeroIdle}</p>
+  </div>
+
+  <div class="wb-panel" role="tabpanel" id="wb-panel-media" aria-labelledby="wb-tab-media" data-wb-panel="media" hidden>
+    <h3>{w.mediaTitle}</h3>
+    <p>{w.mediaLede}</p>
+    <div class="wb-controls">
+      <button type="button" data-eq-toggle aria-pressed="false">{w.play}</button>
+      <span class="wb-note">{w.mediaModes}</span>
+    </div>
+    <div class="wb-media">
+      <div class="wb-vinyl" data-vinyl aria-hidden="true"><span></span></div>
+      <canvas data-eq width="520" height="160" aria-label={w.eqLabel} role="img"></canvas>
+      <div class="wb-radial" aria-hidden="true">{Array.from({ length: 12 }).map(() => <i></i>)}</div>
+    </div>
+    <ul class="wb-eq-labels" aria-label={w.eqLabel}>{eqBands.map((hz) => <li>{hz >= 1000 ? `${hz / 1000}k` : hz} Hz</li>)}</ul>
+  </div>
+
+  <div class="wb-panel" role="tabpanel" id="wb-panel-desktop" aria-labelledby="wb-tab-desktop" data-wb-panel="desktop" hidden>
+    <h3>{w.desktopTitle}</h3>
+    <p>{w.desktopLede}</p>
+    <div class="wb-grid">
+      <div class="wb-card"><h4>{w.orbital}</h4><div class="wb-orbit" aria-hidden="true"><i></i><i></i><i></i></div><p>{w.orbitalText}</p></div>
+      <div class="wb-card"><h4>{w.displays}</h4><div class="wb-displays" aria-hidden="true"><span>16:9</span><span>16:10</span></div><p>{w.displaysText}</p></div>
+      <div class="wb-card"><h4>{w.insights}</h4><div class="wb-vu" aria-hidden="true">{Array.from({ length: 10 }).map((_, i) => <i style={`--n:${i}`}></i>)}</div><p>{w.insightsText}</p></div>
+    </div>
+  </div>
+
+  <div class="wb-panel" role="tabpanel" id="wb-panel-launch" aria-labelledby="wb-tab-launch" data-wb-panel="launch" hidden>
+    <h3>{w.launchTitle}</h3>
+    <p>{w.launchLede}</p>
+    <label class="wb-search">{w.launcherLabel}<input type="search" data-launcher placeholder={w.launcherPlaceholder} autocomplete="off" /></label>
+    <ul class="wb-apps" data-apps>{apps.map((a) => <li data-app={a.toLowerCase()}>{a}</li>)}</ul>
+    <p class="wb-note" data-launcher-empty hidden>{w.noResults}</p>
+    <div class="wb-grid">
+      <div class="wb-card"><h4>{w.ocr}</h4><p class="wb-ocr-sample" lang="en">HORNERO SIGNAL — 144 Hz — BTRFS OK</p><button type="button" data-ocr>{w.ocrRun}</button><p data-ocr-out aria-live="polite"></p></div>
+      <div class="wb-card"><h4>{w.welcome}</h4><ol>{w.welcomeSteps.map((s) => <li>{s}</li>)}</ol></div>
+      <div class="wb-card"><h4>{w.companions}</h4><p>{w.companionsText}</p></div>
+    </div>
+    <h4>{w.barTopology}</h4>
+    <div class="wb-controls" role="group" aria-label={w.barTopology}>
+      {w.barDensities.map((d) => <button type="button" data-bar={d.id} aria-pressed={d.id === 'values' ? 'true' : 'false'}>{d.label}</button>)}
+    </div>
+    <div class="wb-bar" data-bar-preview data-density="values" aria-hidden="true"><span>◷ 09:41</span><span>CPU 12%</span><span>RAM 38%</span><span>♪ Signal</span></div>
+    <p class="wb-note">{w.compositorNote}</p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector('[data-wb]');
+  if (root) {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tabs = [...root.querySelectorAll('[data-wb-tab]')];
+    const panels = [...root.querySelectorAll('[data-wb-panel]')];
+    const select = (btn: HTMLButtonElement) => {
+      tabs.forEach((t) => { t.setAttribute('aria-selected', t === btn ? 'true' : 'false'); (t as HTMLElement).tabIndex = t === btn ? 0 : -1; });
+      panels.forEach((p) => { (p as HTMLElement).hidden = (p as HTMLElement).dataset.wbPanel !== btn.dataset.wbTab; });
+      btn.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t as HTMLButtonElement));
+      t.addEventListener('keydown', (e) => {
+        const k = (e as KeyboardEvent).key;
+        if (k !== 'ArrowRight' && k !== 'ArrowLeft') return;
+        const next = tabs[(i + (k === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length] as HTMLButtonElement;
+        select(next);
+      });
+    });
+
+    const stage = root.querySelector('[data-motion-stage]') as HTMLElement | null;
+    const readout = root.querySelector('[data-motion-readout]');
+    root.querySelectorAll('[data-motion]').forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll('[data-motion]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const ms = Number((b as HTMLElement).dataset.ms ?? 240);
+      if (stage) { stage.dataset.motionMs = String(ms); stage.style.setProperty('--wb-ms', `${ms}ms`); }
+      if (readout) readout.textContent = `${b.textContent?.trim() ?? ''} · ${ms} ms`;
+    }));
+
+    const canvas = root.querySelector('[data-eq]') as HTMLCanvasElement | null;
+    const toggle = root.querySelector('[data-eq-toggle]') as HTMLButtonElement | null;
+    const vinyl = root.querySelector('[data-vinyl]') as HTMLElement | null;
+    let raf = 0; let playing = false; let visible = true;
+    const draw = (t: number) => {
+      if (!playing || !visible || document.hidden) return;
+      const ctx = canvas?.getContext('2d'); if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--signal') || '#e85d04';
+      for (let i = 0; i < 10; i++) { const h = 30 + Math.abs(Math.sin(t / 300 + i)) * 110; ctx.fillRect(8 + i * 52, 160 - h, 36, h); }
+      raf = requestAnimationFrame(draw);
+    };
+    const setPlaying = (on: boolean) => {
+      playing = on && !reduced;
+      toggle?.setAttribute('aria-pressed', String(on));
+      if (vinyl) vinyl.dataset.playing = String(playing);
+      cancelAnimationFrame(raf);
+      if (playing) raf = requestAnimationFrame(draw);
+    };
+    toggle?.addEventListener('click', () => setPlaying(!playing));
+    new IntersectionObserver((es) => { visible = es.some((e) => e.isIntersecting); if (visible && playing) raf = requestAnimationFrame(draw); else cancelAnimationFrame(raf); }).observe(root);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); });
+
+    const input = root.querySelector('[data-launcher]') as HTMLInputElement | null;
+    const empty = root.querySelector('[data-launcher-empty]') as HTMLElement | null;
+    input?.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase(); let shown = 0;
+      root.querySelectorAll('[data-app]').forEach((li) => { const show = (li as HTMLElement).dataset.app?.includes(q) ?? false; (li as HTMLElement).hidden = !show; if (show) shown++; });
+      if (empty) empty.hidden = shown !== 0;
+    });
+
+    const ocrBtn = root.querySelector('[data-ocr]'); const ocrOut = root.querySelector('[data-ocr-out]'); const sample = root.querySelector('.wb-ocr-sample');
+    ocrBtn?.addEventListener('click', () => { if (ocrOut && sample) ocrOut.textContent = sample.textContent ?? ''; });
+
+    root.querySelectorAll('[data-bar]').forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll('[data-bar]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const prev = root.querySelector('[data-bar-preview]') as HTMLElement | null;
+      if (prev) prev.dataset.density = (b as HTMLElement).dataset.bar ?? 'values';
+    }));
+  }
+</script>
+
+<style>
+  .wb { border: 1px solid var(--rule); background: var(--panel); padding: clamp(1rem, 3vw, 2rem); margin: 2rem 0; }
+  .wb-eyebrow { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; display: flex; gap: 1rem; flex-wrap: wrap; }
+  .wb-tabs, .wb-controls { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
+  .wb button { font: inherit; padding: .35rem .7rem; border: 1px solid var(--rule); background: var(--base); color: var(--ink); cursor: pointer; border-radius: 2px; }
+  .wb button[aria-pressed='true'], .wb button[aria-selected='true'] { box-shadow: inset 0 -3px 0 var(--signal); border-color: var(--signal); }
+  .wb button:focus-visible, .wb input:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+  .wb-stage { position: relative; height: 56px; border: 1px solid var(--rule); overflow: hidden; --wb-ms: 240ms; }
+  .wb-track { position: absolute; left: 4%; right: 4%; top: 50%; height: 1px; background: var(--rule); }
+  .wb-dot { position: absolute; top: calc(50% - 7px); left: 4%; width: 14px; height: 14px; background: var(--signal); }
+  @media (prefers-reduced-motion: no-preference) { .wb-dot { animation: wb-slide var(--wb-ms, 240ms) ease-in-out infinite alternate; } .wb-vinyl[data-playing='true'] span { animation: wb-spin 2.4s linear infinite; } .wb-orbit i { animation: wb-spin 6s linear infinite; } }
+  @keyframes wb-slide { to { left: calc(96% - 14px); } }
+  @keyframes wb-spin { to { transform: rotate(360deg); } }
+  .wb-media { display: grid; grid-template-columns: 120px 1fr 120px; gap: 1rem; align-items: center; }
+  .wb-vinyl span { display: block; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(circle, var(--signal) 0 18%, var(--ink) 19% 70%, var(--base) 71%); }
+  .wb-radial { display: flex; gap: 3px; align-items: end; height: 100px; } .wb-radial i { flex: 1; background: var(--signal); height: calc(20% + var(--n, 0) * 0%); min-height: 12px; }
+  .wb-eq-labels, .wb-apps { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; font-family: var(--font-mono); font-size: .75rem; }
+  .wb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .wb-card { border: 1px solid var(--rule); padding: 1rem; }
+  .wb-orbit { position: relative; height: 80px; } .wb-orbit i { position: absolute; inset: 10px 30px; border: 1px solid var(--rule); border-radius: 50%; }
+  .wb-displays { display: flex; gap: .5rem; } .wb-displays span { border: 1px solid var(--rule); padding: 1rem .5rem; font-family: var(--font-mono); }
+  .wb-vu { display: flex; gap: 3px; align-items: end; height: 60px; } .wb-vu i { flex: 1; background: var(--signal); height: calc(15% + var(--n) * 8%); }
+  .wb-search { display: grid; gap: .4rem; max-width: 420px; } .wb input { font: inherit; padding: .5rem; border: 1px solid var(--rule); background: var(--base); color: var(--ink); }
+  .wb-bar { display: flex; gap: 1rem; border: 1px solid var(--rule); padding: .5rem .75rem; font-family: var(--font-mono); overflow: hidden; white-space: nowrap; }
+  .wb-bar[data-density='icons'] span:nth-child(n+3) { display: none; }
+  .wb-note, .wb-readout { color: var(--ink-muted); font-size: .9rem; }
+  @media (max-width: 640px) { .wb-media { grid-template-columns: 1fr; } }
+</style>

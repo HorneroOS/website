@@ -12,6 +12,7 @@ import FaqList from '../../components/FaqList.astro';
 import PixelArt from '../../components/PixelArt.astro';
 import CyberTelemetry from '../../components/CyberTelemetry.astro';
 import CyberTerminalDeck from '../../components/CyberTerminalDeck.astro';
+import LivingWorkbench from '../../components/LivingWorkbench.astro';
 import { faqItems } from '../../data/why';
 import { editorialForPage, slotCounts } from '../../data/captures';
 import { feature } from '../../data/features';
@@ -271,6 +272,8 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
       />
     </div>
   </section>
+
+  <LivingWorkbench locale={locale} layoutsCount={layouts.length} themesCount={themes.length} pluginsCount={officialPlugins.length} />
 
   <div class="cyber-horizon-divider" aria-hidden="true">
     <PixelArt kind="skyline" />
