@@ -1,0 +1,73 @@
+---
+import { wallpapers } from '../data/product';
+import type { Locale } from '../i18n/ui';
+import { messages } from '../i18n/messages/flagship';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const f = messages[locale];
+const revealModes = ['circular','diagonal','aperture','crossfade','scanline'] as const;
+---
+<section class="we" data-we aria-labelledby="we-title">
+  <h2 id="we-title">{f.wallTitle}</h2><p>{f.wallLede}</p>
+  <div class="we-row">
+    <button type="button" data-we-prev>{f.wallPrev}</button>
+    <div class="we-strip" data-we-strip tabindex="0">{wallpapers.map((w,i)=>(
+      <figure class="we-card"><img src={w.previewSmall} alt={w.previewAlt} loading="lazy" width="720" height="405" />
+      <figcaption>{String(i+1).padStart(2,'0')} · {w.title}</figcaption></figure>))}
+    </div>
+    <button type="button" data-we-next>{f.wallNext}</button>
+  </div>
+  <div class="we-controls">
+    <label>{f.wallMode}<select data-we-mode>{revealModes.map(mo=><option value={mo}>{mo}</option>)}</select></label>
+    <button type="button" data-we-play aria-pressed="false">{f.wallPlay}</button>
+    <label>{f.wallProgress}<input type="range" data-we-range min="0" max="100" value="50" /></label>
+  </div>
+  <div class="we-stage" data-we-stage data-mode="circular" style="--p:50%">
+    <div class="we-layer we-a"><span>{wallpapers[0]?.title}</span></div>
+    <div class="we-layer we-b"><span>{wallpapers[1]?.title}</span></div>
+  </div>
+  <p class="we-note">{f.wallNote}</p>
+</section>
+<script>
+  const root=document.querySelector('[data-we]');
+  if(root){
+    const strip=root.querySelector('[data-we-strip]') as HTMLElement;
+    const stage=root.querySelector('[data-we-stage]') as HTMLElement;
+    const range=root.querySelector('[data-we-range]') as HTMLInputElement;
+    const modeSel=root.querySelector('[data-we-mode]') as HTMLSelectElement;
+    const play=root.querySelector('[data-we-play]') as HTMLButtonElement;
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let raf=0,playing=false,visible=true,t0=0;
+    const setP=(p:number)=>{stage.style.setProperty('--p',`${p}%`);range.value=String(Math.round(p));};
+    const frame=(t:number)=>{if(!playing||!visible||document.hidden)return; if(!t0)t0=t; setP(((t-t0)/40)%100); raf=requestAnimationFrame(frame);};
+    const setPlaying=(on:boolean)=>{playing=on&&!reduced; play.setAttribute('aria-pressed',String(playing)); play.textContent=playing?'❚❚':play.dataset.playLabel??''; cancelAnimationFrame(raf); t0=0; if(playing) raf=requestAnimationFrame(frame);};
+    play.dataset.playLabel=play.textContent??''; 
+    play.addEventListener('click',()=>setPlaying(!playing));
+    range.addEventListener('input',()=>setP(Number(range.value)));
+    modeSel.addEventListener('change',()=>{stage.dataset.mode=modeSel.value;});
+    root.querySelector('[data-we-prev]')?.addEventListener('click',()=>strip.scrollBy({left:-340,behavior:reduced?'auto':'smooth'}));
+    root.querySelector('[data-we-next]')?.addEventListener('click',()=>strip.scrollBy({left:340,behavior:reduced?'auto':'smooth'}));
+    new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting); if(visible&&playing)raf=requestAnimationFrame(frame); else cancelAnimationFrame(raf);}).observe(root);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);});
+  }
+</script>
+<style>
+.we{border:1px solid var(--rule);background:var(--panel);padding:clamp(1rem,3vw,2rem);margin:2rem 0}
+.we-row{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:center}
+.we-strip{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.4rem}
+.we-card{flex:0 0 300px;margin:0;scroll-snap-align:start;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+.we-card img{width:100%;height:auto;display:block}
+.we-card figcaption{font-family:var(--font-mono);font-size:.75rem;padding:.4rem .8rem;background:var(--base)}
+.we button,.we select,.we input{font:inherit;padding:.4rem .6rem;border:1px solid var(--rule);background:var(--base);color:var(--ink);cursor:pointer}
+.we-controls{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}.we label{display:grid;gap:.3rem}
+.we-stage{position:relative;height:220px;border:1px solid var(--rule);overflow:hidden}
+.we-layer{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-mono)}
+.we-a{background:var(--sunken,#222);color:var(--ink)}
+.we-b{background:var(--signal);color:var(--base)}
+.we-stage[data-mode='circular'] .we-b{clip-path:circle(var(--p) at 50% 50%)}
+.we-stage[data-mode='diagonal'] .we-b{clip-path:polygon(0 0,var(--p) 0,calc(var(--p) - 20%) 100%,0 100%)}
+.we-stage[data-mode='aperture'] .we-b{clip-path:inset(calc(50% - var(--p)/2) calc(50% - var(--p)/2))}
+.we-stage[data-mode='crossfade'] .we-b{opacity:calc(var(--p)/100)}
+.we-stage[data-mode='scanline'] .we-b{clip-path:inset(0 0 calc(100% - var(--p)) 0)}
+.we-note{color:var(--ink-muted);font-size:.9rem}
+</style>

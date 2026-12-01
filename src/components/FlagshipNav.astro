@@ -1,0 +1,23 @@
+---
+import { layouts, themes, wallpapers, extensionCatalogue } from '../data/product';
+import { localizePath, type Locale } from '../i18n/ui';
+import { messages } from '../i18n/messages/flagship';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const f = messages[locale];
+const L=(p:string)=>localizePath(p,locale);
+const items=[
+ {href:'/desktop',label:'Desktop',note:`${layouts.length} layouts · ${themes.length} themes`},
+ {href:'/modes',label:'Modes',note:'5 modes × 4 profiles'},
+ {href:'/chromatic',label:'Chromatic',note:'OKLab seed → roles'},
+ {href:'/wallpapers',label:'Wallpapers',note:`${wallpapers.length} photographs · 5 reveals`},
+ {href:'/welcome',label:'Welcome',note:'First-run tour'},
+ {href:'/companion',label:'Javi / Companion',note:`${extensionCatalogue.plugins.length} extensions`}];
+---
+<nav class="fn" aria-labelledby="fn-title"><h2 id="fn-title">{f.navTitle}</h2><p>{f.navLede}</p>
+<ul>{items.map(it=><li><a href={L(it.href)}>{it.label}</a><span>{it.note}</span></li>)}</ul></nav>
+<style>
+.fn{border:1px solid var(--rule);background:var(--panel);padding:clamp(1rem,3vw,2rem);margin:2rem 0}
+.fn ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem;list-style:none;padding:0}
+.fn li{border:1px solid var(--rule);padding:.7rem;display:grid;gap:.25rem}.fn span{color:var(--ink-muted);font-size:.85rem;font-family:var(--font-mono)}
+</style>

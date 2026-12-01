@@ -1,0 +1,35 @@
+---
+import { modes } from '../data/modes';
+import ModeSchematic from './ModeSchematic.astro';
+import type { Locale } from '../i18n/ui';
+import { messages } from '../i18n/messages/flagship';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const f = messages[locale];
+---
+<section class="mm" data-mm aria-labelledby="mm-title">
+  <h2 id="mm-title">{f.matrixTitle}</h2><p>{f.matrixLede}</p>
+  <div class="mm-scroll"><table>
+    <thead><tr><th scope="col">Modo</th><th scope="col">{f.profileMotion}</th><th scope="col">{f.profileBar}</th><th scope="col">{f.profileDesktop}</th><th scope="col">{f.profileLayout}</th></tr></thead>
+    <tbody>{modes.map((mode, i) => (
+      <tr><th scope="row"><button type="button" data-mm-mode={mode.id} aria-pressed={i===0?'true':'false'}>{mode.channel} · {mode.name}</button></th>
+      <td>{mode.motion}</td><td>{mode.bar}</td><td>{mode.desktop}</td><td>{mode.layout}</td></tr>))}
+    </tbody></table></div>
+  {modes.map((mode, i) => (<div data-mm-panel={mode.id} hidden={i!==0}><ModeSchematic mode={mode} locale={locale} /></div>))}
+  <p data-mm-out aria-live="polite">{f.matrixReadout(modes[0].name, modes[0].motion, modes[0].bar, modes[0].desktop, modes[0].layout)}</p>
+</section>
+<script>
+  const root=document.querySelector('[data-mm]');
+  if(root){const btns=[...root.querySelectorAll('[data-mm-mode]')];const out=root.querySelector('[data-mm-out]');
+  btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    root.querySelectorAll('[data-mm-panel]').forEach(p=>{(p as HTMLElement).hidden=(p as HTMLElement).dataset.mmPanel!==(b as HTMLElement).dataset.mmMode;});
+    const row=b.closest('tr'); if(out&&row) out.textContent=[...row.querySelectorAll('td')].map(td=>td.textContent?.trim()).join(' · ')+` · ${b.textContent?.trim()}`;}));}
+</script>
+<style>
+.mm{border:1px solid var(--rule);background:var(--panel);padding:clamp(1rem,3vw,2rem);margin:2rem 0}
+.mm-scroll{overflow-x:auto}.mm table{border-collapse:collapse;width:100%;min-width:560px}
+.mm th,.mm td{border-bottom:1px solid var(--rule);padding:.5rem;text-align:left;font-size:.9rem}
+.mm button{font:inherit;padding:.35rem .6rem;border:1px solid var(--rule);background:var(--base);color:var(--ink);cursor:pointer}
+.mm button[aria-pressed='true']{box-shadow:inset 0 -3px 0 var(--signal);border-color:var(--signal)}
+.mm button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+</style>
