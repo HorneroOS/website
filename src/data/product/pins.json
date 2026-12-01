@@ -3,7 +3,7 @@
   "sources": {
     "shell": {
       "repo": "https://github.com/HorneroOS/shell",
-      "sha": "66b4c7875534070a8d995b2fb2e029f31a6d4e01"
+      "sha": "e1afe1b1d57f3cac933173555607c02d69207a0e"
     },
     "config": {
       "repo": "https://github.com/HorneroOS/config",

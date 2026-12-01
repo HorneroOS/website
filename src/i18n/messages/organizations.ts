@@ -37,7 +37,7 @@ const es = {
     },
     {
       title: 'Menos deriva, sin mantener un OS propio',
-      text: 'Las actualizaciones de Arch, el instalador, Hornero Shell, Signal y el catálogo de 287 apps verificadas siguen llegando desde HorneroOS upstream. Tu equipo mantiene configuración declarativa, no paquetes del sistema.',
+      text: 'Las actualizaciones de Arch, el instalador, Hornero Shell, Signal y el catálogo de {apps} apps verificadas siguen llegando desde HorneroOS upstream. Tu equipo mantiene configuración declarativa, no paquetes del sistema.',
     },
     {
       title: 'Flujos de trabajo preparados para IA local y agentes',
@@ -53,7 +53,7 @@ const es = {
     },
     {
       title: 'Libertad real para cada integrante del equipo',
-      text: 'Estandarizar la base no impone el mismo escritorio a todos: cada persona elige Hyprland o Niri, cualquiera de los 16 layouts, 24 temas o Hornero Chromatic, y sus 5 modos de experiencia sin romper las políticas ni perder ajustes al actualizar.',
+      text: 'Estandarizar la base no impone el mismo escritorio a todos: cada persona elige Hyprland o Niri, cualquiera de los {layouts} layouts, {themes} temas o Hornero Chromatic, y sus 5 modos de experiencia sin romper las políticas ni perder ajustes al actualizar.',
     },
   ],
 
@@ -125,8 +125,8 @@ const es = {
     'Base Arch Linux x86_64, kernel, drivers Mesa/Vulkan y tunings de estación de trabajo',
     'Pipeline de ISO offline-capable firmada (v0.2.0), QCOW2 de VM y paquetes AUR',
     'Hornero Shell (Hyprland + Niri), SDDM/greetd Signal Greeter y Hornero Welcome',
-    'Sistema visual Hornero Signal, 24 temas, 16 layouts, Chromatic y 5 modos de experiencia',
-    'Catálogo de Hornero Apps (287 apps verificadas en 6 backends) y CLI horneroctl en V',
+    'Sistema visual Hornero Signal, {themes} temas, {layouts} layouts, Chromatic y 5 modos de experiencia',
+    'Catálogo de Hornero Apps ({apps} apps verificadas en 6 backends) y CLI horneroctl en V',
     'Ediciones Desktop, Studio y Gaming + mejoras continuas de QA y seguridad',
   ],
   archOverlayTitle: 'Overlay de tu organización (p. ej. HorneroOS/org-template)',
@@ -218,7 +218,7 @@ const es = {
       src: '/captures/showcase/vm-apps-discover-1080p.webp',
       badge: 'Hornero Apps · v0.2.0',
       title: 'Catálogo curado y políticas de origen',
-      caption: '287 aplicaciones verificadas con procedencia explícita por backend y perfiles por rol.',
+      caption: '{apps} aplicaciones verificadas con procedencia explícita por backend y perfiles por rol.',
       alt: 'Captura real 1920x1080 UEFI KVM de Hornero Apps Discover en HorneroOS v0.2.0.',
     },
     {
@@ -311,7 +311,7 @@ const es = {
     },
     {
       q: '¿La estandarización obliga a todo el equipo a usar exactamente el mismo tema, layout o compositor?',
-      a: 'No. Los defaults de paquete viven en /etc/xdg y /usr/share/hornero, mientras que la configuración personal vive en $HOME y seed-user.sh nunca sobrescribe archivos existentes. Cada integrante puede cambiar entre Hyprland y Niri, elegir cualquiera de los 16 layouts, 24 temas o Chromatic, y alternar los 5 modos de experiencia sin afectar las políticas de la organización.',
+      a: 'No. Los defaults de paquete viven en /etc/xdg y /usr/share/hornero, mientras que la configuración personal vive en $HOME y seed-user.sh nunca sobrescribe archivos existentes. Cada integrante puede cambiar entre Hyprland y Niri, elegir cualquiera de los {layouts} layouts, {themes} temas o Chromatic, y alternar los 5 modos de experiencia sin afectar las políticas de la organización.',
     },
     {
       q: '¿Hay vendor lock-in o dependencia de un servicio en la nube?',
@@ -369,7 +369,7 @@ const en: Messages = {
     },
     {
       title: 'Cut configuration drift without an OS fork',
-      text: 'Arch packages, the installer, Hornero Shell, Signal, and the 287-app verified catalog keep shipping from upstream HorneroOS. Your team maintains declarative overlays rather than OS rebuilds.',
+      text: 'Arch packages, the installer, Hornero Shell, Signal, and the {apps}-app verified catalog keep shipping from upstream HorneroOS. Your team maintains declarative overlays rather than OS rebuilds.',
     },
     {
       title: 'AI-native workstation controls out of the box',
@@ -385,7 +385,7 @@ const en: Messages = {
     },
     {
       title: 'Customization freedom for every employee',
-      text: 'Standardization never locks down personal ergonomics: individuals switch freely between Hyprland and Niri, 16 layouts, 24 themes or Hornero Chromatic, and 5 experience modes without breaking policies or losing settings on upgrade.',
+      text: 'Standardization never locks down personal ergonomics: individuals switch freely between Hyprland and Niri, {layouts} layouts, {themes} themes or Hornero Chromatic, and 5 experience modes without breaking policies or losing settings on upgrade.',
     },
   ],
 
@@ -457,8 +457,8 @@ const en: Messages = {
     'Arch Linux x86_64 base, kernel, Mesa/Vulkan stack, and workstation sysctl/systemd tuning',
     'Signed offline-capable ISO (v0.2.0), preinstalled QCOW2 VM image, and AUR packages',
     'Hornero Shell (Hyprland + Niri), Signal SDDM/greetd greeter, and Hornero Welcome',
-    'Hornero Signal design system, 24 coordinated themes, 16 layouts, Chromatic, and 5 modes',
-    'Hornero Apps catalog (287 verified apps across 6 backends) and native V horneroctl CLI',
+    'Hornero Signal design system, {themes} coordinated themes, {layouts} layouts, Chromatic, and 5 modes',
+    'Hornero Apps catalog ({apps} verified apps across 6 backends) and native V horneroctl CLI',
     'Desktop, Studio, and Gaming editions plus continuous QA and security fixes',
   ],
   archOverlayTitle: 'Organization Overlay (e.g. HorneroOS/org-template)',
@@ -550,7 +550,7 @@ const en: Messages = {
       src: '/captures/showcase/vm-apps-discover-1080p.webp',
       badge: 'Hornero Apps · v0.2.0',
       title: 'Curated catalog & source policies',
-      caption: '287 verified applications with explicit backend provenance and role-based profiles.',
+      caption: '{apps} verified applications with explicit backend provenance and role-based profiles.',
       alt: 'Real 1920x1080 UEFI KVM capture of Hornero Apps Discover on HorneroOS v0.2.0.',
     },
     {
@@ -643,7 +643,7 @@ const en: Messages = {
     },
     {
       q: 'Does standardizing on HorneroOS force every employee into the exact same layout, theme, or compositor?',
-      a: 'No. System defaults live under /etc/xdg and /usr/share/hornero while user preferences live in $HOME, and seed-user.sh never overwrites existing files. Each person can switch between Hyprland and Niri, any of the 16 layouts, 24 themes or Chromatic, and 5 experience modes without breaking organization policies.',
+      a: 'No. System defaults live under /etc/xdg and /usr/share/hornero while user preferences live in $HOME, and seed-user.sh never overwrites existing files. Each person can switch between Hyprland and Niri, any of the {layouts} layouts, {themes} themes or Chromatic, and 5 experience modes without breaking organization policies.',
     },
     {
       q: 'Is there any vendor lock-in or mandatory cloud service?',

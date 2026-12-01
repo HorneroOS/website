@@ -1,23 +1,22 @@
 ---
 import PixelArt from './PixelArt.astro';
+import { extensionCatalogue } from '../data/product';
 import type { Locale } from '../i18n/ui';
+import { messages } from '../i18n/messages/ui';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const ariaLabel =
-  locale === 'es'
-    ? 'Telemetría retro del sistema HorneroOS'
-    : 'HorneroOS retro system telemetry';
+const ariaLabel = messages[locale].cyberTelemetryLabel;
 
 const items = [
   { key: 'SYS', value: 'HORNERO-OS', tone: 'phosphor' },
   { key: 'CLI', value: 'V 0.5.2 <5ms', tone: 'signal' },
   { key: 'BOOT', value: 'BTRFS-TRIAL ARMED', tone: 'cue' },
   { key: 'AI', value: 'app-models.slice 20%', tone: 'phosphor' },
-  { key: 'PLUGINS', value: '35 SIGNED', tone: 'signal' },
+  { key: 'PLUGINS', value: `${extensionCatalogue.plugins.length} SIGNED`, tone: 'signal' },
 ] as const;
 ---
 

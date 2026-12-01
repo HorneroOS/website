@@ -340,11 +340,6 @@
     --elevation: none;
   }
 
-  .site-nav {
-    background: var(--base);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
 }
 
 /* ------------------------------------------------------------- reset --- */
@@ -566,9 +561,7 @@ hr {
   min-height: 3.5rem;
   padding: 0.35rem var(--gutter);
   border-bottom: 1px solid var(--rule);
-  background: color-mix(in srgb, var(--base) 92%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--base);
 }
 
 .brand {

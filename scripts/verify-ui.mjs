@@ -1,0 +1,106 @@
+#!/usr/bin/env node
+/**
+ * Rendered-UI gate (M6a.1): serve the production build from dist/ and drive
+ * headless Chromium over the core ES/EN routes.
+ *
+ * Fails (exit 1) on any of:
+ *  - console error or uncaught page error
+ *  - horizontal overflow at 1440 / 1024 / 390 CSS px
+ *  - a missing <main> landmark or more than one <main>
+ * Checked in Light and Dark (prefers-color-scheme) plus a
+ * prefers-reduced-motion pass. No screenshots, no invented metrics.
+ *
+ * Usage: npm run build && node scripts/verify-ui.mjs [--routes /,/en/]
+ * Chromium: CHROME=/usr/bin/chromium (same convention as build-og.mjs).
+ */
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+import puppeteer from 'puppeteer';
+
+const DIST = path.resolve('dist');
+const WIDTHS = [1440, 1024, 390];
+const DEFAULT_ROUTES = [
+  '/', '/en/', '/desktop/', '/en/desktop/', '/wallpapers/', '/en/wallpapers/',
+  '/organizations/', '/en/organizations/', '/extensions/', '/themes/',
+  '/layouts/', '/apps/', '/install/', '/releases/', '/editions/', '/try/',
+];
+const routesArg = process.argv.find((a) => a.startsWith('--routes='));
+const ROUTES = routesArg ? routesArg.slice('--routes='.length).split(',') : DEFAULT_ROUTES;
+
+const MIME = {
+  '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
+  '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
+  '.avif': 'image/avif', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
+  '.woff': 'font/woff', '.woff2': 'font/woff2', '.webm': 'video/webm', '.mp4': 'video/mp4',
+};
+
+const server = createServer(async (req, res) => {
+  try {
+    let urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    if (urlPath.endsWith('/')) urlPath += 'index.html';
+    const file = path.join(DIST, urlPath);
+    if (!file.startsWith(DIST)) throw new Error('escape');
+    if (!(await stat(file)).isFile()) throw new Error('not a file');
+    res.writeHead(200, { 'content-type': MIME[path.extname(file)] ?? 'application/octet-stream' });
+    res.end(await readFile(file));
+  } catch {
+    res.writeHead(404); res.end('not found');
+  }
+});
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const base = `http://127.0.0.1:${server.address().port}`;
+
+const browser = await puppeteer.launch({
+  executablePath: process.env.CHROME || '/usr/bin/chromium',
+  args: ['--no-sandbox', '--disable-dev-shm-usage'],
+});
+
+const failures = [];
+let checks = 0;
+async function checkRoute(route, width, scheme, reducedMotion) {
+  const page = await browser.newPage();
+  const label = `${route} @${width} ${scheme}${reducedMotion ? ' reduced-motion' : ''}`;
+  const errors = [];
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(`console: ${msg.text()}`); });
+  page.on('pageerror', (err) => errors.push(`pageerror: ${err.message}`));
+  await page.setViewport({ width, height: 900 });
+  await page.emulateMediaFeatures([
+    { name: 'prefers-color-scheme', value: scheme },
+    { name: 'prefers-reduced-motion', value: reducedMotion ? 'reduce' : 'no-preference' },
+  ]);
+  const response = await page.goto(base + route, { waitUntil: 'networkidle0', timeout: 45000 });
+  if (!response || response.status() !== 200) errors.push(`http: ${response?.status() ?? 'no response'}`);
+  const audit = await page.evaluate(() => ({
+    mains: document.querySelectorAll('main').length,
+    scrollWidth: document.documentElement.scrollWidth,
+    innerWidth: window.innerWidth,
+  }));
+  if (audit.mains !== 1) errors.push(`landmark: ${audit.mains} <main> elements`);
+  if (audit.scrollWidth > audit.innerWidth + 1) {
+    errors.push(`overflow: scrollWidth ${audit.scrollWidth} > viewport ${audit.innerWidth}`);
+  }
+  checks += 1;
+  if (errors.length) failures.push(`${label}\n  - ${errors.join('\n  - ')}`);
+  await page.close();
+}
+
+try {
+  for (const route of ROUTES) {
+    for (const width of WIDTHS) {
+      for (const scheme of ['light', 'dark']) await checkRoute(route, width, scheme, false);
+    }
+    await checkRoute(route, 390, 'dark', true);
+  }
+} finally {
+  await browser.close();
+  server.close();
+}
+
+console.log(`verify-ui: ${checks} page checks (${ROUTES.length} routes x ${WIDTHS.length} widths x light/dark + reduced-motion)`);
+if (failures.length) {
+  console.error(`verify-ui: FAIL (${failures.length} failing checks)\n${failures.join('\n')}`);
+  process.exit(1);
+}
+console.log('verify-ui: PASS (0 console/page errors, 0 horizontal overflow, exactly one <main> per page)');

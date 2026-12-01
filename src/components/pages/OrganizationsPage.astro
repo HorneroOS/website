@@ -17,6 +17,17 @@ const m = messages[locale];
 const L = (path: string) => localizePath(path, locale);
 
 const officialPlugins = extensionCatalogue.plugins.filter((p) => p.trust === 'official');
+// Copy in the organizations catalog carries {layouts}/{themes}/{apps}
+// placeholders; the numbers always come from the pinned product data.
+const fillCounts = (text: string): string =>
+  text
+    .replaceAll('{layouts}', String(layouts.length))
+    .replaceAll('{themes}', String(themes.length))
+    .replaceAll('{apps}', String(appsCatalog.total_apps));
+const valuePoints = m.valuePoints.map((point) => ({ ...point, text: fillCounts(point.text) }));
+const archUpstreamItems = m.archUpstreamItems.map(fillCounts);
+const captures = m.captures.map((shot) => ({ ...shot, caption: fillCounts(shot.caption) }));
+const faqs = m.faqs.map((item) => ({ ...item, a: fillCounts(item.a) }));
 const pageUrl = Astro.site ? new URL(L('/organizations/'), Astro.site).toString() : undefined;
 
 const structuredData = {
@@ -36,7 +47,7 @@ const structuredData = {
     },
     {
       '@type': 'FAQPage',
-      mainEntity: m.faqs.map((item) => ({
+      mainEntity: faqs.map((item) => ({
         '@type': 'Question',
         name: item.q,
         acceptedAnswer: {
@@ -119,7 +130,7 @@ const readouts = [
       <p class="muted-copy">{m.valueLede}</p>
     </header>
     <ul class="value-grid" role="list">
-      {m.valuePoints.map((point) => (
+      {valuePoints.map((point) => (
         <li class="value-item">
           <h3>{point.title}</h3>
           <p>{point.text}</p>
@@ -170,7 +181,7 @@ const readouts = [
           <span class="arch-tag tag-phosphor">{m.archUpstreamTag}</span>
         </div>
         <ul>
-          {m.archUpstreamItems.map((item) => (
+          {archUpstreamItems.map((item) => (
             <li>{item}</li>
           ))}
         </ul>
@@ -245,7 +256,7 @@ const readouts = [
     <div class="org-captures">
       <h3>{m.capturesHeading}</h3>
       <div class="capture-grid">
-        {m.captures.map((shot) => (
+        {captures.map((shot) => (
           <figure class="capture-card">
             <div class="capture-bar">
               <span class="capture-mode">{shot.badge}</span>
@@ -346,7 +357,7 @@ const readouts = [
       <h2 id="org-faq-title">{m.faqTitle}</h2>
     </header>
     <dl class="org-faq">
-      {m.faqs.map((item) => (
+      {faqs.map((item) => (
         <div>
           <dt>{item.q}</dt>
           <dd>{item.a}</dd>

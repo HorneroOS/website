@@ -13,17 +13,17 @@ interface Props {
 }
 
 const { maturity, locale = 'es' } = Astro.props;
-const displayMaturity: Maturity = maturity === 'planned' ? 'planned' : 'supported';
+const displayMaturity: Maturity = maturity;
 const steps: Maturity[] = ['planned', 'experimental', 'preview', 'supported'];
 const level = steps.indexOf(displayMaturity) + 1;
 const names: Record<Maturity, string> =
   locale === 'es'
-    ? { planned: 'Planificado', experimental: 'Soportado', preview: 'Soportado', supported: 'Soportado' }
-    : { planned: 'Planned', experimental: 'Supported', preview: 'Supported', supported: 'Supported' };
+    ? { planned: 'Planificado', experimental: 'Experimental', preview: 'Vista previa', supported: 'Soportado' }
+    : { planned: 'Planned', experimental: 'Experimental', preview: 'Preview', supported: 'Supported' };
 const color: Record<Maturity, string> = {
   planned: 'var(--rule-strong)',
-  experimental: 'var(--phosphor)',
-  preview: 'var(--phosphor)',
+  experimental: 'var(--signal)',
+  preview: 'var(--cue)',
   supported: 'var(--phosphor)',
 };
 ---
