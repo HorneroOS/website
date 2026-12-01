@@ -39,7 +39,7 @@ const filters = m.idAllLabelTodasLas.map((filter) => ({
 ---
 
 <SiteLayout title={m.fondosHorneroos} description={m.nueveFotografiasHechasEnArgentina}>
-  <main class="wallpapers-page" data-locale={locale}>
+  <div class="wallpapers-page" data-locale={locale}>
     <header class="wallpaper-intro">
       <div class="wallpaper-intro-copy">
         <p class="plate-id">
@@ -241,7 +241,7 @@ const filters = m.idAllLabelTodasLas.map((filter) => ({
         <a href={L('/themes')}>{m.exploraTodosLosTemas}</a>
       </div>
     </section>
-  </main>
+  </div>
 </SiteLayout>
 
 <script type="application/json" id="wallpaper-msgs" set:html={JSON.stringify(clientMsgs)} />

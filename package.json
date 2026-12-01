@@ -18,7 +18,8 @@
     "check:ledger": "node scripts/check-feature-ledger.mjs",
     "check:brand": "node scripts/check-brand.mjs",
     "check:headers": "node scripts/check-security-headers.mjs",
-    "check:captures": "node scripts/check-capture-slots.mjs"
+    "check:captures": "node scripts/check-capture-slots.mjs",
+    "verify:ui": "node scripts/verify-ui.mjs"
   },
   "version": "0.1.0",
   "private": true,

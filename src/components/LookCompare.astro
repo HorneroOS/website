@@ -30,10 +30,10 @@ const captionText = caption ?? editorialCaption(dark, locale) ?? getSlot(dark).t
 <figure class="look-compare" data-look-compare data-ready={bothCaptured ? 'true' : 'false'}>
   <div class="look-stage">
     <div class="look look-dark">
-      <CaptureFigure slot={dark} locale={locale} showCaption={false} />
+      <CaptureFigure slot={dark} locale={locale} showCaption={false} sizes="(min-width: 1100px) 1000px, calc(100vw - 2rem)" />
     </div>
     <div class="look look-light">
-      <CaptureFigure slot={light} locale={locale} showCaption={false} />
+      <CaptureFigure slot={light} locale={locale} showCaption={false} sizes="(min-width: 1100px) 1000px, calc(100vw - 2rem)" />
     </div>
     <span class="look-divider" aria-hidden="true"></span>
     <label class="look-range" hidden>

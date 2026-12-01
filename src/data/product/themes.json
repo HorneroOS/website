@@ -163,7 +163,7 @@
     "id": "sierras",
     "name": "Sierras",
     "mode": "light",
-    "description": "The golden Sierras de Córdoba: dry-grass paper, a deep golden signal, highland-olive phosphor and a condor-sky cue",
+    "description": "The golden Sierras de Córdoba: warm-stone paper, a deep golden signal, highland-olive phosphor and a condor-sky cue",
     "official": false,
     "collection": "hornero-originals",
     "collectionOrder": 9,
@@ -171,9 +171,9 @@
     "gtkTheme": "Hornero-Sierras",
     "iconTheme": "Papirus",
     "palette": {
-      "background": "#E7E0CC",
-      "surface": "#F7F3E7",
-      "text": "#1E1D17",
+      "background": "#EFEBE3",
+      "surface": "#FAF8F4",
+      "text": "#211F19",
       "primary": "#815100",
       "secondary": "#1D6189",
       "accent": "#3B6622"
@@ -317,6 +317,26 @@
       "primary": "#FE811B",
       "secondary": "#8CAB9F",
       "accent": "#B8BB26"
+    }
+  },
+  {
+    "id": "hornero-signal-alabaster",
+    "name": "Hornero Signal Alabaster",
+    "mode": "light",
+    "description": "Flagship Neutral Light: crisp neutral-cool architectural alabaster panels, deep slate ink, Signal amber accent and technical cyan cue",
+    "official": false,
+    "collection": "hornero-signal",
+    "collectionOrder": 5,
+    "paletteModel": "semantic",
+    "gtkTheme": "Hornero-Signal-Alabaster",
+    "iconTheme": "Papirus",
+    "palette": {
+      "background": "#ECEFF4",
+      "surface": "#F9FAFC",
+      "text": "#1F2937",
+      "primary": "#9A4D00",
+      "secondary": "#0E6288",
+      "accent": "#176B45"
     }
   },
   {

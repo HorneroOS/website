@@ -3,19 +3,19 @@
   "sources": {
     "shell": {
       "repo": "https://github.com/HorneroOS/shell",
-      "sha": "a8120c464f6b798d2d86acd3586f472f74089ba0"
+      "sha": "e1afe1b1d57f3cac933173555607c02d69207a0e"
     },
     "config": {
       "repo": "https://github.com/HorneroOS/config",
-      "sha": "1899ea0e522eca58f1b086d6ac35dfd3a80faa27"
+      "sha": "7af00284063de52573802997756673b8451ac684"
     },
     "hornero": {
       "repo": "https://github.com/HorneroOS/hornero",
-      "sha": "eab8ef1e5b412b0de8b81a0412cf112e078d89a7"
+      "sha": "4787d3f7607de33454333fd08f28fcb9f23d6971"
     },
     "docs": {
       "repo": "https://github.com/HorneroOS/docs",
-      "sha": "35219a7a256ab789771c49e98b89f8c8737ee55c"
+      "sha": "921e522271897c5ba8b2aaeba995ca083dcb4d9b"
     },
     "greeter": {
       "repo": "https://github.com/HorneroOS/greeter",
@@ -23,7 +23,7 @@
     },
     "plugins": {
       "repo": "https://github.com/HorneroOS/plugins",
-      "sha": "0bc604a61fe4632839bfaa723b73f0aa494588f7"
+      "sha": "92be72060fc621b1d16eb97ca6e2bad4257dc1ba"
     }
   },
   "releaseTags": [
