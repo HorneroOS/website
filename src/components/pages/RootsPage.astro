@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
+import RootsExplorer from '../RootsExplorer.astro';
 import StoryTimeline from '../../components/StoryTimeline.astro';
 import poster199x from '../../assets/brand/hornero-199x-poster.jpg';
 import { story } from '../../data/story';
@@ -213,6 +215,8 @@ const currentRelease = releases.find((release) => release.status === 'tagged');
       .
     </p>
   </section>
+  <RootsExplorer locale={locale} />
+  <EcosystemBatch2Nav locale={locale} current="/roots" />
 </SiteLayout>
 
 <style>

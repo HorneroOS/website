@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
+import GreeterExplorer from '../GreeterExplorer.astro';
 import CaptureFigure from '../../components/CaptureFigure.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
 import { greeter, pins, short } from '../../data/product';
@@ -256,6 +258,8 @@ const description = m.laPantallaDeLoginDe;
     heading={m.elGreeterSignalYLa}
     intro={m.estasSonLasCapturasReales}
   />
+  <GreeterExplorer locale={locale} />
+  <EcosystemBatch2Nav locale={locale} current="/greeter" />
 </SiteLayout>
 
 <style>

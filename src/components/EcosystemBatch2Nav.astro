@@ -1,0 +1,32 @@
+---
+import { studioCatalogue, gamingCatalogue, greeter, terminalCatalogue, releases } from '../data/product';
+import { localizePath, type Locale } from '../i18n/ui';
+import { messages } from '../i18n/messages/batch2';
+interface Props { locale: Locale; current?: string }
+const { locale, current } = Astro.props;
+const e = messages[locale];
+const L = (p: string) => localizePath(p, locale);
+const items = [
+  { href: '/studio', label: 'Studio', note: `${studioCatalogue.applications.length} ${e.apps}` },
+  { href: '/gaming', label: 'Gaming', note: `${gamingCatalogue?.applications.length ?? 0} ${e.apps}` },
+  { href: '/greeter', label: 'Greeter', note: `${greeter.languages.length} ${e.languages}` },
+  { href: '/terminals', label: 'Terminals', note: `${terminalCatalogue.integrations.length} integrations` },
+  { href: '/showroom', label: 'Showroom', note: e.captures },
+  { href: '/releases', label: 'Releases', note: `${releases.length} releases` },
+  { href: '/roots', label: 'Roots', note: '2018 —' },
+  { href: '/docs', label: 'Docs', note: 'HorneroOS/docs' },
+  { href: '/search', label: 'Search', note: 'Pagefind' },
+];
+---
+<nav class="bx" aria-labelledby="bx-nav-title">
+  <h2 id="bx-nav-title">{e.navTitle}</h2><p>{e.navLede}</p>
+  <ul>{items.filter((it) => it.href !== current).map((it) => <li><a href={L(it.href)}>{it.label}</a><span>{it.note}</span></li>)}</ul>
+</nav>
+<style>
+  .bx{border:1px solid var(--rule);background:var(--panel);padding:clamp(1rem,3vw,2rem);margin:2rem 0}
+  .bx ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem;list-style:none;padding:0}
+  .bx li{border:1px solid var(--rule);padding:.7rem;display:grid;gap:.25rem}
+  .bx span{color:var(--ink-muted);font-size:.85rem;font-family:var(--font-mono)}
+  .bx a:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){.bx *{animation:none!important;transition:none!important}}
+</style>

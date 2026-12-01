@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
+import TerminalExplorer from '../TerminalExplorer.astro';
 import { terminalCatalogue } from '../../data/product';
 import CaptureFigure from '../../components/CaptureFigure.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
@@ -170,6 +172,8 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
   </section>
 
   <CaptureGallery route="/terminals" locale={locale} exclude={['CAP-TERM-06']} />
+  <TerminalExplorer locale={locale} />
+  <EcosystemBatch2Nav locale={locale} current="/terminals" />
 </SiteLayout>
 
 <style>
