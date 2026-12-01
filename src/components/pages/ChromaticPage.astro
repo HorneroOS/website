@@ -4,6 +4,7 @@ import StageBadge from '../StageBadge.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
 import ReleaseChannelNote from '../ReleaseChannelNote.astro';
+import ChromaticGate from '../ChromaticGate.astro';
 import { feature } from '../../data/features';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/chromatic';
@@ -232,6 +233,7 @@ const roles = ['ground', 'panel', 'ink', 'signal', 'cue', 'phosphor', 'alert'];
     </ul>
   </section>
 
+  <ChromaticGate locale={locale} />
   <CaptureGallery route="/chromatic" locale={locale} exclude={['CAP-CHROMA-01', 'CAP-CHROMA-02', 'CAP-CHROMA-07']} />
 </SiteLayout>
 

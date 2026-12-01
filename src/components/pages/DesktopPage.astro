@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import FlagshipNav from '../FlagshipNav.astro';
 import MaturityMeter from '../MaturityMeter.astro';
 import StageBadge from '../StageBadge.astro';
 import CaptureFigure from '../CaptureFigure.astro';
@@ -254,6 +255,7 @@ const keys = [
   </section>
 
   <CaptureGallery route="/desktop" locale={locale} exclude={['CAP-DESKTOP-01', 'CAP-DESKTOP-02']} />
+  <FlagshipNav locale={locale} />
 </SiteLayout>
 
 <style>

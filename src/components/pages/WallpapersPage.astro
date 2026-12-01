@@ -3,6 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { themes, wallpapers } from '../../data/product';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/wallpapers';
+import WallpaperExplorer from '../WallpaperExplorer.astro';
 
 interface Props {
   locale: Locale;
@@ -230,6 +231,7 @@ const filters = m.idAllLabelTodasLas.map((filter) => ({
       </dialog>
     </section>
 
+    <WallpaperExplorer locale={locale} />
     <section class="photo-note" aria-labelledby="photo-note-title">
       <h2 id="photo-note-title">{m.sobreLasFotografias}</h2>
       <p>{m.sonFotografiasConLicenciaY}</p>

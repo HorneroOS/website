@@ -4,6 +4,7 @@ import StageBadge from '../StageBadge.astro';
 import ModeSchematic from '../ModeSchematic.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
+import ModeMatrix from '../ModeMatrix.astro';
 import ReleaseChannelNote from '../ReleaseChannelNote.astro';
 import { feature } from '../../data/features';
 import { modes, type Motion, type BarDensity, type DesktopContent } from '../../data/modes';
@@ -94,6 +95,7 @@ const docs = ledger.evidence[0].href;
     </ol>
   </section>
 
+  <ModeMatrix locale={locale} />
   <section class="section" aria-labelledby="compose-title">
     <h2 id="compose-title">{m.comoSeCombinan}</h2>
     <div class="table-scroll">
