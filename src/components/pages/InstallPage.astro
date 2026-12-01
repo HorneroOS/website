@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EcosystemNav from '../../components/EcosystemNav.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
 import { candidate, editions, latestTagged, releases } from '../../data/product';
 import { download, downloadTag, packageRelease, packageTag } from '../../data/download';
@@ -431,6 +432,7 @@ yay -Syu</code></pre>
       {m.enGithub}
     </p>
   </section>
+  <EcosystemNav locale={locale} current="/install" />
 </SiteLayout>
 
 <script is:inline>

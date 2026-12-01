@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EcosystemNav from '../../components/EcosystemNav.astro';
 import { download } from '../../data/download';
 import playgroundData from '../../data/playground.json';
 import { localizePath, type Locale } from '../../i18n/ui';
@@ -379,6 +380,7 @@ const tryStructuredData = {
       </ul>
     </div>
   </section>
+  <EcosystemNav locale={locale} current="/try" />
 </SiteLayout>
 
 <script is:inline>

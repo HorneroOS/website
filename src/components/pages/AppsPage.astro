@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EcosystemNav from '../../components/EcosystemNav.astro';
 import { appsCatalog, pins, short } from '../../data/product';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/apps';
@@ -386,6 +387,7 @@ const appsStructuredData = {
       </ul>
     </div>
   </section>
+  <EcosystemNav locale={locale} current="/apps" />
 </SiteLayout>
 
 <script is:inline>

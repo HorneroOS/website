@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import EcosystemNav from '../../components/EcosystemNav.astro';
 import CaptureFigure from '../../components/CaptureFigure.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
 import AppLogo from '../../components/AppLogo.astro';
@@ -422,6 +423,7 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
   </section>
 
   <CaptureGallery route="/extensions" locale={locale} exclude={['CAP-EXT-04']} />
+  <EcosystemNav locale={locale} current="/extensions" />
 </SiteLayout>
 
 <script>
