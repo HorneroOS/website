@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ThemeExplorer from '../../components/ThemeExplorer.astro';
+import EcosystemNav from '../../components/EcosystemNav.astro';
 import { localizePath, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -298,6 +300,8 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
       </a>
     </div>
   </section>
+  <ThemeExplorer locale={locale} />
+  <EcosystemNav locale={locale} current="/themes" />
 </SiteLayout>
 
 <style>

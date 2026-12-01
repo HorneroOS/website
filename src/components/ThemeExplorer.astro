@@ -1,0 +1,52 @@
+---
+import { themes } from '../data/product';
+import type { Locale } from '../i18n/ui';
+import { messages } from '../i18n/messages/ecosystem';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const e = messages[locale];
+const roles = ['background', 'surface', 'text', 'primary', 'secondary', 'accent'] as const;
+const withPalette = themes.filter((t) => roles.every((r) => t.palette[r]));
+---
+<section class="tx" data-tx aria-labelledby="tx-title">
+  <p class="tx-note">{e.themeStudy}</p>
+  <h2 id="tx-title">{e.themeTitle}</h2>
+  <p>{e.themeLede}</p>
+  <div class="tx-btns" role="group" aria-label={e.themeTitle}>
+    {withPalette.map((t, i) => <button type="button" data-tx-btn={t.id} data-mode={t.mode} aria-pressed={i === 0 ? 'true' : 'false'}>{t.name}</button>)}
+  </div>
+  {withPalette.map((t, i) => (
+    <div data-tx-panel={t.id} hidden={i !== 0} class="tx-panel">
+      <ul class="tx-swatches" role="list">
+        {roles.map((r) => <li><i style={`background:${t.palette[r]}`}></i><span>{r}</span><code>{t.palette[r]}</code></li>)}
+      </ul>
+      <p>{e.themeMode}: {t.mode} · {e.themeOfficial}: {t.official ? e.themeYes : e.themeNo} · {t.collection ?? t.paletteModel}</p>
+    </div>
+  ))}
+  <p data-tx-out aria-live="polite">{e.themeReadout(withPalette[0].name, withPalette[0].mode)}</p>
+</section>
+<script>
+  const root = document.querySelector('[data-tx]');
+  if (root) {
+    const btns = [...root.querySelectorAll('[data-tx-btn]')];
+    const out = root.querySelector('[data-tx-out]');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      root.querySelectorAll('[data-tx-panel]').forEach((p) => { (p as HTMLElement).hidden = (p as HTMLElement).dataset.txPanel !== (b as HTMLElement).dataset.txBtn; });
+      if (out) out.textContent = `${b.textContent?.trim()} · ${(b as HTMLElement).dataset.mode ?? ''}`;
+    }));
+  }
+</script>
+<style>
+  .tx{border:1px solid var(--rule);background:var(--panel);padding:clamp(1rem,3vw,2rem);margin:2rem 0}
+  .tx-note{font-family:var(--font-mono);font-size:.75rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.08em}
+  .tx-btns{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+  .tx-btns button{font:inherit;padding:.35rem .6rem;border:1px solid var(--rule);background:var(--base);color:var(--ink);cursor:pointer}
+  .tx-btns button[aria-pressed='true']{box-shadow:inset 0 -3px 0 var(--signal);border-color:var(--signal)}
+  .tx-btns button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+  .tx-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem;list-style:none;padding:0}
+  .tx-swatches li{border:1px solid var(--rule);padding:.5rem;display:grid;gap:.3rem}
+  .tx-swatches i{display:block;height:2rem;border:1px solid var(--rule)}
+  .tx-swatches code{font-size:.75rem;overflow-wrap:anywhere}
+  @media (prefers-reduced-motion: reduce){.tx *{animation:none!important;transition:none!important}}
+</style>

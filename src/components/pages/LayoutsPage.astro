@@ -1,5 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import LayoutExplorer from '../../components/LayoutExplorer.astro';
+import EcosystemNav from '../../components/EcosystemNav.astro';
 import { localizePath, type Locale } from '../../i18n/ui';
 import LayoutDiagram from '../../components/LayoutDiagram.astro';
 import CaptureFigure from '../../components/CaptureFigure.astro';
@@ -108,6 +110,8 @@ const selected = m.selected;
     locale={locale}
     exclude={['CAP-LAYOUT-01', 'CAP-LAYOUT-02', 'CAP-LAYOUT-04', 'CAP-LAYOUT-05', 'CAP-LAYOUT-11', 'CAP-LAYOUT-12']}
   />
+  <LayoutExplorer locale={locale} />
+  <EcosystemNav locale={locale} current="/layouts" />
 </SiteLayout>
 
 <style>
