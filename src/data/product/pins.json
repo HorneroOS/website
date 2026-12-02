@@ -3,19 +3,19 @@
   "sources": {
     "shell": {
       "repo": "https://github.com/HorneroOS/shell",
-      "sha": "752a0a6b6410688fd6f9b39a98141628f2b677d1"
+      "sha": "7cc247c0648b389b4a26d5198ae335622a2fbca9"
     },
     "config": {
       "repo": "https://github.com/HorneroOS/config",
-      "sha": "60e6b242176709fbd357578ca91316885512a581"
+      "sha": "e36d192151c5ef913dc923c64a9305a96199d7bc"
     },
     "hornero": {
       "repo": "https://github.com/HorneroOS/hornero",
-      "sha": "413853a1a4b9b54c73638d2e68394f0b292ac034"
+      "sha": "dd2ce672187b0d3aeebc916d5d1561da26f5e0d6"
     },
     "docs": {
       "repo": "https://github.com/HorneroOS/docs",
-      "sha": "bf35624d99a50b1cb31e236cef4e958cdf62bbeb"
+      "sha": "59cb7c4d0f9e035845522b0ddf672db676ca381e"
     },
     "greeter": {
       "repo": "https://github.com/HorneroOS/greeter",
@@ -47,9 +47,9 @@
     "v0.2.0-preview42"
   ],
   "packageVersions": {
-    "shell": "1.13.3",
-    "config": "0.11.0",
-    "horneroctl": "0.2.9",
+    "shell": "2.0.0",
+    "config": "0.12.0",
+    "horneroctl": "0.2.10",
     "greeter": "1.4.0"
   }
 }
