@@ -1,8 +1,8 @@
 {
   "$comment": "Editorial placements (docs/IMAGE_CURATION.md). Inventory/provenance stay in capture-slots.json; this file alone decides what renders publicly, where, in what order, with which human caption. Only status:captured slots may appear here. render:manual = placed by the page component in its own layout; render:gallery = rendered by CaptureGallery for the route.",
   "provenance": {
-    "en": "Real captures from the maintainer's machine (Hyprland, staged demo content). Shown values are that machine's, not requirements.",
-    "es": "Capturas reales del equipo del maintainer (Hyprland, contenido de demostración preparado). Los valores que se ven son de ese equipo, no requisitos."
+    "en": "Curated Shell 2.0.0 Visual Personalities compositions (1920x1080 Quickshell renders verified via hornero-qa) alongside real host/KVM captures.",
+    "es": "Composiciones curadas de Shell 2.0.0 y Personalidades Visuales (renders Quickshell 1920x1080 verificados con hornero-qa) junto a capturas reales de host/KVM."
   },
   "pages": {
     "/": [
@@ -10,57 +10,57 @@
         "format": "hero",
         "render": "manual",
         "slots": [
-          "CAP-SIGNAL-01"
+          "CAP-SHOWCASE-01"
         ],
         "eager": true,
         "caption": {
-          "en": "The Signal instruments, live on the desktop",
-          "es": "Los instrumentos Signal, en vivo en el escritorio"
+          "en": "Cozy Desktop (Shell 2.0.0): Cozy personality, Hornero Left rail, Morph workspaces, and Javi",
+          "es": "Cozy Desktop (Shell 2.0.0): personalidad Cozy, riel Hornero Left, espacios Morph y Javi"
         }
       },
       {
         "format": "compare",
         "render": "manual",
         "slots": [
-          "CAP-COMPARE-01",
-          "CAP-COMPARE-02"
+          "CAP-SHOWCASE-03",
+          "CAP-SHOWCASE-04"
         ],
         "caption": {
-          "en": "Same terminal, Night and Day shell",
-          "es": "La misma terminal, shell Night y Day"
+          "en": "Signal Night (instrument dark) vs Professional Light (White Ceramic focus)",
+          "es": "Signal Night (oscuro instrumental) vs Professional Light (cerámica blanca Focus)"
         }
       },
       {
         "format": "support",
         "render": "manual",
         "slots": [
-          "CAP-SIGNAL-02"
+          "CAP-SHOWCASE-02"
         ],
         "caption": {
-          "en": "Day instruments (sample data)",
-          "es": "Instrumentos Day (datos de ejemplo)"
+          "en": "Kawaii Desktop: Jacaranda palette, Kawaii personality, and bottom dock",
+          "es": "Kawaii Desktop: paleta Jacaranda, personalidad Kawaii y dock inferior"
         }
       },
       {
         "format": "support",
         "render": "manual",
         "slots": [
-          "CAP-THEME-05"
+          "CAP-SHOWCASE-05"
         ],
         "caption": {
-          "en": "Originals: Patagonia (photo credit on Wallpapers)",
-          "es": "Originals: Patagonia (crédito de la foto en Fondos)"
+          "en": "Studio composition: Signal precision, Cockpit dual bars, and audio surfaces",
+          "es": "Composición Studio: precisión Signal, barras Cockpit y superficies de audio"
         }
       },
       {
         "format": "support",
         "render": "manual",
         "slots": [
-          "CAP-JAVI-08"
+          "CAP-SHOWCASE-06"
         ],
         "caption": {
-          "en": "Ask, approve, review — Javi's workbench",
-          "es": "Preguntá, aprobá, revisá: el taller de Javi"
+          "en": "Gaming composition: Arcade personality, Cockpit Clear bars, Buenos Aires night skyline, and gaming telemetry",
+          "es": "Composición Gaming: personalidad Arcade, barras Cockpit Clear, Buenos Aires de noche y telemetría gamer"
         }
       }
     ],
@@ -237,8 +237,7 @@
         "render": "gallery",
         "slots": [
           "CAP-THEME-08",
-          "CAP-THEME-10",
-          "CAP-THEME-02"
+          "CAP-THEME-10"
         ],
         "caption": {
           "en": "More wallpapers in use",
@@ -252,10 +251,6 @@
           "CAP-THEME-10": {
             "en": "Pampa, a Hornero Original (photo credit on Wallpapers)",
             "es": "Pampa, un Original de Hornero (crédito de la foto en Fondos)"
-          },
-          "CAP-THEME-02": {
-            "en": "Signal Day bars over a personal anime wallpaper (not an Originals photo; no credit recorded)",
-            "es": "Barras Signal Day sobre un fondo animé personal (no es una foto Originals; sin crédito registrado)"
           }
         }
       }
@@ -289,8 +284,8 @@
             "es": "Fondo de ejemplo A: un escritorio alpino al amanecer que Chromatic puede muestrear"
           },
           "CAP-CHROMA-02": {
-            "en": "Sample wallpaper B: Fin del Mundo under the same bars",
-            "es": "Fondo de ejemplo B: Fin del Mundo bajo las mismas barras"
+            "en": "Sample wallpaper B: an anime illustration with butterflies under the same bars",
+            "es": "Fondo de ejemplo B: una ilustración anime con mariposas bajo las mismas barras"
           }
         }
       }
@@ -502,64 +497,126 @@
           "es": "Presets con prueba en seco antes de cambiar nada"
         }
       }
+    ],
+    "/nests": [
+      {
+        "format": "strip",
+        "render": "manual",
+        "slots": [
+          "CAP-SHOWCASE-01",
+          "CAP-SHOWCASE-02",
+          "CAP-SHOWCASE-03",
+          "CAP-SHOWCASE-04",
+          "CAP-SHOWCASE-05",
+          "CAP-SHOWCASE-06"
+        ],
+        "caption": {
+          "en": "Six starter Hornero Nests rendered on Shell 2.0.0",
+          "es": "Seis Nests oficiales iniciales renderizados sobre Shell 2.0.0"
+        }
+      }
     ]
   },
   "showroom": [
     {
       "group": {
-        "en": "Desktop",
-        "es": "Escritorio"
+        "en": "Cozy Desktop",
+        "es": "Cozy Desktop"
       },
       "slots": [
-        "CAP-DESKTOP-01",
-        "CAP-SHELL-07",
-        "CAP-SHELL-03",
-        "CAP-SHELL-08",
-        "CAP-SHELL-09",
-        "CAP-CC-09"
-      ]
+        "CAP-SHOWCASE-01",
+        "CAP-SHOWCLIP-01"
+      ],
+      "captions": {
+        "CAP-SHOWCASE-01": {
+          "en": "Cozy personality · Signal Night · Hornero Left · Morph workspaces · Javi",
+          "es": "Personalidad Cozy · Signal Night · Hornero Left · espacios Morph · Javi"
+        },
+        "CAP-SHOWCLIP-01": {
+          "en": "Workspace morph transition in Cozy Desktop (15 fps Shell 2.0.0 clip)",
+          "es": "Transición Morph de espacios en Cozy Desktop (clip Shell 2.0.0 a 15 fps)"
+        }
+      }
     },
     {
       "group": {
-        "en": "Customization",
-        "es": "Personalización"
+        "en": "Kawaii Desktop",
+        "es": "Kawaii Desktop"
       },
       "slots": [
-        "CAP-APPEARANCE-01",
-        "CAP-CHROMA-07",
-        "CAP-CHROMA-01",
-        "CAP-CHROMA-02",
-        "CAP-THEME-05",
-        "CAP-THEME-06",
-        "CAP-THEME-08",
-        "CAP-THEME-10",
-        "CAP-THEME-02"
-      ]
+        "CAP-SHOWCASE-02",
+        "CAP-SHOWCLIP-02"
+      ],
+      "captions": {
+        "CAP-SHOWCASE-02": {
+          "en": "Kawaii personality · Jacaranda · Dock Bottom · Morph workspaces",
+          "es": "Personalidad Kawaii · Jacaranda · Dock inferior · espacios Morph"
+        },
+        "CAP-SHOWCLIP-02": {
+          "en": "Lively spring transitions on the bottom dock (15 fps Shell 2.0.0 clip)",
+          "es": "Transiciones lively sobre el dock inferior (clip Shell 2.0.0 a 15 fps)"
+        }
+      }
     },
     {
       "group": {
-        "en": "Layouts",
-        "es": "Layouts"
+        "en": "Signal Night",
+        "es": "Signal Night"
       },
       "slots": [
-        "CAP-DESKTOP-02",
-        "CAP-LAYOUT-01",
-        "CAP-LAYOUT-02",
-        "CAP-LAYOUT-04",
-        "CAP-LAYOUT-05",
-        "CAP-LAYOUT-12",
-        "CAP-LAYOUT-11"
-      ]
+        "CAP-SHOWCASE-03",
+        "CAP-SHOWCLIP-03"
+      ],
+      "captions": {
+        "CAP-SHOWCASE-03": {
+          "en": "Signal personality · Signal Night · Cockpit · Plate workspaces",
+          "es": "Personalidad Signal · Signal Night · Cockpit · espacios Plate"
+        },
+        "CAP-SHOWCLIP-03": {
+          "en": "Signal instruments and workspace switching (15 fps Shell 2.0.0 clip)",
+          "es": "Instrumentos Signal y cambio de espacios (clip Shell 2.0.0 a 15 fps)"
+        }
+      }
     },
     {
       "group": {
-        "en": "Creative",
-        "es": "Creación"
+        "en": "Professional Light",
+        "es": "Professional Light"
       },
       "slots": [
-        "CAP-MODE-05",
-        "CAP-STUDIO-03"
-      ]
+        "CAP-SHOWCASE-04",
+        "CAP-SHOWCLIP-04"
+      ],
+      "captions": {
+        "CAP-SHOWCASE-04": {
+          "en": "Quiet personality · Signal Day White Ceramic · Focus mode · Minimal workspaces",
+          "es": "Personalidad Quiet · Cerámica blanca Signal Day · modo Focus · espacios Minimal"
+        },
+        "CAP-SHOWCLIP-04": {
+          "en": "Calm Focus transitions on White Ceramic (15 fps Shell 2.0.0 clip)",
+          "es": "Transiciones serenas en modo Focus sobre cerámica blanca (clip Shell 2.0.0 a 15 fps)"
+        }
+      }
+    },
+    {
+      "group": {
+        "en": "Studio",
+        "es": "Studio"
+      },
+      "slots": [
+        "CAP-SHOWCASE-05",
+        "CAP-SHOWCLIP-05"
+      ],
+      "captions": {
+        "CAP-SHOWCASE-05": {
+          "en": "Signal personality · Studio mode · Cockpit · Trace workspaces",
+          "es": "Personalidad Signal · modo Studio · Cockpit · espacios Trace"
+        },
+        "CAP-SHOWCLIP-05": {
+          "en": "Audio and creative production surfaces in Studio (15 fps Shell 2.0.0 clip)",
+          "es": "Superficies de audio y producción creativa en Studio (clip Shell 2.0.0 a 15 fps)"
+        }
+      }
     },
     {
       "group": {
@@ -567,59 +624,17 @@
         "es": "Gaming"
       },
       "slots": [
-        "CAP-CC-14"
-      ]
-    },
-    {
-      "group": {
-        "en": "Javi",
-        "es": "Javi"
-      },
-      "slots": [
-        "CAP-JAVI-08",
-        "CAP-JAVI-07",
-        "CAP-JAVI-02"
-      ]
-    },
-    {
-      "group": {
-        "en": "System details",
-        "es": "Detalles del sistema"
-      },
-      "slots": [
-        "CAP-SIGNAL-01",
-        "CAP-SIGNAL-02",
-        "CAP-DECK-01",
-        "CAP-CC-01",
-        "CAP-CC-02",
-        "CAP-CC-04",
-        "CAP-CC-07",
-        "CAP-EXT-04",
-        "CAP-EXT-01",
-        "CAP-TERM-06",
-        "CAP-TERM-05",
-        "CAP-GREETER-01",
-        "CAP-LOCK-01",
-        "CAP-INSTALL-09",
-        "CAP-INSTALL-08",
-        "CAP-CC-10",
-        "CAP-CLIP-03",
-        "CAP-HERO-01",
-        "CAP-COMPARE-01",
-        "CAP-MODE-01"
+        "CAP-SHOWCASE-06",
+        "CAP-SHOWCLIP-06"
       ],
       "captions": {
-        "CAP-COMPARE-01": {
-          "en": "Shell comparison, Night half (the Day wipe is on the home page)",
-          "es": "Comparación de la shell, mitad Night (el barrido Day está en el inicio)"
+        "CAP-SHOWCASE-06": {
+          "en": "Arcade personality · Gaming mode · Cockpit Clear · Cockpit workspaces",
+          "es": "Personalidad Arcade · modo Gaming · Cockpit Clear · espacios Cockpit"
         },
-        "CAP-EXT-04": {
-          "en": "Extensions living on the desktop (sample data)",
-          "es": "Extensiones viviendo en el escritorio (datos de ejemplo)"
-        },
-        "CAP-SIGNAL-02": {
-          "en": "Day instruments (sample data)",
-          "es": "Instrumentos Day (datos de ejemplo)"
+        "CAP-SHOWCLIP-06": {
+          "en": "Snappy Arcade HUD and workspace motion in Gaming (15 fps Shell 2.0.0 clip)",
+          "es": "Movimiento Arcade ágil y HUD en Gaming (clip Shell 2.0.0 a 15 fps)"
         }
       }
     }

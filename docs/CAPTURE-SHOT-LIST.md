@@ -3,9 +3,9 @@
 > Generated from `src/data/capture-slots.json` by `node scripts/gen-shot-list.mjs`. Do not edit by hand:
 > change the data file and regenerate. `npm run check:captures` fails when this file is stale.
 
-The site shows a curated selection of real captures (49 distinct images placed by
-`src/data/editorial.json`). Inventory: **105 slots** — 59 captured,
-40 archived (asset kept, never rendered), 6 pending. Pending slots
+The site shows a curated selection of real captures (54 distinct images placed by
+`src/data/editorial.json`). Inventory: **117 slots** — 64 captured,
+47 archived (asset kept, never rendered), 6 pending. Pending slots
 never render publicly; this file is the definitive list of the **6 deferred captures**
 (3 P0, 3 P1, 0 P2) still worth shooting, in 5 sessions.
 Cancelled slot declarations and every keep/archive decision are recorded in docs/IMAGE_CURATION.md.

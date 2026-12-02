@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import EcosystemNav from '../../components/EcosystemNav.astro';
+import ReleaseClarity from '../../components/ReleaseClarity.astro';
 import { download } from '../../data/download';
 import playgroundData from '../../data/playground.json';
 import { localizePath, type Locale } from '../../i18n/ui';
@@ -75,6 +76,8 @@ const tryStructuredData = {
         <a href={L('/docs/getting-started/public-preview-launch-guide/')}>{m.appleSiliconNoticeLink}</a>
       </p>
     </div>
+
+    <ReleaseClarity locale={locale} />
 
     <div class="table-wrap" tabindex="0">
       <table class="try-table">
@@ -152,7 +155,7 @@ const tryStructuredData = {
       </article>
 
       <article class="try-card">
-        <h3>{m.browserStatusTitle}</h3>
+        <h3>{m.browserSecurityTitle}</h3>
         <ul class="bullet-list">
           {m.browserSecurityNotes.map((note) => (
             <li>{note}</li>

@@ -8,7 +8,7 @@
  * a build error: there are no public placeholder plates (docs/IMAGE_CURATION.md).
  * Crops are CSS framing of the original asset — never new files.
  */
-import { Picture } from 'astro:assets';
+import { getImage, Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { editorialCaption, getSlot, type Crop } from '../data/captures';
 import CaptureLabel from './CaptureLabel.astro';
@@ -49,6 +49,7 @@ if (slot.docsOnly) {
 const images = import.meta.glob<{ default: ImageMetadata }>([
   '../assets/captures/*.{png,jpg,jpeg,webp,avif}',
   '!../assets/captures/cap-appearance-03.png',
+  '!../assets/captures/cap-cc-02.png',
   '!../assets/captures/cap-cc-03.png',
   '!../assets/captures/cap-cc-05.png',
   '!../assets/captures/cap-cc-06.png',
@@ -60,8 +61,11 @@ const images = import.meta.glob<{ default: ImageMetadata }>([
   '!../assets/captures/cap-clip-02-poster.png',
   '!../assets/captures/cap-clip-05-poster.png',
   '!../assets/captures/cap-clip-06-poster.png',
+  '!../assets/captures/cap-compare-01.png',
+  '!../assets/captures/cap-compare-02.png',
   '!../assets/captures/cap-desktop-03.png',
   '!../assets/captures/cap-desktop-04.png',
+  '!../assets/captures/cap-ext-01.png',
   '!../assets/captures/cap-ext-03.png',
   '!../assets/captures/cap-hero-02.png',
   '!../assets/captures/cap-javi-01.png',
@@ -86,6 +90,8 @@ const images = import.meta.glob<{ default: ImageMetadata }>([
   '!../assets/captures/cap-shell-05.png',
   '!../assets/captures/cap-shell-06.png',
   '!../assets/captures/cap-shell-10.png',
+  '!../assets/captures/cap-signal-01.png',
+  '!../assets/captures/cap-signal-02.png',
   '!../assets/captures/cap-studio-02.png',
   '!../assets/captures/cap-studio-04.png',
   '!../assets/captures/cap-term-01.png',
@@ -93,6 +99,7 @@ const images = import.meta.glob<{ default: ImageMetadata }>([
   '!../assets/captures/cap-term-03.png',
   '!../assets/captures/cap-term-04.png',
   '!../assets/captures/cap-theme-01.png',
+  '!../assets/captures/cap-theme-02.png',
   '!../assets/captures/cap-theme-03.png',
   '!../assets/captures/cap-theme-04.png',
   '!../assets/captures/cap-theme-07.png',
@@ -106,9 +113,10 @@ const resolveImage = async (file: string | null | undefined): Promise<ImageMetad
 };
 const isClip = slot.kind === 'clip';
 const image = !isClip ? await resolveImage(slot.file) : undefined;
-const poster = isClip ? await resolveImage(slot.poster) : undefined;
+const posterMeta = isClip ? await resolveImage(slot.poster) : undefined;
 if (!isClip && !image) throw new Error(`Capture slot ${slot.id} is captured but src/assets/captures/${slot.file} is missing`);
-if (isClip && !poster) throw new Error(`Capture slot ${slot.id} is a clip but its poster ${slot.poster} is missing`);
+if (isClip && !posterMeta) throw new Error(`Capture slot ${slot.id} is a clip but its poster ${slot.poster} is missing`);
+const poster = isClip && posterMeta ? await getImage({ src: posterMeta, format: 'webp', width: 1280 }) : undefined;
 
 const alt = slot.alt[locale];
 // Human editorial caption everywhere; provenance (incl. capture date) lives

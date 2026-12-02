@@ -24,7 +24,7 @@ const es = {
   descarga: 'Descarga',
   descargaHorneroos: 'Descargá HorneroOS',
   unaIsoX8664Instala:
-    'Una ISO x86_64 instala HorneroOS Desktop, la edición Studio con especializaciones creativas a elección, o la edición Gaming. La ISO instalable oficial vigente es v0.2.0 (7.0 GB offline-capable con repo offline de 1.107 paquetes, Calamares 3.4.3, firmada, con Signal Flight, Hornero Apps, hornero-shell 1.6.1-2, hornero-config 0.6.0-1 y horneroctl-bin 0.2.0_preview63-1 integrados; la instalación UEFI sin cifrado y los menús de arranque UEFI y BIOS están validados, mientras que la instalación automatizada en BIOS heredado y LUKS siguen como caminos avanzados sin validación). HorneroOS se usa a diario y está probado en al menos 3 computadoras físicas y en KVM, junto al QCOW2 Desktop preinstalado v0.2.0 (2.0 GB) y los paquetes AUR.',
+    'Una sola ISO x86_64 firmada (HorneroOS v0.2.0, 7.0 GB offline-capable con Calamares 3.4.3) instala Desktop, Studio o Gaming. Validada en uso diario sobre 3+ equipos físicos y KVM UEFI (instalación UEFI sin cifrado y menús de arranque UEFI/BIOS validados; BIOS heredado automático y LUKS siguen sin validación).',
   appleSiliconNoticeTitle: 'Solo x86_64 · Aviso para Apple Silicon (Macs M1–M4)',
   appleSiliconNoticeBody:
     'Esta ISO de 7.0 GB funciona únicamente en procesadores x86_64. En Macs con Apple Silicon (M1–M4), Hypervisor.framework no virtualiza x86_64 por hardware (UTM cae a emulación CPU QEMU TCG lenta; ARM64 nativo y Parallels FEX no están soportados). Si querés evaluar antes de descargar, mirá las opciones de VM y QCOW2.',
@@ -144,9 +144,9 @@ const es = {
   cuatroPaquetesDeAurPara: 'Cuatro paquetes de AUR, para quienes ya corren Arch Linux.',
   queExisteHoy: 'Qué existe hoy',
   hoyHorneroosSeInstalaDe:
-    'Hoy HorneroOS se instala de dos maneras: la ISO actual firmada de arriba (Desktop, Studio o Gaming), o los componentes de Desktop como paquetes del Arch User Repository sobre un Arch ya instalado. Los paquetes son los componentes de un escritorio Wayland-first. Hyprland es el compositor por defecto y Niri está soportado como alternativa Wayland. Quickshell es el runtime de la shell, no el sistema operativo en sí.',
+    'Hoy HorneroOS se instala de dos maneras: la ISO actual firmada (v0.2.0) o los paquetes actuales del escritorio en el AUR (Shell 2.0.0, Config 0.12.0, horneroctl 0.2.10) sobre un Arch Linux existente. Hyprland es el compositor por defecto (Soportado) y Niri está soportado con alcance acotado; MangoWC, Sway, Scroll, MiracleWM y labwc siguen experimentales sin verificar en sesión viva.',
   elPaqueteDelGreeterEs:
-    'Los paquetes del greeter son opcionales: hornero-greeter es el tema Signal para SDDM (Qt 6 Multimedia solo hace falta para un video que elija quien administra el equipo) y hornero-greeter-greetd es el mismo diseño como programa nativo para greetd. Otros compositores no están soportados salvo que el catálogo de ediciones diga lo contrario.',
+    'Los paquetes del greeter son opcionales: hornero-greeter es el tema Signal para SDDM y hornero-greeter-greetd es la versión nativa para greetd.',
   estadoDeLasEdiciones: 'Estado de las ediciones',
   lasEdicionesCompartenUnSolo:
     'Las ediciones comparten un solo modelo de composición. Desktop, Studio y Gaming están probadas en uso diario sobre hardware físico; Server y Agents siguen planificadas.',
@@ -202,7 +202,7 @@ const en: Messages = {
   descarga: 'Download',
   descargaHorneroos: 'Download HorneroOS',
   unaIsoX8664Instala:
-    'One x86_64 ISO installs HorneroOS Desktop, the Studio edition with selectable creative specializations, or the Gaming edition. The current signed install ISO is v0.2.0 (7.0 GB offline-capable with 1,107-package offline-repo, Calamares 3.4.3, Signal Flight, Hornero Apps, hornero-shell 1.6.1-2, hornero-config 0.6.0-1, and horneroctl-bin 0.2.0_preview63-1; unencrypted UEFI installation and both UEFI and Legacy BIOS live boot menus are validated, while automated Legacy BIOS disk install and LUKS remain advanced/unvalidated paths). HorneroOS is daily-driven and tested on 3+ physical computers and in KVM, alongside the signed v0.2.0 preinstalled Desktop QCOW2 (2.0 GB) and AUR packages.',
+    'One signed x86_64 ISO (HorneroOS v0.2.0, 7.0 GB offline-capable with Calamares 3.4.3) installs Desktop, Studio, or Gaming. Daily-driven on 3+ physical machines and UEFI KVM (unencrypted UEFI install and UEFI/Legacy BIOS live boot menus validated; automated Legacy BIOS disk install and LUKS remain unvalidated).',
   appleSiliconNoticeTitle: 'x86_64 only · Apple Silicon (M1–M4 Macs) notice',
   appleSiliconNoticeBody:
     'This 7.0 GB ISO targets x86_64 PCs only. On Apple Silicon Macs (M1–M4), Hypervisor.framework cannot hardware-virtualize x86_64 (UTM falls back to slow QEMU TCG CPU emulation; native ARM64 and Parallels FEX are unsupported). Read the compatibility notes before downloading.',
@@ -321,9 +321,9 @@ const en: Messages = {
   cuatroPaquetesDeAurPara: 'Four AUR packages, for people who already run Arch Linux.',
   queExisteHoy: 'What exists today',
   hoyHorneroosSeInstalaDe:
-    'Today HorneroOS installs two ways: the signed current ISO above (Desktop, Studio or Gaming), or the Desktop components as Arch User Repository packages on an existing Arch system. The packages are the components of a Wayland-first desktop. Hyprland is the default compositor and Niri is supported as an alternative Wayland compositor. Quickshell is the shell runtime, not the operating system itself.',
+    'Today HorneroOS installs two ways: the signed v0.2.0 ISO above, or the latest desktop packages from the AUR (Shell 2.0.0, Config 0.12.0, horneroctl 0.2.10) on an existing Arch Linux system. Hyprland is the default compositor (Supported) and Niri is Supported with bounded capabilities; MangoWC, Sway, Scroll, MiracleWM, and labwc remain Experimental / unverified in live sessions.',
   elPaqueteDelGreeterEs:
-    'The greeter packages are optional: hornero-greeter is the Signal theme for SDDM (Qt 6 Multimedia is only needed for an administrator-chosen video) and hornero-greeter-greetd is the same design as a native greetd program. Other compositors are not supported unless the edition catalogue says so.',
+    'The greeter packages are optional: hornero-greeter themes SDDM and hornero-greeter-greetd provides the same Signal design as a native greetd greeter.',
   estadoDeLasEdiciones: 'Edition readiness',
   lasEdicionesCompartenUnSolo:
     'Editions share one composition model. Desktop, Studio, and Gaming are daily-driven and tested on physical hardware; Server and Agents remain planned.',

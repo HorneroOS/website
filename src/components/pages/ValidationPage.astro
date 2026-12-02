@@ -1,0 +1,174 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { compositorMatrix } from '../../data/compositors';
+import { captureSlots, slotCounts } from '../../data/captures';
+import { localizePath, type Locale } from '../../i18n/ui';
+import { messages } from '../../i18n/messages/validation';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const m = messages[locale];
+const L = (path: string) => localizePath(path, locale);
+const counts = slotCounts();
+const docsOnlyCount = captureSlots.filter((s) => s.docsOnly).length;
+const archivedSlots = captureSlots.filter((s) => s.status === 'archived');
+---
+
+<SiteLayout title={m.pageTitle} description={m.pageDescription}>
+  <section class="section val-hero" aria-labelledby="val-title">
+    <p class="plate-id">
+      <strong>{m.eyebrowKicker}</strong>
+      <span>{m.eyebrowRoute}</span>
+      <span>{m.eyebrowNote}</span>
+    </p>
+    <h1 id="val-title">{m.heroTitle}</h1>
+    <p class="lede">{m.heroLede}</p>
+    <p class="cta-row">
+      <a class="cta primary" href={L('/showroom')}>{m.ctaShowroom}</a>
+      <a class="cta secondary" href="/validation/compositors.json">{m.ctaJson}</a>
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="comp-val-title">
+    <header class="section-head">
+      <h2 id="comp-val-title">{m.compTitle}</h2>
+      <p>{m.compIntro}</p>
+    </header>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            {m.compHeaders.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {compositorMatrix.map((c) => (
+            <tr>
+              <th scope="row">{c.label}</th>
+              <td>
+                <span class:list={['val-tier', c.experimentalUnverified ? 'is-exp' : 'is-sup']}>
+                  {m.compTiers[c.publicSupport]}
+                </span>
+              </td>
+              <td><code>{c.maturity}</code></td>
+              <td>{c.capabilities.length > 0 ? c.capabilities.join(', ') : m.compNone}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="hw-val-title">
+    <h2 id="hw-val-title">{m.hwTitle}</h2>
+    <dl class="val-ledger">
+      {m.hwRows.map((row) => (
+        <div class="val-row">
+          <dt>
+            <strong>{row.scope}</strong>
+            <span class="val-status">{row.status}</span>
+          </dt>
+          <dd>{row.detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="archive-val-title">
+    <header class="section-head">
+      <h2 id="archive-val-title">{m.archiveTitle}</h2>
+      <p>{m.archiveIntro}</p>
+    </header>
+    <p class="val-stats">{m.archiveStats(counts.captured, counts.archived, docsOnlyCount, counts.pending)}</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            {m.archiveHeaders.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {archivedSlots.map((slot) => (
+            <tr>
+              <th scope="row"><code>{slot.id}</code></th>
+              <td><code>{slot.status}</code></td>
+              <td><code>{slot.pins?.shell ?? '—'}</code></td>
+              <td>{slot.description[locale]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .val-hero h1 {
+    max-width: 20ch;
+  }
+
+  .val-tier {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border-radius: var(--radius-small);
+    font: 500 0.72rem var(--font-mono);
+  }
+
+  .val-tier.is-sup {
+    border: 1px solid var(--phosphor);
+    background: var(--phosphor-well);
+    color: var(--on-phosphor-well);
+  }
+
+  .val-tier.is-exp {
+    border: 1px solid var(--rule-strong);
+    background: var(--sunken);
+    color: var(--ink-muted);
+  }
+
+  .val-ledger {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  .val-row {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .val-row dt {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .val-status {
+    color: var(--signal);
+    font: 500 0.75rem var(--font-mono);
+  }
+
+  .val-row dd {
+    margin: 0;
+    color: var(--ink-muted);
+    max-width: var(--measure);
+  }
+
+  .val-stats {
+    margin-bottom: 1rem;
+    color: var(--ink-muted);
+    font: 500 0.85rem var(--font-mono);
+  }
+</style>

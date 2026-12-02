@@ -1,0 +1,355 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import CaptureFigure from '../CaptureFigure.astro';
+import nestsData from '../../data/nests.json';
+import { localizePath, type Locale } from '../../i18n/ui';
+import { messages } from '../../i18n/messages/nests';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const m = messages[locale];
+const L = (path: string) => localizePath(path, locale);
+const nests = nestsData.nests;
+---
+
+<SiteLayout
+  title={m.pageTitle}
+  description={m.pageDescription}
+>
+  <section class="section nests-hero" aria-labelledby="nests-title">
+    <p class="plate-id">
+      <strong>{m.eyebrowKicker}</strong>
+      <span>{m.eyebrowSpec}</span>
+      <span>{m.eyebrowCount}</span>
+    </p>
+    <h1 id="nests-title">{m.heroTitle}</h1>
+    <p class="lede">{m.heroLede}</p>
+    <p class="cta-row">
+      <a class="cta primary" href="#nests-gallery">{m.ctaGallery}</a>
+      <a class="cta secondary" href={L('/showroom')}>{m.ctaShowroom}</a>
+      <a class="cta secondary" href="#nests-contribute">{m.ctaContribute}</a>
+    </p>
+  </section>
+
+  <section class="section" id="nests-gallery" aria-labelledby="nests-gallery-title">
+    <header class="section-head">
+      <h2 id="nests-gallery-title">{m.galleryTitle}</h2>
+      <p>{m.galleryIntro}</p>
+    </header>
+
+    <ol class="nests-grid" role="list">
+      {nests.map((nest) => {
+        const applyCmd = `horneroctl nest apply ${nest.id} --yes`;
+        return (
+          <li class="nest-card" id={nest.id}>
+            <CaptureFigure slot={nest.captureSlot} locale={locale} showCaption={false} />
+            <div class="nest-body">
+              <div class="nest-head">
+                <h3>{nest.name}</h3>
+                <code>{nest.id}</code>
+              </div>
+              <p class="nest-desc">{nest.description[locale]}</p>
+              <dl class="nest-meta">
+                <div>
+                  <dt>{m.labels.personality}</dt>
+                  <dd><code>{nest.personality}</code></dd>
+                </div>
+                <div>
+                  <dt>{m.labels.theme}</dt>
+                  <dd><code>{nest.theme}</code></dd>
+                </div>
+                <div>
+                  <dt>{m.labels.layout}</dt>
+                  <dd><code>{nest.layoutPreset}</code></dd>
+                </div>
+                <div>
+                  <dt>{m.labels.mode}</dt>
+                  <dd><code>{nest.experienceMode}</code></dd>
+                </div>
+                <div>
+                  <dt>{m.labels.face}</dt>
+                  <dd><code>{nest.workspaceFace}</code></dd>
+                </div>
+                <div class="nest-meta-wide">
+                  <dt>{m.labels.extensions}</dt>
+                  <dd>{nest.recommendedExtensions.join(', ')}</dd>
+                </div>
+              </dl>
+              <div class="nest-cmd">
+                <span class="nest-cmd-label">{m.applyCmdLabel}</span>
+                <div class="nest-cmd-row">
+                  <pre tabindex="0"><code>{applyCmd}</code></pre>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy-nest={applyCmd}
+                    data-label-copy={m.copyLabel}
+                    data-label-copied={m.copiedLabel}
+                    aria-label={m.copyAria(nest.name)}
+                  >
+                    {m.copyLabel}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+
+  <section class="section" id="nests-safety" aria-labelledby="nests-safety-title">
+    <header class="section-head">
+      <h2 id="nests-safety-title">{m.safetyTitle}</h2>
+      <p>{m.safetyIntro}</p>
+    </header>
+    <ul class="safety-list">
+      {m.safetyPoints.map((pt) => (
+        <li>{pt}</li>
+      ))}
+    </ul>
+
+    <h3 class="cli-subhead">{m.cliTitle}</h3>
+    <div class="cli-grid">
+      {m.cliCommands.map((item) => (
+        <article class="cli-card">
+          <p>{item.label}</p>
+          <pre tabindex="0"><code>{item.cmd}</code></pre>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section nests-contribute" id="nests-contribute" aria-labelledby="nests-contribute-title">
+    <h2 id="nests-contribute-title">{m.contributeTitle}</h2>
+    <p class="nest-desc">{m.contributeBody}</p>
+    <p class="cta-row">
+      <a
+        class="cta primary"
+        href={nestsData.sourceRepo}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        {m.contributeCtaRepo} <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        class="cta secondary"
+        href="https://github.com/HorneroOS/.github/blob/main/CONTRIBUTING.md"
+        rel="noopener noreferrer"
+        target="_blank"
+      >
+        {m.contributeCtaPr} <span aria-hidden="true">↗</span>
+      </a>
+    </p>
+  </section>
+</SiteLayout>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-copy-nest]').forEach((btn) => {
+      let timer = null;
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy-nest') || '';
+        if (!text) return;
+        const copyLabel = btn.getAttribute('data-label-copy') || 'Copy';
+        const copiedLabel = btn.getAttribute('data-label-copied') || 'Copied';
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = copiedLabel;
+          btn.setAttribute('data-copied', 'true');
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(() => {
+            btn.textContent = copyLabel;
+            btn.removeAttribute('data-copied');
+          }, 1600);
+        } catch {
+          // Clipboard may be unavailable.
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .nests-hero h1 {
+    max-width: 20ch;
+    font-size: clamp(2.2rem, 1.4rem + 3vw, 3.8rem);
+    line-height: 0.98;
+  }
+
+  .nests-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nest-card {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+    padding: 1rem;
+    gap: 1rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .nest-body {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .nest-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .nest-head h3 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+
+  .nest-desc {
+    max-width: var(--measure);
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+  }
+
+  .nest-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 0.9rem;
+    margin: 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .nest-meta div {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .nest-meta-wide {
+    grid-column: 1 / -1;
+  }
+
+  .nest-meta dt {
+    color: var(--ink-muted);
+    font: 500 0.68rem var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .nest-meta dd {
+    margin: 0;
+    font-size: 0.86rem;
+    overflow-wrap: anywhere;
+  }
+
+  .nest-cmd {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .nest-cmd-label {
+    color: var(--ink-muted);
+    font: 500 0.72rem var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .nest-cmd-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .nest-cmd-row pre {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.82rem;
+  }
+
+  .copy-btn {
+    flex: none;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    color: var(--ink);
+    font: 500 0.72rem var(--font-mono);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--signal);
+  }
+
+  .copy-btn[data-copied='true'] {
+    border-color: var(--phosphor);
+    background: var(--phosphor-well);
+    color: var(--on-phosphor-well);
+  }
+
+  .safety-list {
+    display: grid;
+    gap: 0.55rem;
+    max-width: 72ch;
+    padding-left: 1.15rem;
+    color: var(--ink-muted);
+  }
+
+  .cli-subhead {
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .cli-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .cli-card {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .cli-card p {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+
+  .cli-card pre {
+    margin: 0;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 900px) {
+    .nests-grid,
+    .cli-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -73,6 +73,13 @@ const ALLOW_IDENTICAL = new Set([
   'GitHub',
   'Feedback',
   'Bugs',
+  'Docs',
+  'Hornero Nests',
+  'Nests',
+  'Desktop',
+  'Chromatic',
+  'Hornero Apps',
+  'Hornero Welcome',
 ]);
 for (const [rel, esBlock, enBlock] of identicalChecks) {
   for (const k of topKeys(esBlock) ?? []) {

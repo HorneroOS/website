@@ -11,7 +11,7 @@ const es = {
   eyebrowArch: 'x86_64 · KVM + VirGL + Live USB',
   heroTitle: 'Probá HorneroOS real sin tocar tu disco.',
   heroLede:
-    'Cada camino de esta página corre el sistema x86_64 real —Hyprland, Niri, Quickshell, Hornero Welcome, Hornero Apps y horneroctl— nunca una simulación en JavaScript. HorneroOS se usa a diario y está probado en al menos 3 computadoras físicas y en KVM: v0.2.0 publica tanto la ISO offline-capable instalable firmada (7.0 GB) como el QCOW2 Desktop preinstalado (2.0 GB) y los paquetes AUR con Signal Flight y Hornero Apps integrados.',
+    'Cada camino de esta página corre HorneroOS v0.2.0 x86_64 real (Hyprland por defecto, Niri acotado) — nunca una simulación en JavaScript. Elegí entre el QCOW2 Desktop preinstalado (2.0 GB), un Live USB con la ISO firmada (7.0 GB) o el laboratorio WebRTC autohospedado.',
   ctaBrowser: 'En navegador / Self-host',
   ctaVm: 'VM local (60 FPS)',
   ctaQcow2: 'Descargar QCOW2 (v0.2.0)',
@@ -61,6 +61,7 @@ const es = {
     { label: 'Flujo de YouTube y Modo Presentador', href: '/docs/studio/youtube-production-workflow/' },
     { label: 'Estaciones virtuales y capturas Full HD', href: '/docs/contributing/virtual-workstations-and-screenshots/' },
   ],
+  browserSecurityTitle: 'Aislamiento efímero y límites de seguridad',
   browserSecurityNotes: [
     'Efímero por diseño: al cerrar la pestaña o cumplirse los 15 minutos, el overlay CoW y la sesión se destruyen por completo.',
     'Aislamiento de red: los invitados usan netdev user,restrict=on y nftables por defecto; nunca ingreses contraseñas reales, SSH ni tokens en sesiones públicas.',
@@ -331,7 +332,7 @@ const en: Messages = {
   eyebrowArch: 'x86_64 · KVM + VirGL + Live USB',
   heroTitle: 'Try real HorneroOS without touching your disk.',
   heroLede:
-    'Every path on this page boots real x86_64 HorneroOS — Hyprland, Niri, Quickshell, Hornero Welcome, Hornero Apps, and horneroctl — never a mocked JavaScript desktop. HorneroOS is daily-driven and tested on 3+ physical computers as well as KVM: v0.2.0 ships BOTH the signed offline-capable install ISO (7.0 GB) AND the signed preinstalled Desktop QCOW2 (2.0 GB) plus AUR packages, with Signal Flight and Hornero Apps built in.',
+    'Every path below boots real x86_64 HorneroOS v0.2.0 (Hyprland default, Niri capability-bounded) — never a JavaScript mock. Choose between the preinstalled Desktop QCOW2 (2.0 GB), a Live USB from the signed ISO (7.0 GB), or a self-hosted WebRTC browser lab.',
   ctaBrowser: 'Browser / Self-host',
   ctaVm: 'Local VM (60 FPS)',
   ctaQcow2: 'Download QCOW2 (v0.2.0)',
@@ -381,6 +382,7 @@ const en: Messages = {
     { label: 'YouTube & Presenter Workflow', href: '/docs/studio/youtube-production-workflow/' },
     { label: 'Virtual Workstations & Full HD Captures', href: '/docs/contributing/virtual-workstations-and-screenshots/' },
   ],
+  browserSecurityTitle: 'Ephemeral isolation & security boundaries',
   browserSecurityNotes: [
     'Ephemeral by design: closing the tab or hitting the 15-minute limit destroys the CoW overlay and session permanently.',
     'Isolated guest egress: visitors run behind netdev user,restrict=on and nftables drops by default; never enter real passwords, SSH keys, or tokens in public sessions.',
