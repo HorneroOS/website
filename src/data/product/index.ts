@@ -257,9 +257,9 @@ export const pins = pinsJson.sources as Record<'shell' | 'config' | 'hornero' | 
 export const packageVersions = (
   pinsJson as { packageVersions?: { shell: string; config: string; horneroctl: string; greeter: string } }
 ).packageVersions ?? {
-  shell: '1.13.2',
-  config: '0.11.0',
-  horneroctl: '0.2.9',
+  shell: '2.0.0',
+  config: '0.12.0',
+  horneroctl: '0.2.10',
   greeter: '1.4.0',
 };
 

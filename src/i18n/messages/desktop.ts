@@ -27,7 +27,7 @@ const es = {
   todosLosAtajos: 'Todos los atajos',
   cambiaLaFormaNoEl: 'Cambiá la forma, no el sistema',
   elSelectorDeLayoutsReordena:
-    'El selector de layouts reordena barras y rieles sin tocar tus aplicaciones ni tu tema. ',
+    'El selector de layouts reordena barras y rieles sin tocar tus aplicaciones ni tu tema. Además, el indicador de espacios de trabajo ofrece 5 caras seleccionables (Plate, Morph, Trace, Cockpit y Minimal) en el Centro de control.',
   compositores: 'Compositores',
   matrizCompositores:
     'Matriz de 7 compositores desde el catálogo fijado: Hyprland y Niri soportados; MangoWC, Sway, Scroll, MiracleWM y labwc planificados, sin sesiones vivas ni capacidades afirmadas hasta que QA los promueva en el catálogo.',
@@ -85,7 +85,7 @@ const en: Messages = {
   todosLosAtajos: 'All shortcuts',
   cambiaLaFormaNoEl: 'Change the shape, not the system',
   elSelectorDeLayoutsReordena:
-    'The layout picker rearranges bars and rails without touching your applications or theme. ',
+    'The layout picker rearranges bars and rails without touching your applications or theme. In addition, the workspace indicator offers 5 selectable Workspace Faces (Plate, Morph, Trace, Cockpit, and Minimal) in Control Center.',
   compositores: 'Compositors',
   matrizCompositores:
     'Seven-compositor matrix from the pinned catalogue: Hyprland and Niri supported; MangoWC, Sway, Scroll, MiracleWM and labwc planned, with no live sessions or capabilities asserted until QA promotes them in the catalogue.',

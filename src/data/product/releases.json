@@ -2,17 +2,17 @@
   {
     "name": "v0.2.1",
     "version": "0.2.1",
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "status": "candidate",
-    "summary": "Unpublished package candidate post-Living Desktop: hornero-shell 1.13.0-2, hornero-config 0.11.0-1, hornero-greeter 1.4.0-1, and horneroctl 0.2.7 in flight. This is a candidate of packages only: no new ISO or QCOW2 was built or published for v0.2.1, and the signed v0.2.0 images remain current.",
+    "summary": "Unpublished pre-2.0.0 package candidate post-Living Desktop: hornero-shell 2.0.0-2, hornero-config 0.12.0-1, 37 official plugins, hornero-greeter 1.4.0-1, and horneroctl-bin 1:0.2.9-1. This is a candidate of packages only: no new ISO or QCOW2 was built or published for v0.2.1, and the signed v0.2.0 images remain current.",
     "manifest": "hornero-0.2.1",
     "shell": {
-      "sha": "e5fb80260d257830517be08e2ab182f24df54897",
-      "subject": "feat(workspaces): optional Morph Signal face with spring shape morph (#782)"
+      "sha": "7cc247c0648b389b4a26d5198ae335622a2fbca9",
+      "subject": "fix(shell): silence welcome FileViews, fix utilities Wrapper loop & Hyprland 0.57 focuswindow (#792)"
     },
     "config": {
-      "sha": "60e6b242176709fbd357578ca91316885512a581",
-      "subject": "chore(shell): resync shell.default.json after workspace Morph face (#209)"
+      "sha": "e36d192151c5ef913dc923c64a9305a96199d7bc",
+      "subject": "feat(config): sync shell.default.json, float Welcome & add sidebar shortcut (#210)"
     },
     "installer": "pinned",
     "iso": "future"
