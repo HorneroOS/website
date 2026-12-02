@@ -24,7 +24,8 @@ const DEFAULT_ROUTES = [
   '/', '/en/', '/desktop/', '/en/desktop/', '/modes/', '/chromatic/',
   '/wallpapers/', '/en/wallpapers/', '/organizations/', '/en/organizations/',
   '/extensions/', '/themes/', '/layouts/', '/apps/', '/studio/', '/gaming/',
-  '/install/', '/releases/', '/editions/', '/try/',
+  '/install/', '/install/arch/', '/releases/', '/editions/', '/try/',
+  '/nests/', '/en/nests/', '/showroom/', '/en/showroom/', '/validation/', '/en/validation/',
 ];
 const routesArg = process.argv.find((a) => a.startsWith('--routes='));
 const ROUTES = routesArg ? routesArg.slice('--routes='.length).split(',') : DEFAULT_ROUTES;

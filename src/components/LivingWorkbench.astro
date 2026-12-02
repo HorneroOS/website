@@ -37,23 +37,32 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
     <div class="wb-controls" role="group" aria-label={w.motionTitle}>
       {
         w.motionProfiles.map((p) => (
-          <button type="button" data-motion={p.id} data-ms={p.ms} aria-pressed={p.id === 'standard' ? 'true' : 'false'}>
-            {p.label} · {p.ms} ms
+          <button
+            type="button"
+            data-motion={p.id}
+            data-ms={p.ms}
+            data-scale={p.scale}
+            data-ambient={p.ambient}
+            data-curve-name={p.curveName}
+            data-curve-css={p.curveCss}
+            aria-pressed={p.id === 'balanced' ? 'true' : 'false'}
+          >
+            {p.label} · {p.msLabel}
           </button>
         ))
       }
     </div>
-    <div class="wb-stage" data-motion-stage data-motion-ms="240" data-motion-profile="standard">
+    <div class="wb-stage" data-motion-stage data-motion-ms="320" data-motion-profile="balanced">
       <div class="wb-motion-grid" aria-hidden="true"></div>
       <span class="wb-track" aria-hidden="true"></span>
       <div class="wb-motion-card" aria-hidden="true">
         <span class="wb-motion-led"></span>
         <span class="wb-motion-lines"><i></i><i></i></span>
-        <span class="wb-motion-pill" data-motion-curve data-instant-label={w.motionCurveInstant}>settleSmooth</span>
+        <span class="wb-motion-pill" data-motion-curve>settleSmooth</span>
       </div>
     </div>
-    <p class="wb-readout" data-motion-readout aria-live="polite">{w.motionReadout('Standard', 240)} · cubic-bezier(0.32, 1.24, 0.42, 1)</p>
-    <p class="wb-note">{w.zeroIdle}</p>
+    <p class="wb-readout" data-motion-readout aria-live="polite">{w.motionReadout('Balanced', '320 ms', '1.0×', 'settleSmooth', 'cubic-bezier(0.32, 1.24, 0.42, 1)', '0.6')}</p>
+    <p class="wb-note">{w.motionBehavior}</p>
   </div>
 
   <div class="wb-panel" role="tabpanel" id="wb-panel-media" aria-labelledby="wb-tab-media" data-wb-panel="media" hidden>
@@ -132,18 +141,20 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
     const stage = root.querySelector('[data-motion-stage]') as HTMLElement | null;
     const readout = root.querySelector('[data-motion-readout]');
     const curveEl = root.querySelector('[data-motion-curve]') as HTMLElement | null;
-    const instantLabel = curveEl?.dataset.instantLabel ?? 'instant';
-    const curves: Record<string, { css: string; label: string }> = {
-      reduced: { css: 'cubic-bezier(0.2, 0.8, 0.2, 1)', label: 'easeOut' },
-      standard: { css: 'cubic-bezier(0.32, 1.24, 0.42, 1)', label: 'settleSmooth' },
-      full: { css: 'cubic-bezier(0.34, 1.3, 0.5, 1)', label: 'settleOvershoot' },
-      off: { css: 'steps(1, end)', label: instantLabel },
+    const curves: Record<string, { css: string; label: string; scale: string; ambient: string }> = {
+      expressive: { css: 'cubic-bezier(0.3, 1.4, 0.4, 1)', label: 'settleLively', scale: '1.15×', ambient: '1.0' },
+      balanced: { css: 'cubic-bezier(0.32, 1.24, 0.42, 1)', label: 'settleSmooth', scale: '1.0×', ambient: '0.6' },
+      performance: { css: 'cubic-bezier(0.2, 0, 0, 1)', label: 'snappy', scale: '0.6×', ambient: '0.0' },
+      reduced: { css: 'cubic-bezier(0.2, 0, 0, 1)', label: 'snappy', scale: '0 ms / ≤ 90 ms fade', ambient: '0.0' },
     };
     root.querySelectorAll('[data-motion]').forEach((b) => b.addEventListener('click', () => {
       root.querySelectorAll('[data-motion]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-      const id = (b as HTMLElement).dataset.motion ?? 'standard';
-      const ms = Number((b as HTMLElement).dataset.ms ?? 240);
-      const curve = curves[id] ?? curves.standard;
+      const el = b as HTMLElement;
+      const id = el.dataset.motion ?? 'balanced';
+      const ms = Number(el.dataset.ms ?? 320);
+      const curve = curves[id] ?? curves.balanced;
+      const scale = el.dataset.scale ?? curve.scale;
+      const ambient = el.dataset.ambient ?? curve.ambient;
       if (stage) {
         stage.dataset.motionMs = String(ms);
         stage.dataset.motionProfile = id;
@@ -151,7 +162,7 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
         stage.style.setProperty('--wb-ease', curve.css);
       }
       if (curveEl) curveEl.textContent = curve.label;
-      if (readout) readout.textContent = `${b.textContent?.trim() ?? ''} · ${curve.css}`;
+      if (readout) readout.textContent = `${b.textContent?.trim() ?? ''} · ${scale} · ${curve.label} · ${curve.css} · ambient ${ambient}`;
     }));
 
     const canvas = root.querySelector('[data-eq]') as HTMLCanvasElement | null;
@@ -258,7 +269,7 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
     border-radius: var(--radius-small);
     background: var(--sunken);
     overflow: hidden;
-    --wb-ms: 240ms;
+    --wb-ms: 320ms;
     --wb-ease: cubic-bezier(0.32, 1.24, 0.42, 1);
   }
   .wb-motion-grid {
@@ -317,12 +328,12 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
     color: var(--signal);
     letter-spacing: 0.04em;
   }
-  .wb-stage[data-motion-profile='off'] .wb-motion-card {
+  .wb-stage[data-motion-profile='reduced'] .wb-motion-card {
     animation: none;
     left: calc(50% - 88px);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .wb-motion-card { animation: wb-slide calc(var(--wb-ms, 240ms) * 5.2) var(--wb-ease) infinite alternate; }
+    .wb-motion-card { animation: wb-slide calc(var(--wb-ms, 320ms) * 5.2) var(--wb-ease) infinite alternate; }
     .wb-vinyl[data-playing='true'] .wb-vinyl-disc { animation: wb-spin 2.4s linear infinite; }
     .wb-orbit i { animation: wb-spin 6s linear infinite; }
   }

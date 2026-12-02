@@ -34,10 +34,12 @@ interface Props {
 interface NavLink {
   href: string;
   label: string;
+  external?: boolean;
 }
 
 interface NavGroup {
   label: string;
+  wide?: boolean;
   links: NavLink[];
 }
 
@@ -49,53 +51,6 @@ const L = (path: string) => localizePath(path, locale);
 const pathForSwitch = Astro.url.pathname.includes('404') ? '/' : Astro.url.pathname;
 const esHref = localizePath(pathForSwitch, 'es');
 const enHref = localizePath(pathForSwitch, 'en');
-// Information architecture: the operating system first (editions and how to
-// get it), then the desktop experience, then the project. Hrefs are localized
-// for the current locale; labels come from the shared chrome dictionary.
-const systemLinks: NavLink[] = [
-  { href: L('/why-horneroos'), label: t(locale, 'navWhy') },
-  { href: L('/organizations'), label: t(locale, 'navOrganizations') },
-  { href: L('/try'), label: t(locale, 'navTry') },
-  { href: L('/editions'), label: t(locale, 'navEditionsOverview') },
-  { href: L('/desktop'), label: t(locale, 'navDesktopEdition') },
-  { href: L('/studio'), label: t(locale, 'navStudio') },
-  { href: L('/gaming'), label: t(locale, 'navGaming') },
-];
-const experienceLinks: NavLink[] = [
-  { href: L('/apps'), label: t(locale, 'navApps') },
-  { href: L('/welcome'), label: t(locale, 'navWelcome') },
-  { href: L('/showroom'), label: t(locale, 'navShowroom') },
-  { href: L('/modes'), label: t(locale, 'navModes') },
-  { href: L('/chromatic'), label: t(locale, 'navChromatic') },
-  { href: L('/layouts'), label: t(locale, 'navLayouts') },
-  { href: L('/themes'), label: t(locale, 'navThemes') },
-  { href: L('/extensions'), label: t(locale, 'navExtensions') },
-  { href: L('/companion'), label: t(locale, 'navCompanion') },
-  { href: L('/wallpapers'), label: t(locale, 'navWallpapers') },
-  { href: L('/terminals'), label: t(locale, 'navTerminals') },
-  { href: L('/greeter'), label: t(locale, 'navGreeter') },
-];
-const projectLinks: NavLink[] = [
-  { href: L('/roots'), label: t(locale, 'navRoots') },
-  { href: L('/releases'), label: t(locale, 'navReleases') },
-  { href: L('/docs/development/design-language/'), label: t(locale, 'navDesignLanguage') },
-];
-const nav: NavItem[] = [
-  { kind: 'group', label: t(locale, 'navSystem'), links: systemLinks },
-  { kind: 'group', label: t(locale, 'navDesktop'), links: experienceLinks },
-  { kind: 'group', label: t(locale, 'navStory'), links: projectLinks },
-  { kind: 'link', href: L('/try'), label: t(locale, 'navTry') },
-  { kind: 'link', href: L('/docs/'), label: t(locale, 'navDocs') },
-  { kind: 'link', href: L('/search/'), label: t(locale, 'navSearch') },
-];
-const current = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isCurrent = (href: string) => {
-  const h = href.replace(/\/$/, '') || '/';
-  return current === h || (h !== '/' && current.startsWith(`${h}/`));
-};
-const groupCurrent = (group: NavGroup) => group.links.some((l) => !l.href.includes('#') && isCurrent(l.href));
-// Community links. The star count is not fetched at runtime: this site loads no
-// third-party resources, so the star link is a plain link.
 const community = {
   org: 'https://github.com/HorneroOS',
   star: 'https://github.com/HorneroOS/hornero',
@@ -103,6 +58,54 @@ const community = {
   siteIssue: 'https://github.com/HorneroOS/website/issues/new/choose',
   discord: discordInvite,
 };
+// 5 clean top-level links: Explore · Editions · Community · Docs · Download
+const exploreLinks: NavLink[] = [
+  { href: L('/desktop'), label: t(locale, 'navDesktopEdition') },
+  { href: L('/themes'), label: t(locale, 'navThemes') },
+  { href: L('/layouts'), label: t(locale, 'navLayouts') },
+  { href: L('/chromatic'), label: t(locale, 'navChromatic') },
+  { href: L('/welcome'), label: t(locale, 'navWelcome') },
+  { href: L('/apps'), label: t(locale, 'navApps') },
+  { href: L('/showroom'), label: t(locale, 'navShowroom') },
+  { href: L('/nests'), label: t(locale, 'navNests') },
+  { href: L('/try'), label: t(locale, 'navTry') },
+  { href: L('/greeter'), label: t(locale, 'navGreeter') },
+  { href: L('/terminals'), label: t(locale, 'navTerminals') },
+  { href: L('/modes'), label: t(locale, 'navModes') },
+  { href: L('/extensions'), label: t(locale, 'navExtensions') },
+  { href: L('/companion'), label: t(locale, 'navCompanion') },
+  { href: L('/wallpapers'), label: t(locale, 'navWallpapers') },
+  { href: L('/search/'), label: t(locale, 'navSearch') },
+];
+const editionsLinks: NavLink[] = [
+  { href: L('/editions'), label: t(locale, 'footerAllEditions') },
+  { href: L('/desktop'), label: t(locale, 'navDesktopEdition') },
+  { href: L('/studio'), label: t(locale, 'navStudio') },
+  { href: L('/gaming'), label: t(locale, 'navGaming') },
+  { href: L('/why-horneroos'), label: t(locale, 'navWhy') },
+];
+const communityLinks: NavLink[] = [
+  { href: L('/roots'), label: t(locale, 'navRoots') },
+  { href: L('/releases'), label: t(locale, 'navReleases') },
+  { href: L('/organizations'), label: t(locale, 'navOrganizations') },
+  { href: L('/validation/'), label: t(locale, 'navValidation') },
+  { href: L('/why-horneroos'), label: t(locale, 'navWhy') },
+  { href: community.org, label: 'GitHub', external: true },
+  { href: community.discord, label: t(locale, 'discordLabel'), external: true },
+];
+const nav: NavItem[] = [
+  { kind: 'group', label: t(locale, 'navExplore'), wide: true, links: exploreLinks },
+  { kind: 'link', href: L('/editions'), label: t(locale, 'navEditions') },
+  { kind: 'group', label: t(locale, 'navCommunity'), links: communityLinks },
+  { kind: 'link', href: L('/docs/'), label: t(locale, 'navDocs') },
+];
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => {
+  if (href.startsWith('http')) return false;
+  const h = href.replace(/\/$/, '') || '/';
+  return current === h || (h !== '/' && current.startsWith(`${h}/`));
+};
+const groupCurrent = (group: NavGroup) => group.links.some((l) => !l.external && !l.href.includes('#') && isCurrent(l.href));
 ---
 
 <!doctype html>
@@ -141,14 +144,19 @@ const community = {
               </li>
             ) : (
               <li class="nav-more-item">
-                <details class="nav-menu nav-more">
+                <details class:list={['nav-menu', 'nav-more', { 'nav-more-wide': item.wide }]}>
                   <summary class={groupCurrent(item) ? 'more-current' : undefined}>
                     {item.label} <span aria-hidden="true">⌄</span>
                   </summary>
                   <ul aria-label={item.label}>
                     {item.links.map((l) => (
                       <li>
-                        <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                        <a
+                          href={l.href}
+                          rel={l.external ? 'noopener noreferrer' : undefined}
+                          target={l.external ? '_blank' : undefined}
+                          aria-current={isCurrent(l.href) ? 'page' : undefined}
+                        >
                           {l.label}
                         </a>
                       </li>
@@ -160,7 +168,7 @@ const community = {
           )}
           <li>
             <a href={L('/install')} class="nav-install" aria-current={isCurrent(L('/install')) ? 'page' : undefined}>
-              {t(locale, 'getHorneroOS')}
+              {t(locale, 'navDownload')}
             </a>
           </li>
         </ul>
@@ -187,7 +195,12 @@ const community = {
                   <ul aria-label={item.label}>
                     {item.links.map((l) => (
                       <li>
-                        <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                        <a
+                          href={l.href}
+                          rel={l.external ? 'noopener noreferrer' : undefined}
+                          target={l.external ? '_blank' : undefined}
+                          aria-current={isCurrent(l.href) ? 'page' : undefined}
+                        >
                           {l.label}
                         </a>
                       </li>
@@ -198,7 +211,7 @@ const community = {
             )}
             <li>
               <a href={L('/install')} class="nav-install" aria-current={isCurrent(L('/install')) ? 'page' : undefined}>
-                {t(locale, 'getHorneroOS')}
+                {t(locale, 'navDownload')}
               </a>
             </li>
           </ul>
@@ -319,24 +332,25 @@ const community = {
             <PixelArt kind="mate" size={16} />
           </div>
         </div>
-        <nav aria-labelledby="footer-system">
-          <h2 id="footer-system">{t(locale, 'footerSystem')}</h2>
+        <nav aria-labelledby="footer-editions">
+          <h2 id="footer-editions">{t(locale, 'footerEditions')}</h2>
           <ul>
-            {systemLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-            <li><a href={L('/install')}>{t(locale, 'getHorneroOS')}</a></li>
+            {editionsLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href={L('/install')}>{t(locale, 'navDownload')}</a></li>
           </ul>
         </nav>
-        <nav aria-labelledby="footer-experience">
-          <h2 id="footer-experience">{t(locale, 'footerExperience')}</h2>
+        <nav aria-labelledby="footer-explore">
+          <h2 id="footer-explore">{t(locale, 'footerExplore')}</h2>
           <ul>
-            {experienceLinks.slice(0, 5).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            {exploreLinks.slice(0, 7).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
           </ul>
         </nav>
-        <nav aria-labelledby="footer-project">
-          <h2 id="footer-project">{t(locale, 'footerProject')}</h2>
+        <nav aria-labelledby="footer-community">
+          <h2 id="footer-community">{t(locale, 'footerCommunity')}</h2>
           <ul>
-            {projectLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-            <li><a href={L('/docs/')}>{t(locale, 'navDocs')}</a></li>
+            {communityLinks.filter((l) => !l.external).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href={L('/docs/')}>{t(locale, 'footerDocsFull')}</a></li>
+            <li><a href={L('/docs/development/design-language/')}>{t(locale, 'footerDesignLanguage')}</a></li>
             <li><a href={L('/roots#repositories')}>{t(locale, 'footerProjectMap')}</a></li>
             <li><a href={community.org}>GitHub</a></li>
             <li><a href={community.discord} rel="noopener">{t(locale, 'discordJoin')}</a></li>

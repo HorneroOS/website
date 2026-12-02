@@ -1,0 +1,102 @@
+---
+import { localizePath, type Locale } from '../i18n/ui';
+import { messages } from '../i18n/messages/release-clarity';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const m = messages[locale];
+const L = (path: string) => localizePath(path, locale);
+---
+
+<aside class="clarity-box" aria-labelledby="clarity-title">
+  <p class="eyebrow">
+    <b>{m.eyebrow}</b>
+  </p>
+  <h2 id="clarity-title">{m.title}</h2>
+  <div class="clarity-grid">
+    {m.cards.map((card, i) => (
+      <article class:list={['clarity-card', i === 1 && 'is-aur']}>
+        <span class="clarity-tag">{card.tag}</span>
+        <h3>{card.name}</h3>
+        <p>{card.summary}</p>
+      </article>
+    ))}
+  </div>
+  <p class="clarity-comp">
+    {m.compositorNote}{' '}
+    <a href={L('/validation/')}>{m.compositorLink}</a>
+  </p>
+</aside>
+
+<style>
+  .clarity-box {
+    display: grid;
+    gap: 0.9rem;
+    margin-block: 1.5rem;
+    padding: clamp(1rem, 2.5vw, 1.4rem);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .clarity-box h2 {
+    margin: 0;
+    font-size: var(--step-1);
+  }
+
+  .clarity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .clarity-card {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0.9rem;
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--cue);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+  }
+
+  .clarity-card.is-aur {
+    border-top-color: var(--signal);
+  }
+
+  .clarity-tag {
+    color: var(--ink-muted);
+    font: 500 0.68rem var(--font-mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .clarity-card h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .clarity-card p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+
+  .clarity-comp {
+    margin: 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+  }
+
+  @media (max-width: 900px) {
+    .clarity-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -215,15 +215,13 @@ const keys = [
       {compositors.map((c) => (
         <li>
           <strong>{c.label}</strong>
-          <MaturityMeter maturity={c.maturity} locale={locale} />
+          <MaturityMeter maturity={c.experimentalUnverified ? 'experimental' : c.maturity} locale={locale} />
           <span>
             {c.id === 'hyprland'
               ? m.defaultCompositor
               : c.id === 'niri'
                 ? m.niriCompositor
-                : c.capabilities.length > 0
-                  ? `${m.capacidades}: ${c.capabilities.join(', ')}`
-                  : m.sinCapacidades}
+                : m.experimentalCompositor}
           </span>
           {(c.id === 'hyprland' || c.id === 'niri') && c.capabilities.length > 0 && (
             <span>{`${m.capacidades}: ${c.capabilities.join(', ')}`}</span>
@@ -232,6 +230,7 @@ const keys = [
       ))}
     </ul>
     <p class="desk-copy">
+      <a class="text-link" href={L('/validation/')}>{m.matrizValidacion}</a> ·{' '}
       <a class="text-link" href="/validation/compositors.json">{m.matrizJson}</a>
     </p>
     <p class="desk-copy">

@@ -726,7 +726,7 @@ hr {
   top: calc(100% + 0.4rem);
   left: 50%;
   display: grid;
-  width: 14rem;
+  width: 15rem;
   gap: 1px;
   padding: 0.35rem;
   border: 1px solid var(--rule-strong);
@@ -735,6 +735,14 @@ hr {
   box-shadow: var(--elevation);
   list-style: none;
   translate: -50% 0;
+}
+
+.nav-more-wide > ul {
+  width: 26rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 0.35rem;
+  left: 0;
+  translate: 0 0;
 }
 
 /* Registration tick: the open surface's leading top corner. */

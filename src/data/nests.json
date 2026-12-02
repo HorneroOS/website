@@ -1,0 +1,127 @@
+{
+  "$schema": "https://hornero.os/config/nest.schema.json",
+  "schemaVersion": 1,
+  "sourceRepo": "https://github.com/HorneroOS/config/tree/main/profiles/nests",
+  "nests": [
+    {
+      "id": "cozy-desktop",
+      "name": "Cozy Desktop",
+      "author": "HorneroOS",
+      "license": "MIT",
+      "description": {
+        "en": "Warm ceramic/graphite balance with Cozy personality, Hornero Left rail, Morph workspaces, and Javi.",
+        "es": "Balance cálido de cerámica y grafito con personalidad Cozy, riel Hornero Left, espacios Morph y Javi."
+      },
+      "personality": "cozy",
+      "theme": "hornero-signal-night",
+      "chromatic": { "enabled": false, "variant": "balanced" },
+      "layoutPreset": "hornero-left",
+      "experienceMode": "everyday",
+      "workspaceFace": "morph",
+      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "recommendedExtensions": ["hornero-calendar", "hornero-weather", "hornero-quick-notes"],
+      "captureSlot": "CAP-SHOWCASE-01",
+      "clipSlot": "CAP-SHOWCLIP-01"
+    },
+    {
+      "id": "kawaii-desktop",
+      "name": "Kawaii Desktop",
+      "author": "HorneroOS",
+      "license": "MIT",
+      "description": {
+        "en": "Playful lavender-ceramic warmth with Kawaii personality, bottom dock, and sakura skyline.",
+        "es": "Calidez lavanda-cerámica lúdica con personalidad Kawaii, dock inferior y horizonte sakura."
+      },
+      "personality": "kawaii",
+      "theme": "jacaranda",
+      "chromatic": { "enabled": false, "variant": "vibrant" },
+      "layoutPreset": "dock-bottom",
+      "experienceMode": "everyday",
+      "workspaceFace": "morph",
+      "wallpaper": "catppuccin-latte/cherry-blossom-blue-sky.jpg",
+      "recommendedExtensions": ["hornero-capi", "hornero-emoji", "hornero-now-playing"],
+      "captureSlot": "CAP-SHOWCASE-02",
+      "clipSlot": "CAP-SHOWCLIP-02"
+    },
+    {
+      "id": "signal-night",
+      "name": "Signal Night",
+      "author": "HorneroOS",
+      "license": "MIT",
+      "description": {
+        "en": "Precision instrument workspace with Signal personality, Cockpit dual bar, and live telemetry scopes.",
+        "es": "Estación instrumental de precisión con personalidad Signal, barra doble Cockpit y scopes en vivo."
+      },
+      "personality": "signal",
+      "theme": "hornero-signal-night",
+      "chromatic": { "enabled": false, "variant": "balanced" },
+      "layoutPreset": "cockpit",
+      "experienceMode": "signal",
+      "workspaceFace": "plate",
+      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "recommendedExtensions": ["hornero-system-insight", "hornero-network-scope", "hornero-git-board"],
+      "captureSlot": "CAP-SHOWCASE-03",
+      "clipSlot": "CAP-SHOWCLIP-03"
+    },
+    {
+      "id": "professional-light",
+      "name": "Professional Light",
+      "author": "HorneroOS",
+      "license": "MIT",
+      "description": {
+        "en": "Calm White Ceramic editorial workspace with Quiet personality and distraction-free Focus mode.",
+        "es": "Espacio editorial en cerámica blanca con personalidad Quiet y modo Focus sin distracciones."
+      },
+      "personality": "quiet",
+      "theme": "hornero-signal-day",
+      "chromatic": { "enabled": false, "variant": "muted" },
+      "layoutPreset": "hornero-left",
+      "experienceMode": "focus",
+      "workspaceFace": "minimal",
+      "wallpaper": "hornero-signal-day/signal-grid-day.png",
+      "recommendedExtensions": ["hornero-agenda", "hornero-pomodoro", "hornero-world-clock"],
+      "captureSlot": "CAP-SHOWCASE-04",
+      "clipSlot": "CAP-SHOWCLIP-04"
+    },
+    {
+      "id": "studio",
+      "name": "Studio",
+      "author": "HorneroOS",
+      "license": "MIT",
+      "description": {
+        "en": "Audio and creative production desk with Signal precision, PipeWire routing, and Trace workspaces.",
+        "es": "Mesa de producción de audio y creación con precisión Signal, ruteo PipeWire y espacios Trace."
+      },
+      "personality": "signal",
+      "theme": "hornero-signal-night",
+      "chromatic": { "enabled": false, "variant": "faithful" },
+      "layoutPreset": "cockpit",
+      "experienceMode": "studio",
+      "workspaceFace": "trace",
+      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "recommendedExtensions": ["hornero-studio-audio", "hornero-audio-deck", "hornero-equalizer", "hornero-metronome"],
+      "captureSlot": "CAP-SHOWCASE-05",
+      "clipSlot": "CAP-SHOWCLIP-05"
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming",
+      "author": "HorneroOS",
+      "license": "MIT",
+      "description": {
+        "en": "Retro-instrument Arcade desk with Cockpit Clear overlay, low-distraction Gaming mode, and HUD tools.",
+        "es": "Escritorio Arcade táctil con overlay Cockpit Clear, modo Gaming de baja distracción y herramientas HUD."
+      },
+      "personality": "arcade",
+      "theme": "hornero-signal-night",
+      "chromatic": { "enabled": false, "variant": "neon" },
+      "layoutPreset": "cockpit-clear",
+      "experienceMode": "gaming",
+      "workspaceFace": "cockpit",
+      "wallpaper": "buenos-aires-nocturno/buenos-aires-skyline-night.jpg",
+      "recommendedExtensions": ["hornero-gaming-hud", "hornero-game-library", "hornero-bitin"],
+      "captureSlot": "CAP-SHOWCASE-06",
+      "clipSlot": "CAP-SHOWCLIP-06"
+    }
+  ]
+}

@@ -117,6 +117,15 @@
       },
       "where": "Host, demo user (recorder)",
       "minutes": 90
+    },
+    {
+      "id": "S14",
+      "title": {
+        "en": "Shell 2.0.0 Visual Personalities showcase",
+        "es": "Showcase Shell 2.0.0 y Personalidades Visuales"
+      },
+      "where": "Offscreen Quickshell 2.0.0 capture pipeline (hornero-qa showcase)",
+      "minutes": 10
     }
   ],
   "slots": [
@@ -306,7 +315,7 @@
         "Window geometry 1600x1000 (`capture-helper.sh window CAP-CC-02`), pane id `layout`."
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
-      "status": "captured",
+      "status": "archived",
       "file": "cap-cc-02.png",
       "sha256": "d79e41442819034ac033fd9c3228f725c6f297a96e3e6094fed8aa8fef30f1f6",
       "capturedAt": "2026-11-19",
@@ -321,7 +330,7 @@
         "hyprland": "0.57.2",
         "quickshell": "0.3.2"
       },
-      "curation": "FEATURE"
+      "curation": "ARCHIVE"
     },
     {
       "id": "CAP-CC-03",
@@ -1035,8 +1044,8 @@
         "es": "Chromatic, fondo B"
       },
       "description": {
-        "en": "The same arrangement as CAP-CHROMA-01 over the Fin del Mundo wallpaper: the cool palette now on every surface.",
-        "es": "La misma disposición que CAP-CHROMA-01 sobre el fondo Fin del Mundo: la paleta fría en todas las superficies."
+        "en": "Empty desktop with an anime illustration of a girl surrounded by butterflies under a pastel pink-and-blue sky, showing the dark Cockpit bars and Javi.",
+        "es": "Escritorio vacío con una ilustración anime de una chica rodeada de mariposas bajo un cielo pastel rosa y celeste, mostrando las barras Cockpit oscuras y a Javi."
       },
       "alt": {
         "en": "Empty desktop with an anime girl and butterflies as wallpaper, shell bars only; one of two wallpapers Chromatic can sample",
@@ -1054,9 +1063,9 @@
       "theme": "Hornero Chromatic",
       "mode": "Everyday",
       "layout": "Cockpit",
-      "wallpaper": "fin-del-mundo",
+      "wallpaper": "anime-butterflies-pastel",
       "setup": [
-        "Change only the wallpaper (Fin del Mundo); do not move any window."
+        "Switch to the sample anime-and-butterflies wallpaper with no open windows, keeping the dark Cockpit bars and Javi visible."
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "captured",
@@ -1458,7 +1467,7 @@
         "Do NOT move the windows between this shot and CAP-COMPARE-02: they must overlay pixel for pixel."
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
-      "status": "captured",
+      "status": "archived",
       "file": "cap-compare-01.png",
       "sha256": "1bf860762cb880c3d87fec8fee00b9062a6d9af7d3f9d3ed323e224b0313888d",
       "capturedAt": "2026-11-19",
@@ -1473,7 +1482,7 @@
         "hyprland": "0.57.2",
         "quickshell": "0.3.2"
       },
-      "curation": "SUPPORT"
+      "curation": "ARCHIVE"
     },
     {
       "id": "CAP-COMPARE-02",
@@ -1510,7 +1519,7 @@
         "Use `capture-helper.sh shot CAP-COMPARE-02` without touching any window."
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
-      "status": "captured",
+      "status": "archived",
       "file": "cap-compare-02.png",
       "sha256": "75c0cd2028f57b0463bb11ff90336e28f93cda51b011451487fd1ca24f4fec1b",
       "capturedAt": "2026-11-19",
@@ -1525,7 +1534,7 @@
         "hyprland": "0.57.2",
         "quickshell": "0.3.2"
       },
-      "curation": "SUPPORT"
+      "curation": "ARCHIVE"
     },
     {
       "id": "CAP-DECK-01",
@@ -1853,7 +1862,7 @@
         "Open the Dashboard (Super+D) on the Extensions tab; capture."
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
-      "status": "captured",
+      "status": "archived",
       "file": "cap-ext-01.png",
       "sha256": "6a93fe51c56b23b829fa726fb5c26997a2247fbd1c982178f625eae3abe9eb13",
       "capturedAt": "2026-11-19",
@@ -1868,7 +1877,7 @@
         "hyprland": "0.57.2",
         "quickshell": "0.3.2"
       },
-      "curation": "SUPPORT"
+      "curation": "ARCHIVE"
     },
     {
       "id": "CAP-EXT-03",
@@ -4319,7 +4328,7 @@
         "Keep the cursor off the popout; capture."
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
-      "status": "captured",
+      "status": "archived",
       "file": "cap-signal-01.png",
       "sha256": "a8b5f1852248c358164ee987148b70af6bae14b31220adff3f8a7936276b5960",
       "capturedAt": "2026-11-19",
@@ -4334,7 +4343,7 @@
         "hyprland": "0.57.2",
         "quickshell": "0.3.2"
       },
-      "curation": "FEATURE"
+      "curation": "ARCHIVE"
     },
     {
       "id": "CAP-SIGNAL-02",
@@ -4346,12 +4355,12 @@
         "es": "Signal Bezel, detalle Day"
       },
       "description": {
-        "en": "The same Signal Bezel framing in Signal Day over a Perito Moreno wallpaper: top rail, deck and one anchored popout.",
-        "es": "El mismo encuadre Signal Bezel en Signal Day sobre un fondo del Perito Moreno: barra superior, deck y un popout anclado."
+        "en": "Archived 1.3.3-1 Signal Day capture over an uncredited anime wallpaper (originally mislabelled as Perito Moreno).",
+        "es": "Captura archivada 1.3.3-1 de Signal Day sobre un fondo animé sin crédito (originalmente etiquetada por error como Perito Moreno)."
       },
       "alt": {
-        "en": "The same Signal Bezel framing in Signal Day over a Perito Moreno wallpaper: top rail, deck and one anchored popout.",
-        "es": "El mismo encuadre Signal Bezel en Signal Day sobre un fondo del Perito Moreno: barra superior, deck y un popout anclado."
+        "en": "Archived Signal Day shell capture with telemetry panel over an uncredited anime wallpaper.",
+        "es": "Captura archivada del shell en Signal Day con panel de telemetría sobre un fondo animé sin crédito."
       },
       "pages": [
         "/"
@@ -4365,13 +4374,13 @@
       "theme": "Signal Day",
       "mode": "Signal",
       "layout": "Cockpit",
-      "wallpaper": "patagonia",
+      "wallpaper": "personal-anime",
       "setup": [
         "Same arrangement as CAP-SIGNAL-01 after `horneroctl appearance theme set hornero-signal-day --yes`.",
         "Keep Signal mode on."
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
-      "status": "captured",
+      "status": "archived",
       "file": "cap-signal-02.png",
       "sha256": "a082b2c0d55e7a7aa37a97d66816a332ab8e2821f03d3680d3853d0da6560712",
       "capturedAt": "2026-11-19",
@@ -4386,7 +4395,7 @@
         "hyprland": "0.57.2",
         "quickshell": "0.3.2"
       },
-      "curation": "SUPPORT"
+      "curation": "ARCHIVE"
     },
     {
       "id": "CAP-STUDIO-02",
@@ -4902,12 +4911,12 @@
         "es": "Signal Day"
       },
       "description": {
-        "en": "Signal Day applied across the same three windows.",
-        "es": "Signal Day aplicado a las mismas tres ventanas."
+        "en": "Archived 1.3.3-1 Signal Day capture across three windows over an uncredited anime wallpaper.",
+        "es": "Captura archivada 1.3.3-1 de Signal Day en tres ventanas sobre un fondo animé sin crédito."
       },
       "alt": {
-        "en": "Signal Day applied across the same three windows.",
-        "es": "Signal Day aplicado a las mismas tres ventanas."
+        "en": "Archived Signal Day theme capture across three windows over an uncredited anime wallpaper.",
+        "es": "Captura archivada del tema Signal Day en tres ventanas sobre un fondo animé sin crédito."
       },
       "pages": [
         "/themes"
@@ -4921,12 +4930,12 @@
       "theme": "Signal Day",
       "mode": "Everyday",
       "layout": "Cockpit",
-      "wallpaper": "patagonia",
+      "wallpaper": "personal-anime",
       "setup": [
         "Same arrangement as CAP-THEME-01; `horneroctl appearance theme set hornero-signal-day --yes`."
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
-      "status": "captured",
+      "status": "archived",
       "file": "cap-theme-02.png",
       "sha256": "ad5c7c32989c31b894a4106599abfea9e0d2cbc185ca1c1152443bdb9a6c386b",
       "capturedAt": "2026-11-19",
@@ -4941,7 +4950,7 @@
         "hyprland": "0.57.2",
         "quickshell": "0.3.2"
       },
-      "curation": "SUPPORT"
+      "curation": "ARCHIVE"
     },
     {
       "id": "CAP-THEME-03",
@@ -5399,6 +5408,622 @@
         "quickshell": "0.3.2"
       },
       "curation": "ARCHIVE"
+    },
+    {
+      "id": "CAP-SHOWCASE-01",
+      "priority": "P0",
+      "session": "S14",
+      "kind": "screenshot",
+      "title": {
+        "en": "Cozy Desktop (Shell 2.0.0)",
+        "es": "Cozy Desktop (Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Warm ceramic/graphite balance with Cozy personality, Hornero Left rail, Morph workspace face, and Javi companion.",
+        "es": "Balance cálido de cerámica y grafito con personalidad Cozy, riel Hornero Left, caras de espacio de trabajo Morph y el compañero Javi."
+      },
+      "alt": {
+        "en": "1920x1080 Hornero Shell 2.0.0 showcase capture for Cozy Desktop (cozy personality, hornero-signal-night theme, hornero-left layout).",
+        "es": "Captura 1920x1080 de Hornero Shell 2.0.0 en Cozy Desktop con personalidad Cozy, tema Signal Night, riel izquierdo y compañero Javi."
+      },
+      "pages": [
+        "/",
+        "/showroom",
+        "/nests"
+      ],
+      "section": "Showcase 2.0.0 — Cozy Desktop",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "PNG master (lossless)",
+      "theme": "hornero-signal-night",
+      "mode": "everyday",
+      "layout": "hornero-left",
+      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "setup": [
+        "Apply Visual Personality cozy, theme hornero-signal-night, layout hornero-left, experience everyday, and workspace face morph.",
+        "Render via hornero-qa showcase pipeline at 1920x1080."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showcase-01.png",
+      "sha256": "342e5d58e2f77d72cd2897d2d574860835eaa22b409e0eefffc60141ec19e933",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
+    },
+    {
+      "id": "CAP-SHOWCLIP-01",
+      "priority": "P1",
+      "session": "S14",
+      "kind": "clip",
+      "title": {
+        "en": "Cozy Desktop in motion (Shell 2.0.0 clip)",
+        "es": "Cozy Desktop en movimiento (clip Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Workspace morph transition and warm ceramic feedback in Cozy Desktop (Cozy personality, Shell 2.0.0).",
+        "es": "Transición de espacios de trabajo y respuesta orgánica en Cozy Desktop (personalidad Cozy, Shell 2.0.0)."
+      },
+      "alt": {
+        "en": "1920x1080 clip of Hornero Shell 2.0.0 in Cozy Desktop demonstrating workspace transitions with Cozy personality.",
+        "es": "Clip 1920x1080 de Hornero Shell 2.0.0 en Cozy Desktop mostrando cambio de espacio de trabajo con personalidad Cozy."
+      },
+      "pages": [
+        "/showroom"
+      ],
+      "section": "Showcase 2.0.0 motion clip — Cozy Desktop",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "WebM (VP9) + MP4 (H.264) + PNG poster (15 fps)",
+      "theme": "hornero-signal-night",
+      "mode": "everyday",
+      "layout": "hornero-left",
+      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "setup": [
+        "Record 30 frames at 15 fps switching workspaces 1 -> 4 in Cozy Desktop.",
+        "Verify 0 flicker / 0 blank mid-transition frames with perf_motion analyze-video."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showclip-01.mp4",
+      "poster": "cap-showclip-01-poster.png",
+      "sha256": "679b5b435564bd8fa476ffd0ce66e354d8d7eb3d2d3f40d7b313df1d8e122e55",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
+    },
+    {
+      "id": "CAP-SHOWCASE-02",
+      "priority": "P0",
+      "session": "S14",
+      "kind": "screenshot",
+      "title": {
+        "en": "Kawaii Desktop (Shell 2.0.0)",
+        "es": "Kawaii Desktop (Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Playful Jacaranda ceramic warmth with Kawaii personality, Bottom Dock, Morph workspaces, cherry blossom wallpaper, and Javi companion.",
+        "es": "Calidez lúdica Jacaranda con personalidad Kawaii, dock inferior, espacios de trabajo Morph, fondo de cerezos en flor y Javi en pantalla."
+      },
+      "alt": {
+        "en": "1920x1080 Hornero Shell 2.0.0 showcase capture for Kawaii Desktop (kawaii personality, jacaranda theme, dock-bottom layout, cherry blossom sky wallpaper, clock widget, and Javi).",
+        "es": "Captura 1920x1080 de Hornero Shell 2.0.0 en Kawaii Desktop con personalidad Kawaii, tema Jacaranda, dock inferior, fondo de cerezos en flor, reloj y Javi."
+      },
+      "pages": [
+        "/",
+        "/showroom",
+        "/nests"
+      ],
+      "section": "Showcase 2.0.0 — Kawaii Desktop",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "PNG master (lossless)",
+      "theme": "jacaranda",
+      "mode": "everyday",
+      "layout": "dock-bottom",
+      "wallpaper": "catppuccin-latte/cherry-blossom-blue-sky.jpg",
+      "setup": [
+        "Apply Visual Personality kawaii, theme jacaranda, layout dock-bottom, experience everyday, and workspace face morph.",
+        "Render via hornero-qa showcase pipeline at 1920x1080."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showcase-02.png",
+      "sha256": "d5f4ec498bb1ba9b118346871b30e8455799dd566c4ff8a2c8cba02d69cf6565",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
+    },
+    {
+      "id": "CAP-SHOWCLIP-02",
+      "priority": "P1",
+      "session": "S14",
+      "kind": "clip",
+      "title": {
+        "en": "Kawaii Desktop in motion (Shell 2.0.0 clip)",
+        "es": "Kawaii Desktop en movimiento (clip Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Lively curve transitions and bottom dock feedback in Kawaii Desktop (Kawaii personality, Jacaranda cherry blossom, Shell 2.0.0).",
+        "es": "Movimiento con curva lively y dock inferior en Kawaii Desktop (personalidad Kawaii, Jacaranda y cerezos en flor, Shell 2.0.0)."
+      },
+      "alt": {
+        "en": "1920x1080 clip of Hornero Shell 2.0.0 in Kawaii Desktop showing lively spring motion on the bottom dock over the cherry blossom wallpaper.",
+        "es": "Clip 1920x1080 de Hornero Shell 2.0.0 en Kawaii Desktop mostrando transiciones lively sobre dock inferior y fondo de cerezos en flor."
+      },
+      "pages": [
+        "/showroom"
+      ],
+      "section": "Showcase 2.0.0 motion clip — Kawaii Desktop",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "WebM (VP9) + MP4 (H.264) + PNG poster (15 fps)",
+      "theme": "jacaranda",
+      "mode": "everyday",
+      "layout": "dock-bottom",
+      "wallpaper": "catppuccin-latte/cherry-blossom-blue-sky.jpg",
+      "setup": [
+        "Record 29 frames at 15 fps switching workspaces 1 -> 3 in Kawaii Desktop.",
+        "Verify 0 flicker / 0 blank mid-transition frames with perf_motion analyze-video."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showclip-02.mp4",
+      "poster": "cap-showclip-02-poster.png",
+      "sha256": "ec7f188a09f7df057d6aadda9f5678b8631aaf1a1835c30abd5d993ae3e20480",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
+    },
+    {
+      "id": "CAP-SHOWCASE-03",
+      "priority": "P0",
+      "session": "S14",
+      "kind": "screenshot",
+      "title": {
+        "en": "Signal Night (Shell 2.0.0)",
+        "es": "Signal Night (Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Precision instrument workspace with Signal personality, Cockpit dual bar, Plate workspaces, and live Signal scopes.",
+        "es": "Estación de instrumentos de precisión con personalidad Signal, barra doble Cockpit, caras Plate y scopes Signal activos."
+      },
+      "alt": {
+        "en": "1920x1080 Hornero Shell 2.0.0 showcase capture for Signal Night (signal personality, hornero-signal-night theme, cockpit layout).",
+        "es": "Captura 1920x1080 de Hornero Shell 2.0.0 en Signal Night con personalidad Signal, layout Cockpit y panel de telemetría."
+      },
+      "pages": [
+        "/",
+        "/showroom",
+        "/nests"
+      ],
+      "section": "Showcase 2.0.0 — Signal Night",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "PNG master (lossless)",
+      "theme": "hornero-signal-night",
+      "mode": "signal",
+      "layout": "cockpit",
+      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "setup": [
+        "Apply Visual Personality signal, theme hornero-signal-night, layout cockpit, experience signal, and workspace face plate.",
+        "Render via hornero-qa showcase pipeline at 1920x1080."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showcase-03.png",
+      "sha256": "d49a80b435cab65b8ea5c69f6abc4531099016321fec02ea135692c5c186707d",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
+    },
+    {
+      "id": "CAP-SHOWCLIP-03",
+      "priority": "P1",
+      "session": "S14",
+      "kind": "clip",
+      "title": {
+        "en": "Signal Night in motion (Shell 2.0.0 clip)",
+        "es": "Signal Night en movimiento (clip Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Signal instruments and workspace switching in Signal Night (Signal personality, Shell 2.0.0).",
+        "es": "Instrumentos y cambio de espacio de trabajo en Signal Night (personalidad Signal, Shell 2.0.0)."
+      },
+      "alt": {
+        "en": "1920x1080 clip of Hornero Shell 2.0.0 in Signal Night with Cockpit dual bars and active Signal scopes.",
+        "es": "Clip 1920x1080 de Hornero Shell 2.0.0 en Signal Night con barra doble Cockpit y scopes activos."
+      },
+      "pages": [
+        "/showroom"
+      ],
+      "section": "Showcase 2.0.0 motion clip — Signal Night",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "WebM (VP9) + MP4 (H.264) + PNG poster (15 fps)",
+      "theme": "hornero-signal-night",
+      "mode": "signal",
+      "layout": "cockpit",
+      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "setup": [
+        "Record 30 frames at 15 fps switching workspaces 1 -> 4 in Signal Night.",
+        "Verify 0 flicker / 0 blank mid-transition frames with perf_motion analyze-video."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showclip-03.mp4",
+      "poster": "cap-showclip-03-poster.png",
+      "sha256": "1cd82e56fd9c1e30f1d6314869d82bc9828291a930fe955a48f9a9e40d4635e7",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
+    },
+    {
+      "id": "CAP-SHOWCASE-04",
+      "priority": "P0",
+      "session": "S14",
+      "kind": "screenshot",
+      "title": {
+        "en": "Professional Light (Shell 2.0.0)",
+        "es": "Professional Light (Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Clean White Ceramic editorial workspace with Quiet personality, Focus mode, and Minimal workspace face.",
+        "es": "Espacio editorial en cerámica blanca Signal Day con personalidad Quiet, modo Focus y cara de espacios Minimal."
+      },
+      "alt": {
+        "en": "1920x1080 Hornero Shell 2.0.0 showcase capture for Professional Light (quiet personality, hornero-signal-day theme, hornero-left layout).",
+        "es": "Captura 1920x1080 de Hornero Shell 2.0.0 en Professional Light con personalidad Quiet, tema claro Signal Day y modo Focus."
+      },
+      "pages": [
+        "/",
+        "/showroom",
+        "/nests"
+      ],
+      "section": "Showcase 2.0.0 — Professional Light",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "PNG master (lossless)",
+      "theme": "hornero-signal-day",
+      "mode": "focus",
+      "layout": "hornero-left",
+      "wallpaper": "hornero-signal-day/signal-grid-day.png",
+      "setup": [
+        "Apply Visual Personality quiet, theme hornero-signal-day, layout hornero-left, experience focus, and workspace face minimal.",
+        "Render via hornero-qa showcase pipeline at 1920x1080."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showcase-04.png",
+      "sha256": "651d3c529fe3477cefbee222f98e287ab3384f0e055cefa2667e211763e3b896",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
+    },
+    {
+      "id": "CAP-SHOWCLIP-04",
+      "priority": "P1",
+      "session": "S14",
+      "kind": "clip",
+      "title": {
+        "en": "Professional Light in motion (Shell 2.0.0 clip)",
+        "es": "Professional Light en movimiento (clip Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Calm, restrained transitions on Signal Day white ceramic (Quiet personality, Shell 2.0.0).",
+        "es": "Transiciones limpias y contenidas en cerámica blanca Signal Day (personalidad Quiet, Shell 2.0.0)."
+      },
+      "alt": {
+        "en": "1920x1080 clip of Hornero Shell 2.0.0 in Professional Light showing the light Focus mode workspace.",
+        "es": "Clip 1920x1080 de Hornero Shell 2.0.0 en Professional Light mostrando el escritorio claro en modo Focus."
+      },
+      "pages": [
+        "/showroom"
+      ],
+      "section": "Showcase 2.0.0 motion clip — Professional Light",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "WebM (VP9) + MP4 (H.264) + PNG poster (15 fps)",
+      "theme": "hornero-signal-day",
+      "mode": "focus",
+      "layout": "hornero-left",
+      "wallpaper": "hornero-signal-day/signal-grid-day.png",
+      "setup": [
+        "Record 30 frames at 15 fps switching workspaces 1 -> 2 in Professional Light.",
+        "Verify 0 flicker / 0 blank mid-transition frames with perf_motion analyze-video."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showclip-04.mp4",
+      "poster": "cap-showclip-04-poster.png",
+      "sha256": "1e04410f072c2b2bb580c02c708166a08ec4bc42215f61b3035fe997d7bf1dbf",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
+    },
+    {
+      "id": "CAP-SHOWCASE-05",
+      "priority": "P0",
+      "session": "S14",
+      "kind": "screenshot",
+      "title": {
+        "en": "Studio (Shell 2.0.0)",
+        "es": "Studio (Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Audio and creative production desk with Signal precision, Cockpit dual bars, Trace workspaces, and media/EQ surfaces.",
+        "es": "Mesa de producción de audio y creación con precisión Signal, barras dobles Cockpit, caras Trace y superficies de ecualización."
+      },
+      "alt": {
+        "en": "1920x1080 Hornero Shell 2.0.0 showcase capture for Studio (signal personality, hornero-signal-night theme, cockpit layout).",
+        "es": "Captura 1920x1080 de Hornero Shell 2.0.0 en modo Studio con personalidad Signal, layout Cockpit y superficies de audio."
+      },
+      "pages": [
+        "/showroom",
+        "/nests"
+      ],
+      "section": "Showcase 2.0.0 — Studio",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "PNG master (lossless)",
+      "theme": "hornero-signal-night",
+      "mode": "studio",
+      "layout": "cockpit",
+      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "setup": [
+        "Apply Visual Personality signal, theme hornero-signal-night, layout cockpit, experience studio, and workspace face trace.",
+        "Render via hornero-qa showcase pipeline at 1920x1080."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showcase-05.png",
+      "sha256": "163da492b316db4f37f5b0f22431c61900dd545de796d023295123888d1fcee2",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
+    },
+    {
+      "id": "CAP-SHOWCLIP-05",
+      "priority": "P1",
+      "session": "S14",
+      "kind": "clip",
+      "title": {
+        "en": "Studio in motion (Shell 2.0.0 clip)",
+        "es": "Studio en movimiento (clip Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Audio routing and creative surfaces in Studio mode (Signal personality, Shell 2.0.0).",
+        "es": "Superficies de ruteo y audio en modo Studio (personalidad Signal, Shell 2.0.0)."
+      },
+      "alt": {
+        "en": "1920x1080 clip of Hornero Shell 2.0.0 in Studio showing audio and creative production surfaces.",
+        "es": "Clip 1920x1080 de Hornero Shell 2.0.0 en Studio mostrando la vista de producción creativa y audio."
+      },
+      "pages": [
+        "/showroom"
+      ],
+      "section": "Showcase 2.0.0 motion clip — Studio",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "WebM (VP9) + MP4 (H.264) + PNG poster (15 fps)",
+      "theme": "hornero-signal-night",
+      "mode": "studio",
+      "layout": "cockpit",
+      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "setup": [
+        "Record 30 frames at 15 fps switching workspaces 1 -> 4 in Studio.",
+        "Verify 0 flicker / 0 blank mid-transition frames with perf_motion analyze-video."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showclip-05.mp4",
+      "poster": "cap-showclip-05-poster.png",
+      "sha256": "f0986aad0459b5122367ef6dbd1a9748e60b1b6ac053af04497b3d0aaa5d2c13",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
+    },
+    {
+      "id": "CAP-SHOWCASE-06",
+      "priority": "P0",
+      "session": "S14",
+      "kind": "screenshot",
+      "title": {
+        "en": "Gaming (Shell 2.0.0)",
+        "es": "Gaming (Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Retro-instrument Arcade desk with Cockpit Clear bars, Cockpit workspaces, Gaming mode, Buenos Aires night skyline wallpaper, and performance/HUD telemetry.",
+        "es": "Escritorio táctil Arcade con barras Cockpit Clear, espacios Cockpit, modo Gaming, fondo nocturno de Buenos Aires y telemetría de rendimiento."
+      },
+      "alt": {
+        "en": "1920x1080 Hornero Shell 2.0.0 showcase capture for Gaming (arcade personality, hornero-signal-night theme, cockpit-clear layout, Buenos Aires night skyline wallpaper, and workstation telemetry HUD).",
+        "es": "Captura 1920x1080 de Hornero Shell 2.0.0 en modo Gaming con personalidad Arcade, layout Cockpit Clear, cielo nocturno de Buenos Aires y HUD de telemetría."
+      },
+      "pages": [
+        "/showroom",
+        "/nests"
+      ],
+      "section": "Showcase 2.0.0 — Gaming",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "PNG master (lossless)",
+      "theme": "hornero-signal-night",
+      "mode": "gaming",
+      "layout": "cockpit-clear",
+      "wallpaper": "buenos-aires-nocturno/buenos-aires-skyline-night.jpg",
+      "setup": [
+        "Apply Visual Personality arcade, theme hornero-signal-night, layout cockpit-clear, experience gaming, and workspace face cockpit.",
+        "Render via hornero-qa showcase pipeline at 1920x1080."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showcase-06.png",
+      "sha256": "ce5979d7cb764d7c4e2f20dce5fc5516a5da9c1cf77449649b28612d1029610c",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
+    },
+    {
+      "id": "CAP-SHOWCLIP-06",
+      "priority": "P1",
+      "session": "S14",
+      "kind": "clip",
+      "title": {
+        "en": "Gaming in motion (Shell 2.0.0 clip)",
+        "es": "Gaming en movimiento (clip Shell 2.0.0)"
+      },
+      "description": {
+        "en": "Snappy Arcade transitions in Gaming mode over the Buenos Aires night skyline (Arcade personality, Shell 2.0.0).",
+        "es": "Transición rápida estilo Arcade en modo Gaming sobre el perfil nocturno de Buenos Aires (personalidad Arcade, Shell 2.0.0)."
+      },
+      "alt": {
+        "en": "1920x1080 clip of Hornero Shell 2.0.0 in Gaming showing Gaming mode telemetry and Cockpit Clear bars over the Buenos Aires night skyline.",
+        "es": "Clip 1920x1080 de Hornero Shell 2.0.0 en Gaming mostrando el modo de juego y barras Cockpit Clear sobre Buenos Aires de noche."
+      },
+      "pages": [
+        "/showroom"
+      ],
+      "section": "Showcase 2.0.0 motion clip — Gaming",
+      "aspect": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "scale2x": false,
+      "format": "WebM (VP9) + MP4 (H.264) + PNG poster (15 fps)",
+      "theme": "hornero-signal-night",
+      "mode": "gaming",
+      "layout": "cockpit-clear",
+      "wallpaper": "buenos-aires-nocturno/buenos-aires-skyline-night.jpg",
+      "setup": [
+        "Record 30 frames at 15 fps switching workspaces 1 -> 5 in Gaming.",
+        "Verify 0 flicker / 0 blank mid-transition frames with perf_motion analyze-video."
+      ],
+      "privacy": "Global rules only (synthetic showcase session).",
+      "status": "captured",
+      "file": "cap-showclip-06.mp4",
+      "poster": "cap-showclip-06-poster.png",
+      "sha256": "887e2b766e1bd687877eb1d08ad46d6d3b56975b13418c4a50a57f450f8eb823",
+      "capturedAt": "2026-12-02",
+      "source": {
+        "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
+        "es": "Captura showcase de Shell 2.0.0 (render Quickshell offscreen 1920x1080; 0 parpadeos / 0 cuadros en blanco vía hornero-qa)"
+      },
+      "pins": {
+        "shell": "hornero-shell 2.0.0 (7cc247c)",
+        "config": "hornero-config 0.12.0 (e36d192)",
+        "plugins": "hornero-plugins (92be720)"
+      },
+      "curation": "FEATURE"
     }
   ]
 }

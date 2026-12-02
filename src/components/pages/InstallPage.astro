@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import EcosystemNav from '../../components/EcosystemNav.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
+import ReleaseClarity from '../../components/ReleaseClarity.astro';
 import { candidate, editions, latestTagged, releases } from '../../data/product';
 import { download, downloadTag, packageRelease, packageTag } from '../../data/download';
 import { features } from '../../data/features';
@@ -74,6 +75,7 @@ const installStructuredData = {
     </p>
     <h1>{m.descargaHorneroos}</h1>
     <p class="lede">{m.unaIsoX8664Instala}</p>
+    <ReleaseClarity locale={locale} />
     <div class="arch-notice" role="note" aria-labelledby="install-arch-notice-title">
       <h2 id="install-arch-notice-title">{m.appleSiliconNoticeTitle}</h2>
       <p>{m.appleSiliconNoticeBody}</p>

@@ -250,12 +250,12 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
               <i class="led-celeste"></i>
               <i class="led-gold"></i>
             </span>
-            <span class="channel">HORNERO-OS // HYPRLAND + QUICKSHELL</span>
+            <span class="channel">HORNERO-OS // SHELL 2.0.0 · HYPRLAND</span>
             <span class="monitor-coords">-34.6037° S, 58.3816° W // AR</span>
             <a href={L('/showroom')}>{m.todasLasCapturasSeleccionadas}</a>
           </div>
           <CaptureFigure
-            slot="CAP-SIGNAL-01"
+            slot="CAP-SHOWCASE-01"
             locale={locale}
             eager
             sizes="(min-width: 1100px) 54vw, calc(100vw - 2rem)"
@@ -360,12 +360,13 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
     </header>
     <div class="concept">
       <div class="concept-pair">
-        <CaptureFigure slot="CAP-THEME-05" locale={locale} />
-        <CaptureFigure slot="CAP-SIGNAL-02" locale={locale} />
+        <CaptureFigure slot="CAP-SHOWCASE-02" locale={locale} />
+        <CaptureFigure slot="CAP-SHOWCASE-05" locale={locale} />
+        <CaptureFigure slot="CAP-SHOWCASE-06" locale={locale} />
       </div>
       <p class="concept-note">
         {m.laDireccionSignalBezelTal}
-        <a href="https://github.com/HorneroOS/docs/blob/main/development/signal-visual-language.md">
+        <a href={L('/nests')}>
           {m.leeElLenguajeVisualSignal}
         </a>
         .
@@ -374,7 +375,7 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
 
     <div class="experience-grid">
       <div class="experience-compare">
-        <LookCompare dark="CAP-COMPARE-01" light="CAP-COMPARE-02" locale={locale} caption={compareCaption} />
+        <LookCompare dark="CAP-SHOWCASE-03" light="CAP-SHOWCASE-04" locale={locale} caption={compareCaption} />
       </div>
       <ul class="index" role="list">
         <li>
@@ -396,9 +397,9 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
           </a>
         </li>
         <li>
-          <a href={L('/companion')}>
-            <b>1</b>
-            <span>Javi</span>
+          <a href={L('/nests')}>
+            <b>6</b>
+            <span>{m.nestsLinkLabel}</span>
           </a>
         </li>
       </ul>
@@ -497,7 +498,6 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
           <a href={L('/companion')}>{m.javiElHorneroDelEscritorio2}</a>
         </h3>
         <p>{javiFeature.summary[locale]}</p>
-        <CaptureFigure slot="CAP-JAVI-08" locale={locale} sizes="(min-width: 1100px) 420px, calc(100vw - 2rem)" />
       </li>
       <li>
         <StageBadge stage={feature('pluginkit').stage} locale={locale} />
@@ -1221,7 +1221,7 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
 
   .concept-pair {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.2rem;
     align-items: start;
   }

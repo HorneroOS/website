@@ -1,36 +1,40 @@
-// Message catalog for ShowroomPage.astro — extracted by scripts/i18n-codemod.mjs.
-// Spanish is the source shape; every other locale must satisfy it exactly
-// (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
+// Message catalog for ShowroomPage.astro — curated Shell 2.0.0 Visual Personalities showcase.
 import type { Locale } from '../ui';
 
 const es = {
-  tarjetaDeMarcaDeHorneroos: 'Tarjeta de marca de HorneroOS para el showroom de capturas seleccionadas.',
+  tarjetaDeMarcaDeHorneroos: 'Tarjeta de marca de HorneroOS para el showroom Shell 2.0.0.',
   elShowroomDeHorneroosCapturas: (v0: string | number | null | undefined): string =>
-    `El showroom de HorneroOS: ${v0} capturas reales seleccionadas, agrupadas por tema. El resto del archivo queda guardado sin mostrarse.`,
-  capturasSeleccionadas: 'Capturas seleccionadas',
-  enPublico: 'en público',
+    `Showroom de Hornero Shell 2.0.0: 6 composiciones de Personalidades Visuales (${v0} piezas entre capturas 1920×1080 y clips de movimiento).`,
+  capturasSeleccionadas: 'Shell 2.0.0 · Personalidades Visuales',
+  enPublico: '6 composiciones',
+  heroTitle: 'Showroom: seis formas de sentir el escritorio.',
   unaSeleccionCuradaDeCapturas: (v0: string | number | null | undefined): string =>
-    `Una selección curada de capturas reales, no el archivo entero: ${v0} imágenes elegidas porque cada una demuestra algo. Las demás quedan archivadas en el repositorio, sin mostrarse.`,
-  comoSeCuroEstaSeleccion: 'Cómo se curó esta selección',
-  losFondosConLicencia: 'Los fondos con licencia',
-  gruposDelShowroom: 'Grupos del showroom',
-  capturas: 'capturas',
+    `Cada composición combina personalidad visual, tema, layout, modo de experiencia y cara de workspaces sobre Hornero Shell 2.0.0 (${v0} capturas y clips en 1920×1080).`,
+  aplicarComoNest: 'Aplicá cualquiera en un comando con Hornero Nests',
+  verArchivoQa: 'Evidencia QA y archivo histórico (/validation/)',
+  losFondosConLicencia: 'Fondos con licencia',
+  gruposDelShowroom: 'Composiciones del Showroom',
+  capturas: 'piezas',
+  aplicarEsteNest: 'Aplicar como Nest',
 };
 
 export type Messages = typeof es;
 
 const en: Messages = {
-  tarjetaDeMarcaDeHorneroos: 'HorneroOS brand card for the selected-captures showroom.',
+  tarjetaDeMarcaDeHorneroos: 'HorneroOS brand card for the Shell 2.0.0 showcase showroom.',
   elShowroomDeHorneroosCapturas: (v0: string | number | null | undefined): string =>
-    `The HorneroOS showroom: ${v0} selected real captures, grouped by theme. The rest of the archive stays kept, unshown.`,
-  capturasSeleccionadas: 'Selected captures',
-  enPublico: 'public',
+    `Hornero Shell 2.0.0 Showroom: 6 Visual Personalities compositions (${v0} curated 1920×1080 stills and motion clips).`,
+  capturasSeleccionadas: 'Shell 2.0.0 · Visual Personalities',
+  enPublico: '6 compositions',
+  heroTitle: 'Showroom: six ways to make the desktop yours.',
   unaSeleccionCuradaDeCapturas: (v0: string | number | null | undefined): string =>
-    `A curated selection of real captures, not the whole archive: ${v0} images chosen because each one demonstrates something. The rest stay archived in the repository, unshown.`,
-  comoSeCuroEstaSeleccion: 'How this selection was curated',
-  losFondosConLicencia: 'The licensed wallpapers',
-  gruposDelShowroom: 'Showroom groups',
-  capturas: 'captures',
+    `Each composition pairs a Visual Personality, theme, layout, experience mode, and workspace face on Hornero Shell 2.0.0 (${v0} verified 1920×1080 stills and clips).`,
+  aplicarComoNest: 'Apply any look in one command with Hornero Nests',
+  verArchivoQa: 'QA evidence & legacy archive (/validation/)',
+  losFondosConLicencia: 'Licensed wallpapers',
+  gruposDelShowroom: 'Showroom compositions',
+  capturas: 'items',
+  aplicarEsteNest: 'Apply as a Nest',
 };
 
 export const messages: Record<Locale, Messages> = { es, en };
