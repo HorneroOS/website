@@ -27,6 +27,7 @@ import {
   gamingCatalogue,
   latestTagged,
   layouts,
+  packageVersions,
   pins,
   short,
   studioCatalogue,
@@ -145,7 +146,7 @@ const readouts = [
     value: `Hyprland ${maturityName(hyprland?.maturity ?? 'planned').toLowerCase()} · Niri ${maturityName(niri?.maturity ?? 'planned').toLowerCase()}`,
     href: L('/docs/desktop/compositors/'),
   },
-  { label: 'Shell', value: short(pins.shell.sha), href: `${pins.shell.repo}/commit/${pins.shell.sha}` },
+  { label: 'Shell', value: `v${packageVersions.shell}`, href: `${pins.shell.repo}/commit/${pins.shell.sha}` },
 ];
 
 const system = [
@@ -214,27 +215,52 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
       <div class="hero-crt-grid"></div>
     </div>
     <CyberTelemetry locale={locale} />
-    <div class="hero-copy cyber-stagger">
-      <p class="eyebrow">
-        <b>HorneroOS</b>
-        <span>{previewLabel}</span>
-        <span>x86_64 · Arch Linux</span>
-      </p>
-      <h1 id="hero-title">{m.unaEstacionDeTrabajoPara}</h1>
-      <p class="lede">{m.horneroosEsUnSistemaOperativo}</p>
-      <div class="cta-row">
-        <a href={L('/install')} class="cta primary">
-          {m.descargaLaIsoActual}
-        </a>
-        <a href={L('/try')} class="cta secondary">
-          {m.probarHorneroOS}
-        </a>
-        <a href={L('/install/arch')} class="cta secondary">
-          {m.yaUsasArchInstalaViaAur}
-        </a>
-        <a href={L('/editions')} class="cta secondary">
-          {m.elegiTuEdicion}
-        </a>
+    <div class="hero-stage">
+      <div class="hero-copy cyber-stagger">
+        <p class="eyebrow">
+          <b>HorneroOS</b>
+          <span>{previewLabel}</span>
+          <span>x86_64 · Arch Linux</span>
+        </p>
+        <h1 id="hero-title">{m.unaEstacionDeTrabajoPara}</h1>
+        <p class="lede">{m.horneroosEsUnSistemaOperativo}</p>
+        <div class="cta-row">
+          <a href={L('/install')} class="cta primary">
+            {m.descargaLaIsoActual}
+          </a>
+          <a href={L('/try')} class="cta secondary">
+            {m.probarHorneroOS}
+          </a>
+        </div>
+        <p class="hero-sub-links">
+          <a href={L('/install/arch')}>{m.yaUsasArchInstalaViaAur}</a>
+          <span aria-hidden="true">·</span>
+          <a href={L('/editions')}>{m.elegiTuEdicion}</a>
+        </p>
+      </div>
+
+      <div class="monitor cyber-stagger cyber-stagger-delay-1" aria-labelledby="monitor-title">
+        <h2 id="monitor-title" class="visually-hidden">
+          {m.elEscritorioTrabajando}
+        </h2>
+        <div class="monitor-frame cyber-chassis">
+          <div class="monitor-strip">
+            <span class="monitor-leds" aria-hidden="true">
+              <i class="led-amber"></i>
+              <i class="led-celeste"></i>
+              <i class="led-gold"></i>
+            </span>
+            <span class="channel">HORNERO-OS // HYPRLAND + QUICKSHELL</span>
+            <span class="monitor-coords">-34.6037° S, 58.3816° W // AR</span>
+            <a href={L('/showroom')}>{m.todasLasCapturasSeleccionadas}</a>
+          </div>
+          <CaptureFigure
+            slot="CAP-SIGNAL-01"
+            locale={locale}
+            eager
+            sizes="(min-width: 1100px) 54vw, calc(100vw - 2rem)"
+          />
+        </div>
       </div>
     </div>
     <dl class="telemetry" aria-label={m.estadoActualDesdeLosDatos}>
@@ -247,30 +273,6 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
         </div>
       ))}
     </dl>
-  </section>
-
-  <section class="monitor cyber-stagger cyber-stagger-delay-1" aria-labelledby="monitor-title">
-    <h2 id="monitor-title" class="visually-hidden">
-      {m.elEscritorioTrabajando}
-    </h2>
-    <div class="monitor-frame cyber-chassis">
-      <div class="monitor-strip">
-        <span class="monitor-leds" aria-hidden="true">
-          <i class="led-amber"></i>
-          <i class="led-celeste"></i>
-          <i class="led-gold"></i>
-        </span>
-        <span class="channel">HORNERO-OS // HYPRLAND + QUICKSHELL</span>
-        <span class="monitor-coords">-34.6037° S, 58.3816° W // AR</span>
-        <a href={L('/showroom')}>{m.todasLasCapturasSeleccionadas}</a>
-      </div>
-      <CaptureFigure
-        slot="CAP-SIGNAL-01"
-        locale={locale}
-        eager
-        sizes="(min-width: 1500px) 1400px, calc(100vw - 2rem)"
-      />
-    </div>
   </section>
 
   <LivingWorkbench locale={locale} layoutsCount={layouts.length} themesCount={themes.length} pluginsCount={officialPlugins.length} />
@@ -661,9 +663,25 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
     position: relative;
     isolation: isolate;
     display: grid;
-    gap: clamp(1.75rem, 4vw, 3rem);
+    gap: clamp(1.1rem, 2.2vw, 1.75rem);
     margin-top: calc(-1 * clamp(2rem, 1rem + 4vw, 4rem));
-    padding-block: clamp(2rem, 1.5rem + 3vw, 4rem) clamp(1.25rem, 2.5vw, 2rem);
+    padding-block: clamp(1rem, 2vw, 1.85rem) clamp(1.1rem, 2vw, 1.6rem);
+  }
+
+  .hero-stage {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: center;
+  }
+
+  @media (min-width: 1100px) {
+    .hero-stage {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+    }
+
+    .hero .monitor {
+      margin-top: 0;
+    }
   }
 
   .hero-field {
@@ -739,24 +757,53 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
 
   .hero-copy {
     display: grid;
-    gap: 1.25rem;
+    gap: 1rem;
     max-width: 62rem;
+    min-width: 0;
   }
 
   .hero h1 {
     max-width: 18ch;
-    font-size: clamp(2.6rem, 1.5rem + 4vw, 5.4rem);
+    font-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.85rem);
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.02em;
   }
 
+  @media (min-width: 1100px) {
+    .hero h1 {
+      max-width: 15ch;
+      font-size: clamp(2.35rem, 1.3rem + 2.3vw, 3.65rem);
+    }
+  }
+
   .hero .lede {
-    max-width: 56ch;
+    max-width: 48ch;
   }
 
   .hero .cta-row {
-    margin-top: 0.4rem;
+    margin-top: 0.25rem;
+  }
+
+  .hero-sub-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+  }
+
+  .hero-sub-links a {
+    color: var(--ink);
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 0.22em;
+  }
+
+  .hero-sub-links a:hover {
+    color: var(--cue);
+    text-decoration-color: var(--cue);
   }
 
   /* Telemetry: live readouts from the pinned product data, never invented. */
@@ -764,6 +811,16 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     border-top: 1px solid var(--rule-strong);
+  }
+
+  @media (min-width: 960px) {
+    .telemetry {
+      grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.25fr) auto;
+    }
+
+    .telemetry dd a {
+      white-space: nowrap;
+    }
   }
 
   .telemetry > div {

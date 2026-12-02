@@ -30,13 +30,15 @@ const featuredTheme = themes.find((theme) => theme.id === featuredWallpaper.them
 if (!featuredTheme) throw new Error(`Theme ${featuredWallpaper.themeId} is missing from the pinned catalogue`);
 const galleryWallpapers = wallpapers.filter((wallpaper) => wallpaper.id !== featuredWallpaper.id);
 
-const filters = m.idAllLabelTodasLas.map((filter) => ({
-  ...filter,
-  count:
-    filter.id === 'all'
-      ? wallpapers.length
-      : wallpapers.filter((wallpaper) => wallpaper.aestheticTags.includes(filter.id)).length,
-}));
+const filters = m.idAllLabelTodasLas
+  .map((filter) => ({
+    ...filter,
+    count:
+      filter.id === 'all'
+        ? wallpapers.length
+        : wallpapers.filter((wallpaper) => wallpaper.aestheticTags.includes(filter.id)).length,
+  }))
+  .filter((filter) => filter.id === 'all' || filter.count > 0);
 ---
 
 <SiteLayout title={m.fondosHorneroos} description={m.nueveFotografiasHechasEnArgentina}>
@@ -210,7 +212,7 @@ const filters = m.idAllLabelTodasLas.map((filter) => ({
           </button>
         </form>
         <figure>
-          <img class="lightbox-image" src="" alt="" width="1280" height="720" />
+          <div class="lightbox-media-slot" data-lightbox-media></div>
           <figcaption>
             <p class="lightbox-place"></p>
             <h2 id="lightbox-title">{m.vistaPreviaDelFondo}</h2>
@@ -308,7 +310,7 @@ const filters = m.idAllLabelTodasLas.map((filter) => ({
   });
 
   const lightbox = document.querySelector<HTMLDialogElement>('.wallpaper-lightbox');
-  const lightboxImage = lightbox?.querySelector<HTMLImageElement>('.lightbox-image');
+  const lightboxMedia = lightbox?.querySelector<HTMLElement>('[data-lightbox-media]');
   const lightboxPlace = lightbox?.querySelector<HTMLElement>('.lightbox-place');
   const lightboxTitle = lightbox?.querySelector<HTMLElement>('#lightbox-title');
   const lightboxCredit = lightbox?.querySelector<HTMLElement>('.lightbox-credit');
@@ -318,12 +320,20 @@ const filters = m.idAllLabelTodasLas.map((filter) => ({
 
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-lightbox-image]')) {
     link.addEventListener('click', (event) => {
-      if (!lightbox?.showModal || !lightboxImage || !lightboxTitle || !lightboxPlace || !lightboxCredit) return;
+      if (!lightbox?.showModal || !lightboxMedia || !lightboxTitle || !lightboxPlace || !lightboxCredit) return;
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       const data = link.dataset;
-      lightboxImage.src = data.lightboxImage ?? link.href;
-      lightboxImage.alt = data.lightboxAlt ?? '';
+      let img = lightboxMedia.querySelector<HTMLImageElement>('img.lightbox-image');
+      if (!img) {
+        img = document.createElement('img');
+        img.className = 'lightbox-image';
+        img.width = 1280;
+        img.height = 720;
+        lightboxMedia.replaceChildren(img);
+      }
+      img.src = data.lightboxImage ?? link.href;
+      img.alt = data.lightboxAlt ?? '';
       lightboxTitle.textContent = data.lightboxTitle ?? '';
       lightboxPlace.textContent = data.lightboxPlace ?? '';
       lightboxCredit.textContent = fill(msgs.photographBy, {
@@ -694,7 +704,7 @@ const filters = m.idAllLabelTodasLas.map((filter) => ({
   .wallpaper-lightbox figure {
     margin: 0;
   }
-  .lightbox-image {
+  .lightbox-media-slot :global(.lightbox-image) {
     display: block;
     width: 100%;
     height: auto;

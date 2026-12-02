@@ -7,12 +7,12 @@ const { locale } = Astro.props;
 const f = messages[locale];
 const L=(p:string)=>localizePath(p,locale);
 const items=[
- {href:'/desktop',label:'Desktop',note:`${layouts.length} layouts · ${themes.length} themes`},
- {href:'/modes',label:'Modes',note:'5 modes × 4 profiles'},
- {href:'/chromatic',label:'Chromatic',note:'OKLab seed → roles'},
- {href:'/wallpapers',label:'Wallpapers',note:`${wallpapers.length} photographs · 5 reveals`},
- {href:'/welcome',label:'Welcome',note:'First-run tour'},
- {href:'/companion',label:'Javi / Companion',note:`${extensionCatalogue.plugins.length} extensions`}];
+ {href:'/desktop',label:f.navItems.desktopLabel,note:f.navItems.desktopNote(layouts.length,themes.length)},
+ {href:'/modes',label:f.navItems.modesLabel,note:f.navItems.modesNote},
+ {href:'/chromatic',label:f.navItems.chromaticLabel,note:f.navItems.chromaticNote},
+ {href:'/wallpapers',label:f.navItems.wallpapersLabel,note:f.navItems.wallpapersNote(wallpapers.length)},
+ {href:'/welcome',label:f.navItems.welcomeLabel,note:f.navItems.welcomeNote},
+ {href:'/companion',label:f.navItems.companionLabel,note:f.navItems.companionNote(extensionCatalogue.plugins.length)}];
 ---
 <nav class="fn" aria-labelledby="fn-title"><h2 id="fn-title">{f.navTitle}</h2><p>{f.navLede}</p>
 <ul>{items.map(it=><li><a href={L(it.href)}>{it.label}</a><span>{it.note}</span></li>)}</ul></nav>

@@ -53,22 +53,30 @@ function shapes(bar: Bar): Rect[] {
 
 const describe = (b: Bar) => `${b.edge} bar, ${b.style}${b.clear ? ', clear' : ''}`;
 const label = `${name}: ${bars.map(describe).join('; ')}`;
+const clipId = `clip-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${bars.length}`;
 ---
 
 <svg class="diagram" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+  <defs>
+    <clipPath id={clipId}>
+      <rect x="1" y="1" width={W - 2} height={H - 2} rx="5.5" />
+    </clipPath>
+  </defs>
   <rect class="screen" x="0.5" y="0.5" width={W - 1} height={H - 1} rx="6"></rect>
-  {bars.flatMap((b) =>
-    shapes(b).map((s) => (
-      <rect
-        class:list={['bar', { clear: b.clear }]}
-        x={s.x + 0.5}
-        y={s.y + 0.5}
-        width={Math.max(1, s.w - 1)}
-        height={Math.max(1, s.h - 1)}
-        rx={s.r}
-      />
-    )),
-  )}
+  <g clip-path={`url(#${clipId})`}>
+    {bars.flatMap((b) =>
+      shapes(b).map((s) => (
+        <rect
+          class:list={['bar', { clear: b.clear }]}
+          x={s.x + 0.5}
+          y={s.y + 0.5}
+          width={Math.max(1, s.w - 1)}
+          height={Math.max(1, s.h - 1)}
+          rx={s.r}
+        />
+      )),
+    )}
+  </g>
 </svg>
 
 <style>

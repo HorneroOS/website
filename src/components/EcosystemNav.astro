@@ -7,13 +7,13 @@ const { locale, current } = Astro.props;
 const e = messages[locale];
 const L = (p: string) => localizePath(p, locale);
 const items = [
-  { href: '/apps', label: 'Apps', note: `${appsCatalog.total_apps} apps` },
-  { href: '/extensions', label: 'Extensions', note: `${extensionCatalogue.plugins.length} plugins` },
-  { href: '/layouts', label: 'Layouts', note: `${layouts.length} layouts` },
-  { href: '/themes', label: 'Themes', note: `${themes.length} themes` },
-  { href: '/try', label: 'Try', note: 'ISO / VM' },
-  { href: '/install', label: 'Install', note: 'SHA-256' },
-  { href: '/terminals', label: 'Terminals', note: `${terminalCatalogue.integrations.length} integrations` },
+  { href: '/apps', label: e.ecoNav.appsLabel, note: e.ecoNav.appsNote(appsCatalog.total_apps) },
+  { href: '/extensions', label: e.ecoNav.extensionsLabel, note: e.ecoNav.extensionsNote(extensionCatalogue.plugins.length) },
+  { href: '/layouts', label: e.ecoNav.layoutsLabel, note: e.ecoNav.layoutsNote(layouts.length) },
+  { href: '/themes', label: e.ecoNav.themesLabel, note: e.ecoNav.themesNote(themes.length) },
+  { href: '/try', label: e.ecoNav.tryLabel, note: e.ecoNav.tryNote },
+  { href: '/install', label: e.ecoNav.installLabel, note: e.ecoNav.installNote },
+  { href: '/terminals', label: e.ecoNav.terminalsLabel, note: e.ecoNav.terminalsNote(terminalCatalogue.integrations.length) },
 ];
 ---
 <nav class="eco" aria-labelledby="eco-title">

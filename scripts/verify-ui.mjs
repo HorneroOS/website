@@ -21,9 +21,10 @@ import puppeteer from 'puppeteer';
 const DIST = path.resolve('dist');
 const WIDTHS = [1440, 1024, 390];
 const DEFAULT_ROUTES = [
-  '/', '/en/', '/desktop/', '/en/desktop/', '/wallpapers/', '/en/wallpapers/',
-  '/organizations/', '/en/organizations/', '/extensions/', '/themes/',
-  '/layouts/', '/apps/', '/install/', '/releases/', '/editions/', '/try/',
+  '/', '/en/', '/desktop/', '/en/desktop/', '/modes/', '/chromatic/',
+  '/wallpapers/', '/en/wallpapers/', '/organizations/', '/en/organizations/',
+  '/extensions/', '/themes/', '/layouts/', '/apps/', '/studio/', '/gaming/',
+  '/install/', '/releases/', '/editions/', '/try/',
 ];
 const routesArg = process.argv.find((a) => a.startsWith('--routes='));
 const ROUTES = routesArg ? routesArg.slice('--routes='.length).split(',') : DEFAULT_ROUTES;
@@ -76,10 +77,14 @@ async function checkRoute(route, width, scheme, reducedMotion) {
     mains: document.querySelectorAll('main').length,
     scrollWidth: document.documentElement.scrollWidth,
     innerWidth: window.innerWidth,
+    headerHeight: document.querySelector('header.site-nav')?.getBoundingClientRect().height ?? 0,
   }));
   if (audit.mains !== 1) errors.push(`landmark: ${audit.mains} <main> elements`);
   if (audit.scrollWidth > audit.innerWidth + 1) {
     errors.push(`overflow: scrollWidth ${audit.scrollWidth} > viewport ${audit.innerWidth}`);
+  }
+  if ((width === 1440 || width === 390) && audit.headerHeight > 80) {
+    errors.push(`header: wrapped height ${Math.round(audit.headerHeight)}px > 80px single-row budget`);
   }
   checks += 1;
   if (errors.length) failures.push(`${label}\n  - ${errors.join('\n  - ')}`);

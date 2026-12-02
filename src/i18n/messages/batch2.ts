@@ -17,6 +17,7 @@ const es = {
   rootsTitle: 'Explorador Roots: pines fijados en vivo',
   rootsLede: 'Elegí un repositorio fijado y leé su commit real del catálogo de producto. Es un índice del navegador, no una captura.',
   apps: 'aplicaciones',
+  appsCount: (n: number) => `${n} ${n === 1 ? 'aplicación' : 'aplicaciones'}`,
   packages: 'paquetes',
   license: 'licencia',
   status: 'estado',
@@ -29,6 +30,17 @@ const es = {
   pkg: 'paquete',
   navTitle: 'Seguí explorando HorneroOS',
   navLede: 'Las demás superficies de esta tanda, con conteos del catálogo de producto cuando los hay.',
+  navItems: {
+    studioLabel: 'Studio',
+    gamingLabel: 'Gaming',
+    greeterLabel: 'Greeter',
+    terminalsLabel: 'Terminales', terminalsNote: (n: number) => `${n} integraciones`,
+    showroomLabel: 'Showroom',
+    releasesLabel: 'Versiones', releasesNote: (n: number) => `${n} releases`,
+    rootsLabel: 'Historia', rootsNote: 'Desde 2018',
+    docsLabel: 'Docs', docsNote: 'HorneroOS/docs',
+    searchLabel: 'Buscar', searchNote: 'Pagefind',
+  },
   readout: (n: string, d: string) => `${n}: ${d}.`,
 };
 export type Messages = typeof es;
@@ -50,6 +62,7 @@ const en: Messages = {
   rootsTitle: 'Roots explorer: live pinned commits',
   rootsLede: 'Pick a pinned repository and read its real product-catalogue commit. This is a browser index, not a screenshot.',
   apps: 'applications',
+  appsCount: (n: number) => `${n} ${n === 1 ? 'application' : 'applications'}`,
   packages: 'packages',
   license: 'licence',
   status: 'status',
@@ -62,6 +75,17 @@ const en: Messages = {
   pkg: 'package',
   navTitle: 'Keep exploring HorneroOS',
   navLede: 'The other surfaces in this batch, with product catalogue counts where available.',
+  navItems: {
+    studioLabel: 'Studio',
+    gamingLabel: 'Gaming',
+    greeterLabel: 'Greeter',
+    terminalsLabel: 'Terminals', terminalsNote: (n: number) => `${n} integrations`,
+    showroomLabel: 'Showroom',
+    releasesLabel: 'Releases', releasesNote: (n: number) => `${n} releases`,
+    rootsLabel: 'Roots', rootsNote: 'Since 2018',
+    docsLabel: 'Docs', docsNote: 'HorneroOS/docs',
+    searchLabel: 'Search', searchNote: 'Pagefind',
+  },
   readout: (n: string, d: string) => `${n}: ${d}.`,
 };
 export const messages: Record<Locale, Messages> = { es, en };
