@@ -679,11 +679,6 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
       grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
     }
 
-    .hero h1 {
-      font-size: clamp(2.35rem, 1.3rem + 2.3vw, 3.65rem);
-      max-width: 15ch;
-    }
-
     .hero .monitor {
       margin-top: 0;
     }
@@ -773,6 +768,13 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 1100px) {
+    .hero h1 {
+      max-width: 15ch;
+      font-size: clamp(2.35rem, 1.3rem + 2.3vw, 3.65rem);
+    }
   }
 
   .hero .lede {

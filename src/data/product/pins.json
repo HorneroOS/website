@@ -47,7 +47,7 @@
     "v0.2.0-preview42"
   ],
   "packageVersions": {
-    "shell": "1.13.2",
+    "shell": "1.13.3",
     "config": "0.11.0",
     "horneroctl": "0.2.9",
     "greeter": "1.4.0"

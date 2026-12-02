@@ -4,8 +4,8 @@
 // technical summary available in a details element.
 export const releaseNotes: Record<string, { es: string; en: string }> = {
   '0.2.1': {
-    es: 'Candidata de paquetes en curso tras Living Desktop (sin ISO nueva): hornero-shell 1.13.2, hornero-config 0.11.0, hornero-greeter 1.4.0 y horneroctl 0.2.9 en camino. Las imágenes firmadas v0.2.0 (ISO 7.0 GB y QCOW2 2.0 GB) siguen siendo las vigentes.',
-    en: 'In-flight post-Living Desktop package candidate (no new ISO): hornero-shell 1.13.2, hornero-config 0.11.0, hornero-greeter 1.4.0, and horneroctl 0.2.9 in progress. The signed v0.2.0 images (7.0 GB ISO and 2.0 GB QCOW2) remain the current published media.',
+    es: 'Candidata de paquetes en curso tras Living Desktop (sin ISO nueva): hornero-shell 1.13.0-2, hornero-config 0.11.0-1, hornero-greeter 1.4.0-1 y horneroctl 0.2.7 en curso. Las imágenes firmadas v0.2.0 (ISO 7.0 GB y QCOW2 2.0 GB) siguen siendo las vigentes.',
+    en: 'In-flight post-Living Desktop package candidate (no new ISO): hornero-shell 1.13.0-2, hornero-config 0.11.0-1, hornero-greeter 1.4.0-1, and horneroctl 0.2.7 in flight. The signed v0.2.0 images (7.0 GB ISO and 2.0 GB QCOW2) remain the current published media.',
   },
   '0.2.0': {
     es: 'Lanzamiento oficial HorneroOS v0.2.0: Desktop, Studio, Gaming y Niri pasan a ser ediciones soportadas para uso diario. Publica la ISO instalable y live offline-capable firmada con GPG (horneroos-2026.11-x86_64.iso, 7.0 GB, repo offline de 1.107 paquetes, Calamares 3.4.3, Hornero Apps y Signal Flight Welcome) y el QCOW2 Desktop preinstalado firmado (horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst, 2.0 GB), junto a hornero-shell 1.6.1-2, hornero-config 0.6.0-1, hornero-greeter 1.3.0-1, hornero-greeter-greetd 0.2.0-1 y horneroctl-bin 0.2.0_preview63-1 en AUR.',

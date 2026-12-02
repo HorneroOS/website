@@ -628,42 +628,62 @@ if (FETCH_ONLY) {
   process.exit(0);
 }
 
-// Release tags and latest package tags are snapshotted into pins.json by a
-// sync, so --check stays deterministic (it never asks the network what was
-// tagged since).
+// Release tags and package tags at the pinned SHAs are snapshotted into
+// pins.json by a sync, so --check stays deterministic (it never asks the
+// network what was tagged since).
 if (!CHECK) {
   const lsRemoteTags = (repo) =>
     execFileSync('git', ['ls-remote', '--tags', repo], { encoding: 'utf8' })
       .split('\n')
-      .map((l) => l.split('\t')[1] ?? '')
-      .filter((ref) => ref && !ref.endsWith('^{}'))
-      .map((ref) => ref.replace('refs/tags/', ''));
-
-  const latestSemverTag = (tags, prefixRe) => {
-    const versions = tags
-      .map((tag) => prefixRe.exec(tag)?.[1])
       .filter(Boolean)
-      .sort((a, b) => {
-        const pa = a.split('.').map(Number);
-        const pb = b.split('.').map(Number);
-        for (let i = 0; i < 3; i += 1) if (pa[i] !== pb[i]) return pb[i] - pa[i];
-        return 0;
+      .map((l) => {
+        const [sha = '', ref = ''] = l.split('\t');
+        return { sha: sha.trim(), tag: ref.replace('refs/tags/', '') };
       });
-    return versions[0] ?? null;
+
+  const cmpSemverDesc = (a, b) => {
+    const pa = a.split('.').map(Number);
+    const pb = b.split('.').map(Number);
+    for (let i = 0; i < 3; i += 1) if (pa[i] !== pb[i]) return pb[i] - pa[i];
+    return 0;
   };
 
-  const horneroTags = lsRemoteTags(pins.sources.hornero.repo);
+  const versionForPin = (entries, targetSha, prefixRe, prev) => {
+    const deref = new Map();
+    for (const { sha, tag } of entries) {
+      if (tag.endsWith('^{}')) deref.set(tag.slice(0, -3), sha);
+    }
+    const clean = entries.filter((e) => e.tag && !e.tag.endsWith('^{}'));
+    const exact = clean
+      .filter((e) => (deref.get(e.tag) ?? e.sha) === targetSha)
+      .map((e) => prefixRe.exec(e.tag)?.[1])
+      .filter(Boolean)
+      .sort(cmpSemverDesc);
+    if (exact[0]) return exact[0];
+    if (!BUMP && prev) return prev;
+    return clean
+      .map((e) => prefixRe.exec(e.tag)?.[1])
+      .filter(Boolean)
+      .sort(cmpSemverDesc)[0] ?? prev ?? null;
+  };
+
+  const horneroEntries = lsRemoteTags(pins.sources.hornero.repo);
   pins.releaseTags = [
-    ...new Set(horneroTags.filter((t) => /^v\d/.test(t))),
+    ...new Set(
+      horneroEntries
+        .filter((e) => !e.tag.endsWith('^{}') && /^v\d/.test(e.tag))
+        .map((e) => e.tag),
+    ),
   ].sort();
 
-  const shellVer = latestSemverTag(lsRemoteTags(pins.sources.shell.repo), /^pkg\/hornero-shell-v(\d+\.\d+\.\d+)$/);
-  const configVer = latestSemverTag(lsRemoteTags(pins.sources.config.repo), /^pkg\/hornero-config-v(\d+\.\d+\.\d+)$/);
-  const horneroctlVer = latestSemverTag(horneroTags, /^horneroctl-v(\d+\.\d+\.\d+)$/);
-  const greeterVer = latestSemverTag(lsRemoteTags(pins.sources.greeter.repo), /^pkg\/hornero-greeter-v(\d+\.\d+\.\d+)$/);
+  const prevVer = pins.packageVersions ?? {};
+  const shellVer = versionForPin(lsRemoteTags(pins.sources.shell.repo), pins.sources.shell.sha, /^pkg\/hornero-shell-v(\d+\.\d+\.\d+)$/, prevVer.shell);
+  const configVer = versionForPin(lsRemoteTags(pins.sources.config.repo), pins.sources.config.sha, /^pkg\/hornero-config-v(\d+\.\d+\.\d+)$/, prevVer.config);
+  const horneroctlVer = versionForPin(horneroEntries, pins.sources.hornero.sha, /^horneroctl-v(\d+\.\d+\.\d+)$/, prevVer.horneroctl);
+  const greeterVer = versionForPin(lsRemoteTags(pins.sources.greeter.repo), pins.sources.greeter.sha, /^pkg\/hornero-greeter-v(\d+\.\d+\.\d+)$/, prevVer.greeter);
 
   pins.packageVersions = {
-    ...(pins.packageVersions ?? {}),
+    ...prevVer,
     ...(shellVer ? { shell: shellVer } : {}),
     ...(configVer ? { config: configVer } : {}),
     ...(horneroctlVer ? { horneroctl: horneroctlVer } : {}),

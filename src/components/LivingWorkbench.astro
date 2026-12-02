@@ -49,7 +49,7 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
       <div class="wb-motion-card" aria-hidden="true">
         <span class="wb-motion-led"></span>
         <span class="wb-motion-lines"><i></i><i></i></span>
-        <span class="wb-motion-pill" data-motion-curve>settleSmooth</span>
+        <span class="wb-motion-pill" data-motion-curve data-instant-label={w.motionCurveInstant}>settleSmooth</span>
       </div>
     </div>
     <p class="wb-readout" data-motion-readout aria-live="polite">{w.motionReadout('Standard', 240)} · cubic-bezier(0.32, 1.24, 0.42, 1)</p>
@@ -131,12 +131,13 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 
     const stage = root.querySelector('[data-motion-stage]') as HTMLElement | null;
     const readout = root.querySelector('[data-motion-readout]');
-    const curveEl = root.querySelector('[data-motion-curve]');
+    const curveEl = root.querySelector('[data-motion-curve]') as HTMLElement | null;
+    const instantLabel = curveEl?.dataset.instantLabel ?? 'instant';
     const curves: Record<string, { css: string; label: string }> = {
       reduced: { css: 'cubic-bezier(0.2, 0.8, 0.2, 1)', label: 'easeOut' },
       standard: { css: 'cubic-bezier(0.32, 1.24, 0.42, 1)', label: 'settleSmooth' },
       full: { css: 'cubic-bezier(0.34, 1.3, 0.5, 1)', label: 'settleOvershoot' },
-      off: { css: 'steps(1, end)', label: 'instant' },
+      off: { css: 'steps(1, end)', label: instantLabel },
     };
     root.querySelectorAll('[data-motion]').forEach((b) => b.addEventListener('click', () => {
       root.querySelectorAll('[data-motion]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
@@ -217,6 +218,9 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
       else drawEq(0, false);
     };
     drawEq(0, false);
+    new MutationObserver(() => {
+      if (!playing) drawEq(0, false);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-color-mode'] });
     toggle?.addEventListener('click', () => setPlaying(!playing));
     new IntersectionObserver((es) => { visible = es.some((e) => e.isIntersecting); if (visible && playing) raf = requestAnimationFrame(draw); else cancelAnimationFrame(raf); }).observe(root);
     document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); });
