@@ -1,5 +1,23 @@
 [
   {
+    "name": "v0.2.1",
+    "version": "0.2.1",
+    "date": "2026-12-01",
+    "status": "candidate",
+    "summary": "Unpublished package candidate post-Living Desktop: hornero-shell 1.13.0-2, hornero-config 0.11.0-1, hornero-greeter 1.4.0-1, and horneroctl 0.2.7 in flight. This is a candidate of packages only: no new ISO or QCOW2 was built or published for v0.2.1, and the signed v0.2.0 images remain current.",
+    "manifest": "hornero-0.2.1",
+    "shell": {
+      "sha": "e5fb80260d257830517be08e2ab182f24df54897",
+      "subject": "feat(workspaces): optional Morph Signal face with spring shape morph (#782)"
+    },
+    "config": {
+      "sha": "60e6b242176709fbd357578ca91316885512a581",
+      "subject": "chore(shell): resync shell.default.json after workspace Morph face (#209)"
+    },
+    "installer": "pinned",
+    "iso": "future"
+  },
+  {
     "name": "v0.2.0",
     "version": "0.2.0",
     "date": "2026-11-28",

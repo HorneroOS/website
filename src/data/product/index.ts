@@ -254,6 +254,14 @@ export const editions = editionCatalogue.editions;
 export const studioCatalogue = editionCatalogue.studio;
 export const gamingCatalogue = editionCatalogue.gaming;
 export const pins = pinsJson.sources as Record<'shell' | 'config' | 'hornero' | 'docs' | 'greeter' | 'plugins', { repo: string; sha: string }>;
+export const packageVersions = (
+  pinsJson as { packageVersions?: { shell: string; config: string; horneroctl: string; greeter: string } }
+).packageVersions ?? {
+  shell: '1.13.2',
+  config: '0.11.0',
+  horneroctl: '0.2.9',
+  greeter: '1.4.0',
+};
 
 export const short = (sha: string) => sha.slice(0, 7);
 export const commitUrl = (repo: string, sha: string) => `${repo}/commit/${sha}`;

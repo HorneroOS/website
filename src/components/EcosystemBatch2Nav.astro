@@ -7,15 +7,15 @@ const { locale, current } = Astro.props;
 const e = messages[locale];
 const L = (p: string) => localizePath(p, locale);
 const items = [
-  { href: '/studio', label: 'Studio', note: `${studioCatalogue.applications.length} ${e.apps}` },
-  { href: '/gaming', label: 'Gaming', note: `${gamingCatalogue?.applications.length ?? 0} ${e.apps}` },
-  { href: '/greeter', label: 'Greeter', note: `${greeter.languages.length} ${e.languages}` },
-  { href: '/terminals', label: 'Terminals', note: `${terminalCatalogue.integrations.length} integrations` },
-  { href: '/showroom', label: 'Showroom', note: e.captures },
-  { href: '/releases', label: 'Releases', note: `${releases.length} releases` },
-  { href: '/roots', label: 'Roots', note: '2018 —' },
-  { href: '/docs', label: 'Docs', note: 'HorneroOS/docs' },
-  { href: '/search', label: 'Search', note: 'Pagefind' },
+  { href: '/studio', label: e.navItems.studioLabel, note: e.appsCount(studioCatalogue.applications.length) },
+  { href: '/gaming', label: e.navItems.gamingLabel, note: e.appsCount(gamingCatalogue?.applications.length ?? 0) },
+  { href: '/greeter', label: e.navItems.greeterLabel, note: `${greeter.languages.length} ${e.languages}` },
+  { href: '/terminals', label: e.navItems.terminalsLabel, note: e.navItems.terminalsNote(terminalCatalogue.integrations.length) },
+  { href: '/showroom', label: e.navItems.showroomLabel, note: e.captures },
+  { href: '/releases', label: e.navItems.releasesLabel, note: e.navItems.releasesNote(releases.length) },
+  { href: '/roots', label: e.navItems.rootsLabel, note: e.navItems.rootsNote },
+  { href: '/docs', label: e.navItems.docsLabel, note: e.navItems.docsNote },
+  { href: '/search', label: e.navItems.searchLabel, note: e.navItems.searchNote },
 ];
 ---
 <nav class="bx" aria-labelledby="bx-nav-title">

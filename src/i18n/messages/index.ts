@@ -2,6 +2,9 @@
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
+import { extensionCatalogue } from '../../data/product';
+
+const officialPluginsCount = extensionCatalogue.plugins.filter((p) => p.trust === 'official').length;
 
 const es = {
   maturityLabels: {
@@ -30,8 +33,11 @@ const es = {
   seleccionPorDefecto: ' · selección por defecto',
   version: 'Versión',
   ediciones: 'Ediciones',
-  paraUsoDiarioPlanificadas: (v0: string | number | null | undefined, v1: string | number | null | undefined): string =>
-    `${v0} para uso diario · ${v1} planificadas`,
+  paraUsoDiarioPlanificadas: (v0: string | number | null | undefined, v1: string | number | null | undefined): string => {
+    const plannedCount = Number(v1);
+    const plannedWord = plannedCount === 1 ? 'planificada' : 'planificadas';
+    return `${v0} para uso diario · ${v1} ${plannedWord}`;
+  },
   compositor: 'Compositor',
   unaHerramientaDeSistemaPara:
     'CLI nativa escrita en V 0.5.2: diagnóstico seguro para la privacidad con horneroctl hardware rollcall en menos de 5 ms, gestor horneroctl apps webapp / tui, verificación criptográfica Ed25519/SHA256 con vlib, salida --json y vista previa --dry-run.',
@@ -41,9 +47,9 @@ const es = {
   iaLocalYSeguridad: 'IA local aislada y atribución Polkit',
   iaLocalYSeguridadDesc:
     'Aislamiento de recursos mediante app-models.slice (CPUWeight=20) y app-agents.slice, más atribución de ancestría de agentes de código en prompts Polkit con insignia AI AGENT.',
-  ecosistemaYChromatic: '35+ plugins firmados y Hornero Chromatic',
+  ecosistemaYChromatic: `${officialPluginsCount} plugins firmados y Hornero Chromatic`,
   ecosistemaYChromaticDesc:
-    'Más de 35 plugins PluginKit 3 firmados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y temas unificados Hornero Chromatic en Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.',
+    `${officialPluginsCount} plugins PluginKit 3 firmados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y temas unificados Hornero Chromatic en Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.`,
   verMatrizComparativa: 'Comparar contra Omarchy, CachyOS, Ryoku, Bazzite y Pop!_OS',
   actualizaciones: 'Actualizaciones',
   lasConsultasDeActualizacionSolo:
@@ -228,7 +234,7 @@ const es = {
           { tone: 'phosphor', text: '  ✓ hornero-containers     drawer      podman.read     SIGNED' },
           { tone: 'phosphor', text: '  ✓ hornero-ai-usage       bar-right   slice.metrics   SIGNED' },
           { tone: 'signal', text: '  ✓ hornero-github-stats   widget      gh.readonly     SIGNED' },
-          { tone: 'muted', text: '  35 official plugins verified · zero silent permissions' },
+          { tone: 'muted', text: `  ${officialPluginsCount} official plugins verified · zero silent permissions` },
         ],
       },
       {
@@ -329,9 +335,9 @@ const en: Messages = {
   iaLocalYSeguridad: 'Local AI isolation & Polkit attribution',
   iaLocalYSeguridadDesc:
     'Systemd cgroup isolation via app-models.slice (CPUWeight=20) and app-agents.slice, plus Coding-Agent Ancestry Attribution on Polkit prompts with an AI AGENT badge.',
-  ecosistemaYChromatic: '35+ signed plugins & Hornero Chromatic',
+  ecosistemaYChromatic: `${officialPluginsCount} signed plugins & Hornero Chromatic`,
   ecosistemaYChromaticDesc:
-    '35+ signed PluginKit 3 plugins (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and unified Hornero Chromatic theming across Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt.',
+    `${officialPluginsCount} signed PluginKit 3 plugins (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and unified Hornero Chromatic theming across Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt.`,
   verMatrizComparativa: 'Compare against Omarchy, CachyOS, Ryoku, Bazzite & Pop!_OS',
   actualizaciones: 'Updates',
   lasConsultasDeActualizacionSolo:
@@ -515,7 +521,7 @@ const en: Messages = {
           { tone: 'phosphor', text: '  ✓ hornero-containers     drawer      podman.read     SIGNED' },
           { tone: 'phosphor', text: '  ✓ hornero-ai-usage       bar-right   slice.metrics   SIGNED' },
           { tone: 'signal', text: '  ✓ hornero-github-stats   widget      gh.readonly     SIGNED' },
-          { tone: 'muted', text: '  35 official plugins verified · zero silent permissions' },
+          { tone: 'muted', text: `  ${officialPluginsCount} official plugins verified · zero silent permissions` },
         ],
       },
       {

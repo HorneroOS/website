@@ -628,20 +628,48 @@ if (FETCH_ONLY) {
   process.exit(0);
 }
 
-// Release tags are snapshotted into pins.json by a sync, so --check stays
-// deterministic (it never asks the network what was tagged since).
+// Release tags and latest package tags are snapshotted into pins.json by a
+// sync, so --check stays deterministic (it never asks the network what was
+// tagged since).
 if (!CHECK) {
-  const remote = execFileSync('git', ['ls-remote', '--tags', pins.sources.hornero.repo], { encoding: 'utf8' });
+  const lsRemoteTags = (repo) =>
+    execFileSync('git', ['ls-remote', '--tags', repo], { encoding: 'utf8' })
+      .split('\n')
+      .map((l) => l.split('\t')[1] ?? '')
+      .filter((ref) => ref && !ref.endsWith('^{}'))
+      .map((ref) => ref.replace('refs/tags/', ''));
+
+  const latestSemverTag = (tags, prefixRe) => {
+    const versions = tags
+      .map((tag) => prefixRe.exec(tag)?.[1])
+      .filter(Boolean)
+      .sort((a, b) => {
+        const pa = a.split('.').map(Number);
+        const pb = b.split('.').map(Number);
+        for (let i = 0; i < 3; i += 1) if (pa[i] !== pb[i]) return pb[i] - pa[i];
+        return 0;
+      });
+    return versions[0] ?? null;
+  };
+
+  const horneroTags = lsRemoteTags(pins.sources.hornero.repo);
   pins.releaseTags = [
-    ...new Set(
-      remote
-        .split('\n')
-        .map((l) => l.split('\t')[1] ?? '')
-        .filter((ref) => ref && !ref.endsWith('^{}'))
-        .map((ref) => ref.replace('refs/tags/', ''))
-        .filter((t) => /^v\d/.test(t)),
-    ),
+    ...new Set(horneroTags.filter((t) => /^v\d/.test(t))),
   ].sort();
+
+  const shellVer = latestSemverTag(lsRemoteTags(pins.sources.shell.repo), /^pkg\/hornero-shell-v(\d+\.\d+\.\d+)$/);
+  const configVer = latestSemverTag(lsRemoteTags(pins.sources.config.repo), /^pkg\/hornero-config-v(\d+\.\d+\.\d+)$/);
+  const horneroctlVer = latestSemverTag(horneroTags, /^horneroctl-v(\d+\.\d+\.\d+)$/);
+  const greeterVer = latestSemverTag(lsRemoteTags(pins.sources.greeter.repo), /^pkg\/hornero-greeter-v(\d+\.\d+\.\d+)$/);
+
+  pins.packageVersions = {
+    ...(pins.packageVersions ?? {}),
+    ...(shellVer ? { shell: shellVer } : {}),
+    ...(configVer ? { config: configVer } : {}),
+    ...(horneroctlVer ? { horneroctl: horneroctlVer } : {}),
+    ...(greeterVer ? { greeter: greeterVer } : {}),
+  };
+
   writeFileSync(pinsPath, `${JSON.stringify(pins, null, 2)}\n`);
 }
 

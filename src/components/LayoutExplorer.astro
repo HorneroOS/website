@@ -19,7 +19,7 @@ const barLine = (l: (typeof layouts)[number]) => l.bars.map((b) => `${b.edge} ·
     <div data-lx-panel={l.id} hidden={i !== 0} class="lx-panel">
       <LayoutDiagram bars={l.bars} name={l.name} />
       <p>{l.description}</p>
-      <p class="lx-bars"><strong>{l.bars.length} {e.layoutBars}:</strong> {barLine(l)}</p>
+      <p class="lx-bars"><strong>{e.layoutBarsCount(l.bars.length)}:</strong> {barLine(l)}</p>
     </div>
   ))}
   <p data-lx-out aria-live="polite">{e.layoutReadout(layouts[0].name, barLine(layouts[0]))}</p>

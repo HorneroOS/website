@@ -43,11 +43,16 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
         ))
       }
     </div>
-    <div class="wb-stage" data-motion-stage data-motion-ms="240">
-      <span class="wb-dot" aria-hidden="true"></span>
+    <div class="wb-stage" data-motion-stage data-motion-ms="240" data-motion-profile="standard">
+      <div class="wb-motion-grid" aria-hidden="true"></div>
       <span class="wb-track" aria-hidden="true"></span>
+      <div class="wb-motion-card" aria-hidden="true">
+        <span class="wb-motion-led"></span>
+        <span class="wb-motion-lines"><i></i><i></i></span>
+        <span class="wb-motion-pill" data-motion-curve>settleSmooth</span>
+      </div>
     </div>
-    <p class="wb-readout" data-motion-readout aria-live="polite">{w.motionReadout('Standard', 240)}</p>
+    <p class="wb-readout" data-motion-readout aria-live="polite">{w.motionReadout('Standard', 240)} · cubic-bezier(0.32, 1.24, 0.42, 1)</p>
     <p class="wb-note">{w.zeroIdle}</p>
   </div>
 
@@ -59,11 +64,17 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
       <span class="wb-note">{w.mediaModes}</span>
     </div>
     <div class="wb-media">
-      <div class="wb-vinyl" data-vinyl aria-hidden="true"><span></span></div>
-      <canvas data-eq width="520" height="160" aria-label={w.eqLabel} role="img"></canvas>
-      <div class="wb-radial" aria-hidden="true">{Array.from({ length: 12 }).map(() => <i></i>)}</div>
+      <div class="wb-vinyl" data-vinyl aria-hidden="true">
+        <span class="wb-vinyl-disc">
+          <i class="wb-vinyl-label"><b>SIGNAL</b></i>
+        </span>
+      </div>
+      <div class="wb-eq-wrap">
+        <canvas data-eq width="520" height="160" aria-label={w.eqLabel} role="img"></canvas>
+        <ul class="wb-eq-labels" aria-label={w.eqLabel}>{eqBands.map((hz) => <li>{hz >= 1000 ? `${hz / 1000}k` : hz}</li>)}</ul>
+      </div>
+      <div class="wb-radial" aria-hidden="true">{[0.34, 0.56, 0.78, 0.92, 0.68, 0.84, 0.96, 0.74, 0.6, 0.48, 0.36, 0.28].map((h) => <i style={`--h:${h}`}></i>)}</div>
     </div>
-    <ul class="wb-eq-labels" aria-label={w.eqLabel}>{eqBands.map((hz) => <li>{hz >= 1000 ? `${hz / 1000}k` : hz} Hz</li>)}</ul>
   </div>
 
   <div class="wb-panel" role="tabpanel" id="wb-panel-desktop" aria-labelledby="wb-tab-desktop" data-wb-panel="desktop" hidden>
@@ -105,6 +116,7 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
     const select = (btn: HTMLButtonElement) => {
       tabs.forEach((t) => { t.setAttribute('aria-selected', t === btn ? 'true' : 'false'); (t as HTMLElement).tabIndex = t === btn ? 0 : -1; });
       panels.forEach((p) => { (p as HTMLElement).hidden = (p as HTMLElement).dataset.wbPanel !== btn.dataset.wbTab; });
+      if (btn.dataset.wbTab === 'media' && !playing) drawEq(0, false);
       btn.focus();
     };
     tabs.forEach((t, i) => {
@@ -119,23 +131,81 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
 
     const stage = root.querySelector('[data-motion-stage]') as HTMLElement | null;
     const readout = root.querySelector('[data-motion-readout]');
+    const curveEl = root.querySelector('[data-motion-curve]');
+    const curves: Record<string, { css: string; label: string }> = {
+      reduced: { css: 'cubic-bezier(0.2, 0.8, 0.2, 1)', label: 'easeOut' },
+      standard: { css: 'cubic-bezier(0.32, 1.24, 0.42, 1)', label: 'settleSmooth' },
+      full: { css: 'cubic-bezier(0.34, 1.3, 0.5, 1)', label: 'settleOvershoot' },
+      off: { css: 'steps(1, end)', label: 'instant' },
+    };
     root.querySelectorAll('[data-motion]').forEach((b) => b.addEventListener('click', () => {
       root.querySelectorAll('[data-motion]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const id = (b as HTMLElement).dataset.motion ?? 'standard';
       const ms = Number((b as HTMLElement).dataset.ms ?? 240);
-      if (stage) { stage.dataset.motionMs = String(ms); stage.style.setProperty('--wb-ms', `${ms}ms`); }
-      if (readout) readout.textContent = `${b.textContent?.trim() ?? ''} · ${ms} ms`;
+      const curve = curves[id] ?? curves.standard;
+      if (stage) {
+        stage.dataset.motionMs = String(ms);
+        stage.dataset.motionProfile = id;
+        stage.style.setProperty('--wb-ms', `${Math.max(ms, 1)}ms`);
+        stage.style.setProperty('--wb-ease', curve.css);
+      }
+      if (curveEl) curveEl.textContent = curve.label;
+      if (readout) readout.textContent = `${b.textContent?.trim() ?? ''} · ${curve.css}`;
     }));
 
     const canvas = root.querySelector('[data-eq]') as HTMLCanvasElement | null;
     const toggle = root.querySelector('[data-eq-toggle]') as HTMLButtonElement | null;
     const vinyl = root.querySelector('[data-vinyl]') as HTMLElement | null;
+    const REST_BANDS = [0.34, 0.54, 0.82, 0.66, 0.9, 0.74, 0.52, 0.7, 0.44, 0.26];
     let raf = 0; let playing = false; let visible = true;
+
+    const drawEq = (t: number, active: boolean) => {
+      const ctx = canvas?.getContext('2d');
+      if (!ctx || !canvas) return;
+      const styles = getComputedStyle(document.documentElement);
+      const signal = styles.getPropertyValue('--signal').trim() || '#f2ac52';
+      const cue = styles.getPropertyValue('--ar-celeste').trim() || '#8bcef0';
+      const rule = styles.getPropertyValue('--rule').trim() || 'rgba(255,255,255,0.14)';
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Subtle reference baseline grid lines
+      ctx.strokeStyle = rule;
+      ctx.lineWidth = 1;
+      for (const y of [Math.round(h * 0.25), Math.round(h * 0.5), Math.round(h * 0.75)]) {
+        ctx.beginPath();
+        ctx.moveTo(0, y + 0.5);
+        ctx.lineTo(w, y + 0.5);
+        ctx.stroke();
+      }
+
+      const colW = w / 10;
+      const barW = Math.round(colW * 0.64);
+      const padX = Math.round((colW - barW) / 2);
+      const grad = ctx.createLinearGradient(0, 12, 0, h);
+      grad.addColorStop(0, cue);
+      grad.addColorStop(0.28, signal);
+      grad.addColorStop(1, signal);
+
+      for (let i = 0; i < 10; i++) {
+        const level = active
+          ? 0.18 + Math.abs(Math.sin(t / 280 + i * 0.65) * 0.55 + Math.cos(t / 430 + i * 1.1) * 0.24)
+          : REST_BANDS[i];
+        const barH = Math.max(18, Math.round(level * (h - 24)));
+        const x = Math.round(i * colW + padX);
+        const y = h - barH;
+        ctx.fillStyle = grad;
+        ctx.fillRect(x, y, barW, barH);
+        // Phosphor/celeste peak cap
+        ctx.fillStyle = cue;
+        ctx.fillRect(x, Math.max(4, y - 5), barW, 3);
+      }
+    };
+
     const draw = (t: number) => {
       if (!playing || !visible || document.hidden) return;
-      const ctx = canvas?.getContext('2d'); if (!ctx || !canvas) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--signal') || '#e85d04';
-      for (let i = 0; i < 10; i++) { const h = 30 + Math.abs(Math.sin(t / 300 + i)) * 110; ctx.fillRect(8 + i * 52, 160 - h, 36, h); }
+      drawEq(t, true);
       raf = requestAnimationFrame(draw);
     };
     const setPlaying = (on: boolean) => {
@@ -144,7 +214,9 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
       if (vinyl) vinyl.dataset.playing = String(playing);
       cancelAnimationFrame(raf);
       if (playing) raf = requestAnimationFrame(draw);
+      else drawEq(0, false);
     };
+    drawEq(0, false);
     toggle?.addEventListener('click', () => setPlaying(!playing));
     new IntersectionObserver((es) => { visible = es.some((e) => e.isIntersecting); if (visible && playing) raf = requestAnimationFrame(draw); else cancelAnimationFrame(raf); }).observe(root);
     document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); });
@@ -175,16 +247,142 @@ const eqBands = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000];
   .wb button { font: inherit; padding: .35rem .7rem; border: 1px solid var(--rule); background: var(--base); color: var(--ink); cursor: pointer; border-radius: 2px; }
   .wb button[aria-pressed='true'], .wb button[aria-selected='true'] { box-shadow: inset 0 -3px 0 var(--signal); border-color: var(--signal); }
   .wb button:focus-visible, .wb input:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
-  .wb-stage { position: relative; height: 56px; border: 1px solid var(--rule); overflow: hidden; --wb-ms: 240ms; }
-  .wb-track { position: absolute; left: 4%; right: 4%; top: 50%; height: 1px; background: var(--rule); }
-  .wb-dot { position: absolute; top: calc(50% - 7px); left: 4%; width: 14px; height: 14px; background: var(--signal); }
-  @media (prefers-reduced-motion: no-preference) { .wb-dot { animation: wb-slide var(--wb-ms, 240ms) ease-in-out infinite alternate; } .wb-vinyl[data-playing='true'] span { animation: wb-spin 2.4s linear infinite; } .wb-orbit i { animation: wb-spin 6s linear infinite; } }
-  @keyframes wb-slide { to { left: calc(96% - 14px); } }
+  .wb-stage {
+    position: relative;
+    height: 76px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    overflow: hidden;
+    --wb-ms: 240ms;
+    --wb-ease: cubic-bezier(0.32, 1.24, 0.42, 1);
+  }
+  .wb-motion-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 48px 100%;
+    opacity: 0.45;
+  }
+  .wb-track {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    top: 50%;
+    height: 1px;
+    background: var(--rule-strong);
+  }
+  .wb-motion-card {
+    position: absolute;
+    top: calc(50% - 21px);
+    left: 3%;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 42px;
+    padding: 0 0.7rem;
+    border: 1px solid var(--signal);
+    border-radius: var(--radius-small);
+    background: var(--panel);
+    box-shadow: var(--elevation);
+  }
+  .wb-motion-led {
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    background: var(--phosphor);
+  }
+  .wb-motion-lines {
+    display: grid;
+    gap: 4px;
+  }
+  .wb-motion-lines i {
+    display: block;
+    height: 3px;
+    border-radius: 1px;
+    background: var(--ink-muted);
+    width: 44px;
+  }
+  .wb-motion-lines i:last-child {
+    width: 28px;
+    background: var(--ink-faint);
+  }
+  .wb-motion-pill {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--signal);
+    letter-spacing: 0.04em;
+  }
+  .wb-stage[data-motion-profile='off'] .wb-motion-card {
+    animation: none;
+    left: calc(50% - 88px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wb-motion-card { animation: wb-slide calc(var(--wb-ms, 240ms) * 5.2) var(--wb-ease) infinite alternate; }
+    .wb-vinyl[data-playing='true'] .wb-vinyl-disc { animation: wb-spin 2.4s linear infinite; }
+    .wb-orbit i { animation: wb-spin 6s linear infinite; }
+  }
+  @keyframes wb-slide { to { left: calc(97% - 178px); } }
   @keyframes wb-spin { to { transform: rotate(360deg); } }
-  .wb-media { display: grid; grid-template-columns: 120px 1fr 120px; gap: 1rem; align-items: center; }
-  .wb-vinyl span { display: block; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(circle, var(--signal) 0 18%, var(--ink) 19% 70%, var(--base) 71%); }
-  .wb-radial { display: flex; gap: 3px; align-items: end; height: 100px; } .wb-radial i { flex: 1; background: var(--signal); height: calc(20% + var(--n, 0) * 0%); min-height: 12px; }
-  .wb-eq-labels, .wb-apps { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; font-family: var(--font-mono); font-size: .75rem; }
+  .wb-media { display: grid; grid-template-columns: 120px minmax(0, 1fr) 120px; gap: 1rem; align-items: center; }
+  .wb-vinyl { display: grid; place-items: center; }
+  .wb-vinyl-disc {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    border: 1px solid var(--rule-strong);
+    background:
+      conic-gradient(from 30deg, rgba(255, 255, 255, 0.09) 0deg 28deg, transparent 48deg 190deg, rgba(255, 255, 255, 0.07) 210deg 235deg, transparent 255deg),
+      repeating-radial-gradient(circle, #181c24 0 2px, #0e1218 2px 4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  }
+  .wb-vinyl-label {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--base) 0 4px, var(--signal) 4.5px 19px, #11151d 20px);
+    font-style: normal;
+  }
+  .wb-vinyl-label b {
+    font-family: var(--font-mono);
+    font-size: 0.42rem;
+    letter-spacing: 0.08em;
+    color: var(--on-signal);
+    transform: translateY(-9px);
+  }
+  .wb-eq-wrap {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+    padding: 0.6rem 0.6rem 0.45rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+  }
+  .wb-eq-wrap canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .wb-eq-labels {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+  .wb-radial { display: flex; gap: 3px; align-items: end; height: 100px; padding: 0.4rem; border: 1px solid var(--rule); border-radius: var(--radius-small); background: var(--sunken); }
+  .wb-radial i { flex: 1; background: linear-gradient(180deg, var(--ar-celeste), var(--signal)); height: calc(var(--h, 0.35) * 100%); min-height: 10px; border-radius: 1px 1px 0 0; }
+  .wb-apps { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; font-family: var(--font-mono); font-size: .75rem; }
   .wb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
   .wb-card { border: 1px solid var(--rule); padding: 1rem; }
   .wb-orbit { position: relative; height: 80px; } .wb-orbit i { position: absolute; inset: 10px 30px; border: 1px solid var(--rule); border-radius: 50%; }

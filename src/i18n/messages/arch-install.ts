@@ -2,6 +2,9 @@
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
+import { extensionCatalogue } from '../../data/product';
+
+const officialPluginsCount = extensionCatalogue.plugins.filter((p) => p.trust === 'official').length;
 
 const es = {
   // Meta
@@ -124,7 +127,7 @@ const es = {
       cmd: 'horneroctl apps webapp',
     },
     {
-      title: '35+ plugins con PluginKit 3',
+      title: `${officialPluginsCount} plugins con PluginKit 3`,
       desc: 'Sumá integraciones oficiales desde el catálogo del Centro de control, como hornero-tailscale para tu red mesh o hornero-elsewhen para zonas horarias.',
       cmd: 'horneroctl plugin list',
     },
@@ -308,7 +311,7 @@ const en: Messages = {
       cmd: 'horneroctl apps webapp',
     },
     {
-      title: '35+ PluginKit 3 plugins',
+      title: `${officialPluginsCount} PluginKit 3 plugins`,
       desc: 'Add official integrations from the Control Center catalogue, including hornero-tailscale for your mesh network and hornero-elsewhen for time zones.',
       cmd: 'horneroctl plugin list',
     },

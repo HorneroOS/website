@@ -20,6 +20,8 @@ const banned = [
   { pattern: /No ISO yet/i, claim: 'claims no ISO yet (was the stale OG install card)' },
   { pattern: /todavía no hay.*ISO/i, claim: 'claims no ISO yet (es)' },
   { pattern: /lived in since 2018|habitado desde 2018/i, claim: '2018 is the personal workstation, not the distribution (2026)' },
+  { pattern: /35\+ (signed |PluginKit 3 )?plugins|Más de 35 plugins|35 official plugins/i, claim: 'stale 35 plugin count (canonical count is derived from extensions.json)' },
+  { pattern: /\b24 (curated )?(temas|themes)\b/i, claim: 'stale 24 theme count (canonical count is 25)' },
 ];
 
 const download = JSON.parse(readFileSync('src/data/download.json', 'utf8'));
