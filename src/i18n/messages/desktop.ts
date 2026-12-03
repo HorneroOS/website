@@ -56,7 +56,27 @@ const es = {
     },
     {
       title: 'Defaults de workstation y mantenimiento',
-      text: 'Tunings base de sysctl y systemd-oomd, prioridad en tiempo real (rtkit), VRR/tearing en Gaming, USB audio en Studio, además de horneroctl update y horneroctl doctor --all --fix.',
+      text: 'Tunings medidos de sysctl y systemd-oomd, prioridad en tiempo real (rtkit), VRR/tearing en Gaming, USB audio en Studio, ownership completo de dependencias desktop en hornero-config, además de horneroctl update y horneroctl doctor --all --fix.',
+    },
+  ],
+  perfTitle: 'Plataforma de rendimiento, Kernel Manager y slices',
+  perfLead:
+    'horneroctl y el Centro de control unifican kernels multi-proveedor, 7 perfiles sched-ext/SCX en vivo y aislamiento por slices systemd para cargas mixtas (agentes de código, compilaciones, contenedores, audio y juegos).',
+  perfItems: [
+    {
+      title: 'Arquitectura multi-proveedor de kernel',
+      text: 'Los kernels oficiales de Arch (linux, linux-lts, linux-zen, linux-hardened) son de primera clase. La integración opcional de CachyOS en 3 niveles (Nivel 1 kernel/módulos/EAC, Nivel 2 scx-scheds/scx-tools, Nivel 3 userspace ISA opt-in) preserva SigLevel, verifica coherencia NVIDIA/DKMS y nunca permite quitar el kernel activo ni el último booteable.',
+      command: 'horneroctl kernel recommend && horneroctl repo status',
+    },
+    {
+      title: '7 perfiles sched-ext / SCX en vivo',
+      text: 'balanced (EEVDF), performance (scx_bpfland), development (scx_rusty), studio (scx_lavd), gaming (scx_lavd), competitive-gaming (scx_flash) y battery (scx_cosmos). Separa cambios en caliente vía scx_loader de los que requieren reinicio, bloquea daemons rivales (como auto-cpufreq) y vuelve a EEVDF con un comando.',
+      command: 'horneroctl perf list && horneroctl perf status',
+    },
+    {
+      title: 'Slices systemd para cargas mixtas',
+      text: 'app-agents.slice (CPUWeight=50, MemoryHigh=60%) y app-models.slice (CPUWeight=20, MemoryHigh=50%) acotan agentes y modelos locales, mientras app-studio.slice (CPUWeight=150) y app-games.slice (CPUWeight=200) resguardan sesiones interactivas.',
+      command: 'systemctl status app-agents.slice app-models.slice app-games.slice',
     },
   ],
 };
@@ -117,7 +137,27 @@ const en: Messages = {
     },
     {
       title: 'Workstation defaults & maintenance',
-      text: 'Baseline sysctl and systemd-oomd tuning, real-time scheduling (rtkit), Gaming VRR/tearing support, Studio USB audio defaults, plus horneroctl update and horneroctl doctor --all --fix.',
+      text: 'Measured sysctl and systemd-oomd tuning, real-time scheduling (rtkit), Gaming VRR/tearing support, Studio USB audio defaults, full desktop dependency ownership in hornero-config, plus horneroctl update and horneroctl doctor --all --fix.',
+    },
+  ],
+  perfTitle: 'Performance Platform, Kernel Manager & workstation slices',
+  perfLead:
+    'horneroctl and Control Center unify multi-provider kernels, 7 live sched-ext/SCX performance profiles, and systemd resource slices for mixed workloads (coding agents, builds, containers, audio, and games).',
+  perfItems: [
+    {
+      title: 'Multi-provider kernel architecture',
+      text: 'Official Arch Linux kernels (linux, linux-lts, linux-zen, linux-hardened) remain first-class. Optional 3-level CachyOS integration (Level 1 kernels/modules/EAC, Level 2 scx-scheds/scx-tools, Level 3 explicit opt-in ISA userspace) keeps SigLevel intact, checks NVIDIA/DKMS ABI coherence, and refuses to remove the running or last bootable kernel.',
+      command: 'horneroctl kernel recommend && horneroctl repo status',
+    },
+    {
+      title: '7 live sched-ext / SCX profiles',
+      text: 'balanced (EEVDF), performance (scx_bpfland), development (scx_rusty), studio (scx_lavd), gaming (scx_lavd), competitive-gaming (scx_flash), and battery (scx_cosmos). Separates runtime scx_loader changes from reboot-required kernel switches, enforces single-scheduler exclusivity (blocking auto-cpufreq), and falls back to EEVDF in one command.',
+      command: 'horneroctl perf list && horneroctl perf status',
+    },
+    {
+      title: 'Systemd slices for mixed workloads',
+      text: 'app-agents.slice (CPUWeight=50, MemoryHigh=60%) and app-models.slice (CPUWeight=20, MemoryHigh=50%) bound coding agents and local models, while app-studio.slice (CPUWeight=150) and app-games.slice (CPUWeight=200) protect interactive creative and gaming sessions.',
+      command: 'systemctl status app-agents.slice app-models.slice app-games.slice',
     },
   ],
 };

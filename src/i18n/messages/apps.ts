@@ -4,7 +4,7 @@ import type { Locale } from '../ui';
 const es = {
   pageTitle: 'Hornero Apps | Catálogo verificado de aplicaciones para HorneroOS',
   pageDescription:
-    'Descubrí, inspeccioná e instalá 287 aplicaciones verificadas en 12 categorías, 10 colecciones y 9 perfiles de estación de trabajo con procedencia explícita.',
+    'Descubrí, inspeccioná e instalá aplicaciones verificadas en 12 categorías, 10 colecciones y 9 perfiles de estación de trabajo con procedencia explícita.',
   socialAlt: 'Hornero Apps: catálogo verificado de aplicaciones, perfiles y políticas para HorneroOS.',
   eyebrowApps: 'Hornero Apps',
   eyebrowCli: 'horneroctl store',
@@ -67,6 +67,10 @@ const es = {
   openSourceBadge: 'Código abierto',
   proprietaryBadge: 'Privativa',
   accountBadge: 'Requiere cuenta',
+  launcherManagedBadge: 'Por lanzador',
+  consentBadge: 'Consentimiento explícito',
+  eacLinuxV2Badge: 'EAC Linux v2',
+  requiresLauncherPrefix: 'Requiere lanzador:',
   copyLabel: 'Copiar',
   copiedLabel: 'Copiado',
   copyAria: (name: string): string => `Copiar comando para ${name}`,
@@ -141,8 +145,8 @@ const es = {
       body: 'El soporte AUR viene desactivado por defecto y exige opt-in explícito y revisión de PKGBUILD. Snap (snapd) está desactivado y excluido del descubrimiento estándar.',
     },
     {
-      title: 'Anti-cheat en Gaming',
-      body: 'El anti-cheat a nivel de kernel no funciona en Linux; Easy Anti-Cheat y BattlEye dependen de que el estudio habilite soporte para Proton.',
+      title: 'Anti-cheat en Gaming y lanzadores propietarios',
+      body: 'El anti-cheat a nivel de kernel en Windows no funciona en Linux. Las entradas como Epic Games Launcher y Fortnite (gestionado por lanzador) exigen consentimiento propietario explícito, nunca omiten la autenticación ni fuerzan Proton por encima del runtime soportado, y distinguen la aptitud local EAC Linux v2 (Secure Boot, TPM 2.0, kernel firmado) de la aceptación del servidor de Epic.',
     },
   ],
   relatedLinksTitle: 'Documentación relacionada',
@@ -160,7 +164,7 @@ export type Messages = typeof es;
 const en: Messages = {
   pageTitle: 'Hornero Apps | Verified application catalog for HorneroOS',
   pageDescription:
-    'Discover, inspect, and install 287 verified applications across 12 categories, 10 collections, and 9 workstation profiles with explicit provenance.',
+    'Discover, inspect, and install verified applications across 12 categories, 10 collections, and 9 workstation profiles with explicit provenance.',
   socialAlt: 'Hornero Apps: verified application catalog, workstation profiles, and trust policies for HorneroOS.',
   eyebrowApps: 'Hornero Apps',
   eyebrowCli: 'horneroctl store',
@@ -223,6 +227,10 @@ const en: Messages = {
   openSourceBadge: 'Open Source',
   proprietaryBadge: 'Proprietary',
   accountBadge: 'Account required',
+  launcherManagedBadge: 'Launcher-managed',
+  consentBadge: 'Explicit consent',
+  eacLinuxV2Badge: 'EAC Linux v2',
+  requiresLauncherPrefix: 'Requires launcher:',
   copyLabel: 'Copy',
   copiedLabel: 'Copied',
   copyAria: (name: string): string => `Copy install command for ${name}`,
@@ -297,8 +305,8 @@ const en: Messages = {
       body: 'AUR support is disabled by default and requires explicit opt-in and PKGBUILD review. Snap (snapd) is disabled and excluded from standard discovery.',
     },
     {
-      title: 'Gaming anti-cheat',
-      body: 'Kernel-level anti-cheat is unsupported on Linux; Easy Anti-Cheat and BattlEye work only when a publisher enables Proton support.',
+      title: 'Gaming anti-cheat & proprietary launchers',
+      body: 'Windows kernel-level anti-cheat does not run on Linux. Proprietary entries such as Epic Games Launcher and launcher-managed Fortnite require explicit proprietary consent, never bypass authentication or override Epic’s supported Proton runtime, and distinguish local EAC Linux v2 readiness (Secure Boot, TPM 2.0, upstream-signed kernel) from upstream Epic server acceptance.',
     },
   ],
   relatedLinksTitle: 'Related documentation',

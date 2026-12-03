@@ -261,8 +261,23 @@ const appsStructuredData = {
                 </span>
                 {app.featured && <span class="meta-pill meta-featured">{m.featuredBadge}</span>}
                 {app.requires_account && <span class="meta-pill">{m.accountBadge}</span>}
+                {app.launcher_managed && <span class="meta-pill">{m.launcherManagedBadge}</span>}
+                {app.proprietary_consent?.required && <span class="meta-pill meta-prop">{m.consentBadge}</span>}
+                {app.anti_cheat?.linux_support === 'proton-eac-v2' && (
+                  <span class="meta-pill meta-eac">{m.eacLinuxV2Badge}</span>
+                )}
               </div>
 
+              {app.requires_launcher && (
+                <p class="app-limit">
+                  {m.requiresLauncherPrefix} <code>{app.requires_launcher}</code>
+                </p>
+              )}
+              {app.anti_cheat && (
+                <p class="app-limit">
+                  {locale === 'es' ? (app.anti_cheat.notes_es ?? app.anti_cheat.notes) : app.anti_cheat.notes}
+                </p>
+              )}
               {app.known_limitations && <p class="app-limit">{app.known_limitations}</p>}
 
               <footer class="app-card-foot">
@@ -841,6 +856,12 @@ const appsStructuredData = {
   .meta-featured {
     border-color: var(--phosphor);
     color: var(--phosphor);
+  }
+
+  .meta-eac {
+    border-color: var(--cue);
+    background: var(--cue-well);
+    color: var(--on-cue-well);
   }
 
   .app-limit {

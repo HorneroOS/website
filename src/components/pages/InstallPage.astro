@@ -421,6 +421,16 @@ yay -Syu</code></pre>
       <a href="https://github.com/PandaFoss">Panda Foss</a>
       {m.estaDesarrollandoElInstaladorA}
     </p>
+    <h3>{m.installerCapabilitiesTitle}</h3>
+    <p>{m.installerCapabilitiesIntro}</p>
+    <ul class="installer-cap-grid" role="list">
+      {m.installerCapabilities.map((item) => (
+        <li>
+          <strong>{item.title}</strong>
+          <span>{item.body}</span>
+        </li>
+      ))}
+    </ul>
     <p>
       {m.quienesContribuyenPuedenSeguirEl}
       <a href={L('/docs/development/design-language/')}>{m.lenguajeDeDisenoDeHorneroos}</a>
@@ -1166,5 +1176,30 @@ yay -Syu</code></pre>
     .journey-steps {
       grid-template-columns: 1fr;
     }
+  }
+
+  .installer-cap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 0.85rem;
+    margin: 1rem 0 1.4rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .installer-cap-grid li {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .installer-cap-grid span {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
   }
 </style>
