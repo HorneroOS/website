@@ -29,7 +29,7 @@ const es = {
   haceAlgoReal: 'Hacé algo real',
   jugaATuManera: 'Jugá a tu manera',
   desktopMasUnaCapaDe:
-    'Desktop más una capa de juego combinable: Mesa y Vulkan, GameMode, Gamescope y MangoHud. Steam es propietario y se instala solo si lo elegís; nada se instala en silencio.',
+    'Edición insignia de juego sobre Desktop: kernels multi-proveedor (Arch oficial + CachyOS opt-in), perfiles sched-ext/SCX, app-games.slice, diagnóstico EAC Linux v2 y lanzadores a elección (Steam, Lutris, Heroic, Epic Games Launcher con consentimiento explícito).',
   seleccionPorDefecto: ' · selección por defecto',
   version: 'Versión',
   ediciones: 'Ediciones',
@@ -43,10 +43,10 @@ const es = {
     'CLI nativa escrita en V 0.5.2: diagnóstico seguro para la privacidad con horneroctl hardware rollcall en menos de 5 ms, gestor horneroctl apps webapp / tui, verificación criptográfica Ed25519/SHA256 con vlib, salida --json y vista previa --dry-run.',
   instaladorYRollback: 'Instalador Calamares y recuperación',
   instaladorYRollbackDesc:
-    'Calamares 3.4.3 validado en UEFI sin cifrado (Zram + microcódigo, layout Btrfs /@snapshots), snapshots de configuración y Chromatic, más horneroctl recovery doctor; el rollback atómico de SO sigue planificado.',
-  iaLocalYSeguridad: 'IA local aislada y atribución Polkit',
+    'Calamares 3.4.3 validado en UEFI sin cifrado (selector de edición, kernels multi-proveedor, perfiles SCX, Personalidad Visual, Btrfs /@snapshots y guía EAC opt-in), snapshots de configuración y Chromatic, más horneroctl recovery doctor; el rollback atómico de SO sigue planificado.',
+  iaLocalYSeguridad: 'Slices de estación, kernel y EAC Linux v2',
   iaLocalYSeguridadDesc:
-    'Aislamiento de recursos mediante app-models.slice (CPUWeight=20) y app-agents.slice, más atribución de ancestría de agentes de código en prompts Polkit con insignia AI AGENT.',
+    'Aislamiento systemd (app-models.slice, app-agents.slice, app-studio.slice, app-games.slice), kernels Arch/CachyOS opt-in con perfiles sched-ext/SCX, diagnóstico Secure Boot / TPM / EAC Linux v2 y atribución AI AGENT en Polkit.',
   ecosistemaYChromatic: `${officialPluginsCount} plugins firmados y Hornero Chromatic`,
   ecosistemaYChromaticDesc:
     `${officialPluginsCount} plugins PluginKit 3 firmados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y temas unificados Hornero Chromatic en Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.`,
@@ -328,7 +328,7 @@ const en: Messages = {
   haceAlgoReal: 'Make something real',
   jugaATuManera: 'Play on your terms',
   desktopMasUnaCapaDe:
-    'Desktop plus a composable gaming layer: Mesa and Vulkan, GameMode, Gamescope and MangoHud. Steam is proprietary and installs only if you choose it; nothing installs silently.',
+    'Flagship gaming experience on Desktop: multi-provider kernels (first-class Arch + opt-in CachyOS), sched-ext/SCX profiles, app-games.slice, EAC Linux v2 diagnostics, and opt-in launchers (Steam, Lutris, Heroic, Epic Games Launcher with explicit consent).',
   seleccionPorDefecto: ' · default selection',
   version: 'Release',
   ediciones: 'Editions',
@@ -339,10 +339,10 @@ const en: Messages = {
     'Native V 0.5.2 CLI: sub-5ms privacy-safe diagnostics with horneroctl hardware rollcall, horneroctl apps webapp / tui manager, native vlib Ed25519/SHA256 verification, --json output, and --dry-run previews.',
   instaladorYRollback: 'Calamares installer & recovery readiness',
   instaladorYRollbackDesc:
-    'Calamares 3.4.3 validated for unencrypted UEFI installs (Zram + CPU microcode, Btrfs /@snapshots layout), config and Chromatic snapshots, plus read-only horneroctl recovery doctor; atomic OS rollback remains planned.',
-  iaLocalYSeguridad: 'Local AI isolation & Polkit attribution',
+    'Calamares 3.4.3 validated for unencrypted UEFI installs (edition selector, multi-provider kernels, SCX profiles, Visual Personality, Btrfs /@snapshots, and opt-in EAC guidance), config and Chromatic snapshots, plus read-only horneroctl recovery doctor; atomic OS rollback remains planned.',
+  iaLocalYSeguridad: 'Workstation slices, kernels & EAC Linux v2',
   iaLocalYSeguridadDesc:
-    'Systemd cgroup isolation via app-models.slice (CPUWeight=20) and app-agents.slice, plus Coding-Agent Ancestry Attribution on Polkit prompts with an AI AGENT badge.',
+    'Systemd cgroup slices (app-models.slice, app-agents.slice, app-studio.slice, app-games.slice), opt-in Arch/CachyOS kernels with sched-ext/SCX profiles, read-only Secure Boot / TPM / EAC Linux v2 diagnostics, and AI AGENT Polkit attribution.',
   ecosistemaYChromatic: `${officialPluginsCount} signed plugins & Hornero Chromatic`,
   ecosistemaYChromaticDesc:
     `${officialPluginsCount} signed PluginKit 3 plugins (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and unified Hornero Chromatic theming across Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt.`,

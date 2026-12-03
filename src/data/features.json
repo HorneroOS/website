@@ -521,6 +521,75 @@
           "href": "https://github.com/HorneroOS/docs/blob/main/getting-started/try-horneroos.md"
         }
       ]
+    },
+    {
+      "id": "kernel-manager",
+      "stage": "main",
+      "releasedIn": null,
+      "title": {
+        "es": "Kernel Manager multi-proveedor e integración CachyOS opt-in",
+        "en": "Multi-provider Kernel Manager & opt-in CachyOS integration"
+      },
+      "summary": {
+        "es": "Kernels oficiales de Arch como base de primera clase junto a integración opcional de CachyOS en 3 niveles (horneroctl kernel / repo), coherencia NVIDIA/DKMS, preservación estricta de SigLevel y bloqueo contra borrado del kernel activo o último booteable.",
+        "en": "First-class official Arch Linux kernels alongside optional 3-level CachyOS integration (horneroctl kernel / repo), NVIDIA/DKMS coherence checks, intact SigLevel, and hard guards preventing removal of the running or last bootable kernel."
+      },
+      "evidence": [
+        {
+          "label": "HorneroOS/hornero catalogue",
+          "href": "https://github.com/HorneroOS/hornero/blob/main/editions/catalogue.yaml"
+        },
+        {
+          "label": "HorneroOS/docs",
+          "href": "https://github.com/HorneroOS/docs"
+        }
+      ]
+    },
+    {
+      "id": "scx-profiles",
+      "stage": "main",
+      "releasedIn": null,
+      "title": {
+        "es": "7 perfiles sched-ext / SCX y slices de estación de trabajo",
+        "en": "7 sched-ext / SCX profiles & workstation resource slices"
+      },
+      "summary": {
+        "es": "Perfiles balanced, performance, development, studio, gaming, competitive-gaming y battery con scx_loader, exclusividad de planificador único, fallback a EEVDF en un comando y aislamiento systemd (app-agents.slice, app-models.slice, app-studio.slice, app-games.slice).",
+        "en": "Balanced, performance, development, studio, gaming, competitive-gaming, and battery profiles via scx_loader, single-scheduler exclusivity, 1-command EEVDF fallback, and systemd slices (app-agents.slice, app-models.slice, app-studio.slice, app-games.slice)."
+      },
+      "evidence": [
+        {
+          "label": "HorneroOS/config",
+          "href": "https://github.com/HorneroOS/config"
+        },
+        {
+          "label": "HorneroOS/hornero",
+          "href": "https://github.com/HorneroOS/hornero"
+        }
+      ]
+    },
+    {
+      "id": "eac-linux-v2",
+      "stage": "main",
+      "releasedIn": null,
+      "title": {
+        "es": "Diagnóstico Secure Boot / TPM / EAC Linux v2 y contrato Epic/Fortnite",
+        "en": "Secure Boot / TPM / EAC Linux v2 diagnostics & Epic/Fortnite contract"
+      },
+      "summary": {
+        "es": "Diagnóstico de solo lectura (horneroctl security / gaming doctor), ruta UEFI aislada para linux-cachyos-eac + systemd-boot-cachyos-signed sin re-firmado sbctl, plugins hornero-game-library y hornero-gaming-hud sin inyección, y entradas declarativas con consentimiento explícito para Epic Games Launcher y Fortnite.",
+        "en": "Read-only diagnostics (horneroctl security / gaming doctor), isolated UEFI boot path for linux-cachyos-eac + systemd-boot-cachyos-signed with strict no-resign policy, non-injecting hornero-gaming-hud & read-only hornero-game-library, and explicit-consent Epic Games Launcher / Fortnite entries."
+      },
+      "evidence": [
+        {
+          "label": "HorneroOS/hornero apps catalog",
+          "href": "https://github.com/HorneroOS/hornero/blob/main/catalog/apps.v1.json"
+        },
+        {
+          "label": "HorneroOS/plugins",
+          "href": "https://github.com/HorneroOS/plugins"
+        }
+      ]
     }
   ]
 }

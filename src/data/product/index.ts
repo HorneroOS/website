@@ -75,6 +75,55 @@ export interface Edition {
   extends: string | null;
   packageSets: string[];
   compositor: CompositorChoice | null;
+  defaultPerformanceProfile?: string;
+  recommendedPerformanceProfiles?: string[];
+}
+
+export interface KernelProviderLevel {
+  level: number;
+  title: string;
+  description: string;
+  allowlistedPackages: string[];
+  optInOnly: boolean;
+}
+
+export interface KernelProvider {
+  id: string;
+  title: string;
+  repos: string[];
+  keyring: string | null;
+  sigLevel: string | null;
+  trustAnchor: string | null;
+  repositoryLevel: number;
+  url: string | null;
+  default: boolean;
+  levels: KernelProviderLevel[];
+}
+
+export interface KernelEntry {
+  id: string;
+  provider: string;
+  packages: string[];
+  headers: string;
+  image: string;
+  maturity: Maturity;
+  default: boolean;
+  repositoryLevel: number;
+  nvidiaModule: { open: string | null; dkms: string | null; prebuiltCachyos: string | null } | null;
+  eacSigned: boolean;
+  schedExt: boolean;
+  notes: string | null;
+}
+
+export interface PerformanceProfile {
+  id: string;
+  title: string;
+  default: boolean;
+  scxScheduler: string | null;
+  powerProfile: string;
+  systemdSlice: string;
+  requiresRebootForEac: boolean;
+  fallbackScheduler: string;
 }
 
 export interface Compositor {
@@ -134,6 +183,10 @@ export interface GamingApplication {
   licenseClass: string | null;
   optional: boolean | null;
   support: string | null;
+  launcherManaged?: boolean;
+  requiresLauncher?: string;
+  antiCheat?: string;
+  proprietaryConsentRequired?: boolean;
 }
 
 export interface GamingSpecialization {
@@ -152,6 +205,9 @@ export interface EditionCatalogue {
   version: number;
   editions: Edition[];
   compositors: Compositor[];
+  kernelProviders?: KernelProvider[];
+  kernels?: KernelEntry[];
+  performanceProfiles?: PerformanceProfile[];
   studio: StudioCatalogue;
   gaming: GamingCatalogue | null;
 }
@@ -251,6 +307,9 @@ export const wallpapers = wallpapersJson as Wallpaper[];
 export const terminalCatalogue = terminalsJson as TerminalCatalogue;
 export const paletteApplications = paletteApplicationsJson as PaletteApplication[];
 export const editions = editionCatalogue.editions;
+export const kernelProviders = editionCatalogue.kernelProviders ?? [];
+export const kernels = editionCatalogue.kernels ?? [];
+export const performanceProfiles = editionCatalogue.performanceProfiles ?? [];
 export const studioCatalogue = editionCatalogue.studio;
 export const gamingCatalogue = editionCatalogue.gaming;
 export const pins = pinsJson.sources as Record<'shell' | 'config' | 'hornero' | 'docs' | 'greeter' | 'plugins', { repo: string; sha: string }>;
@@ -348,6 +407,22 @@ export interface AppSource {
   recommended_reason_es: string;
 }
 
+export interface AppAntiCheat {
+  provider: string;
+  linux_support: 'native' | 'proton-eac-v2' | 'unsupported' | 'unknown';
+  requires_secure_boot?: boolean;
+  requires_signed_kernel?: boolean;
+  notes: string;
+  notes_es?: string;
+}
+
+export interface AppProprietaryConsent {
+  required: boolean;
+  terms_url: string;
+  summary: string;
+  summary_es: string;
+}
+
 export interface AppEntry {
   id: string;
   name: string;
@@ -378,6 +453,10 @@ export interface AppEntry {
   sources: AppSource[];
   known_limitations: string;
   homepage: string;
+  launcher_managed?: boolean;
+  requires_launcher?: string;
+  anti_cheat?: AppAntiCheat;
+  proprietary_consent?: AppProprietaryConsent;
 }
 
 export interface AppCatalog {

@@ -180,6 +180,48 @@ const stats = gamingCatalogue
     </ul>
   </section>
 
+  <section class="section" aria-labelledby="perf-platform-title">
+    <p class="eyebrow">
+      <b>{m.perfPlatformEyebrow}</b>
+    </p>
+    <h2 id="perf-platform-title">{m.perfPlatformTitle}</h2>
+    <p class="section-copy">{m.perfPlatformLead}</p>
+    <div class="platform-grid">
+      {m.perfPlatformCards.map((card) => (
+        <article class="platform-card">
+          <div class="platform-head">
+            <h3>{card.title}</h3>
+            <span class="tag">{card.badge}</span>
+          </div>
+          <p>{card.body}</p>
+          <pre tabindex="0"><code>{card.command}</code></pre>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="epic-title">
+    <p class="eyebrow">
+      <b>{m.epicEyebrow}</b>
+    </p>
+    <h2 id="epic-title">{m.epicTitle}</h2>
+    <p class="section-copy">{m.epicLead}</p>
+    <div class="platform-grid">
+      {m.epicCards.map((card) => (
+        <article class="platform-card">
+          <div class="platform-head">
+            <AppLogo id={card.id} name={card.title} />
+            <h3>{card.title}</h3>
+            <span class="tag">{card.badge}</span>
+          </div>
+          <p class="epic-license">{card.license}</p>
+          <p>{card.body}</p>
+          <pre tabindex="0"><code>{card.command}</code></pre>
+        </article>
+      ))}
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="honest-title">
     <h2 id="honest-title">{m.limitesHonestos}</h2>
     <div class="status-grid">
@@ -429,6 +471,57 @@ const stats = gamingCatalogue
   .status-grid ul {
     padding-left: 1.1rem;
     color: var(--ink-muted);
+  }
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 0.9rem;
+    margin-top: 1.2rem;
+  }
+  .platform-card {
+    display: grid;
+    align-content: start;
+    gap: 0.65rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--rule);
+    border-top: 2px solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--panel);
+    min-width: 0;
+  }
+  .platform-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.7rem;
+    --app-logo-size: 2rem;
+  }
+  .platform-head h3 {
+    margin: 0;
+    font-size: var(--step-0);
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+  .platform-card p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+  .platform-card .epic-license {
+    color: var(--cue);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.76rem;
+  }
+  .platform-card pre {
+    margin: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--signal);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    font-size: 0.78rem;
   }
   @media (max-width: 40rem) {
     .track {

@@ -23,7 +23,7 @@ const es = {
     gaming: {
       channel: 'CH 03',
       tagline: 'Jugá a tu manera',
-      body: 'Desktop más una capa de juego combinable: Steam con Proton, Gamescope, GameMode y MangoHud, todo a elección.',
+      body: 'Edición insignia de juego sobre Desktop: kernels multi-proveedor (Arch oficial + CachyOS opt-in), perfiles sched-ext/SCX, app-games.slice, diagnóstico EAC Linux v2 aislado y Steam/Lutris/Heroic/Epic Games Launcher a elección.',
       href: '/gaming',
       link: 'Conocé Gaming',
     },
@@ -96,7 +96,7 @@ const en: Messages = {
     gaming: {
       channel: 'CH 03',
       tagline: 'Play on your terms',
-      body: 'Desktop plus a composable gaming layer: Steam with Proton, Gamescope, GameMode and MangoHud, all opt-in.',
+      body: 'Flagship gaming experience on Desktop: multi-provider kernels (first-class Arch + opt-in CachyOS), sched-ext/SCX profiles, app-games.slice, isolated EAC Linux v2 diagnostics, and opt-in Steam/Lutris/Heroic/Epic Games Launcher.',
       href: '/gaming',
       link: 'Explore Gaming',
     },

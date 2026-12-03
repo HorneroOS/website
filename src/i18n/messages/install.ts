@@ -110,7 +110,7 @@ const es = {
   orgsCtaLabel: '¿Desplegás en equipo? Mirá HorneroOS para organizaciones',
   instala: 'Instalá',
   elegiLaEdicionLasEspecializaciones:
-    'Elegí la edición, las especializaciones y el compositor (Hyprland o Niri). La instalación UEFI sin cifrado y los menús de arranque en vivo UEFI/BIOS están validados; si dependés de BIOS heredado automático o cifrado LUKS, probalo primero en VM o en un equipo que puedas reinstalar.',
+    'Elegí la edición (Desktop, Studio o Gaming; Server y Agents siguen planificadas), el proveedor y variante de kernel (Arch oficial o CachyOS opt-in + fallback), el perfil sched-ext/SCX, la Personalidad Visual / Nest inicial, el compositor (Hyprland o Niri) y las opciones de arranque/lanzadores. La instalación UEFI sin cifrado y los menús de arranque en vivo UEFI/BIOS están validados; si dependés de BIOS heredado automático o cifrado LUKS, probalo primero en VM o en un equipo que puedas reinstalar.',
   actualiza: 'Actualizá',
   despuesDeInstalarLasNovedades:
     'Después de instalar, las novedades llegan como paquetes, no como una ISO nueva. Los paquetes de HorneroOS vienen del AUR, así que se actualizan con un ayudante de AUR como yay (la ISO no instala ninguno). Antes, guardá tu configuración y mirá qué hay pendiente:',
@@ -173,6 +173,35 @@ const es = {
   oLa: ' o la ',
   organizacionHorneroos: 'organización HorneroOS',
   enGithub: ' en GitHub.',
+  installerCapabilitiesTitle: 'Lo que configurás paso a paso en el instalador',
+  installerCapabilitiesIntro:
+    'Cada opción de Calamares lee directamente el catálogo canónico (editions/catalogue.yaml) y las reglas de allowlist de HorneroOS/installer, con revelación progresiva y sin opciones ficticias:',
+  installerCapabilities: [
+    {
+      title: 'Ediciones y compositores',
+      body: 'Desktop, Studio y Gaming (Soportadas) junto a Hyprland o Niri; Server y Agents figuran claramente como Planificadas (sin imagen instalable).',
+    },
+    {
+      title: 'Kernels multi-proveedor y ESP',
+      body: 'Arch oficial (linux, linux-lts, linux-zen, linux-hardened) como base de primera clase y variantes CachyOS opt-in (incl. linux-cachyos-eac), más kernel fallback y dimensionamiento automático de ESP.',
+    },
+    {
+      title: '7 perfiles sched-ext / SCX',
+      body: 'Preselección inicial de rendimiento (balanced, performance, development, studio, gaming, competitive-gaming o battery) con fallback a EEVDF.',
+    },
+    {
+      title: 'Personalidad Visual y Nest inicial',
+      body: 'Elegí entre 6 Personalidades Visuales (Signal, Cozy, Kawaii, Quiet, Neo, Arcade) y su Nest inicial (incluidos Studio y Gaming).',
+    },
+    {
+      title: 'Arranque, Btrfs y preparación EAC',
+      body: 'GRUB o systemd-boot (UEFI), Btrfs con /@snapshots, opciones de cifrado LUKS y preservación de dual-boot, más guía opt-in para entrada UEFI EAC Linux v2 sin modificar claves de firmware automáticamente.',
+    },
+    {
+      title: 'Lanzadores Gaming y bundles de apps',
+      body: 'Steam, Lutris, Heroic y Epic Games Launcher (con consentimiento propietario explícito), perfiles de estación de trabajo y paquetes de extensiones por rol.',
+    },
+  ],
   releasesKey: (fingerprint: string): string =>
     `Clave de releases de HorneroOS ${fingerprint}; verificá con la clave pública en el repositorio hornero (`,
   currentIsoNote: (tag: string): string =>
@@ -287,7 +316,7 @@ const en: Messages = {
   orgsCtaLabel: 'Provisioning a team? See HorneroOS for Organizations',
   instala: 'Install',
   elegiLaEdicionLasEspecializaciones:
-    'Pick the edition, specializations, and compositor (Hyprland or Niri). Unencrypted UEFI installation and both UEFI and Legacy BIOS live boot menus are validated; if your setup depends on automated Legacy BIOS disk install or LUKS, test in a VM or on a machine you can reinstall.',
+    'Pick the edition (Desktop, Studio, or Gaming; Server and Agents remain planned), kernel provider and variant (Arch official or opt-in CachyOS + fallback), sched-ext/SCX profile, Visual Personality / starter Nest, compositor (Hyprland or Niri), and boot/launcher options. Unencrypted UEFI installation and both UEFI and Legacy BIOS live boot menus are validated; if your setup depends on automated Legacy BIOS disk install or LUKS, test in a VM or on a machine you can reinstall.',
   actualiza: 'Update',
   despuesDeInstalarLasNovedades:
     'After installing, new work arrives as packages, not as a new ISO. HorneroOS packages come from the AUR, so you update them with an AUR helper such as yay (the ISO does not install one). First save your configuration and see what is pending:',
@@ -350,6 +379,35 @@ const en: Messages = {
   oLa: ' or the ',
   organizacionHorneroos: 'HorneroOS organization',
   enGithub: ' on GitHub.',
+  installerCapabilitiesTitle: 'What you configure step by step in the installer',
+  installerCapabilitiesIntro:
+    'Every Calamares choice reads directly from the canonical catalogue (editions/catalogue.yaml) and HorneroOS/installer allowlists, using progressive disclosure with zero stub options:',
+  installerCapabilities: [
+    {
+      title: 'Editions & compositors',
+      body: 'Desktop, Studio, and Gaming (Supported) paired with Hyprland or Niri; Server and Agents remain clearly labeled Planned (no installable image yet).',
+    },
+    {
+      title: 'Multi-provider kernels & ESP sizing',
+      body: 'First-class Arch official kernels (linux, linux-lts, linux-zen, linux-hardened) and opt-in CachyOS variants (including linux-cachyos-eac), plus fallback kernel choice and automatic ESP sizing.',
+    },
+    {
+      title: '7 sched-ext / SCX profiles',
+      body: 'Initial performance preset selection (balanced, performance, development, studio, gaming, competitive-gaming, or battery) with clean EEVDF fallback.',
+    },
+    {
+      title: 'Visual Personality & starter Nest',
+      body: 'Choose from 6 Visual Personalities (Signal, Cozy, Kawaii, Quiet, Neo, Arcade) and matching starter Nests (including Studio and Gaming).',
+    },
+    {
+      title: 'Bootloader, Btrfs & EAC guidance',
+      body: 'GRUB or systemd-boot (UEFI), Btrfs /@snapshots layout, LUKS readiness and dual-boot preservation, plus explicit opt-in EAC Linux v2 UEFI prep guidance without silently mutating firmware keys.',
+    },
+    {
+      title: 'Gaming launchers & app bundles',
+      body: 'Steam, Lutris, Heroic, and Epic Games Launcher (with explicit proprietary consent), workstation profiles, and role-matched extension compositions.',
+    },
+  ],
   releasesKey: (fingerprint: string): string =>
     `HorneroOS releases key ${fingerprint}; verify with the public key in the hornero repository (`,
   currentIsoNote: (tag: string): string =>

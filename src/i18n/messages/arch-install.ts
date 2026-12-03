@@ -178,8 +178,8 @@ const es = {
   // Honest scope
   scopeTitle: 'Alcance honesto',
   scopeItems: [
-    'Los paquetes traen el escritorio completo y los modos de experiencia. Las apps de Studio o Gaming se instalan con pacman/yay como en cualquier Arch; la ISO sigue siendo la ruta que provisiona una edición entera.',
-    'Derivados de Arch (CachyOS, EndeavourOS y otros) no están verificados oficialmente: los paquetes son los mismos, pero tratá esa ruta como no verificada.',
+    'Los paquetes traen el escritorio completo, los modos de experiencia y la gestión multi-proveedor de kernel y perfiles sched-ext/SCX vía horneroctl kernel / repo / perf (CachyOS siempre es opt-in y nunca pisa tu userspace por defecto). Las apps de Studio o Gaming se instalan con pacman/yay o horneroctl store; la ISO sigue siendo la ruta que provisiona una edición entera.',
+    'Derivados de Arch (CachyOS, EndeavourOS y otros) no están verificados oficialmente como base externa: los paquetes son los mismos, pero tratá esa ruta como no verificada.',
   ],
   packagesAhead: (pkg: string | null | undefined): string =>
     `El escritorio por paquetes puede ir por delante de la ISO publicada${pkg ? ` (hoy: paquetes ${pkg})` : ''}: actualizar es el yay -Syu de siempre.`,
@@ -362,8 +362,8 @@ const en: Messages = {
   // Honest scope
   scopeTitle: 'Honest scope',
   scopeItems: [
-    'The packages deliver the full desktop and experience modes. Studio or Gaming edition apps install with pacman/yay like on any Arch; the ISO remains the path that provisions an entire edition at once.',
-    'Arch derivatives (CachyOS, EndeavourOS and others) are not officially verified: the packages are identical, but treat that path as unverified.',
+    'The packages deliver the full desktop, experience modes, and multi-provider kernel + sched-ext/SCX profile management via horneroctl kernel / repo / perf (CachyOS stays strictly opt-in and never replaces Arch userspace by default). Studio or Gaming apps install with pacman/yay or horneroctl store; the ISO remains the path that provisions an entire edition at once.',
+    'Arch derivatives (CachyOS, EndeavourOS and others) are not officially verified as an external host base: the packages are identical, but treat that path as unverified.',
   ],
   packagesAhead: (pkg: string | null | undefined): string =>
     `The packaged desktop can run ahead of the published ISO${pkg ? ` (today: packages ${pkg})` : ''}: updating is the usual yay -Syu.`,

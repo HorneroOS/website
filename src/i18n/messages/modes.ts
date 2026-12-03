@@ -42,7 +42,8 @@ const es = {
   losCincoModosEnUn: 'Los cinco modos, en un escritorio real',
   capturasRealesDelMismoHost:
     'Capturas reales del mismo host: el selector de los cinco modos, Focus y el deck Signal. Los esquemas de arriba están rotulados como esquemas; esto de abajo es el escritorio tal cual.',
-  cadaModoEsUnPaquete: 'Cada modo es un paquete de campos que podés inspeccionar y cambiar uno por uno.',
+  cadaModoEsUnPaquete:
+    'Cada modo es un paquete de campos que podés inspeccionar y cambiar uno por uno; además se coordina con los 7 perfiles sched-ext/SCX de horneroctl perf sin tocar tu layout ni tu tema.',
   leeLaDocumentacionDeLos: 'Leé la documentación de los modos',
 };
 
@@ -87,7 +88,8 @@ const en: Messages = {
   losCincoModosEnUn: 'The five modes on a real desktop',
   capturasRealesDelMismoHost:
     'Real captures from the same host: the five-mode switcher, Focus and the Signal deck. The diagrams above are labelled as diagrams; below is the desktop as it is.',
-  cadaModoEsUnPaquete: 'Each mode is a bundle of fields you can inspect and change one by one.',
+  cadaModoEsUnPaquete:
+    'Each mode is a bundle of fields you can inspect and change one by one; it also pairs cleanly with horneroctl perf’s 7 sched-ext/SCX profiles without touching your layout or theme.',
   leeLaDocumentacionDeLos: 'Read the modes documentation',
 };
 

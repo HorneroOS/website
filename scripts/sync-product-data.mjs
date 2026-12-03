@@ -155,13 +155,80 @@ function editionCatalogue(horneroDir) {
     extends: edition.extends ?? null,
     packageSets: edition.packageSets ?? [],
     compositor: edition.compositor ?? null,
+    ...(edition.defaultPerformanceProfile ? { defaultPerformanceProfile: edition.defaultPerformanceProfile } : {}),
+    ...(Array.isArray(edition.recommendedPerformanceProfiles)
+      ? { recommendedPerformanceProfiles: edition.recommendedPerformanceProfiles }
+      : {}),
   }));
   const compositors = Object.entries(source.compositors ?? {}).map(([id, compositor]) => ({
     id,
     maturity: compositor.maturity,
     capabilities: compositor.capabilities ?? [],
   }));
-  return { version: source.version, editions, compositors, studio: studioProjection(source), gaming: gamingProjection(source) };
+  const hasPerfPlatform =
+    Boolean(source.kernelProviders && Object.keys(source.kernelProviders).length > 0) ||
+    Boolean(source.performanceProfiles && Object.keys(source.performanceProfiles).length > 0);
+  const kernelProviders = source.kernelProviders
+    ? Object.entries(source.kernelProviders).map(([id, provider]) => ({
+        id,
+        title: provider.title ?? id,
+        repos: provider.repos ?? [],
+        keyring: provider.keyring ?? null,
+        sigLevel: provider.sigLevel ?? null,
+        trustAnchor: provider.trustAnchor ?? null,
+        repositoryLevel: typeof provider.repositoryLevel === 'number' ? provider.repositoryLevel : 0,
+        url: provider.url ?? null,
+        default: provider.default === true,
+        levels: provider.levels
+          ? Object.entries(provider.levels).map(([level, spec]) => ({
+              level: Number(level),
+              title: spec.title ?? `Level ${level}`,
+              description: spec.description ?? '',
+              allowlistedPackages: spec.allowlistedPackages ?? [],
+              optInOnly: spec.optInOnly === true,
+            }))
+          : [],
+      }))
+    : undefined;
+  const kernels =
+    hasPerfPlatform && source.kernels
+      ? Object.entries(source.kernels).map(([id, kernel]) => ({
+          id,
+          provider: kernel.provider ?? 'arch-official',
+          packages: kernel.packages ?? [id],
+          headers: kernel.headers ?? `${id}-headers`,
+          image: kernel.image ?? `vmlinuz-${id}`,
+          maturity: kernel.maturity ?? 'supported',
+          default: kernel.default === true,
+          repositoryLevel: typeof kernel.repositoryLevel === 'number' ? kernel.repositoryLevel : 0,
+          nvidiaModule: kernel.nvidiaModule ?? null,
+          eacSigned: kernel.eacSigned === true,
+          schedExt: kernel.schedExt === true,
+          notes: kernel.notes ?? null,
+        }))
+      : undefined;
+  const performanceProfiles = source.performanceProfiles
+    ? Object.entries(source.performanceProfiles).map(([id, profile]) => ({
+        id,
+        title: profile.title ?? id,
+        default: profile.default === true,
+        scxScheduler: profile.scxScheduler ?? null,
+        powerProfile: profile.powerProfile ?? 'balanced',
+        systemdSlice: profile.systemdSlice ?? 'user.slice',
+        requiresRebootForEac: profile.requiresRebootForEac === true,
+        fallbackScheduler: profile.fallbackScheduler ?? 'eevdf',
+      }))
+    : undefined;
+  return {
+    version: source.version,
+    editions,
+    compositors,
+    ...(kernelProviders ? { kernelProviders } : {}),
+    ...(kernels ? { kernels } : {}),
+    ...(performanceProfiles ? { performanceProfiles } : {}),
+    studio: studioProjection(source),
+    gaming: gamingProjection(source),
+  };
 }
 
 /**
@@ -196,6 +263,10 @@ function studioProjection(source) {
       licenseClass: prov.licenseClass ?? null,
       optional: typeof prov.optional === 'boolean' ? prov.optional : null,
       support: prov.support ?? null,
+      ...(app.launcherManaged === true ? { launcherManaged: true } : {}),
+      ...(app.requiresLauncher ? { requiresLauncher: app.requiresLauncher } : {}),
+      ...(app.antiCheat ? { antiCheat: app.antiCheat } : {}),
+      ...(app.proprietaryConsentRequired === true ? { proprietaryConsentRequired: true } : {}),
     };
   });
   const appIds = new Set(apps.map((app) => app.id));
@@ -263,6 +334,10 @@ function gamingProjection(source) {
       licenseClass: prov.licenseClass ?? null,
       optional: typeof prov.optional === 'boolean' ? prov.optional : null,
       support: prov.support ?? null,
+      ...(app.launcherManaged === true ? { launcherManaged: true } : {}),
+      ...(app.requiresLauncher ? { requiresLauncher: app.requiresLauncher } : {}),
+      ...(app.antiCheat ? { antiCheat: app.antiCheat } : {}),
+      ...(app.proprietaryConsentRequired === true ? { proprietaryConsentRequired: true } : {}),
     };
   });
   const appIds = new Set(apps.map((app) => app.id));
@@ -811,6 +886,10 @@ function appsCatalog(horneroDir) {
       })),
       known_limitations: app.known_limitations ?? '',
       homepage: app.homepage ?? '',
+      ...(app.launcher_managed === true ? { launcher_managed: true } : {}),
+      ...(app.requires_launcher ? { requires_launcher: app.requires_launcher } : {}),
+      ...(app.anti_cheat ? { anti_cheat: app.anti_cheat } : {}),
+      ...(app.proprietary_consent ? { proprietary_consent: app.proprietary_consent } : {}),
     }));
   return {
     version: catalog.schemaVersion ?? 1,

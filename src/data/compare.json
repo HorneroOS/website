@@ -32,8 +32,8 @@
         "en": "CLI performance"
       },
       "horneroos": {
-        "es": "horneroctl nativo en V 0.5.2: hardware rollcall en <5 ms, gestor apps webapp/tui y verificación Ed25519/SHA256 con vlib.",
-        "en": "Native V 0.5.2 horneroctl: sub-5ms hardware rollcall, apps webapp/tui manager, and native vlib Ed25519/SHA256 verification."
+        "es": "horneroctl nativo en V 0.5.2 (<5 ms hardware rollcall), gestor multi-proveedor de kernel y repos CachyOS opt-in, 7 perfiles sched-ext/SCX con fallback EEVDF y verificación Ed25519/SHA256 con vlib.",
+        "en": "Native V 0.5.2 horneroctl (sub-5ms hardware rollcall), multi-provider kernel & opt-in CachyOS repo manager, 7 sched-ext/SCX profiles with EEVDF fallback, and native vlib Ed25519/SHA256 verification."
       },
       "omarchy": {
         "es": "Scripts de shell y utilidades TUI sobre bash/arch.",
@@ -101,8 +101,8 @@
         "en": "Local AI isolation"
       },
       "horneroos": {
-        "es": "Slices systemd dedicados (app-models.slice con CPUWeight=20 y app-agents.slice) más atribución de ancestría de agentes en prompts Polkit (insignia AI AGENT).",
-        "en": "Dedicated systemd slices (app-models.slice with CPUWeight=20 and app-agents.slice) plus Coding-Agent Ancestry Attribution on Polkit prompts (AI AGENT badge)."
+        "es": "Slices systemd dedicados (app-models.slice CPUWeight=20, app-agents.slice CPUWeight=50, app-studio.slice CPUWeight=150, app-games.slice CPUWeight=200), diagnóstico Secure Boot/TPM/EAC Linux v2 y atribución AI AGENT en Polkit.",
+        "en": "Dedicated systemd slices (app-models.slice CPUWeight=20, app-agents.slice CPUWeight=50, app-studio.slice CPUWeight=150, app-games.slice CPUWeight=200), Secure Boot/TPM/EAC Linux v2 diagnostics, and AI AGENT Polkit attribution."
       },
       "omarchy": {
         "es": "Sin aislamiento cgroup específico para modelos/agentes ni atribución Polkit.",
