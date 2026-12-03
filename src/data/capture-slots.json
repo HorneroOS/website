@@ -5440,7 +5440,7 @@
       "theme": "hornero-signal-night",
       "mode": "everyday",
       "layout": "hornero-left",
-      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "wallpaper": "landscape/lakeside-cabin-pine-island.jpg",
       "setup": [
         "Apply Visual Personality cozy, theme hornero-signal-night, layout hornero-left, experience everyday, and workspace face morph.",
         "Render via hornero-qa showcase pipeline at 1920x1080."
@@ -5448,7 +5448,7 @@
       "privacy": "Global rules only (synthetic showcase session).",
       "status": "captured",
       "file": "cap-showcase-01.png",
-      "sha256": "342e5d58e2f77d72cd2897d2d574860835eaa22b409e0eefffc60141ec19e933",
+      "sha256": "8604122ead1b01a8fca8c337da989f3445358a3506c45ea5937f8c9e35aa7bbc",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
@@ -5490,7 +5490,7 @@
       "theme": "hornero-signal-night",
       "mode": "everyday",
       "layout": "hornero-left",
-      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "wallpaper": "landscape/lakeside-cabin-pine-island.jpg",
       "setup": [
         "Record 30 frames at 15 fps switching workspaces 1 -> 4 in Cozy Desktop.",
         "Verify 0 flicker / 0 blank mid-transition frames with perf_motion analyze-video."
@@ -5499,7 +5499,7 @@
       "status": "captured",
       "file": "cap-showclip-01.mp4",
       "poster": "cap-showclip-01-poster.png",
-      "sha256": "679b5b435564bd8fa476ffd0ce66e354d8d7eb3d2d3f40d7b313df1d8e122e55",
+      "sha256": "869bb8c56a2e2d2a84096f3778c5e906e00d535c1eb41086ed57f0b488dcdcaa",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
@@ -5551,7 +5551,7 @@
       "privacy": "Global rules only (synthetic showcase session).",
       "status": "captured",
       "file": "cap-showcase-02.png",
-      "sha256": "d5f4ec498bb1ba9b118346871b30e8455799dd566c4ff8a2c8cba02d69cf6565",
+      "sha256": "3448ffdc582d0eb7d7ddc55deb4c2642f965387425fb560b1e3bd2c274dfbeb4",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
@@ -5602,7 +5602,7 @@
       "status": "captured",
       "file": "cap-showclip-02.mp4",
       "poster": "cap-showclip-02-poster.png",
-      "sha256": "ec7f188a09f7df057d6aadda9f5678b8631aaf1a1835c30abd5d993ae3e20480",
+      "sha256": "bab7f30dca92dca37f79e2670e707a10f2157c617a5c951b086b15629fc988aa",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
@@ -5646,7 +5646,7 @@
       "theme": "hornero-signal-night",
       "mode": "signal",
       "layout": "cockpit",
-      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "wallpaper": "patagonia/glacier-lake-sunset-range.jpg",
       "setup": [
         "Apply Visual Personality signal, theme hornero-signal-night, layout cockpit, experience signal, and workspace face plate.",
         "Render via hornero-qa showcase pipeline at 1920x1080."
@@ -5654,7 +5654,7 @@
       "privacy": "Global rules only (synthetic showcase session).",
       "status": "captured",
       "file": "cap-showcase-03.png",
-      "sha256": "d49a80b435cab65b8ea5c69f6abc4531099016321fec02ea135692c5c186707d",
+      "sha256": "52775f7b740572f86732cc7d31b65d675c5a703b8f541e4249b90f88c565f83e",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
@@ -5696,7 +5696,7 @@
       "theme": "hornero-signal-night",
       "mode": "signal",
       "layout": "cockpit",
-      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "wallpaper": "patagonia/glacier-lake-sunset-range.jpg",
       "setup": [
         "Record 30 frames at 15 fps switching workspaces 1 -> 4 in Signal Night.",
         "Verify 0 flicker / 0 blank mid-transition frames with perf_motion analyze-video."
@@ -5705,7 +5705,7 @@
       "status": "captured",
       "file": "cap-showclip-03.mp4",
       "poster": "cap-showclip-03-poster.png",
-      "sha256": "1cd82e56fd9c1e30f1d6314869d82bc9828291a930fe955a48f9a9e40d4635e7",
+      "sha256": "2b35a50ee242b70eccd81fc26b3dd64037389febca4d087429d196afd350144a",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
@@ -5732,7 +5732,7 @@
         "es": "Espacio editorial en cerámica blanca Signal Day con personalidad Quiet, modo Focus y cara de espacios Minimal."
       },
       "alt": {
-        "en": "1920x1080 Hornero Shell 2.0.0 showcase capture for Professional Light (quiet personality, hornero-signal-day theme, hornero-left layout).",
+        "en": "1920x1080 Hornero Shell 2.0.0 showcase capture for Professional Light (quiet personality, hornero-signal-alabaster theme, hornero-left layout).",
         "es": "Captura 1920x1080 de Hornero Shell 2.0.0 en Professional Light con personalidad Quiet, tema claro Signal Day y modo Focus."
       },
       "pages": [
@@ -5746,10 +5746,10 @@
       "height": 1080,
       "scale2x": false,
       "format": "PNG master (lossless)",
-      "theme": "hornero-signal-day",
+      "theme": "hornero-signal-alabaster",
       "mode": "focus",
       "layout": "hornero-left",
-      "wallpaper": "hornero-signal-day/signal-grid-day.png",
+      "wallpaper": "photo-nature/peaks-above-cloud-sea.jpg",
       "setup": [
         "Apply Visual Personality quiet, theme hornero-signal-day, layout hornero-left, experience focus, and workspace face minimal.",
         "Render via hornero-qa showcase pipeline at 1920x1080."
@@ -5757,7 +5757,7 @@
       "privacy": "Global rules only (synthetic showcase session).",
       "status": "captured",
       "file": "cap-showcase-04.png",
-      "sha256": "651d3c529fe3477cefbee222f98e287ab3384f0e055cefa2667e211763e3b896",
+      "sha256": "8dced33eeaf74f13b8f1821b9f06c09a0bb5e0ef75b4b6b3e10d92112b17402b",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
@@ -5796,10 +5796,10 @@
       "height": 1080,
       "scale2x": false,
       "format": "WebM (VP9) + MP4 (H.264) + PNG poster (15 fps)",
-      "theme": "hornero-signal-day",
+      "theme": "hornero-signal-alabaster",
       "mode": "focus",
       "layout": "hornero-left",
-      "wallpaper": "hornero-signal-day/signal-grid-day.png",
+      "wallpaper": "photo-nature/peaks-above-cloud-sea.jpg",
       "setup": [
         "Record 30 frames at 15 fps switching workspaces 1 -> 2 in Professional Light.",
         "Verify 0 flicker / 0 blank mid-transition frames with perf_motion analyze-video."
@@ -5808,7 +5808,7 @@
       "status": "captured",
       "file": "cap-showclip-04.mp4",
       "poster": "cap-showclip-04-poster.png",
-      "sha256": "1e04410f072c2b2bb580c02c708166a08ec4bc42215f61b3035fe997d7bf1dbf",
+      "sha256": "e8e2fca92a309f20c906e03ef24b1d7ee428016992a077f034c3a714b547394b",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
@@ -5851,7 +5851,7 @@
       "theme": "hornero-signal-night",
       "mode": "studio",
       "layout": "cockpit",
-      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "wallpaper": "fin-del-mundo/beagle-channel-ship-dusk.jpg",
       "setup": [
         "Apply Visual Personality signal, theme hornero-signal-night, layout cockpit, experience studio, and workspace face trace.",
         "Render via hornero-qa showcase pipeline at 1920x1080."
@@ -5859,7 +5859,7 @@
       "privacy": "Global rules only (synthetic showcase session).",
       "status": "captured",
       "file": "cap-showcase-05.png",
-      "sha256": "163da492b316db4f37f5b0f22431c61900dd545de796d023295123888d1fcee2",
+      "sha256": "993b70810f6f82540288274367504d62fe500dd6c439876247b111ad6cce8231",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
@@ -5901,7 +5901,7 @@
       "theme": "hornero-signal-night",
       "mode": "studio",
       "layout": "cockpit",
-      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "wallpaper": "fin-del-mundo/beagle-channel-ship-dusk.jpg",
       "setup": [
         "Record 30 frames at 15 fps switching workspaces 1 -> 4 in Studio.",
         "Verify 0 flicker / 0 blank mid-transition frames with perf_motion analyze-video."
@@ -5910,7 +5910,7 @@
       "status": "captured",
       "file": "cap-showclip-05.mp4",
       "poster": "cap-showclip-05-poster.png",
-      "sha256": "f0986aad0459b5122367ef6dbd1a9748e60b1b6ac053af04497b3d0aaa5d2c13",
+      "sha256": "34b31bb9336d88c34786f395d5c30d842a08d37554759ab8337ce29d0b699c7b",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
@@ -5961,7 +5961,7 @@
       "privacy": "Global rules only (synthetic showcase session).",
       "status": "captured",
       "file": "cap-showcase-06.png",
-      "sha256": "ce5979d7cb764d7c4e2f20dce5fc5516a5da9c1cf77449649b28612d1029610c",
+      "sha256": "ecac40073c3d316d7e19b26f0c558fb0993ca56963a9ca655f8daaf72e657470",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",
@@ -6012,7 +6012,7 @@
       "status": "captured",
       "file": "cap-showclip-06.mp4",
       "poster": "cap-showclip-06-poster.png",
-      "sha256": "887e2b766e1bd687877eb1d08ad46d6d3b56975b13418c4a50a57f450f8eb823",
+      "sha256": "66770ad9ca21f20f526477f2ec562eb285f201860b2e16b56036f57636bdb9b7",
       "capturedAt": "2026-12-02",
       "source": {
         "en": "Shell 2.0.0 showcase capture (offscreen Quickshell 1920x1080 render; 0 flicker / 0 blank frames via hornero-qa)",

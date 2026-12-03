@@ -9,8 +9,8 @@
       "author": "HorneroOS",
       "license": "MIT",
       "description": {
-        "en": "Warm ceramic/graphite balance with Cozy personality, Hornero Left rail, Morph workspaces, and Javi.",
-        "es": "Balance cálido de cerámica y grafito con personalidad Cozy, riel Hornero Left, espacios Morph y Javi."
+        "en": "Warm lakeside calm with Cozy personality, rounded ceramic cards, Hornero Left rail, Morph workspaces, and Javi.",
+        "es": "Calma cálida junto al lago con personalidad Cozy, tarjetas cerámicas redondeadas, riel Hornero Left, espacios Morph y Javi."
       },
       "personality": "cozy",
       "theme": "hornero-signal-night",
@@ -18,7 +18,7 @@
       "layoutPreset": "hornero-left",
       "experienceMode": "everyday",
       "workspaceFace": "morph",
-      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "wallpaper": "landscape/lakeside-cabin-pine-island.jpg",
       "recommendedExtensions": ["hornero-calendar", "hornero-weather", "hornero-quick-notes"],
       "captureSlot": "CAP-SHOWCASE-01",
       "clipSlot": "CAP-SHOWCLIP-01"
@@ -58,7 +58,7 @@
       "layoutPreset": "cockpit",
       "experienceMode": "signal",
       "workspaceFace": "plate",
-      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "wallpaper": "patagonia/glacier-lake-sunset-range.jpg",
       "recommendedExtensions": ["hornero-system-insight", "hornero-network-scope", "hornero-git-board"],
       "captureSlot": "CAP-SHOWCASE-03",
       "clipSlot": "CAP-SHOWCLIP-03"
@@ -69,16 +69,16 @@
       "author": "HorneroOS",
       "license": "MIT",
       "description": {
-        "en": "Calm White Ceramic editorial workspace with Quiet personality and distraction-free Focus mode.",
-        "es": "Espacio editorial en cerámica blanca con personalidad Quiet y modo Focus sin distracciones."
+        "en": "Crisp Signal Alabaster editorial workspace with Quiet personality and distraction-free Focus mode.",
+        "es": "Espacio editorial limpio en Signal Alabaster con personalidad Quiet y modo Focus sin distracciones."
       },
       "personality": "quiet",
-      "theme": "hornero-signal-day",
+      "theme": "hornero-signal-alabaster",
       "chromatic": { "enabled": false, "variant": "muted" },
       "layoutPreset": "hornero-left",
       "experienceMode": "focus",
       "workspaceFace": "minimal",
-      "wallpaper": "hornero-signal-day/signal-grid-day.png",
+      "wallpaper": "photo-nature/peaks-above-cloud-sea.jpg",
       "recommendedExtensions": ["hornero-agenda", "hornero-pomodoro", "hornero-world-clock"],
       "captureSlot": "CAP-SHOWCASE-04",
       "clipSlot": "CAP-SHOWCLIP-04"
@@ -98,7 +98,7 @@
       "layoutPreset": "cockpit",
       "experienceMode": "studio",
       "workspaceFace": "trace",
-      "wallpaper": "hornero-signal-night/signal-grid-night.png",
+      "wallpaper": "fin-del-mundo/beagle-channel-ship-dusk.jpg",
       "recommendedExtensions": ["hornero-studio-audio", "hornero-audio-deck", "hornero-equalizer", "hornero-metronome"],
       "captureSlot": "CAP-SHOWCASE-05",
       "clipSlot": "CAP-SHOWCLIP-05"
