@@ -13,6 +13,7 @@ import PixelArt from '../../components/PixelArt.astro';
 import CyberTelemetry from '../../components/CyberTelemetry.astro';
 import CyberTerminalDeck from '../../components/CyberTerminalDeck.astro';
 import LivingWorkbench from '../../components/LivingWorkbench.astro';
+import PersonalityExplorer from '../../components/PersonalityExplorer.astro';
 import { faqItems } from '../../data/why';
 import { editorialForPage, slotCounts } from '../../data/captures';
 import { feature } from '../../data/features';
@@ -250,7 +251,7 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
               <i class="led-celeste"></i>
               <i class="led-gold"></i>
             </span>
-            <span class="channel">HORNERO-OS // SHELL 2.0.0 · HYPRLAND</span>
+            <span class="channel">HORNERO-OS // SHELL 2.1.0 · HYPRLAND</span>
             <span class="monitor-coords">-34.6037° S, 58.3816° W // AR</span>
             <a href={L('/showroom')}>{m.todasLasCapturasSeleccionadas}</a>
           </div>
@@ -274,6 +275,8 @@ const description = m.horneroosEsUnaEstacionDe(latestTagged?.version ?? '0.2.0')
       ))}
     </dl>
   </section>
+
+  <PersonalityExplorer locale={locale} />
 
   <LivingWorkbench locale={locale} layoutsCount={layouts.length} themesCount={themes.length} pluginsCount={officialPlugins.length} />
 
