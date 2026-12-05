@@ -64,7 +64,12 @@
       ],
       "compositor": {
         "inherit": "desktop"
-      }
+      },
+      "defaultPerformanceProfile": "gaming",
+      "recommendedPerformanceProfiles": [
+        "gaming",
+        "competitive-gaming"
+      ]
     }
   ],
   "compositors": [
@@ -96,6 +101,340 @@
       "id": "labwc",
       "maturity": "planned",
       "capabilities": []
+    }
+  ],
+  "kernelProviders": [
+    {
+      "id": "arch-official",
+      "title": "Arch Linux Official Repositories",
+      "repos": [
+        "core",
+        "extra"
+      ],
+      "keyring": "archlinux-keyring",
+      "sigLevel": "Required DatabaseOptional",
+      "trustAnchor": "Arch Linux Master Keys (archlinux-keyring)",
+      "repositoryLevel": 0,
+      "url": "https://archlinux.org/",
+      "default": true,
+      "levels": []
+    },
+    {
+      "id": "cachyos",
+      "title": "CachyOS Upstream Repositories",
+      "repos": [
+        "cachyos",
+        "cachyos-v3",
+        "cachyos-v4",
+        "cachyos-znver4"
+      ],
+      "keyring": "cachyos-keyring",
+      "sigLevel": "Required DatabaseOptional",
+      "trustAnchor": "Pinned CachyOS repository signing key (F3B607488DB35A47) and cachyos-keyring verification",
+      "repositoryLevel": 1,
+      "url": "https://cachyos.org/",
+      "default": false,
+      "levels": [
+        {
+          "level": 1,
+          "title": "Kernel Integration",
+          "description": "Allowlisted upstream CachyOS kernels, headers, matching prebuilt modules, cachyos-keyring, cachyos-mirrorlist, and EAC artifacts without replacing Arch userspace.",
+          "allowlistedPackages": [
+            "linux-cachyos",
+            "linux-cachyos-headers",
+            "linux-cachyos-lts",
+            "linux-cachyos-lts-headers",
+            "linux-cachyos-bore",
+            "linux-cachyos-bore-headers",
+            "linux-cachyos-hardened",
+            "linux-cachyos-hardened-headers",
+            "linux-cachyos-eac",
+            "linux-cachyos-eac-headers",
+            "linux-cachyos-nvidia-open",
+            "linux-cachyos-lts-nvidia-open",
+            "linux-cachyos-bore-nvidia-open",
+            "linux-cachyos-eac-nvidia-open",
+            "cachyos-keyring",
+            "cachyos-mirrorlist",
+            "cachyos-eac-signing-key",
+            "systemd-boot-cachyos-signed"
+          ],
+          "optInOnly": false
+        },
+        {
+          "level": 2,
+          "title": "Performance Integration",
+          "description": "Allowlisted upstream sched-ext / scheduler packages without replacing glibc, mesa, or toolchain.",
+          "allowlistedPackages": [
+            "scx-scheds",
+            "scx-tools",
+            "ananicy-cpp",
+            "cachyos-rate-mirrors"
+          ],
+          "optInOnly": false
+        },
+        {
+          "level": 3,
+          "title": "Experimental Optimized Userspace",
+          "description": "Explicit opt-in ISA-targeted repository precedence (v3/v4/znver4); requires CPU ISA verification, snapshot/backup plan, and full pacman -Syu sync.",
+          "allowlistedPackages": [],
+          "optInOnly": true
+        }
+      ]
+    }
+  ],
+  "kernels": [
+    {
+      "id": "linux",
+      "provider": "arch-official",
+      "packages": [
+        "linux"
+      ],
+      "headers": "linux-headers",
+      "image": "vmlinuz-linux",
+      "maturity": "supported",
+      "default": true,
+      "repositoryLevel": 0,
+      "nvidiaModule": {
+        "open": "nvidia-open",
+        "dkms": "nvidia-open-dkms",
+        "prebuiltCachyos": null
+      },
+      "eacSigned": false,
+      "schedExt": true,
+      "notes": "Default Arch Linux mainline kernel with EEVDF and sched_ext support."
+    },
+    {
+      "id": "linux-lts",
+      "provider": "arch-official",
+      "packages": [
+        "linux-lts"
+      ],
+      "headers": "linux-lts-headers",
+      "image": "vmlinuz-linux-lts",
+      "maturity": "supported",
+      "default": false,
+      "repositoryLevel": 0,
+      "nvidiaModule": {
+        "open": "nvidia-open-lts",
+        "dkms": "nvidia-open-dkms",
+        "prebuiltCachyos": null
+      },
+      "eacSigned": false,
+      "schedExt": true,
+      "notes": "Arch Linux Long Term Support fallback kernel."
+    },
+    {
+      "id": "linux-zen",
+      "provider": "arch-official",
+      "packages": [
+        "linux-zen"
+      ],
+      "headers": "linux-zen-headers",
+      "image": "vmlinuz-linux-zen",
+      "maturity": "supported",
+      "default": false,
+      "repositoryLevel": 0,
+      "nvidiaModule": {
+        "open": "nvidia-open-dkms",
+        "dkms": "nvidia-open-dkms",
+        "prebuiltCachyos": null
+      },
+      "eacSigned": false,
+      "schedExt": true,
+      "notes": "Arch Linux Zen desktop-tuned kernel."
+    },
+    {
+      "id": "linux-hardened",
+      "provider": "arch-official",
+      "packages": [
+        "linux-hardened"
+      ],
+      "headers": "linux-hardened-headers",
+      "image": "vmlinuz-linux-hardened",
+      "maturity": "supported",
+      "default": false,
+      "repositoryLevel": 0,
+      "nvidiaModule": {
+        "open": null,
+        "dkms": "nvidia-open-dkms",
+        "prebuiltCachyos": null
+      },
+      "eacSigned": false,
+      "schedExt": false,
+      "notes": "Security-hardened Arch Linux kernel; proprietary NVIDIA modules are unsupported upstream."
+    },
+    {
+      "id": "linux-cachyos",
+      "provider": "cachyos",
+      "packages": [
+        "linux-cachyos"
+      ],
+      "headers": "linux-cachyos-headers",
+      "image": "vmlinuz-linux-cachyos",
+      "maturity": "preview",
+      "default": false,
+      "repositoryLevel": 1,
+      "nvidiaModule": {
+        "open": "linux-cachyos-nvidia-open",
+        "dkms": "nvidia-open-dkms",
+        "prebuiltCachyos": "linux-cachyos-nvidia-open"
+      },
+      "eacSigned": false,
+      "schedExt": true,
+      "notes": "Upstream CachyOS BORE + sched_ext kernel consumed via Level 1 repository integration."
+    },
+    {
+      "id": "linux-cachyos-lts",
+      "provider": "cachyos",
+      "packages": [
+        "linux-cachyos-lts"
+      ],
+      "headers": "linux-cachyos-lts-headers",
+      "image": "vmlinuz-linux-cachyos-lts",
+      "maturity": "preview",
+      "default": false,
+      "repositoryLevel": 1,
+      "nvidiaModule": {
+        "open": "linux-cachyos-lts-nvidia-open",
+        "dkms": "nvidia-open-dkms",
+        "prebuiltCachyos": "linux-cachyos-lts-nvidia-open"
+      },
+      "eacSigned": false,
+      "schedExt": true,
+      "notes": "Upstream CachyOS LTS kernel with BORE/sched_ext support."
+    },
+    {
+      "id": "linux-cachyos-bore",
+      "provider": "cachyos",
+      "packages": [
+        "linux-cachyos-bore"
+      ],
+      "headers": "linux-cachyos-bore-headers",
+      "image": "vmlinuz-linux-cachyos-bore",
+      "maturity": "preview",
+      "default": false,
+      "repositoryLevel": 1,
+      "nvidiaModule": {
+        "open": "linux-cachyos-bore-nvidia-open",
+        "dkms": "nvidia-open-dkms",
+        "prebuiltCachyos": "linux-cachyos-bore-nvidia-open"
+      },
+      "eacSigned": false,
+      "schedExt": true,
+      "notes": "Upstream CachyOS BORE scheduler kernel variant."
+    },
+    {
+      "id": "linux-cachyos-hardened",
+      "provider": "cachyos",
+      "packages": [
+        "linux-cachyos-hardened"
+      ],
+      "headers": "linux-cachyos-hardened-headers",
+      "image": "vmlinuz-linux-cachyos-hardened",
+      "maturity": "experimental",
+      "default": false,
+      "repositoryLevel": 1,
+      "nvidiaModule": {
+        "open": null,
+        "dkms": "nvidia-open-dkms",
+        "prebuiltCachyos": null
+      },
+      "eacSigned": false,
+      "schedExt": true,
+      "notes": "Upstream CachyOS hardened kernel variant."
+    },
+    {
+      "id": "linux-cachyos-eac",
+      "provider": "cachyos",
+      "packages": [
+        "linux-cachyos-eac"
+      ],
+      "headers": "linux-cachyos-eac-headers",
+      "image": "vmlinuz-linux-cachyos-eac",
+      "maturity": "experimental",
+      "default": false,
+      "repositoryLevel": 1,
+      "nvidiaModule": {
+        "open": "linux-cachyos-eac-nvidia-open",
+        "dkms": "nvidia-open-dkms",
+        "prebuiltCachyos": "linux-cachyos-eac-nvidia-open"
+      },
+      "eacSigned": true,
+      "schedExt": true,
+      "notes": "Upstream CachyOS EAC Linux v2 signed kernel; must preserve upstream PE/module signatures without sbctl re-signing."
+    }
+  ],
+  "performanceProfiles": [
+    {
+      "id": "balanced",
+      "title": "Balanced",
+      "default": true,
+      "scxScheduler": null,
+      "powerProfile": "balanced",
+      "systemdSlice": "user.slice",
+      "requiresRebootForEac": false,
+      "fallbackScheduler": "eevdf"
+    },
+    {
+      "id": "performance",
+      "title": "Performance",
+      "default": false,
+      "scxScheduler": "scx_bpfland",
+      "powerProfile": "performance",
+      "systemdSlice": "user.slice",
+      "requiresRebootForEac": false,
+      "fallbackScheduler": "eevdf"
+    },
+    {
+      "id": "development",
+      "title": "Development",
+      "default": false,
+      "scxScheduler": "scx_rusty",
+      "powerProfile": "balanced",
+      "systemdSlice": "app-agents.slice",
+      "requiresRebootForEac": false,
+      "fallbackScheduler": "eevdf"
+    },
+    {
+      "id": "studio",
+      "title": "Studio",
+      "default": false,
+      "scxScheduler": "scx_lavd",
+      "powerProfile": "performance",
+      "systemdSlice": "app-studio.slice",
+      "requiresRebootForEac": false,
+      "fallbackScheduler": "eevdf"
+    },
+    {
+      "id": "gaming",
+      "title": "Gaming",
+      "default": false,
+      "scxScheduler": "scx_lavd",
+      "powerProfile": "performance",
+      "systemdSlice": "app-games.slice",
+      "requiresRebootForEac": false,
+      "fallbackScheduler": "eevdf"
+    },
+    {
+      "id": "competitive-gaming",
+      "title": "Competitive Gaming (EAC)",
+      "default": false,
+      "scxScheduler": "scx_flash",
+      "powerProfile": "performance",
+      "systemdSlice": "app-games.slice",
+      "requiresRebootForEac": true,
+      "fallbackScheduler": "eevdf"
+    },
+    {
+      "id": "battery",
+      "title": "Battery",
+      "default": false,
+      "scxScheduler": "scx_cosmos",
+      "powerProfile": "power-saver",
+      "systemdSlice": "user.slice",
+      "requiresRebootForEac": false,
+      "fallbackScheduler": "eevdf"
     }
   ],
   "studio": {
@@ -739,6 +1078,37 @@
         "licenseClass": null,
         "optional": null,
         "support": null
+      },
+      {
+        "id": "epic-games-launcher",
+        "title": "Epic Games Launcher",
+        "packages": [],
+        "experimental": false,
+        "availability": "reference-only",
+        "notes": "Proprietary Epic Games storefront/launcher; guided setup via catalog/apps.v1.json, never bundled or auto-installed.",
+        "source": null,
+        "licenses": [],
+        "licenseClass": null,
+        "optional": null,
+        "support": null,
+        "proprietaryConsentRequired": true
+      },
+      {
+        "id": "fortnite",
+        "title": "Fortnite",
+        "packages": [],
+        "experimental": false,
+        "availability": "reference-only",
+        "notes": "Launcher-managed proprietary title requiring Epic Games account and upstream Easy Anti-Cheat Linux v2 acceptance.",
+        "source": null,
+        "licenses": [],
+        "licenseClass": null,
+        "optional": null,
+        "support": null,
+        "launcherManaged": true,
+        "requiresLauncher": "epic-games-launcher",
+        "antiCheat": "eac-linux-v2",
+        "proprietaryConsentRequired": true
       },
       {
         "id": "steamvr",
