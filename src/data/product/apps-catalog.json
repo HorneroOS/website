@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "verified_at": "2026-11-28",
-  "total_apps": 287,
+  "verified_at": "2026-12-03",
+  "total_apps": 289,
   "categories": [
     {
       "id": "ai-assistants",
@@ -224,7 +224,9 @@
         "mangohud",
         "gamescope",
         "protonup-qt",
-        "retroarch"
+        "retroarch",
+        "epic-games-launcher",
+        "fortnite"
       ]
     },
     {
@@ -485,7 +487,9 @@
         "retroarch"
       ],
       "proprietaryOptIn": [
-        "steam"
+        "steam",
+        "epic-games-launcher",
+        "fortnite"
       ]
     },
     {
@@ -3842,6 +3846,55 @@
       "homepage": "https://ente.com/auth"
     },
     {
+      "id": "epic-games-launcher",
+      "name": "Epic Games Launcher",
+      "publisher": "Epic Games, Inc.",
+      "summary": "Official Epic Games storefront and launcher (proprietary guided setup)",
+      "summary_es": "Tienda y lanzador oficial de Epic Games (instalación guiada propietaria).",
+      "category": "gaming",
+      "tags": [
+        "gaming",
+        "launcher",
+        "proprietary",
+        "epic-games"
+      ],
+      "collections": [
+        "ready-to-game"
+      ],
+      "profiles": [
+        "gaming"
+      ],
+      "featured": false,
+      "license": "LicenseRef-Epic-EULA",
+      "is_open_source": false,
+      "pricing": "free",
+      "requires_account": true,
+      "wayland_support": "xwayland",
+      "maturity": "stable",
+      "status": "guided_setup_required",
+      "recommended_source": "guided",
+      "sources": [
+        {
+          "backend": "guided",
+          "provenance": "vendor_official",
+          "package_id": "epic-games-launcher-guided",
+          "remote": "https://launcher.epicgames.com/",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Guided setup for the official Epic Games Launcher with explicit proprietary consent; preserves Epic authentication and supported Proton runtime.",
+          "recommended_reason_es": "Configuración guiada para el lanzador oficial de Epic Games con consentimiento propietario explícito; preserva la autenticación de Epic y el runtime Proton soportado."
+        }
+      ],
+      "known_limitations": "Windows storefront client running under compatibility runtime; HorneroOS does not bundle proprietary binaries or bypass authentication.",
+      "homepage": "https://launcher.epicgames.com/",
+      "proprietary_consent": {
+        "required": true,
+        "terms_url": "https://www.epicgames.com/site/en-US/tos",
+        "summary": "Proprietary software distributed by Epic Games, Inc. Requires an Epic Games account and acceptance of Epic Games Terms of Service.",
+        "summary_es": "Software propietario distribuido por Epic Games, Inc. Requiere una cuenta de Epic Games y aceptar los Términos de Servicio de Epic Games."
+      }
+    },
+    {
       "id": "evolution",
       "name": "Evolution",
       "publisher": "The Evolution Team",
@@ -4322,6 +4375,66 @@
       ],
       "known_limitations": "",
       "homepage": "https://johnfactotum.github.io/foliate/"
+    },
+    {
+      "id": "fortnite",
+      "name": "Fortnite",
+      "publisher": "Epic Games, Inc.",
+      "summary": "Competitive battle royale title managed through Epic Games Launcher (EAC Linux v2)",
+      "summary_es": "Título competitivo gestionado mediante Epic Games Launcher (EAC Linux v2).",
+      "category": "gaming",
+      "tags": [
+        "gaming",
+        "competitive",
+        "eac",
+        "proprietary",
+        "launcher-managed"
+      ],
+      "collections": [
+        "ready-to-game"
+      ],
+      "profiles": [
+        "gaming"
+      ],
+      "featured": false,
+      "license": "LicenseRef-Epic-EULA",
+      "is_open_source": false,
+      "pricing": "freemium",
+      "requires_account": true,
+      "wayland_support": "xwayland",
+      "maturity": "preview",
+      "status": "guided_setup_required",
+      "recommended_source": "guided",
+      "sources": [
+        {
+          "backend": "guided",
+          "provenance": "vendor_official",
+          "package_id": "fortnite-epic-launcher",
+          "remote": "https://launcher.epicgames.com/",
+          "verified": true,
+          "sandboxed": false,
+          "recommended_reason": "Launcher-managed via Epic Games Launcher; uses Epic-supported Proton and Easy Anti-Cheat Linux v2 without overlay injection or forced runtime overrides.",
+          "recommended_reason_es": "Gestionado mediante Epic Games Launcher; utiliza Proton soportado por Epic y Easy Anti-Cheat Linux v2 sin inyección de overlays ni reemplazo forzado de runtime."
+        }
+      ],
+      "known_limitations": "Requires upstream Epic/EAC server-side Linux v2 allowlisting and intact upstream PE/module signatures (never re-signed with sbctl).",
+      "homepage": "https://www.fortnite.com/",
+      "launcher_managed": true,
+      "requires_launcher": "epic-games-launcher",
+      "anti_cheat": {
+        "provider": "Easy Anti-Cheat",
+        "linux_support": "proton-eac-v2",
+        "requires_secure_boot": true,
+        "requires_signed_kernel": true,
+        "notes": "Easy Anti-Cheat Linux v2 requires an upstream-signed EAC kernel (linux-cachyos-eac), signed systemd-boot-cachyos-signed, Secure Boot, TPM 2.0, zero overlay injection, and upstream Epic server acceptance.",
+        "notes_es": "Easy Anti-Cheat Linux v2 requiere un kernel EAC firmado de origen (linux-cachyos-eac), systemd-boot-cachyos-signed firmado, Secure Boot, TPM 2.0, cero inyección de overlays y aceptación del servidor de Epic."
+      },
+      "proprietary_consent": {
+        "required": true,
+        "terms_url": "https://www.epicgames.com/site/en-US/tos",
+        "summary": "Proprietary title by Epic Games, Inc. Requires Epic Games account, Epic Games Terms of Service acceptance, and compliance with Easy Anti-Cheat policies.",
+        "summary_es": "Título propietario de Epic Games, Inc. Requiere cuenta de Epic Games, aceptación de los Términos de Servicio de Epic Games y cumplimiento de las políticas de Easy Anti-Cheat."
+      }
     },
     {
       "id": "freecad",
