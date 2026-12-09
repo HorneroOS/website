@@ -15,12 +15,11 @@ interface Props {
 const { locale } = Astro.props;
 const m = messages[locale];
 
-const frameFiles = import.meta.glob<ImageMetadata>('../../.cache/product-src/shell/assets/companion/frames/*.png', {
-  eager: true,
+const frameLoaders = import.meta.glob<ImageMetadata>('../../.cache/product-src/shell/assets/companion/frames/*.png', {
   import: 'default',
 });
-const byBase = new Map<string, ImageMetadata>();
-for (const [path, meta] of Object.entries(frameFiles)) byBase.set(path.split('/').pop() ?? path, meta);
+const loaderByBase = new Map<string, () => Promise<ImageMetadata>>();
+for (const [path, loader] of Object.entries(frameLoaders)) loaderByBase.set(path.split('/').pop() ?? path, loader);
 
 interface FrameEntry {
   file: string;
@@ -42,13 +41,14 @@ interface Manifest {
   assistantStates?: Record<string, string>;
   nests?: Record<string, string>;
 }
-const manifest = Object.values(
+const manifestLoader = Object.values(
   import.meta.glob<Manifest>('../../.cache/product-src/shell/assets/companion/manifest.json', {
-    eager: true,
     import: 'default',
   }),
 )[0];
-if (!manifest) throw new Error('companion manifest missing at the shell pin');
+const rawManifest = manifestLoader ? await manifestLoader() : undefined;
+if (!rawManifest) throw new Error('companion manifest missing at the shell pin');
+const manifest: Manifest = rawManifest;
 
 const STAGE_ANIMS = [
   'idle',
@@ -65,6 +65,25 @@ const STAGE_ANIMS = [
   'deny',
 ];
 const skinIds = ['default', ...Object.keys(manifest.skins).filter((s) => s !== 'default')];
+
+const neededFrames = new Set<string>();
+for (const skin of skinIds) {
+  for (const anim of STAGE_ANIMS) {
+    for (const f of manifest.skins[skin]?.animations?.[anim]?.frames ?? []) {
+      neededFrames.add(f.file.split('/').pop() ?? '');
+    }
+  }
+}
+for (const rel of Object.values(manifest.nests ?? {})) neededFrames.add(rel.split('/').pop() ?? '');
+
+const byBase = new Map<string, ImageMetadata>(
+  await Promise.all(
+    [...neededFrames].map(async (name) => {
+      const loader = loaderByBase.get(name);
+      return [name, loader ? await loader() : undefined] as const;
+    }),
+  ).then((entries) => entries.filter((entry): entry is [string, ImageMetadata] => Boolean(entry[1]))),
+);
 
 function animFrames(skin: string, anim: string) {
   const entry = manifest.skins[skin]?.animations?.[anim];

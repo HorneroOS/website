@@ -44,11 +44,23 @@ const save = () => writeFileSync(dataPath, `${JSON.stringify(data, null, 2)}\n`)
 
 if (args.includes('--archive')) {
   if (slot.status !== 'captured') die(`${id} is ${slot.status}; only captured slots can be archived`);
+  const drop = (rel) => existsSync(join(root, rel)) && rmSync(join(root, rel));
+  if (slot.file) {
+    if (slot.kind === 'clip') {
+      for (const ext of ['webm', 'mp4']) drop(`public/captures/${slot.file.replace(/\.[^.]+$/, '')}.${ext}`);
+      if (slot.poster) drop(`src/assets/captures/${slot.poster}`);
+      delete slot.poster;
+    } else {
+      drop(`src/assets/captures/${slot.file}`);
+      drop(`public/captures/${slot.file}`);
+    }
+  }
   slot.status = 'archived';
   slot.curation = 'ARCHIVE';
+  slot.file = null;
   delete slot.docsOnly;
   save();
-  console.log(`${id}: archived (asset kept; remove its editorial placements in src/data/editorial.json)`);
+  console.log(`${id}: archived (metadata kept, files pruned; remove editorial placements in src/data/editorial.json)`);
   process.exit(0);
 }
 

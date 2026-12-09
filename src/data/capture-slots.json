@@ -216,7 +216,7 @@
       ],
       "privacy": "The picker must not list personal wallpaper folders or third-party images.",
       "status": "archived",
-      "file": "cap-appearance-03.png",
+      "file": null,
       "sha256": "e57fcb2efa63be2a47035b3d9d69dca2e2b00c94437c3b45f25317f8b200a2b6",
       "capturedAt": "2026-11-19",
       "source": {
@@ -315,7 +315,7 @@
         "Window geometry 1600x1000 (`capture-helper.sh window CAP-CC-02`), pane id `layout`."
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
-      "status": "archived",
+      "status": "captured",
       "file": "cap-cc-02.png",
       "sha256": "d79e41442819034ac033fd9c3228f725c6f297a96e3e6094fed8aa8fef30f1f6",
       "capturedAt": "2026-11-19",
@@ -330,7 +330,8 @@
         "hyprland": "0.57.2",
         "quickshell": "0.3.2"
       },
-      "curation": "ARCHIVE"
+      "curation": "DOCS",
+      "docsOnly": true
     },
     {
       "id": "CAP-CC-03",
@@ -965,7 +966,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-cc-15.png",
+      "file": null,
       "sha256": "69a0e8da00032f0eb6d7c8e5f9e6424469ad6af3d975b39425b4305b57583f05",
       "capturedAt": "2026-11-19",
       "source": {
@@ -1210,8 +1211,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-clip-01.mp4",
-      "poster": "cap-clip-01-poster.png",
+      "file": null,
       "sha256": "9f92c92ed371d7493cdf463b46e1104431daddda4371fd291d1e5cb2ac9eb8cc",
       "capturedAt": "2026-11-19",
       "source": {
@@ -1262,8 +1262,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-clip-02.mp4",
-      "poster": "cap-clip-02-poster.png",
+      "file": null,
       "sha256": "e4fc4dfcbe923fa74c542ef141e4569103893ae60e1152b9e18702f31370180b",
       "capturedAt": "2026-11-19",
       "source": {
@@ -1364,8 +1363,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-clip-05.mp4",
-      "poster": "cap-clip-05-poster.png",
+      "file": null,
       "sha256": "7a53b1230a3ce207c913812d031d2c447ab6bdca808eb91f252ed8549252024b",
       "capturedAt": "2026-11-19",
       "source": {
@@ -1414,8 +1412,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-clip-06.mp4",
-      "poster": "cap-clip-06-poster.png",
+      "file": null,
       "sha256": "26dac56e9f3dcf4bad5ca09e1b7935f661bae8810b523adc6dbacaa37257d883",
       "capturedAt": "2026-11-19",
       "source": {
@@ -1468,7 +1465,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-compare-01.png",
+      "file": null,
       "sha256": "1bf860762cb880c3d87fec8fee00b9062a6d9af7d3f9d3ed323e224b0313888d",
       "capturedAt": "2026-11-19",
       "source": {
@@ -1520,7 +1517,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-compare-02.png",
+      "file": null,
       "sha256": "75c0cd2028f57b0463bb11ff90336e28f93cda51b011451487fd1ca24f4fec1b",
       "capturedAt": "2026-11-19",
       "source": {
@@ -1761,7 +1758,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-desktop-03.png",
+      "file": null,
       "sha256": "257b55fbdb3bb350e9cd641bd0f9275938b89a415b490436795f36f8992367d7",
       "capturedAt": "2026-11-19",
       "source": {
@@ -1811,7 +1808,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-desktop-04.png",
+      "file": null,
       "sha256": "7e6623a803dcaac2f6ccbb7e12c124fa3b8db95fbe95585125ea27eb7f7e4462",
       "capturedAt": "2026-11-19",
       "source": {
@@ -1863,7 +1860,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-ext-01.png",
+      "file": null,
       "sha256": "6a93fe51c56b23b829fa726fb5c26997a2247fbd1c982178f625eae3abe9eb13",
       "capturedAt": "2026-11-19",
       "source": {
@@ -1912,7 +1909,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-ext-03.png",
+      "file": null,
       "sha256": "40c6754b818523bb2a353ab17e151841eb12d6dd33dc956dfa05bb1a4ba9e785",
       "capturedAt": "2026-11-19",
       "source": {
@@ -2160,7 +2157,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-hero-02.png",
+      "file": null,
       "sha256": "ac48c6de149cf852da019daa1c4a93e038174c33c2e94ca193fea74b51b37b00",
       "capturedAt": "2026-11-19",
       "source": {
@@ -2389,7 +2386,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-javi-01.png",
+      "file": null,
       "sha256": "ec3204e98a8ec13b5fc55ab519d36fa865f2b8016e454432bb1e14957e9f2a40",
       "capturedAt": "2026-11-19",
       "source": {
@@ -2495,7 +2492,7 @@
       ],
       "privacy": "Assistant activity traces and bubbles must hold only demo prompts.",
       "status": "archived",
-      "file": "cap-javi-06.png",
+      "file": null,
       "sha256": "5014a1ffdef25eaf7006a0414bffda435de3103dcc5c029ce6a6643e4b16d94e",
       "capturedAt": "2026-11-19",
       "source": {
@@ -2642,7 +2639,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-javi-10.png",
+      "file": null,
       "sha256": "258ef0048bfecf941a0320aee5c41307cae4e296f83993fbd76a4ecd875d0cfa",
       "capturedAt": "2026-11-19",
       "source": {
@@ -2801,7 +2798,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-layout-03.png",
+      "file": null,
       "sha256": "cde3c7d0e77dd3679ed12c4b28090e49fb721ba767b1c5a5cf725a09dd99a852",
       "capturedAt": "2026-11-19",
       "source": {
@@ -2958,7 +2955,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-layout-06.png",
+      "file": null,
       "sha256": "abaad616fd1235d47c833debfb15475da2cbf22f46d04ef4f35799a6d539dfad",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3009,7 +3006,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-layout-07.png",
+      "file": null,
       "sha256": "45c0d93cdc923dbee557ff45a6aa8882781deb9eff11ace502b78368b05a80ca",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3060,7 +3057,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-layout-08.png",
+      "file": null,
       "sha256": "385968707ac97a6d79d5063ab0e749e3c0ca872080cfa7236a95bdfc384bfd74",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3111,7 +3108,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-layout-09.png",
+      "file": null,
       "sha256": "38ac1bb674047c079960faa6275494d8ef5d9b2e890b2849dcb3b5c7e37ad329",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3162,7 +3159,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-layout-10.png",
+      "file": null,
       "sha256": "65c4fdff9126d1f01ab06c6bfcc77e2d577dc947a546cdc5ba1acf03f5abe2b6",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3315,7 +3312,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-layout-13.png",
+      "file": null,
       "sha256": "b77523431de8c644db20d8fb4509f0653cf5e6ffaa438f9d92954f9797bed0a4",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3365,7 +3362,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-layout-14.png",
+      "file": null,
       "sha256": "7198b9bda6a4bb648039b3c37e7c09a996176dccdb312acf0b4546c80fe0ffb0",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3523,7 +3520,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-mode-02.png",
+      "file": null,
       "sha256": "28e49de9852fefe65eedfccd922aaa9e9dbbe4739778eeb45e4aafdce909e561",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3576,7 +3573,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-mode-03.png",
+      "file": null,
       "sha256": "9c9c0f8acb9f4e6176dc37440449ab3d9798a2ebcea2f948be6953c6875e06a0",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3629,7 +3626,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-mode-04.png",
+      "file": null,
       "sha256": "c2e5cbc1e372aa32779485bc3039132f2514be97b4686f333859304209899314",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3731,7 +3728,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-mode-06.png",
+      "file": null,
       "sha256": "9a955262b35fefe3e24840c197bd7674be5286d04d6484272411dc90438de952",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3780,7 +3777,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-og-01.png",
+      "file": null,
       "sha256": "efac7c18375cec6798d5986df3fee4429d4aed6c9643505d80b8f63437e6a96a",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3832,7 +3829,7 @@
       ],
       "privacy": "No personal apps (chat, mail, work tools) may be installed on the demo user.",
       "status": "archived",
-      "file": "cap-shell-01.png",
+      "file": null,
       "sha256": "ec3204e98a8ec13b5fc55ab519d36fa865f2b8016e454432bb1e14957e9f2a40",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3881,7 +3878,7 @@
       ],
       "privacy": "Only notify-send demo content; clear history first.",
       "status": "archived",
-      "file": "cap-shell-02.png",
+      "file": null,
       "sha256": "f5dd7ba040316b59047395dc539cc8ba78d7711bb4c422adf0f7b91f537e752d",
       "capturedAt": "2026-11-19",
       "source": {
@@ -3979,7 +3976,7 @@
       ],
       "privacy": "None beyond global rules.",
       "status": "archived",
-      "file": "cap-shell-04.png",
+      "file": null,
       "sha256": "4e0d7590714e45c4ca0be7dae16ffe0aae9d1d00dd92711a06fde31b18944978",
       "capturedAt": "2026-11-19",
       "source": {
@@ -4028,7 +4025,7 @@
       ],
       "privacy": "None beyond global rules.",
       "status": "archived",
-      "file": "cap-shell-05.png",
+      "file": null,
       "sha256": "2cdcf992ffc90977fb2a38db354325a3e604de724f8f41ef23fbc2f5825dcfbf",
       "capturedAt": "2026-11-19",
       "source": {
@@ -4077,7 +4074,7 @@
       ],
       "privacy": "Clipboard must hold only demo strings, no tokens or URLs from real accounts.",
       "status": "archived",
-      "file": "cap-shell-06.png",
+      "file": null,
       "sha256": "780fd1ac88ba97a3f46c2fb6c504dbbf365b1348135936dcdd5b4fbdf5e190ce",
       "capturedAt": "2026-11-19",
       "source": {
@@ -4276,7 +4273,7 @@
       ],
       "privacy": "Audio device names must be neutral (no personal headphones names).",
       "status": "archived",
-      "file": "cap-shell-10.png",
+      "file": null,
       "sha256": "4ed7e15e53ec3d98948ae50118206a30e6554c1dea8f9480124fdff7135d5e5a",
       "capturedAt": "2026-11-19",
       "source": {
@@ -4328,7 +4325,7 @@
         "Keep the cursor off the popout; capture."
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
-      "status": "archived",
+      "status": "captured",
       "file": "cap-signal-01.png",
       "sha256": "a8b5f1852248c358164ee987148b70af6bae14b31220adff3f8a7936276b5960",
       "capturedAt": "2026-11-19",
@@ -4343,7 +4340,8 @@
         "hyprland": "0.57.2",
         "quickshell": "0.3.2"
       },
-      "curation": "ARCHIVE"
+      "curation": "DOCS",
+      "docsOnly": true
     },
     {
       "id": "CAP-SIGNAL-02",
@@ -4381,7 +4379,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-signal-02.png",
+      "file": null,
       "sha256": "a082b2c0d55e7a7aa37a97d66816a332ab8e2821f03d3680d3853d0da6560712",
       "capturedAt": "2026-11-19",
       "source": {
@@ -4636,7 +4634,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-term-02.png",
+      "file": null,
       "sha256": "91607d38c70125a81a1808d67f13f82f165b783042f1ad2fc8de1c0abb0da1b0",
       "capturedAt": "2026-11-19",
       "source": {
@@ -4685,7 +4683,7 @@
       ],
       "privacy": "btop process list must contain only demo-user processes; no user paths.",
       "status": "archived",
-      "file": "cap-term-03.png",
+      "file": null,
       "sha256": "94a96de8ff66929316e350706172950489f3768f3db6fc863c00039a17aaeb51",
       "capturedAt": "2026-11-19",
       "source": {
@@ -4885,7 +4883,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-theme-01.png",
+      "file": null,
       "sha256": "d5d344c3e4048da50a52a6a12488432f899e02b69352180c4b1dc83a86a86cbd",
       "capturedAt": "2026-11-19",
       "source": {
@@ -4936,7 +4934,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-theme-02.png",
+      "file": null,
       "sha256": "ad5c7c32989c31b894a4106599abfea9e0d2cbc185ca1c1152443bdb9a6c386b",
       "capturedAt": "2026-11-19",
       "source": {
@@ -4987,7 +4985,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-theme-03.png",
+      "file": null,
       "sha256": "00082e6dc0ce81c7816755ee908a493ffcb9de958094d0d6bf349d1b5b7b45f6",
       "capturedAt": "2026-11-19",
       "source": {
@@ -5038,7 +5036,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-theme-04.png",
+      "file": null,
       "sha256": "554ed4c694adfb7da5dbf7d780b72183ce950d90f6a892d1f33ac915993c8764",
       "capturedAt": "2026-11-19",
       "source": {
@@ -5191,7 +5189,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-theme-07.png",
+      "file": null,
       "sha256": "cecf0de1bd18ec13317d052b1e04d589ec14dbb983f9199488c98cb354aa5c91",
       "capturedAt": "2026-11-19",
       "source": {
@@ -5344,7 +5342,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-update-01.png",
+      "file": null,
       "sha256": "c9b8337cd75367707e0cb67caa0fddd53088581309b39453479846af68a6a3f9",
       "capturedAt": "2026-11-19",
       "source": {
@@ -5393,7 +5391,7 @@
       ],
       "privacy": "Global rules only (see \"Privacy rules\").",
       "status": "archived",
-      "file": "cap-update-02.png",
+      "file": null,
       "sha256": "040134cf1e75c371a1c70e468072834dc4e55f823dd6ca9e8cafd18d01c93757",
       "capturedAt": "2026-11-19",
       "source": {

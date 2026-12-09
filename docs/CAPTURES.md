@@ -24,7 +24,8 @@ keep, archive, defer and cancellation decision.
   it no longer drives rendering (see the editorial layer below).
 - its `status`: `pending` (deferred, `file: null`), `captured` (with
   `file`, `sha256`, `capturedAt`, and optional `source`, `pins` and
-  `credit`), or `archived` (asset and record kept, rendering stopped).
+  `credit`), or `archived` (record and `sha256` kept, `file: null`, binary
+  blobs pruned to git history; rendering stopped).
   Its `curation` decision (`FEATURE`, `SUPPORT`, `DOCS`, `ARCHIVE`,
   `DEFER`) and an optional `docsOnly` flag complete the record.
 
@@ -64,11 +65,14 @@ removed `/images/apps/...` captures. `src/lib/remark-docs-links.mjs`
 replaces those images with a pending-capture note naming their slot
 (`CAP-TERM-06`, `CAP-TERM-01`) instead of a broken link (legacy behaviour).
 The supported docs-image mechanism is the stable public URL: docs pages
-embed `https://horneroos.com/captures/cap-<id>.png`, served from
-`public/captures/` copies that the checker requires to be byte-identical to
-the `src/assets/captures/` originals. File names there are a stable API:
-never rename them. `CAP-TERM-06` and `CAP-TERM-01` already resolve this
-way; docs-only slots (`docsOnly`) exist only for this mechanism.
+embed `https://www.horneroos.com/captures/cap-<id>.png`. To avoid duplicating
+megabytes of PNGs in the repository, `docsOnly` stills live exclusively
+under `public/captures/`, while website-rendered stills live exclusively
+under `src/assets/captures/` and any docs-referenced website stills are copied
+to `dist/captures/` at build time (`astro:build:done`). File names there are a
+stable API: never rename them. `CAP-TERM-06` and `CAP-TERM-01` already
+resolve this way; docs-only slots (`docsOnly`) exist only for this
+mechanism.
 
 ## Taking and delivering a capture
 
@@ -81,8 +85,9 @@ way; docs-only slots (`docsOnly`) exist only for this mechanism.
    the size and aspect ratio, copies the file to `src/assets/captures/`
    (clips: `public/captures/` plus a poster in `src/assets/captures/`),
    records its checksum and flips `status` to `captured`. Use `--pins`,
-   `--source` and `--credit` for provenance. `--archive` keeps the asset
-   and record but stops rendering (remove its editorial placements too);
+   `--source` and `--credit` for provenance. `--archive` prunes the binary
+   files (preserved in git history), keeps the record and `sha256`, sets
+   `file: null`, and stops rendering (remove its editorial placements too);
    `--reset` deletes the file and returns the slot to pending — never use
    it to archive.
 4. Add the placement to `src/data/editorial.json`, run `npm run build` and
@@ -101,12 +106,13 @@ or video-like in `public/`, `src/assets/` or `assets/` fails the build.
 
 `npm run check:captures` (run by `npm run build`, which also runs it with
 `--dist` over the built pages) enforces all of the above: well-formed
-slots, ES/EN copy, captured and archived files present with matching
-checksums (clips included), editorial placements captured-only with every
-captured slot placed or docs-flagged, byte-identical `public/captures`
-copies, duplicate-content slots fully archived, every slot id mentioned in
-source declared, editorial placements rendering in both locales with no
-archived/pending leakage and no placeholder text, the shot list up to
-date, and no unaccounted showcase image anywhere. The old showroom collection
-(`src/content/showroom/`), `public/images/`, `assets/screenshots/` and
-`src/assets/concepts/` must not come back.
+slots, ES/EN copy, captured files present with matching checksums (clips
+included) and zero duplication between `src/assets/captures/` and
+`public/captures/`, archived slots pruned (`file: null`) with `sha256`
+retained, editorial placements captured-only with every captured slot placed
+or docs-flagged, duplicate-content slots fully archived, every slot id
+mentioned in source declared, editorial placements rendering in both locales
+with no archived/pending leakage and no placeholder text, the shot list up
+to date, and no unaccounted showcase image anywhere. The old showroom
+collection (`src/content/showroom/`), `public/images/`,
+`assets/screenshots/` and `src/assets/concepts/` must not come back.

@@ -8,16 +8,18 @@
  * Source checks:
  *  - src/data/capture-slots.json is well formed (ids, priority, kind, aspect
  *    matches width x height, session exists, ES/EN copy, setup steps).
- *  - A `captured` or `archived` slot has its file and a verified checksum
- *    (clips: the MP4), plus a poster for clips; a `pending` slot has no file.
- *    `archived` keeps the asset and record but must never render.
+ *  - A `captured` slot has its file and a verified checksum:
+ *      - `docsOnly` stills live only in `public/captures/` (never duplicated in `src/assets/captures/`).
+ *      - website stills live only in `src/assets/captures/` (never duplicated in `public/captures/`;
+ *        docs-referenced ones are copied to `dist/captures/` at build time).
+ *      - clips keep `.mp4`/`.webm` in `public/captures/` plus their poster in `src/assets/captures/`.
+ *    `pending` and `archived` slots have `file: null` (archived blobs live in git history and never render).
  *  - Editorial layer (src/data/editorial.json): every placed id is declared
  *    and `captured` (never pending/archived/docs-only), pair/compare sections
  *    hold exactly two slots, no id repeats on one page, and every captured
  *    non-archived slot is placed editorially or flagged `docsOnly`.
  *  - Two slots with identical content (same checksum) fail unless both are
- *    archived. Still copies under public/captures (the stable docs URLs)
- *    must be byte-identical to their src/assets/captures originals.
+ *    archived.
  *  - Every slot id mentioned in src/ or docs/ exists in the data file.
  *  - No showcase image remains unaccounted for: every image or video file in
  *    public/, src/assets/ and assets/ is either a slot file or is listed in
@@ -104,8 +106,9 @@ function checkSource() {
     for (const page of slot.pages) if (!page.startsWith('/')) fail(`${where}: page ${page} must be a root-relative route`);
     if (!slot.section || !slot.privacy || !slot.format) fail(`${where}: section, privacy and format are required`);
 
-    if (slot.status === 'pending') {
-      if (slot.file) fail(`${where}: pending slots must have file: null`);
+    if (slot.status === 'pending' || slot.status === 'archived') {
+      if (slot.file) fail(`${where}: ${slot.status} slots must have file: null`);
+      if (slot.status === 'archived' && !slot.sha256) fail(`${where}: archived slots need a sha256 checksum`);
     } else {
       if (!slot.sha256) fail(`${where}: ${slot.status} slots need a sha256 checksum`);
       if (!slot.file) fail(`${where}: captured slots need a file`);
@@ -117,14 +120,18 @@ function checkSource() {
         const mp4 = join(root, 'public/captures', `${base}.mp4`);
         if (existsSync(mp4) && slot.sha256 && createHash('sha256').update(readFileSync(mp4)).digest('hex') !== slot.sha256) fail(`${where}: checksum mismatch for ${base}.mp4`);
         if (!slot.poster || !existsSync(join(root, 'src/assets/captures', slot.poster))) fail(`${where}: poster is missing`);
+      } else if (slot.docsOnly) {
+        const pub = join(root, 'public/captures', slot.file);
+        const dup = join(root, 'src/assets/captures', slot.file);
+        if (!existsSync(pub)) fail(`${where}: docs-only slots need public/captures/${slot.file}`);
+        else if (slot.sha256 && createHash('sha256').update(readFileSync(pub)).digest('hex') !== slot.sha256) fail(`${where}: checksum mismatch for public/captures/${slot.file}`);
+        if (existsSync(dup)) fail(`${where}: docs-only slot must not duplicate src/assets/captures/${slot.file}`);
       } else {
         const file = join(root, 'src/assets/captures', slot.file);
+        const dup = join(root, 'public/captures', slot.file);
         if (!existsSync(file)) fail(`${where}: src/assets/captures/${slot.file} is missing`);
         else if (slot.sha256 && createHash('sha256').update(readFileSync(file)).digest('hex') !== slot.sha256) fail(`${where}: checksum mismatch for ${slot.file}`);
-        // Stable docs URL copy, when present, must be the same bytes.
-        const pub = join(root, 'public/captures', slot.file);
-        if (existsSync(pub) && createHash('sha256').update(readFileSync(pub)).digest('hex') !== slot.sha256) fail(`${where}: public/captures/${slot.file} is not byte-identical to the original`);
-        if (slot.docsOnly && !existsSync(pub)) fail(`${where}: docs-only slots need their stable public/captures copy`);
+        if (existsSync(dup)) fail(`${where}: duplicate public/captures/${slot.file} must not be committed (copied to dist/captures/ at build time when needed by docs)`);
       }
     }
     if (slot.docsOnly && slot.status !== 'captured') fail(`${where}: docsOnly slots must be captured`);
@@ -185,12 +192,15 @@ function checkSource() {
   const mediaExt = /\.(png|jpe?g|webp|avif|gif|svg|mp4|webm|mov|ico)$/i;
   const slotFiles = new Set();
   for (const slot of slots) {
-    if (slot.status === 'pending' || !slot.file) continue;
-    slotFiles.add(`src/assets/captures/${slot.file}`);
-    // Docs pages serve stills from public/captures (remark-docs-links).
-    slotFiles.add(`public/captures/${slot.file}`);
-    if (slot.poster) slotFiles.add(`src/assets/captures/${slot.poster}`);
-    if (slot.kind === 'clip') for (const ext of ['webm', 'mp4']) slotFiles.add(`public/captures/${slot.file.replace(/\.[^.]+$/, '')}.${ext}`);
+    if (slot.status !== 'captured' || !slot.file) continue;
+    if (slot.kind === 'clip') {
+      if (slot.poster) slotFiles.add(`src/assets/captures/${slot.poster}`);
+      for (const ext of ['webm', 'mp4']) slotFiles.add(`public/captures/${slot.file.replace(/\.[^.]+$/, '')}.${ext}`);
+    } else if (slot.docsOnly) {
+      slotFiles.add(`public/captures/${slot.file}`);
+    } else {
+      slotFiles.add(`src/assets/captures/${slot.file}`);
+    }
   }
   const keptByPath = new Map(kept.entries.filter((e) => e.path).map((e) => [e.path, e]));
   const keptPrefixes = kept.entries.filter((e) => e.prefix);
@@ -273,5 +283,16 @@ function checkDist() {
     }
     const wall = ids(html('/showroom', locale));
     for (const group of editorial.showroom ?? []) for (const id of group.slots) if (!wall.has(id)) fail(`${locale} /showroom does not render ${id}`);
+  }
+  // Verify docs-referenced captures are present in dist/captures/.
+  const docsRoot = join(root, '.cache/product-src/docs');
+  if (existsSync(docsRoot)) {
+    const needed = new Set(['cap-term-06.png', 'cap-term-01.png']);
+    for (const md of walk(docsRoot).filter((f) => f.endsWith('.md'))) {
+      for (const match of readFileSync(md, 'utf8').matchAll(/\/captures\/(cap-[^)"'\s]+)/g)) needed.add(match[1]);
+    }
+    for (const file of needed) {
+      if (!existsSync(join(dist, 'captures', file))) fail(`dist/captures/${file} is missing (referenced by docs)`);
+    }
   }
 }

@@ -79,11 +79,11 @@ const hyprland = compositor('hyprland');
 const javiFrames = import.meta.glob<ImageMetadata>(
   '../../../.cache/product-src/shell/assets/companion/frames/default-greet-01.png',
   {
-    eager: true,
     import: 'default',
   },
 );
-const javiFrame = Object.values(javiFrames)[0];
+const javiLoader = Object.values(javiFrames)[0];
+const javiFrame = javiLoader ? await javiLoader() : undefined;
 if (!javiFrame) throw new Error('Javi greet frame is missing at the shell pin');
 const modesFeature = feature('experience-modes');
 const profilesFeature = feature('profiles-snapshots');

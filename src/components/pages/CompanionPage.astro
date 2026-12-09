@@ -19,12 +19,11 @@ const L = (path: string) => localizePath(path, locale);
 
 // Real companion frames from HorneroOS/shell assets/companion at the shell
 // pin (checked out by the build); labels come from its manifest.json.
-const frames = import.meta.glob<ImageMetadata>('../../../.cache/product-src/shell/assets/companion/frames/*.png', {
-  eager: true,
+const frameLoaders = import.meta.glob<ImageMetadata>('../../../.cache/product-src/shell/assets/companion/frames/*.png', {
   import: 'default',
 });
-const byBase = new Map<string, ImageMetadata>();
-for (const [path, meta] of Object.entries(frames)) byBase.set(path.split('/').pop() ?? path, meta);
+const loaderByBase = new Map<string, () => Promise<ImageMetadata>>();
+for (const [path, loader] of Object.entries(frameLoaders)) loaderByBase.set(path.split('/').pop() ?? path, loader);
 
 interface FrameEntry {
   file: string;
@@ -34,13 +33,32 @@ interface SkinEntry {
   palette?: Record<string, string>;
   animations: Record<string, { frames: FrameEntry[] }>;
 }
-const manifest = Object.values(
+const manifestLoader = Object.values(
   import.meta.glob<{ skins: Record<string, SkinEntry>; assistantStates?: Record<string, string> }>(
     '../../../.cache/product-src/shell/assets/companion/manifest.json',
-    { eager: true, import: 'default' },
+    { import: 'default' },
   ),
 )[0];
-if (!manifest) throw new Error('companion manifest missing at the shell pin');
+const rawManifest = manifestLoader ? await manifestLoader() : undefined;
+if (!rawManifest) throw new Error('companion manifest missing at the shell pin');
+const manifest = rawManifest;
+
+const skinOrder = ['default', ...Object.keys(manifest.skins).filter((s) => s !== 'default')];
+const neededFrames = new Set<string>();
+for (const s of skinOrder) {
+  for (const anim of ['idle', 'fly']) {
+    const rel = manifest.skins[s]?.animations?.[anim]?.frames?.[0]?.file;
+    if (rel) neededFrames.add(rel.split('/').pop() ?? '');
+  }
+}
+const byBase = new Map<string, ImageMetadata>(
+  await Promise.all(
+    [...neededFrames].map(async (name) => {
+      const loader = loaderByBase.get(name);
+      return [name, loader ? await loader() : undefined] as const;
+    }),
+  ).then((entries) => entries.filter((entry): entry is [string, ImageMetadata] => Boolean(entry[1]))),
+);
 
 const firstFrame = (skin: string, anim: string) => {
   const rel = manifest.skins[skin]?.animations?.[anim]?.frames?.[0]?.file;
@@ -48,7 +66,6 @@ const firstFrame = (skin: string, anim: string) => {
   if (!hit) throw new Error(`companion frame ${skin}/${anim} missing at the shell pin`);
   return hit;
 };
-const skinOrder = ['default', ...Object.keys(manifest.skins).filter((s) => s !== 'default')];
 const shell = pins.shell;
 const assets = `${shell.repo}/tree/${shell.sha}/assets/companion`;
 const paletteOf = (s: string) => Object.entries(manifest.skins[s]?.palette ?? {}).slice(0, 5);
