@@ -28,7 +28,7 @@ const es = {
   porQueHorneroos: 'Por qué HorneroOS',
   usoDiario: 'Uso diario',
   horneroosEsUnSistemaOperativo:
-    'HorneroOS es un sistema operativo basado en Arch que se compone por oficio (Desktop, Studio y Gaming), con una shell propia adaptada de Caelestia Shell y ajustes en el Centro de control. Es un sistema para uso diario: esta página dice qué hace hoy, qué limitaciones concretas tiene y en qué se diferencia de otros proyectos, sin cifras de rendimiento ni testimonios.',
+    'HorneroOS es un sistema operativo basado en Arch compuesto por oficio (Desktop, Studio y Gaming), con Hornero Shell propia, diseño Hornero Signal + OKLab Chromatic, sandbox de agentes (horneroctl agent run --sandbox con bubblewrap y ABAC) y validación en equipos físicos y KVM. Esta página explica qué hace hoy, qué limitaciones concretas tiene y cómo se diferencia de otros proyectos, con fuentes primarias verificables.',
   descargaLaIsoActual: 'Descargá la ISO actual',
   comparaLasEdiciones: 'Compará las ediciones',
   queHaceHorneroos: 'Qué hace HorneroOS',
@@ -54,7 +54,8 @@ const es = {
     `El sitio muestra una selección curada de ${v0} capturas tomadas de un host real; el resto del archivo queda guardado sin mostrarse.`,
   verElShowroom: 'Ver el showroom',
   horneroosNoPublicaBenchmarksLas:
-    'HorneroOS no publica benchmarks. Las afirmaciones de rendimiento de otros proyectos se atribuyen a su fuente y no se comparan acá.',
+    'Las afirmaciones de rendimiento de otros proyectos se atribuyen siempre a su fuente primaria. HorneroOS publica mediciones reproducibles de referencia en hardware real (colibri) junto a compuertas explícitas de hardware aún no medido en metal:',
+  verBenchmarksBase: 'Ver metodología y baseline en /docs/architecture/competitive-benchmarks/',
   elRollbackDelSistemaEsta:
     'El rollback del sistema está planificado en el registro del proyecto; no se anuncia como una capacidad actual.',
   preguntasFrecuentes: 'Preguntas frecuentes',
@@ -86,7 +87,7 @@ const en: Messages = {
   porQueHorneroos: 'Why HorneroOS',
   usoDiario: 'Everyday use',
   horneroosEsUnSistemaOperativo:
-    'HorneroOS is an Arch-based operating system composed by craft (Desktop, Studio and Gaming), with a shell of its own adapted from Caelestia Shell and settings in the Control Center. It is an everyday-use system: this page says what it does today, which concrete limitations it has and how it differs from other projects, with no performance figures and no testimonials.',
+    'HorneroOS is an Arch-based operating system composed by craft (Desktop, Studio, and Gaming), pairing its own Hornero Shell, Hornero Signal + OKLab Chromatic design, sandboxed agent isolation (horneroctl agent run --sandbox with bubblewrap and ABAC), and real-hardware plus KVM validation. This page details what ships today, where concrete boundaries remain, and how it differs from other projects with verifiable primary sources.',
   descargaLaIsoActual: 'Download the current ISO',
   comparaLasEdiciones: 'Compare the editions',
   queHaceHorneroos: 'What HorneroOS does',
@@ -112,7 +113,8 @@ const en: Messages = {
     `The site shows a curated selection of ${v0} captures taken on a real host; the rest of the archive stays kept, unshown.`,
   verElShowroom: 'See the showroom',
   horneroosNoPublicaBenchmarksLas:
-    'HorneroOS publishes no benchmarks. Other projects’ performance claims are attributed to their source and are not compared here.',
+    'Other projects’ performance claims stay attributed to their primary sources. HorneroOS publishes reproducible bare-metal baseline measurements (colibri) alongside explicit gates for unmeasured kernels and external distributions:',
+  verBenchmarksBase: 'Read methodology and baseline in /docs/architecture/competitive-benchmarks/',
   elRollbackDelSistemaEsta:
     'System rollback is planned in the project ledger; it is not announced as a current capability.',
   preguntasFrecuentes: 'Frequently asked questions',

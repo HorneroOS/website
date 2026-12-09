@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source for the FAQ on /why-horneroos and the home-page teaser. Answers state only what the pinned product data, the feature ledger and the download record on this site support. No benchmarks, testimonials or unreleased capabilities.",
+  "$comment": "Single source for the FAQ on /why-horneroos and the home-page teaser. Answers state only what the pinned product data, the feature ledger, docs/architecture/competitive-benchmarks and the download record on this site support.",
   "items": [
     {
       "id": "what",
@@ -85,8 +85,8 @@
         "en": "Is it faster than other distributions?"
       },
       "answer": {
-        "es": "HorneroOS no publica benchmarks ni cifras de rendimiento, así que este sitio no afirma que sea más rápido que otra distribución. Si una cifra aparece en el futuro, va a decir en qué hardware y con qué método se midió.",
-        "en": "HorneroOS publishes no benchmarks or performance figures, so this site does not claim it is faster than another distribution. If a figure appears in the future, it will say on which hardware and by what method it was measured."
+        "es": "Las afirmaciones de rendimiento de otras distribuciones se atribuyen siempre a su fuente primaria. HorneroOS publica mediciones reproducibles de referencia en hardware real (colibri: latencia sub-5 ms en horneroctl, jitter EEVDF y 9 sysctls verificados) y marca explícitamente qué kernels o distros externas no fueron medidas en metal en /docs/architecture/competitive-benchmarks/.",
+        "en": "Other distributions’ performance claims stay attributed to their primary sources. HorneroOS publishes reproducible bare-metal baseline measurements (colibri: sub-5ms horneroctl latency, EEVDF wakeup jitter, and 9 verified workstation sysctls) and explicitly marks unmeasured kernels and external distros in /docs/architecture/competitive-benchmarks/."
       }
     },
     {
