@@ -1,6 +1,6 @@
 {
-  "$comment": "Hand-authored comparison for /why-horneroos. Category discipline: an operating system (distribution) is not a desktop shell, and a shell is not dotfiles. Every row names its primary source and the date it was checked. Vendor performance claims are attributed to their source, never repeated as HorneroOS results. Unknowns stay labelled instead of being guessed.",
-  "verifiedOn": "2026-11-29",
+  "$comment": "Hand-authored comparison for /why-horneroos. Category discipline: an operating system (distribution) is not a desktop shell, and a shell is not dotfiles. Every row names its primary source and the date it was checked. External project claims stay attributed to their source; HorneroOS metrics come from pinned product data and docs/architecture/competitive-benchmarks.",
+  "verifiedOn": "2026-12-09",
   "matrix": [
     {
       "id": "architecture",
@@ -78,8 +78,8 @@
         "en": "Plugin ecosystem"
       },
       "horneroos": {
-        "es": "Más de 35 plugins PluginKit 3 firmados con permisos declarados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats).",
-        "en": "35+ signed PluginKit 3 plugins with declared permissions (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats)."
+        "es": "37 plugins oficiales PluginKit firmados con permisos declarados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y verificación Ed25519.",
+        "en": "37 official signed PluginKit plugins with declared permissions (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and Ed25519 verification."
       },
       "omarchy": {
         "es": "Sin plataforma de plugins de shell con permisos declarados.",
@@ -101,8 +101,8 @@
         "en": "Local AI isolation"
       },
       "horneroos": {
-        "es": "Slices systemd dedicados (app-models.slice CPUWeight=20, app-agents.slice CPUWeight=50, app-studio.slice CPUWeight=150, app-games.slice CPUWeight=200), diagnóstico Secure Boot/TPM/EAC Linux v2 y atribución AI AGENT en Polkit.",
-        "en": "Dedicated systemd slices (app-models.slice CPUWeight=20, app-agents.slice CPUWeight=50, app-studio.slice CPUWeight=150, app-games.slice CPUWeight=200), Secure Boot/TPM/EAC Linux v2 diagnostics, and AI AGENT Polkit attribution."
+        "es": "Sandbox horneroctl agent run --sandbox (bubblewrap + política ABAC), slices systemd dedicados (app-models.slice CPUWeight=20, app-agents.slice CPUWeight=50, app-studio.slice CPUWeight=150, app-games.slice CPUWeight=200), diagnóstico Secure Boot/TPM/EAC Linux v2 y atribución AI AGENT en Polkit.",
+        "en": "Sandboxed horneroctl agent run --sandbox (bubblewrap + ABAC policy), dedicated systemd slices (app-models.slice CPUWeight=20, app-agents.slice CPUWeight=50, app-studio.slice CPUWeight=150, app-games.slice CPUWeight=200), Secure Boot/TPM/EAC Linux v2 diagnostics, and AI AGENT Polkit attribution."
       },
       "omarchy": {
         "es": "Sin aislamiento cgroup específico para modelos/agentes ni atribución Polkit.",
@@ -124,8 +124,8 @@
         "en": "Theming"
       },
       "horneroos": {
-        "es": "Hornero Signal + Hornero Chromatic (OKLab) sincronizado en Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.",
-        "en": "Hornero Signal + Hornero Chromatic (OKLab) synced across Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt."
+        "es": "Hornero Signal + 6 Personalidades Visuales + 5 Modos de Experiencia + Hornero Chromatic (OKLab) sincronizado en Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.",
+        "en": "Hornero Signal + 6 Visual Personalities + 5 Experience Modes + Hornero Chromatic (OKLab) synced across Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt."
       },
       "omarchy": {
         "es": "Selector de temas curados para terminal, editor y barra.",
@@ -179,8 +179,8 @@
         "en": "It installs as a complete system; the details live at omarchy.org."
       },
       "note": {
-        "es": "HorneroOS la estudió como referencia de diseño. No hay linaje de código declarado en este sitio.",
-        "en": "HorneroOS studied it as a design reference. This site claims no code lineage from it."
+        "es": "Referencia de estación Arch opinada orientada a desarrollo web. HorneroOS va por un OS multi-edición componible (Desktop, Studio, Gaming) con Hornero Signal, horneroctl nativo y aislamiento por slices systemd + bubblewrap.",
+        "en": "Reference for an opinionated Arch web-development distro. HorneroOS takes a composable multi-edition path (Desktop, Studio, Gaming) with Hornero Signal, native horneroctl, and systemd slice + bubblewrap isolation."
       }
     },
     {
@@ -193,16 +193,16 @@
       },
       "href": "https://cachyos.org/",
       "what": {
-        "es": "Un sistema operativo basado en Arch. Su sitio lo presenta centrado en rendimiento, con paquetes compilados por CPU y un kernel propio: son afirmaciones de su proyecto, no mediciones de HorneroOS.",
-        "en": "An Arch-based operating system. Its site presents it as performance-first, with CPU-compiled packages and its own kernel: those are its project's claims, not HorneroOS measurements."
+        "es": "Un sistema operativo basado en Arch enfocado en rendimiento, con paquetes compilados por CPU (x86-64-v3/v4) y kernel propio según su sitio.",
+        "en": "An Arch-based operating system focused on performance, with CPU-tuned packages (x86-64-v3/v4) and its own kernel per its site."
       },
       "install": {
         "es": "Se instala como sistema completo, con instalador gráfico o por terminal según su sitio.",
         "en": "It installs as a complete system, with a graphical or a CLI installer according to its site."
       },
       "note": {
-        "es": "HorneroOS no publica cifras de rendimiento propias, así que esta tabla no compara velocidad.",
-        "en": "HorneroOS publishes no performance figures of its own, so this table does not compare speed."
+        "es": "HorneroOS mantiene el userspace oficial de Arch por defecto e integra los repos y kernels de CachyOS (incluido linux-cachyos-eac) como capa opt-in en 3 niveles junto a 7 perfiles SCX y línea base medida en metal.",
+        "en": "HorneroOS keeps stock Arch userspace by default and integrates CachyOS repos and kernels (including linux-cachyos-eac) as a 3-level opt-in layer alongside 7 SCX profiles and a measured bare-metal baseline."
       }
     },
     {
@@ -220,8 +220,8 @@
         "en": "It installs as a desktop system; the details live in its repository."
       },
       "note": {
-        "es": "HorneroOS lo estudió como referencia de diseño. Sus conteos de ajustes no se verificaron en esta revisión y no se repiten acá.",
-        "en": "HorneroOS studied it as a design reference. Its settings counts were not verified in this pass and are not repeated here."
+        "es": "Referencia de estación de trabajo Arch de perfil único. HorneroOS suma ediciones componibles, Centro de control, Hornero Signal + Chromatic y diagnóstico nativo vía horneroctl.",
+        "en": "Reference for a single-profile Arch workstation. HorneroOS adds composable editions, Control Center, Hornero Signal + Chromatic, and native horneroctl diagnostics."
       }
     },
     {

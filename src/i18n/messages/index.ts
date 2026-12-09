@@ -2,9 +2,10 @@
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
-import { extensionCatalogue } from '../../data/product';
+import { extensionCatalogue, packageVersions } from '../../data/product';
 
 const officialPluginsCount = extensionCatalogue.plugins.filter((p) => p.trust === 'official').length;
+const shellVersion = packageVersions.shell;
 
 const es = {
   maturityLabels: {
@@ -13,14 +14,14 @@ const es = {
     preview: 'Preview',
     supported: 'Soportado',
   },
-  usoDiario: 'Uso diario · Shell 2.0.0',
+  usoDiario: `Uso diario · Shell ${shellVersion}`,
   construiTuMundo: 'Construí tu mundo',
   laBaseDeTodasLas: (
     v0: string | number | null | undefined,
     _v1: string | number | null | undefined,
     _v2: string | number | null | undefined,
   ): string =>
-    `La base diaria sobre Hyprland por defecto (Niri ${v0}): Hornero Shell 2.0.0 con Personalidades Visuales, Centro de control y horneroctl.`,
+    `La base diaria sobre Hyprland por defecto (Niri ${v0}): Hornero Shell ${shellVersion} con Personalidades Visuales, Centro de control y horneroctl.`,
   workflows: (_layoutsCount: number, _pluginsCount: number) => [
     { lead: 'Programá', text: 'en kitty, con yazi y btop, en espacios de trabajo por proyecto.' },
     { lead: 'Elegí tu atmósfera', text: 'entre 6 Personalidades Visuales y layouts intercambiables con vista previa.' },
@@ -44,12 +45,12 @@ const es = {
   instaladorYRollback: 'Instalador Calamares y recuperación',
   instaladorYRollbackDesc:
     'Calamares 3.4.3 validado en UEFI sin cifrado (selector de edición, kernels multi-proveedor, perfiles SCX, Personalidad Visual, Btrfs /@snapshots y guía EAC opt-in), snapshots de configuración y Chromatic, más horneroctl recovery doctor; el rollback atómico de SO sigue planificado.',
-  iaLocalYSeguridad: 'Slices de estación, kernel y EAC Linux v2',
+  iaLocalYSeguridad: 'Slices de estación, sandbox y EAC Linux v2',
   iaLocalYSeguridadDesc:
-    'Aislamiento systemd (app-models.slice, app-agents.slice, app-studio.slice, app-games.slice), kernels Arch/CachyOS opt-in con perfiles sched-ext/SCX, diagnóstico Secure Boot / TPM / EAC Linux v2 y atribución AI AGENT en Polkit.',
+    'Sandbox horneroctl agent run --sandbox (bubblewrap + política ABAC), aislamiento systemd (app-models.slice, app-agents.slice, app-studio.slice, app-games.slice), kernels Arch/CachyOS opt-in con 7 perfiles sched-ext/SCX, diagnóstico Secure Boot / TPM / EAC Linux v2 y atribución AI AGENT en Polkit.',
   ecosistemaYChromatic: `${officialPluginsCount} plugins firmados y Hornero Chromatic`,
   ecosistemaYChromaticDesc:
-    `${officialPluginsCount} plugins PluginKit 3 firmados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y temas unificados Hornero Chromatic en Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.`,
+    `${officialPluginsCount} plugins PluginKit firmados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y temas unificados Hornero Chromatic (OKLab) en Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.`,
   verMatrizComparativa: 'Comparar contra Omarchy, CachyOS, Ryoku, Bazzite y Pop!_OS',
   actualizaciones: 'Actualizaciones',
   lasConsultasDeActualizacionSolo:
@@ -70,10 +71,10 @@ const es = {
   ],
   horneroosUnaEstacionDeTrabajo: 'HorneroOS | Hacé de Linux tu lugar',
   horneroosEsUnaEstacionDe: (v0: string | number | null | undefined): string =>
-    `HorneroOS es una estación de trabajo basada en Arch para construir, crear y jugar: ediciones Desktop, Studio y Gaming, Hornero Shell 2.0.0 y horneroctl, en una ISO firmada (${v0}).`,
+    `HorneroOS es una estación de trabajo basada en Arch para construir, crear y jugar: ediciones Desktop, Studio y Gaming, Hornero Shell ${shellVersion} y horneroctl, en una ISO firmada (${v0}).`,
   unaEstacionDeTrabajoPara: 'Hacé de Linux tu lugar.',
   horneroosEsUnSistemaOperativo:
-    'Un escritorio Linux basado en Arch que se adapta a tu forma de trabajar, crear y jugar — con Personalidades Visuales, Nests portables y herramientas confiables.',
+    'Un sistema operativo Linux basado en Arch que combina ediciones componibles (Desktop, Studio, Gaming), diseño propio Hornero Signal + Chromatic, agentes aislados con bubblewrap y horneroctl nativo en V.',
   descargaLaIsoActual: 'Descargá la ISO actual',
   probarHorneroOS: 'Probar HorneroOS',
   elegiTuEdicion: 'Elegí tu edición',
@@ -113,8 +114,8 @@ const es = {
     _v1: string | number | null | undefined,
     _v2: string | number | null | undefined,
   ): string =>
-    'Hornero Shell 2.0.0 suma seis Personalidades Visuales (Cozy, Signal, Kawaii, Quiet, Neo y Arcade) sobre cualquier tema, layout y modo — además de Javi, Capi y Bitín. Adaptada de Caelestia Shell (GPL-3.0) con crédito y licencia en el repositorio.',
-  laDireccionSignalBezelTal: 'Seis composiciones reales de Shell 2.0.0 listas para aplicar como Hornero Nest. ',
+    `Hornero Shell ${shellVersion} suma seis Personalidades Visuales (Cozy, Signal, Kawaii, Quiet, Neo y Arcade) sobre cualquier tema, layout y modo — además de Javi, Capi y Bitín. Adaptada de Caelestia Shell (GPL-3.0) con crédito y licencia en el repositorio.`,
+  laDireccionSignalBezelTal: `Seis composiciones reales de Shell ${shellVersion} listas para aplicar como Hornero Nest. `,
   leeElLenguajeVisualSignal: 'Explorá los 6 Hornero Nests',
   nestsLinkLabel: 'Nests oficiales',
   layouts: 'Layouts',
@@ -148,7 +149,7 @@ const es = {
   lineaDeTiempoDeHorneroos: 'Línea de tiempo de HorneroOS, 2018 a 2026',
   evidencia: 'Evidencia',
   elSitioMuestraUnaSeleccion: (v0: string | number | null | undefined): string =>
-    `El sitio muestra una selección curada de ${v0} piezas — renders de Shell 2.0.0 verificados con hornero-qa junto a capturas reales de host y KVM, cada una con su fuente; el `,
+    `El sitio muestra una selección curada de ${v0} piezas — renders de Hornero Shell verificados con hornero-qa junto a capturas reales de host y KVM, cada una con su fuente; el `,
   showroom: 'showroom',
   muestraLaSeleccionCompleta: ' muestra la selección completa',
   losDatosDeProductoSalen: '. Los datos de producto salen de shell ',
@@ -227,9 +228,9 @@ const es = {
         id: 'plugins',
         label: 'plugins',
         command: 'horneroctl plugins list --verified',
-        summary: 'Extensiones PluginKit 3 con firmas Ed25519 verificadas por vlib y permisos declarados de forma explícita.',
+        summary: 'Extensiones PluginKit con firmas Ed25519 verificadas por vlib y permisos declarados de forma explícita.',
         lines: [
-          { tone: 'cue', text: 'HORNEROCTL // PLUGINKIT 3 CATALOG  [Ed25519 + SHA256]' },
+          { tone: 'cue', text: 'HORNEROCTL // PLUGINKIT CATALOG  [Ed25519 + SHA256]' },
           { tone: 'phosphor', text: '  ✓ hornero-tailscale      bar-right   net.status      SIGNED' },
           { tone: 'phosphor', text: '  ✓ hornero-elsewhen       bar-center  clock.tz        SIGNED' },
           { tone: 'phosphor', text: '  ✓ hornero-containers     drawer      podman.read     SIGNED' },
@@ -266,7 +267,7 @@ const es = {
       { id: 'launch', label: 'Launcher' },
     ],
     motionTitle: 'Motion: 4 perfiles (AppearanceConfig.qml)',
-    motionLede: 'Elegí un perfil de movimiento de Hornero Shell 2.0.0 y mirá su curva, escala e intensidad ambiental. Con movimiento reducido del sistema, la pista queda quieta.',
+    motionLede: `Elegí un perfil de movimiento de Hornero Shell ${shellVersion} y mirá su curva, escala e intensidad ambiental. Con movimiento reducido del sistema, la pista queda quieta.`,
     motionProfiles: [
       { id: 'expressive', label: 'Expressive', ms: 420, msLabel: '420 ms', scale: '1.15×', ambient: '1.0', curveName: 'settleLively', curveCss: 'cubic-bezier(0.3, 1.4, 0.4, 1)' },
       { id: 'balanced', label: 'Balanced', ms: 320, msLabel: '320 ms', scale: '1.0×', ambient: '0.6', curveName: 'settleSmooth', curveCss: 'cubic-bezier(0.32, 1.24, 0.42, 1)' },
@@ -312,14 +313,14 @@ const en: Messages = {
     preview: 'Preview',
     supported: 'Supported',
   },
-  usoDiario: 'Everyday use · Shell 2.0.0',
+  usoDiario: `Everyday use · Shell ${shellVersion}`,
   construiTuMundo: 'Build your world',
   laBaseDeTodasLas: (
     v0: string | number | null | undefined,
     _v1: string | number | null | undefined,
     _v2: string | number | null | undefined,
   ): string =>
-    `The daily base on Hyprland by default (Niri ${v0}): Hornero Shell 2.0.0 with Visual Personalities, Control Center, and horneroctl.`,
+    `The daily base on Hyprland by default (Niri ${v0}): Hornero Shell ${shellVersion} with Visual Personalities, Control Center, and horneroctl.`,
   workflows: (_layoutsCount: number, _pluginsCount: number) => [
     { lead: 'Code', text: 'in kitty, with yazi and btop, in a workspace per project.' },
     { lead: 'Pick your mood', text: 'from 6 Visual Personalities and swappable layouts with live preview.' },
@@ -340,12 +341,12 @@ const en: Messages = {
   instaladorYRollback: 'Calamares installer & recovery readiness',
   instaladorYRollbackDesc:
     'Calamares 3.4.3 validated for unencrypted UEFI installs (edition selector, multi-provider kernels, SCX profiles, Visual Personality, Btrfs /@snapshots, and opt-in EAC guidance), config and Chromatic snapshots, plus read-only horneroctl recovery doctor; atomic OS rollback remains planned.',
-  iaLocalYSeguridad: 'Workstation slices, kernels & EAC Linux v2',
+  iaLocalYSeguridad: 'Workstation slices, sandbox & EAC Linux v2',
   iaLocalYSeguridadDesc:
-    'Systemd cgroup slices (app-models.slice, app-agents.slice, app-studio.slice, app-games.slice), opt-in Arch/CachyOS kernels with sched-ext/SCX profiles, read-only Secure Boot / TPM / EAC Linux v2 diagnostics, and AI AGENT Polkit attribution.',
+    'Sandboxed horneroctl agent run --sandbox (bubblewrap + ABAC policy), systemd cgroup slices (app-models.slice, app-agents.slice, app-studio.slice, app-games.slice), opt-in Arch/CachyOS kernels with 7 sched-ext/SCX profiles, read-only Secure Boot / TPM / EAC Linux v2 diagnostics, and AI AGENT Polkit attribution.',
   ecosistemaYChromatic: `${officialPluginsCount} signed plugins & Hornero Chromatic`,
   ecosistemaYChromaticDesc:
-    `${officialPluginsCount} signed PluginKit 3 plugins (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and unified Hornero Chromatic theming across Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt.`,
+    `${officialPluginsCount} signed PluginKit plugins (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and unified Hornero Chromatic (OKLab) theming across Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt.`,
   verMatrizComparativa: 'Compare against Omarchy, CachyOS, Ryoku, Bazzite & Pop!_OS',
   actualizaciones: 'Updates',
   lasConsultasDeActualizacionSolo:
@@ -366,10 +367,10 @@ const en: Messages = {
   ],
   horneroosUnaEstacionDeTrabajo: 'HorneroOS | Make Linux feel like home',
   horneroosEsUnaEstacionDe: (v0: string | number | null | undefined): string =>
-    `HorneroOS is an Arch-based workstation for building, creating and playing: Desktop, Studio and Gaming editions, Hornero Shell 2.0.0 and horneroctl, on one signed ISO (${v0}).`,
+    `HorneroOS is an Arch-based workstation for building, creating and playing: Desktop, Studio and Gaming editions, Hornero Shell ${shellVersion} and horneroctl, on one signed ISO (${v0}).`,
   unaEstacionDeTrabajoPara: 'Make Linux feel like home.',
   horneroosEsUnSistemaOperativo:
-    'An Arch-based Linux desktop shaped around how you build, create, and play — with Visual Personalities, portable Nests, and dependable system tools.',
+    'An Arch-based Linux operating system combining composable editions (Desktop, Studio, Gaming), original Hornero Signal + Chromatic design, bubblewrap-sandboxed agents, and native V horneroctl.',
   descargaLaIsoActual: 'Download the current ISO',
   probarHorneroOS: 'Try HorneroOS',
   elegiTuEdicion: 'Choose your edition',
@@ -409,8 +410,8 @@ const en: Messages = {
     _v1: string | number | null | undefined,
     _v2: string | number | null | undefined,
   ): string =>
-    'Hornero Shell 2.0.0 brings six Visual Personalities (Cozy, Signal, Kawaii, Quiet, Neo, and Arcade) on top of any theme, layout, or mode — plus Javi, Capi, and Bitín. Adapted from Caelestia Shell (GPL-3.0) with credit and licence kept in the repository.',
-  laDireccionSignalBezelTal: 'Six real Shell 2.0.0 compositions ready to apply in one command as a Hornero Nest. ',
+    `Hornero Shell ${shellVersion} brings six Visual Personalities (Cozy, Signal, Kawaii, Quiet, Neo, and Arcade) on top of any theme, layout, or mode — plus Javi, Capi, and Bitín. Adapted from Caelestia Shell (GPL-3.0) with credit and licence kept in the repository.`,
+  laDireccionSignalBezelTal: `Six real Shell ${shellVersion} compositions ready to apply in one command as a Hornero Nest. `,
   leeElLenguajeVisualSignal: 'Explore the 6 Hornero Nests',
   nestsLinkLabel: 'Official Nests',
   layouts: 'Layouts',
@@ -444,7 +445,7 @@ const en: Messages = {
   lineaDeTiempoDeHorneroos: 'HorneroOS timeline, 2018 to 2026',
   evidencia: 'Evidence',
   elSitioMuestraUnaSeleccion: (v0: string | number | null | undefined): string =>
-    `The site shows a curated selection of ${v0} captures — Shell 2.0.0 renders verified via hornero-qa alongside real host and KVM captures, each listing its source; the `,
+    `The site shows a curated selection of ${v0} captures — Hornero Shell renders verified via hornero-qa alongside real host and KVM captures, each listing its source; the `,
   showroom: 'showroom',
   muestraLaSeleccionCompleta: ' shows the full selection',
   losDatosDeProductoSalen: '. Product data comes from shell ',
@@ -522,9 +523,9 @@ const en: Messages = {
         id: 'plugins',
         label: 'plugins',
         command: 'horneroctl plugins list --verified',
-        summary: 'Signed PluginKit 3 extensions verified with native vlib Ed25519 signatures and explicit permission declarations.',
+        summary: 'Signed PluginKit extensions verified with native vlib Ed25519 signatures and explicit permission declarations.',
         lines: [
-          { tone: 'cue', text: 'HORNEROCTL // PLUGINKIT 3 CATALOG  [Ed25519 + SHA256]' },
+          { tone: 'cue', text: 'HORNEROCTL // PLUGINKIT CATALOG  [Ed25519 + SHA256]' },
           { tone: 'phosphor', text: '  ✓ hornero-tailscale      bar-right   net.status      SIGNED' },
           { tone: 'phosphor', text: '  ✓ hornero-elsewhen       bar-center  clock.tz        SIGNED' },
           { tone: 'phosphor', text: '  ✓ hornero-containers     drawer      podman.read     SIGNED' },
@@ -561,7 +562,7 @@ const en: Messages = {
       { id: 'launch', label: 'Launcher' },
     ],
     motionTitle: 'Motion: 4 profiles (AppearanceConfig.qml)',
-    motionLede: 'Pick a Hornero Shell 2.0.0 motion profile to inspect its curve, scale, and ambient intensity. With system reduced motion, the track stays still.',
+    motionLede: `Pick a Hornero Shell ${shellVersion} motion profile to inspect its curve, scale, and ambient intensity. With system reduced motion, the track stays still.`,
     motionProfiles: [
       { id: 'expressive', label: 'Expressive', ms: 420, msLabel: '420 ms', scale: '1.15×', ambient: '1.0', curveName: 'settleLively', curveCss: 'cubic-bezier(0.3, 1.4, 0.4, 1)' },
       { id: 'balanced', label: 'Balanced', ms: 320, msLabel: '320 ms', scale: '1.0×', ambient: '0.6', curveName: 'settleSmooth', curveCss: 'cubic-bezier(0.32, 1.24, 0.42, 1)' },

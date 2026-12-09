@@ -152,7 +152,10 @@ const faqJsonLd = {
       <li>
         {m.elSitioMuestraUnaSeleccion(counts.public)} <a href={L('/showroom')}>{m.verElShowroom}</a>
       </li>
-      <li>{m.horneroosNoPublicaBenchmarksLas}</li>
+      <li>
+        {m.horneroosNoPublicaBenchmarksLas}{' '}
+        <a href={L('/docs/architecture/competitive-benchmarks/')}>{m.verBenchmarksBase}</a>
+      </li>
       <li>{m.elRollbackDelSistemaEsta}</li>
     </ul>
     <CaptureFigure slot="CAP-CC-01" locale={locale} />
