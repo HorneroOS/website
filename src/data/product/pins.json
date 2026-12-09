@@ -3,27 +3,27 @@
   "sources": {
     "shell": {
       "repo": "https://github.com/HorneroOS/shell",
-      "sha": "81bc016ccbb77a1f0ed1900d1c071efdb0dd6306"
+      "sha": "636ce9f8f4884419783c200e066efdfb28497c55"
     },
     "config": {
       "repo": "https://github.com/HorneroOS/config",
-      "sha": "8942bc3b10916bbb53c6e99e3c99a34acfce6837"
+      "sha": "a9d5fd61e95bb6c4897753fb02c94dea8254e0eb"
     },
     "hornero": {
       "repo": "https://github.com/HorneroOS/hornero",
-      "sha": "e65a71fcc57c1c6666b7363c726b1144c772a395"
+      "sha": "0a7f55cb1335b38bc9a012b1add7718edcc1b49c"
     },
     "docs": {
       "repo": "https://github.com/HorneroOS/docs",
-      "sha": "12da167c339c495921e9e1ae0024d87a5e646b86"
+      "sha": "3181c5436239ec0d0bf0238271415c1b2da68d31"
     },
     "greeter": {
       "repo": "https://github.com/HorneroOS/greeter",
-      "sha": "ba7ac5f5a6eb93b7620d2fba9550a5bcaae85c4e"
+      "sha": "cb136edd89ac0902492656ecec7832174e927d0f"
     },
     "plugins": {
       "repo": "https://github.com/HorneroOS/plugins",
-      "sha": "7579ab22133203d8209ee97cfe03825c32425a75"
+      "sha": "1575652221ed427347654a77189bb70d598544ac"
     }
   },
   "releaseTags": [
@@ -44,11 +44,12 @@
     "v0.2.0-preview31",
     "v0.2.0-preview32",
     "v0.2.0-preview4",
-    "v0.2.0-preview42"
+    "v0.2.0-preview42",
+    "v0.3.0"
   ],
   "packageVersions": {
-    "shell": "2.2.0",
-    "config": "0.14.0",
+    "shell": "2.2.1",
+    "config": "0.14.1",
     "horneroctl": "0.3.1",
     "greeter": "1.6.0"
   }

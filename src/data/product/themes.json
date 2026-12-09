@@ -498,5 +498,25 @@
       "secondary": "#9CCFD8",
       "accent": "#A6D1A0"
     }
+  },
+  {
+    "id": "tokyo-night",
+    "name": "Tokyo Night",
+    "mode": "dark",
+    "description": "Tokyo Night ported to Signal roles: deep indigo-navy surfaces, cool moonlight ink, warm amber signal and electric cyan cue (AA-checked)",
+    "official": false,
+    "collection": null,
+    "collectionOrder": null,
+    "paletteModel": "semantic",
+    "gtkTheme": "Hornero-Signal",
+    "iconTheme": "Papirus-Dark",
+    "palette": {
+      "background": "#12131C",
+      "surface": "#1F2335",
+      "text": "#C0CAF5",
+      "primary": "#FF9E64",
+      "secondary": "#7AA2F7",
+      "accent": "#9ECE6A"
+    }
   }
 ]

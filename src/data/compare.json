@@ -78,8 +78,8 @@
         "en": "Plugin ecosystem"
       },
       "horneroos": {
-        "es": "37 plugins oficiales PluginKit firmados con permisos declarados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y verificación Ed25519.",
-        "en": "37 official signed PluginKit plugins with declared permissions (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and Ed25519 verification."
+        "es": "38 plugins oficiales PluginKit firmados con permisos declarados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y verificación Ed25519.",
+        "en": "38 official signed PluginKit plugins with declared permissions (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and Ed25519 verification."
       },
       "omarchy": {
         "es": "Sin plataforma de plugins de shell con permisos declarados.",

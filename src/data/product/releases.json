@@ -1,10 +1,28 @@
 [
   {
+    "name": "v0.3.0",
+    "version": "0.3.0",
+    "date": "2026-12-09",
+    "status": "tagged",
+    "summary": "Official HorneroOS v0.3.0 release wave (superseding unpublished draft v0.2.1), delivering Visual Personalities, Nests, Performance Platform, CachyOS multi-provider kernels, SCX profiles, Secure Boot / EAC Linux v2 readiness, PAM lock & wallpaper license hardening, and Niri/Hyprland compositor IPC parity via hornero-shell 2.2.1-2, hornero-config 0.14.1-1, horneroctl-bin 1:0.3.1-1, hornero-greeter 1.6.0-1, hornero-greeter-greetd 0.5.0-1, and official plugins. Package-wave release: signed v0.2.0 ISO and QCOW2 remain current until the v0.3.0 VM ISO build and upload complete.",
+    "manifest": "hornero-0.3.0",
+    "shell": {
+      "sha": "ffdf1aa448b0f85f9ca677cd51292226335685ad",
+      "subject": "chore(repo): prune historical evidence PNGs, add CI guard, and add ADR 005 (#801)"
+    },
+    "config": {
+      "sha": "a9d5fd61e95bb6c4897753fb02c94dea8254e0eb",
+      "subject": "feat(themes): add Tokyo Night Signal schema v2 theme pack (#217)"
+    },
+    "installer": "pinned",
+    "iso": "future"
+  },
+  {
     "name": "v0.2.1",
     "version": "0.2.1",
     "date": "2026-12-03",
-    "status": "candidate",
-    "summary": "Unpublished pre-2.0.0 package candidate post-Living Desktop: hornero-shell at 55c4eb6 (2.1.2-2), hornero-config at d0894a6 (0.13.2-1), 37 official plugins at 2050be2, hornero-greeter 1.5.0-1 / greetd 0.4.0-1 at 6d389e8, and horneroctl 0.2.11 on main (pending 0.2.12). This is a candidate of packages only: no new ISO or QCOW2 was built or published for v0.2.1, and the signed v0.2.0 images remain current.",
+    "status": "untagged",
+    "summary": "Superseded directly by v0.3.0 (releases/v0.3.0.yaml). Unpublished pre-2.0.0 package candidate post-Living Desktop: hornero-shell at 55c4eb6 (2.1.2-2), hornero-config at d0894a6 (0.13.2-1), 37 official plugins at 2050be2, hornero-greeter 1.5.0-1 / greetd 0.4.0-1 at 6d389e8, and horneroctl 0.2.11 on main (pending 0.2.12). This was a candidate of packages only: no ISO or QCOW2 was built or published for v0.2.1, and the signed v0.2.0 images remained current until superseded by v0.3.0.",
     "manifest": "hornero-0.2.1",
     "shell": {
       "sha": "81bc016ccbb77a1f0ed1900d1c071efdb0dd6306",

@@ -1,6 +1,6 @@
 {
   "$comment": "Feature ledger. Hand-authored claims live here, never in page copy. `stage` is what the project asserts: shipping (in a published release; needs releasedIn naming a released (tagged, or recorded as published) release in product/releases.json), main (merged to main, in no published release), experimental (merged and flagged experimental) or planned. scripts/check-feature-ledger.mjs fails the build when a 'shipping' feature names a release that does not exist or is not released. When a release is cut, the release PR flips the matching entries; edition and compositor maturity is derived from the pinned catalogue (src/data/features.ts), not listed here. System rollback stays planned: do not promote it without a shipped backend.",
-  "reviewedAgainst": "0.2.0",
+  "reviewedAgainst": "0.3.0",
   "features": [
     {
       "id": "signal",
@@ -424,8 +424,8 @@
     },
     {
       "id": "profiles-snapshots",
-      "stage": "main",
-      "releasedIn": null,
+      "stage": "shipping",
+      "releasedIn": "0.3.0",
       "title": {
         "es": "Perfiles y snapshots de trabajo",
         "en": "Workspace profiles & snapshots"
@@ -524,8 +524,8 @@
     },
     {
       "id": "kernel-manager",
-      "stage": "main",
-      "releasedIn": null,
+      "stage": "shipping",
+      "releasedIn": "0.3.0",
       "title": {
         "es": "Kernel Manager multi-proveedor e integración CachyOS opt-in",
         "en": "Multi-provider Kernel Manager & opt-in CachyOS integration"
@@ -547,8 +547,8 @@
     },
     {
       "id": "scx-profiles",
-      "stage": "main",
-      "releasedIn": null,
+      "stage": "shipping",
+      "releasedIn": "0.3.0",
       "title": {
         "es": "7 perfiles sched-ext / SCX y slices de estación de trabajo",
         "en": "7 sched-ext / SCX profiles & workstation resource slices"
@@ -570,8 +570,8 @@
     },
     {
       "id": "eac-linux-v2",
-      "stage": "main",
-      "releasedIn": null,
+      "stage": "shipping",
+      "releasedIn": "0.3.0",
       "title": {
         "es": "Diagnóstico Secure Boot / TPM / EAC Linux v2 y contrato Epic/Fortnite",
         "en": "Secure Boot / TPM / EAC Linux v2 diagnostics & Epic/Fortnite contract"
