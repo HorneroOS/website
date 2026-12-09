@@ -3,7 +3,8 @@
 // src/data/capture-slots.json is the inventory source of truth (provenance,
 // pins, checksums, privacy). What renders publicly is decided separately by
 // src/data/editorial.json: only `captured` slots listed there appear on the
-// site. `archived` slots keep their asset and record but never render;
+// site. `archived` slots keep their record and `sha256` (files pruned to git
+// history) and never render;
 // `pending` slots are the deferred shot list and never render either — there
 // are no public placeholder plates. To fill a pending slot: drop the file in
 // src/assets/captures/ (clips in public/captures/), flip `status` to

@@ -38,7 +38,7 @@ push(
   '',
   `The site shows a curated selection of real captures (${publicIds.size} distinct images placed by`,
   `\`src/data/editorial.json\`). Inventory: **${allSlots.length} slots** — ${nStatus('captured')} captured,`,
-  `${nStatus('archived')} archived (asset kept, never rendered), ${nStatus('pending')} pending. Pending slots`,
+  `${nStatus('archived')} archived (metadata kept, files pruned to git history), ${nStatus('pending')} pending. Pending slots`,
   `never render publicly; this file is the definitive list of the **${slots.length} deferred captures**`,
   `(${count('P0')} P0, ${count('P1')} P1, ${count('P2')} P2) still worth shooting, in ${sessions.filter((s) => slots.some((x) => x.session === s.id)).length} sessions.`,
   `Cancelled slot declarations and every keep/archive decision are recorded in docs/IMAGE_CURATION.md.`,
