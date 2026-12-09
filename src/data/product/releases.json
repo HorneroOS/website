@@ -2,17 +2,17 @@
   {
     "name": "v0.2.1",
     "version": "0.2.1",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "status": "candidate",
-    "summary": "Unpublished pre-2.0.0 package candidate post-Living Desktop: hornero-shell 2.0.0-2, hornero-config 0.12.0-1, 37 official plugins, hornero-greeter 1.4.0-1, and horneroctl-bin 1:0.2.9-1. This is a candidate of packages only: no new ISO or QCOW2 was built or published for v0.2.1, and the signed v0.2.0 images remain current.",
+    "summary": "Unpublished pre-2.0.0 package candidate post-Living Desktop: hornero-shell at 55c4eb6 (2.1.2-2), hornero-config at d0894a6 (0.13.2-1), 37 official plugins at 2050be2, hornero-greeter 1.5.0-1 / greetd 0.4.0-1 at 6d389e8, and horneroctl 0.2.11 on main (pending 0.2.12). This is a candidate of packages only: no new ISO or QCOW2 was built or published for v0.2.1, and the signed v0.2.0 images remain current.",
     "manifest": "hornero-0.2.1",
     "shell": {
-      "sha": "7cc247c0648b389b4a26d5198ae335622a2fbca9",
-      "subject": "fix(shell): silence welcome FileViews, fix utilities Wrapper loop & Hyprland 0.57 focuswindow (#792)"
+      "sha": "81bc016ccbb77a1f0ed1900d1c071efdb0dd6306",
+      "subject": "feat(shell): hover-safe drawers, motion/reduced-motion parity, native keep-awake, calendar CRUD & Kernel/Gaming Control Center (#796)"
     },
     "config": {
-      "sha": "e36d192151c5ef913dc923c64a9305a96199d7bc",
-      "subject": "feat(config): sync shell.default.json, float Welcome & add sidebar shortcut (#210)"
+      "sha": "8942bc3b10916bbb53c6e99e3c99a34acfce6837",
+      "subject": "feat(config): Hyprland layer anims & idle inhibitors, systemd slices, SCX profiles, CachyOS repo templates & Thunar seeding (#214)"
     },
     "installer": "pinned",
     "iso": "future"
