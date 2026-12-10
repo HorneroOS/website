@@ -1,42 +1,15 @@
 {
   "$comment": "The current published ISO the site offers. `version` must be a tagged release in product/releases.json (scripts/check-release-truth.mjs). Update this record in the same PR that publishes a new ISO; never point it at a candidate or an unpublished build. `packageRelease` (optional) names a newer package-only release (AUR updates, no new ISO): existing installs get it by updating; the ISO above stays the install medium. scripts/release-bump.mjs --package-only writes it and a new ISO bump drops it.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "iso": {
-    "name": "horneroos-2026.11-x86_64.iso",
-    "url": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso",
-    "sha256": "f2c6f8b5bf01efcdec9330cc8bb2a2851807bf9ccfd7612df7d599c7d4302f17",
-    "sizeLabel": "7.0 GB"
+    "name": "horneroos-0.3.0-x86_64.iso",
+    "url": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-0.3.0-x86_64.iso",
+    "sha256": "e080dfbd00b864cfda385cf476e7f58eb3c2aa569e8feff1b39642f30f2c7960",
+    "sizeLabel": "3.2 GB"
   },
-  "checksumUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso.sha256",
-  "signatureUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-2026.11-x86_64.iso.sig",
-  "releaseUrl": "https://github.com/HorneroOS/hornero/releases/tag/v0.2.0",
+  "checksumUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-0.3.0-x86_64.iso.sha256",
+  "signatureUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/iso/horneroos-0.3.0-x86_64.iso.sig",
+  "releaseUrl": "https://github.com/HorneroOS/hornero/releases/tag/v0.3.0",
   "keyFingerprint": "FCFBEE43925AB5429362278AE59EAB44AA2498DC",
-  "keyPath": "packaging/keys/hornero-release.pub.asc",
-  "packageRelease": {
-    "version": "0.3.0",
-    "recordUrl": "https://github.com/HorneroOS/hornero/blob/main/releases/v0.3.0.yaml",
-    "checklistUrl": "https://github.com/HorneroOS/hornero/blob/main/releases/v0.3.0-checklist.md",
-    "packages": [
-      {
-        "name": "hornero-shell",
-        "version": "2.2.1-2"
-      },
-      {
-        "name": "hornero-config",
-        "version": "0.14.1-1"
-      },
-      {
-        "name": "hornero-greeter",
-        "version": "1.6.0-1"
-      },
-      {
-        "name": "hornero-greeter-greetd",
-        "version": "0.5.0-1"
-      },
-      {
-        "name": "horneroctl-bin",
-        "version": "1:0.3.1-1"
-      }
-    ]
-  }
+  "keyPath": "packaging/keys/hornero-release.pub.asc"
 }

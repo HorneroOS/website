@@ -17,24 +17,24 @@ const es = {
     supported: 'Soportado',
   },
   descargaHorneroosTresPasosDescargar:
-    'Descargá HorneroOS: tres pasos (descargar la ISO offline-capable de 7.0 GB, verificar SHA-256 y firma, elegir edición y compositor).',
+    'Descargá HorneroOS: tres pasos (descargar la ISO firmada de 3.2 GB, verificar SHA-256 y firma, elegir edición y compositor).',
   descargaHorneroosIsoActualFirmada: 'Descargá HorneroOS | ISO actual firmada para x86_64',
   descargaHorneroosUnaIsoX86:
     'Descargá HorneroOS: una ISO x86_64 offline-capable firmada con las ediciones Desktop, Studio y Gaming para uso diario, con checksum SHA-256 y firma GPG. Si ya usás Arch, el escritorio también se instala como paquetes.',
   descarga: 'Descarga',
   descargaHorneroos: 'Descargá HorneroOS',
   unaIsoX8664Instala:
-    'Una sola ISO x86_64 firmada (HorneroOS v0.2.0, 7.0 GB offline-capable con Calamares 3.4.3) instala Desktop, Studio o Gaming. Validada en uso diario sobre 3+ equipos físicos y KVM UEFI (instalación UEFI sin cifrado y menús de arranque UEFI/BIOS validados; BIOS heredado automático y LUKS siguen sin validación).',
+    'Una sola ISO x86_64 firmada (HorneroOS v0.3.0, 3.2 GB con Calamares 3.4.3) instala Desktop, Studio o Gaming. Validada en uso diario sobre 3+ equipos físicos y KVM UEFI (instalación UEFI sin cifrado y menús de arranque UEFI/BIOS validados; BIOS heredado automático y LUKS siguen sin validación).',
   appleSiliconNoticeTitle: 'Solo x86_64 · Aviso para Apple Silicon (Macs M1–M4)',
   appleSiliconNoticeBody:
-    'Esta ISO de 7.0 GB funciona únicamente en procesadores x86_64. En Macs con Apple Silicon (M1–M4), Hypervisor.framework no virtualiza x86_64 por hardware (UTM cae a emulación CPU QEMU TCG lenta; ARM64 nativo y Parallels FEX no están soportados). Si querés evaluar antes de descargar, mirá las opciones de VM y QCOW2.',
+    'Esta ISO de 3.2 GB funciona únicamente en procesadores x86_64. En Macs con Apple Silicon (M1–M4), Hypervisor.framework no virtualiza x86_64 por hardware (UTM cae a emulación CPU QEMU TCG lenta; ARM64 nativo y Parallels FEX no están soportados). Si querés evaluar antes de descargar, mirá las opciones de VM y QCOW2.',
   appleSiliconNoticeTryLink: 'Ver compatibilidad en Probar HorneroOS (/try)',
   windowsHintTitle: '¿Venís desde Windows? USB, checksum y Secure Boot',
   windowsHintBody:
-    'Verificá el SHA-256 en PowerShell/CMD con CertUtil, grabá el pendrive con Rufus en modo Imagen DD (nunca ISO Image) o balenaEtcher, y desactivá Secure Boot en UEFI (respaldando antes tu clave de BitLocker y desactivando Fast Startup si pensás hacer dual-boot). Si solo querés probar en VM Linux/QEMU, también publicamos el QCOW2 Desktop preinstalado v0.2.0 (2.0 GB).',
-  windowsHintCmd: 'CertUtil -hashfile horneroos-2026.11-x86_64.iso SHA256',
+    'Verificá el SHA-256 en PowerShell/CMD con CertUtil, grabá el pendrive con Rufus en modo Imagen DD (nunca ISO Image) o balenaEtcher, y desactivá Secure Boot en UEFI (respaldando antes tu clave de BitLocker y desactivando Fast Startup si pensás hacer dual-boot). Si solo querés probar en VM Linux/QEMU, también publicamos el QCOW2 Desktop preinstalado v0.3.0 (2.0 GB).',
+  windowsHintCmd: 'CertUtil -hashfile horneroos-0.3.0-x86_64.iso SHA256',
   launchGuideLabel: 'Guía de lanzamiento (Windows, Mac y Arch)',
-  tryQcow2Cta: 'Descargar QCOW2 v0.2.0 en /try',
+  tryQcow2Cta: 'Descargar QCOW2 v0.3.0 en /try',
   descargarLaIsoActual: (v0: string | number | null | undefined): string => `Descargar la ISO actual (${v0})`,
   probarAntesEnPlayground: 'Probar en VM, browser o Live USB',
   comparaLasEdiciones: 'Compará las ediciones',
@@ -144,7 +144,7 @@ const es = {
   cuatroPaquetesDeAurPara: 'Cuatro paquetes de AUR, para quienes ya corren Arch Linux.',
   queExisteHoy: 'Qué existe hoy',
   hoyHorneroosSeInstalaDe:
-    'Hoy HorneroOS se instala de dos maneras: la ISO actual firmada (v0.2.0) o los paquetes actuales del escritorio en el AUR (Shell 2.0.0, Config 0.12.0, horneroctl 0.2.10) sobre un Arch Linux existente. Hyprland es el compositor por defecto (Soportado) y Niri está soportado con alcance acotado; MangoWC, Sway, Scroll, MiracleWM y labwc siguen experimentales sin verificar en sesión viva.',
+    'Hoy HorneroOS se instala de dos maneras: la ISO actual firmada (v0.3.0) o los paquetes actuales del escritorio en el AUR (Shell 2.2.1, Config 0.14.1, horneroctl 0.3.1) sobre un Arch Linux existente. Hyprland es el compositor por defecto (Soportado) y Niri está soportado con alcance acotado; MangoWC, Sway, Scroll, MiracleWM y labwc siguen experimentales sin verificar en sesión viva.',
   elPaqueteDelGreeterEs:
     'Los paquetes del greeter son opcionales: hornero-greeter es el tema Signal para SDDM y hornero-greeter-greetd es la versión nativa para greetd.',
   estadoDeLasEdiciones: 'Estado de las ediciones',
@@ -224,24 +224,24 @@ const en: Messages = {
     supported: 'Supported',
   },
   descargaHorneroosTresPasosDescargar:
-    'Download HorneroOS: three steps (download the 7.0 GB offline-capable ISO, verify SHA-256 and signature, pick edition and compositor).',
+    'Download HorneroOS: three steps (download the signed 3.2 GB ISO, verify SHA-256 and signature, pick edition and compositor).',
   descargaHorneroosIsoActualFirmada: 'Download HorneroOS | Signed current x86_64 ISO',
   descargaHorneroosUnaIsoX86:
     'Download HorneroOS: one signed offline-capable x86_64 ISO with the Desktop, Studio and Gaming everyday-use editions, with a SHA-256 checksum and GPG signature. If you already run Arch, the desktop also installs as packages.',
   descarga: 'Download',
   descargaHorneroos: 'Download HorneroOS',
   unaIsoX8664Instala:
-    'One signed x86_64 ISO (HorneroOS v0.2.0, 7.0 GB offline-capable with Calamares 3.4.3) installs Desktop, Studio, or Gaming. Daily-driven on 3+ physical machines and UEFI KVM (unencrypted UEFI install and UEFI/Legacy BIOS live boot menus validated; automated Legacy BIOS disk install and LUKS remain unvalidated).',
+    'One signed x86_64 ISO (HorneroOS v0.3.0, 3.2 GB with Calamares 3.4.3) installs Desktop, Studio, or Gaming. Daily-driven on 3+ physical machines and UEFI KVM (unencrypted UEFI install and UEFI/Legacy BIOS live boot menus validated; automated Legacy BIOS disk install and LUKS remain unvalidated).',
   appleSiliconNoticeTitle: 'x86_64 only · Apple Silicon (M1–M4 Macs) notice',
   appleSiliconNoticeBody:
-    'This 7.0 GB ISO targets x86_64 PCs only. On Apple Silicon Macs (M1–M4), Hypervisor.framework cannot hardware-virtualize x86_64 (UTM falls back to slow QEMU TCG CPU emulation; native ARM64 and Parallels FEX are unsupported). Read the compatibility notes before downloading.',
+    'This 3.2 GB ISO targets x86_64 PCs only. On Apple Silicon Macs (M1–M4), Hypervisor.framework cannot hardware-virtualize x86_64 (UTM falls back to slow QEMU TCG CPU emulation; native ARM64 and Parallels FEX are unsupported). Read the compatibility notes before downloading.',
   appleSiliconNoticeTryLink: 'Check VM compatibility on Try HorneroOS (/try)',
   windowsHintTitle: 'Coming from Windows? USB writer, checksum & Secure Boot',
   windowsHintBody:
-    'Verify SHA-256 with CertUtil in PowerShell/CMD, flash with Rufus in DD Image mode (not ISO Image mode) or balenaEtcher, and disable Secure Boot in UEFI (back up your BitLocker recovery key and turn off Fast Startup before dual-booting). For a fast QEMU/KVM VM trial, a signed v0.2.0 preinstalled Desktop QCOW2 (2.0 GB) is also published.',
-  windowsHintCmd: 'CertUtil -hashfile horneroos-2026.11-x86_64.iso SHA256',
+    'Verify SHA-256 with CertUtil in PowerShell/CMD, flash with Rufus in DD Image mode (not ISO Image mode) or balenaEtcher, and disable Secure Boot in UEFI (back up your BitLocker recovery key and turn off Fast Startup before dual-booting). For a fast QEMU/KVM VM trial, a signed v0.3.0 preinstalled Desktop QCOW2 (2.0 GB) is also published.',
+  windowsHintCmd: 'CertUtil -hashfile horneroos-0.3.0-x86_64.iso SHA256',
   launchGuideLabel: 'Launch Guide (Windows, Mac & Arch)',
-  tryQcow2Cta: 'Download v0.2.0 QCOW2 on /try',
+  tryQcow2Cta: 'Download v0.3.0 QCOW2 on /try',
   descargarLaIsoActual: (v0: string | number | null | undefined): string => `Download the current ISO (${v0})`,
   probarAntesEnPlayground: 'Try in VM, browser, or Live USB',
   comparaLasEdiciones: 'Compare the editions',
@@ -350,7 +350,7 @@ const en: Messages = {
   cuatroPaquetesDeAurPara: 'Four AUR packages, for people who already run Arch Linux.',
   queExisteHoy: 'What exists today',
   hoyHorneroosSeInstalaDe:
-    'Today HorneroOS installs two ways: the signed v0.2.0 ISO above, or the latest desktop packages from the AUR (Shell 2.0.0, Config 0.12.0, horneroctl 0.2.10) on an existing Arch Linux system. Hyprland is the default compositor (Supported) and Niri is Supported with bounded capabilities; MangoWC, Sway, Scroll, MiracleWM, and labwc remain Experimental / unverified in live sessions.',
+    'Today HorneroOS installs two ways: the signed v0.3.0 ISO above, or the latest desktop packages from the AUR (Shell 2.2.1, Config 0.14.1, horneroctl 0.3.1) on an existing Arch Linux system. Hyprland is the default compositor (Supported) and Niri is Supported with bounded capabilities; MangoWC, Sway, Scroll, MiracleWM, and labwc remain Experimental / unverified in live sessions.',
   elPaqueteDelGreeterEs:
     'The greeter packages are optional: hornero-greeter themes SDDM and hornero-greeter-greetd provides the same Signal design as a native greetd greeter.',
   estadoDeLasEdiciones: 'Edition readiness',

@@ -13,15 +13,15 @@
     "profilesCount": 7
   },
   "vmImage": {
-    "version": "0.2.0",
-    "name": "horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst",
-    "url": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst",
-    "sha256": "3d548aa017e1ff7acb04144ce244f0d9009f172667aa8304652046281bf458fc",
-    "sha256Url": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst.sha256",
-    "signatureUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst.sig",
-    "manifestUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.2.0-desktop-qemu-x86_64.qcow2.zst.manifest.json",
+    "version": "0.3.0",
+    "name": "horneroos-0.3.0-desktop-qemu-x86_64.qcow2.zst",
+    "url": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.3.0-desktop-qemu-x86_64.qcow2.zst",
+    "sha256": "4d4341d0a187dd69888bb175f7ef9ff2874f925cd191ee70c1307975b0d553fe",
+    "sha256Url": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.3.0-desktop-qemu-x86_64.qcow2.zst.sha256",
+    "signatureUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.3.0-desktop-qemu-x86_64.qcow2.zst.sig",
+    "manifestUrl": "https://apvhgc6x8t0o0dzm.public.blob.vercel-storage.com/vm/horneroos-0.3.0-desktop-qemu-x86_64.qcow2.zst.manifest.json",
     "sizeLabel": "2.0 GB",
-    "releaseUrl": "https://github.com/HorneroOS/hornero/releases/tag/v0.2.0"
+    "releaseUrl": "https://github.com/HorneroOS/hornero/releases/tag/v0.3.0"
   },
   "vmCompatibility": [
     {

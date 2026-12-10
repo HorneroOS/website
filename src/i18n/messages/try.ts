@@ -11,10 +11,10 @@ const es = {
   eyebrowArch: 'x86_64 · KVM + VirGL + Live USB',
   heroTitle: 'Probá HorneroOS real sin tocar tu disco.',
   heroLede:
-    'Cada camino de esta página corre HorneroOS v0.2.0 x86_64 real (Hyprland por defecto, Niri acotado) — nunca una simulación en JavaScript. Elegí entre el QCOW2 Desktop preinstalado (2.0 GB), un Live USB con la ISO firmada (7.0 GB) o el laboratorio WebRTC autohospedado.',
+    'Cada camino de esta página corre HorneroOS v0.3.0 x86_64 real (Hyprland por defecto, Niri acotado) — nunca una simulación en JavaScript. Elegí entre el QCOW2 Desktop preinstalado (2.0 GB), un Live USB con la ISO firmada (3.2 GB) o el laboratorio WebRTC autohospedado.',
   ctaBrowser: 'En navegador / Self-host',
   ctaVm: 'VM local (60 FPS)',
-  ctaQcow2: 'Descargar QCOW2 (v0.2.0)',
+  ctaQcow2: 'Descargar QCOW2 (v0.3.0)',
   ctaUsb: 'Live USB en hardware',
   appleSiliconNoticeTitle: 'Solo x86_64 · Aviso para Apple Silicon (Macs M1–M4)',
   appleSiliconNoticeBody:
@@ -32,13 +32,13 @@ const es = {
       path: '2. VM local preinstalada',
       bestFor: 'Escritorio fluido a 60 FPS con teclado completo y tiempo ilimitado',
       fidelity: 'KVM + VirGL acelerado en Linux (software fallback en VirtualBox, UTM ARM y Hyper-V)',
-      status: 'QCOW2 v0.2.0 (2.0 GB, firmado con GPG) publicado hoy + launchers listos',
+      status: 'QCOW2 v0.3.0 (2.0 GB, firmado con GPG) publicado hoy + launchers listos',
     },
     {
       path: '3. Live USB en tu equipo',
       bestFor: 'Probar GPU, Wi-Fi, audio y pantallas reales antes de instalar',
       fidelity: 'Velocidad nativa de hardware (incluye entrada Safe Graphics)',
-      status: 'ISO offline-capable firmada v0.2.0 (7.0 GB) disponible hoy · sin tocar el disco hasta confirmar Calamares',
+      status: 'ISO firmada v0.3.0 (3.2 GB) disponible hoy · sin tocar el disco hasta confirmar Calamares',
     },
   ],
   browserEyebrow: 'Camino 01 · Navegador',
@@ -75,11 +75,11 @@ python3 -m hornero_playground --host 127.0.0.1 --port 8080 --dry-run --base-imag
 docker compose -f browser/streaming/docker-compose.yml up -d`,
   browserRepoLabel: 'Ver arquitectura e IaC en HorneroOS/playground',
   vmEyebrow: 'Camino 02 · Máquina virtual local',
-  vmTitle: 'VM local preinstalada (QCOW2 v0.2.0) o ISO verificada',
+  vmTitle: 'VM local preinstalada (QCOW2 v0.3.0) o ISO verificada',
   vmIntro:
     'Correr HorneroOS en una VM local te da tiempo ilimitado, atajos completos sin conflicto con el navegador y aceleración VirGL a 60 FPS en Linux KVM.',
-  vmDownloadEyebrow: 'Artefacto publicado y firmado · v0.2.0',
-  vmDownloadTitle: 'Descargá el QCOW2 Desktop preinstalado (v0.2.0)',
+  vmDownloadEyebrow: 'Artefacto publicado y firmado · v0.3.0',
+  vmDownloadTitle: 'Descargá el QCOW2 Desktop preinstalado (v0.3.0)',
   vmDownloadBody:
     'Imagen QEMU/KVM x86_64 preinstalada (UEFI OVMF, PipeWire, Hornero Signal, Hornero Apps y Hornero Welcome), comprimida con zstd y firmada con la clave GPG oficial de HorneroOS.',
   vmDownloadCta: (version: string, size: string): string =>
@@ -87,7 +87,7 @@ docker compose -f browser/streaming/docker-compose.yml up -d`,
   vmDownloadShaLabel: 'Checksum .sha256',
   vmDownloadSigLabel: 'Firma GPG .sig',
   vmDownloadManifestLabel: 'Manifiesto .manifest.json',
-  vmDownloadReleaseLabel: 'Release v0.2.0',
+  vmDownloadReleaseLabel: 'Release v0.3.0',
   vmDownloadQuickstartLabel: 'Inicio rápido en QEMU/KVM (descomprimir, verificar y bootear con overlay efímero)',
   vmDownloadQuickstartCmd: (name: string): string => `# 1. Verificá integridad y firma antes de descomprimir
 sha256sum -c ${name}.sha256
@@ -99,7 +99,7 @@ zstd -d ${name}
   --image ${name.replace(/\.zst$/, '')} \\
   --ephemeral`,
   vmImageNote:
-    'Nota de artefactos: además del QCOW2 preinstalado v0.2.0 de arriba, podés bootear la ISO offline-capable firmada v0.2.0 (7.0 GB) directo en QEMU, Quickemu, VMware o VirtualBox si querés probar el instalador Calamares.',
+    'Nota de artefactos: además del QCOW2 preinstalado v0.3.0 de arriba, podés bootear la ISO firmada v0.3.0 (3.2 GB) directo en QEMU, Quickemu, VMware o VirtualBox si querés probar el instalador Calamares.',
   liveCapturesEyebrow: 'Capturas reales en KVM',
   liveCapturesTitle: 'Capturas reales 1920×1080 en KVM UEFI Wayland (v0.2.0)',
   liveCapturesIntro:
@@ -196,7 +196,7 @@ zstd -d ${name}
   --ephemeral
 
 # O bootear directo la ISO oficial v0.2.0:
-./launchers/qemu/hornero-vm-run.sh --iso /ruta/a/horneroos-2026.11-x86_64.iso`,
+./launchers/qemu/hornero-vm-run.sh --iso /ruta/a/horneroos-0.3.0-x86_64.iso`,
       caveat: 'Requiere /dev/kvm y qemu-system-x86_64 en Linux. Usá --dry-run para inspeccionar los argumentos antes de lanzar.',
     },
     {
@@ -215,7 +215,7 @@ boot="efi"
 gl="on"
 preallocation="metadata"
 # Si booteás la ISO viva en lugar de un disco preinstalado:
-# iso="horneroos/horneroos-2026.11-x86_64.iso"
+# iso="horneroos/horneroos-0.3.0-x86_64.iso"
 EOF
 
 quickemu --vm horneroos.conf`,
@@ -273,20 +273,20 @@ export QT_QUICK_BACKEND=software`,
   usbEyebrow: 'Camino 03 · Tu hardware real',
   usbTitle: 'Live USB sin alterar tus discos',
   usbIntro:
-    'Arrancá la ISO offline-capable oficial firmada v0.2.0 desde un pendrive para probar tu GPU, Wi-Fi, audio y pantallas en memoria antes de decidir instalar.',
+    'Arrancá la ISO oficial firmada v0.3.0 desde un pendrive para probar tu GPU, Wi-Fi, audio y pantallas en memoria antes de decidir instalar.',
   usbSteps: [
     {
       n: '01',
       title: 'Descargá y verificá',
-      body: 'Bajá horneroos-2026.11-x86_64.iso (7.0 GB) y verificá su SHA-256 y firma GPG.',
-      cmd: `sha256sum horneroos-2026.11-x86_64.iso
-gpg --verify horneroos-2026.11-x86_64.iso.sig`,
+      body: 'Bajá horneroos-0.3.0-x86_64.iso (3.2 GB) y verificá su SHA-256 y firma GPG.',
+      cmd: `sha256sum horneroos-0.3.0-x86_64.iso
+gpg --verify horneroos-0.3.0-x86_64.iso.sig`,
     },
     {
       n: '02',
       title: 'Grabá y arrancá (con Safe Graphics)',
       body: 'Confirmá el dispositivo con lsblk, escribí la ISO y desactivá Secure Boot si bloquea el arranque. Si tu GPU da pantalla negra, elegí Safe Graphics en el menú de arranque (nomodeset WLR_RENDERER=pixman).',
-      cmd: `sudo dd if=horneroos-2026.11-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync`,
+      cmd: `sudo dd if=horneroos-0.3.0-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync`,
     },
     {
       n: '03',
@@ -332,10 +332,10 @@ const en: Messages = {
   eyebrowArch: 'x86_64 · KVM + VirGL + Live USB',
   heroTitle: 'Try real HorneroOS without touching your disk.',
   heroLede:
-    'Every path below boots real x86_64 HorneroOS v0.2.0 (Hyprland default, Niri capability-bounded) — never a JavaScript mock. Choose between the preinstalled Desktop QCOW2 (2.0 GB), a Live USB from the signed ISO (7.0 GB), or a self-hosted WebRTC browser lab.',
+    'Every path below boots real x86_64 HorneroOS v0.3.0 (Hyprland default, Niri capability-bounded) — never a JavaScript mock. Choose between the preinstalled Desktop QCOW2 (2.0 GB), a Live USB from the signed ISO (3.2 GB), or a self-hosted WebRTC browser lab.',
   ctaBrowser: 'Browser / Self-host',
   ctaVm: 'Local VM (60 FPS)',
-  ctaQcow2: 'Download QCOW2 (v0.2.0)',
+  ctaQcow2: 'Download QCOW2 (v0.3.0)',
   ctaUsb: 'Live USB on hardware',
   appleSiliconNoticeTitle: 'x86_64 only · Apple Silicon (M1–M4 Macs) notice',
   appleSiliconNoticeBody:
@@ -353,13 +353,13 @@ const en: Messages = {
       path: '2. Local preinstalled VM',
       bestFor: 'Smooth 60 FPS desktop with full keyboard shortcuts and unlimited time',
       fidelity: 'Hardware KVM + VirGL on Linux (software fallback on VirtualBox, ARM UTM & Hyper-V)',
-      status: 'v0.2.0 QCOW2 (2.0 GB, GPG-signed) published today + launchers ready',
+      status: 'v0.3.0 QCOW2 (2.0 GB, GPG-signed) published today + launchers ready',
     },
     {
       path: '3. Live USB on your hardware',
       bestFor: 'Testing real GPU, Wi-Fi, audio, and displays before installing',
       fidelity: 'Native hardware speed (includes Safe Graphics boot entry)',
-      status: 'Signed offline-capable v0.2.0 ISO (7.0 GB) available today · nothing touches disk until Calamares confirms',
+      status: 'Signed v0.3.0 ISO (3.2 GB) available today · nothing touches disk until Calamares confirms',
     },
   ],
   browserEyebrow: 'Path 01 · Browser',
@@ -396,11 +396,11 @@ python3 -m hornero_playground --host 127.0.0.1 --port 8080 --dry-run --base-imag
 docker compose -f browser/streaming/docker-compose.yml up -d`,
   browserRepoLabel: 'Inspect architecture & Terraform IaC on HorneroOS/playground',
   vmEyebrow: 'Path 02 · Local Virtual Machine',
-  vmTitle: 'Preinstalled Desktop QCOW2 (v0.2.0) or verified ISO',
+  vmTitle: 'Preinstalled Desktop QCOW2 (v0.3.0) or verified ISO',
   vmIntro:
     'Running HorneroOS in a local VM gives you unlimited time, full compositor keybindings without browser collisions, and 60 FPS VirGL acceleration on Linux KVM.',
-  vmDownloadEyebrow: 'Published & signed artifact · v0.2.0',
-  vmDownloadTitle: 'Download Preinstalled Desktop QCOW2 (v0.2.0)',
+  vmDownloadEyebrow: 'Published & signed artifact · v0.3.0',
+  vmDownloadTitle: 'Download Preinstalled Desktop QCOW2 (v0.3.0)',
   vmDownloadBody:
     'Preinstalled x86_64 QEMU/KVM desktop disk (UEFI OVMF, PipeWire, Hornero Signal, Hornero Apps, and Hornero Welcome), zstd-compressed and signed with the official HorneroOS GPG release key.',
   vmDownloadCta: (version: string, size: string): string =>
@@ -408,7 +408,7 @@ docker compose -f browser/streaming/docker-compose.yml up -d`,
   vmDownloadShaLabel: 'Checksum .sha256',
   vmDownloadSigLabel: 'GPG signature .sig',
   vmDownloadManifestLabel: 'Manifest .manifest.json',
-  vmDownloadReleaseLabel: 'Release v0.2.0',
+  vmDownloadReleaseLabel: 'Release v0.3.0',
   vmDownloadQuickstartLabel: 'Quickstart on QEMU/KVM (verify, decompress, and boot with ephemeral CoW overlay)',
   vmDownloadQuickstartCmd: (name: string): string => `# 1. Verify checksum and GPG signature before decompressing
 sha256sum -c ${name}.sha256
@@ -420,7 +420,7 @@ zstd -d ${name}
   --image ${name.replace(/\.zst$/, '')} \\
   --ephemeral`,
   vmImageNote:
-    'Artifact note: alongside the published v0.2.0 preinstalled QCOW2 above, you can also boot the signed offline-capable v0.2.0 ISO (7.0 GB) directly in QEMU, Quickemu, VMware, or VirtualBox to test the Calamares installer.',
+    'Artifact note: alongside the published v0.3.0 preinstalled QCOW2 above, you can also boot the signed v0.3.0 ISO (3.2 GB) directly in QEMU, Quickemu, VMware, or VirtualBox to test the Calamares installer.',
   liveCapturesEyebrow: 'Real KVM captures',
   liveCapturesTitle: 'Real live 1920×1080 UEFI KVM Wayland captures (v0.2.0)',
   liveCapturesIntro:
@@ -516,8 +516,8 @@ zstd -d ${name}
   --verify-sha256 /path/to/horneroos.qcow2.sha256 \\
   --ephemeral
 
-# Or boot the official v0.2.0 Live ISO directly:
-./launchers/qemu/hornero-vm-run.sh --iso /path/to/horneroos-2026.11-x86_64.iso`,
+# Or boot the official v0.3.0 Live ISO directly:
+./launchers/qemu/hornero-vm-run.sh --iso /path/to/horneroos-0.3.0-x86_64.iso`,
       caveat: 'Requires /dev/kvm and qemu-system-x86_64 on Linux. Pass --dry-run to inspect the generated QEMU command first.',
     },
     {
@@ -536,7 +536,7 @@ boot="efi"
 gl="on"
 preallocation="metadata"
 # If booting the Live ISO instead of a prebuilt disk:
-# iso="horneroos/horneroos-2026.11-x86_64.iso"
+# iso="horneroos/horneroos-0.3.0-x86_64.iso"
 EOF
 
 quickemu --vm horneroos.conf`,
@@ -594,20 +594,20 @@ export QT_QUICK_BACKEND=software`,
   usbEyebrow: 'Path 03 · Your own hardware',
   usbTitle: 'Live USB without modifying your drives',
   usbIntro:
-    'Boot the signed offline-capable v0.2.0 ISO from a USB stick to test real Wi-Fi, GPU, audio, and displays in RAM before deciding to install.',
+    'Boot the signed v0.3.0 ISO from a USB stick to test real Wi-Fi, GPU, audio, and displays in RAM before deciding to install.',
   usbSteps: [
     {
       n: '01',
       title: 'Download & verify',
-      body: 'Grab horneroos-2026.11-x86_64.iso (7.0 GB) and verify its SHA-256 checksum and GPG signature.',
-      cmd: `sha256sum horneroos-2026.11-x86_64.iso
-gpg --verify horneroos-2026.11-x86_64.iso.sig`,
+      body: 'Grab horneroos-0.3.0-x86_64.iso (3.2 GB) and verify its SHA-256 checksum and GPG signature.',
+      cmd: `sha256sum horneroos-0.3.0-x86_64.iso
+gpg --verify horneroos-0.3.0-x86_64.iso.sig`,
     },
     {
       n: '02',
       title: 'Write & boot (Safe Graphics ready)',
       body: 'Confirm your USB device with lsblk, write the image, and disable Secure Boot if blocked. If your GPU hits a black screen, pick Safe Graphics in the boot menu (nomodeset WLR_RENDERER=pixman).',
-      cmd: `sudo dd if=horneroos-2026.11-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync`,
+      cmd: `sudo dd if=horneroos-0.3.0-x86_64.iso of=/dev/sdX bs=4M status=progress conv=fsync`,
     },
     {
       n: '03',
