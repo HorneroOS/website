@@ -1,6 +1,6 @@
 import download from '../src/data/download.json' with { type: 'json' };
 import playground from '../src/data/playground.json' with { type: 'json' };
-import { recordDownload, type DownloadBucket } from './_lib/metrics-store.ts';
+import { recordDownload, type DownloadBucket } from './_lib/metrics-store.js';
 
 interface ResolvedTarget {
   url: string;
