@@ -61,6 +61,22 @@ const es = {
   si: 'Sí',
   ninguna: 'Ninguna',
   componentes: 'Componentes',
+  esquemaAutomatico: 'Automático según la preferencia de la plataforma',
+  esquemaFijo: (v: string): string => `Fijo en modo ${v}`,
+  vozCalida: 'Voz cálida de la shell',
+  vozNeutra: 'Voz neutra y directa',
+  activadoPorDefecto: 'Visible por defecto',
+  desactivadoPorDefecto: 'Oculto por defecto',
+  canalesResumen: (channels: boolean, other: boolean): string =>
+    channels && other
+      ? 'Canales por usuario y opción «Otro» activos'
+      : channels
+        ? 'Canales por usuario activos'
+        : 'Entrada manual de usuario',
+  confirmarEnergiaResumen: (confirm: boolean): string =>
+    confirm ? 'Pide confirmación antes de apagar o reiniciar' : 'Acción directa sin confirmación',
+  accesibilidadResumen: 'Opciones disponibles en pantalla (apagadas por defecto)',
+  idiomaPorDefecto: 'Por defecto',
   creditosDeLaVersionPublicada: 'Créditos históricos (≤1.1.0, greeter de paisajes)',
   elPaquetePublicadoHorneroGreeter:
     'Hasta la 1.1.0, hornero-greeter mostraba estas escenas argentinas con licencia (paquete hornero-greeter-media-base). Desde la 1.2.0 el greeter Signal no las usa ni las incluye; los créditos quedan acá como registro histórico de esa época.',
@@ -74,6 +90,26 @@ const es = {
   elGreeterSignalYLa: 'El greeter Signal y la pantalla de bloqueo, de verdad',
   estasSonLasCapturasReales:
     'Capturas reales de la pantalla de bloqueo Signal y del greeter SDDM en HorneroOS v0.2.0.',
+  nextSteps: [
+    {
+      href: '/desktop',
+      meta: 'Escritorio',
+      label: 'Edición Desktop',
+      description: 'Qué viene después del login: Hornero Shell, compositores y Centro de control.',
+    },
+    {
+      href: '/companion',
+      meta: 'Shell',
+      label: 'Javi, el compañero',
+      description: 'El hornero del greeter y de la pantalla de inicio, con su nido y skins.',
+    },
+    {
+      href: '/install',
+      meta: 'Descarga',
+      label: 'Instalar HorneroOS',
+      description: 'Descargá la ISO v0.3.0 con Signal Greeter incluido de fábrica.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -136,6 +172,22 @@ const en: Messages = {
   si: 'Yes',
   ninguna: 'None',
   componentes: 'Components',
+  esquemaAutomatico: 'Automatic from platform preference',
+  esquemaFijo: (v: string): string => `Locked to ${v} mode`,
+  vozCalida: 'Warm shell voice',
+  vozNeutra: 'Plain neutral voice',
+  activadoPorDefecto: 'Visible by default',
+  desactivadoPorDefecto: 'Hidden by default',
+  canalesResumen: (channels: boolean, other: boolean): string =>
+    channels && other
+      ? 'Per-user channels and manual «Other» entry enabled'
+      : channels
+        ? 'Per-user channels enabled'
+        : 'Manual username entry',
+  confirmarEnergiaResumen: (confirm: boolean): string =>
+    confirm ? 'Confirms before shutdown or reboot' : 'Direct power action without prompt',
+  accesibilidadResumen: 'On-screen accessibility toggles (off by default)',
+  idiomaPorDefecto: 'Default',
   creditosDeLaVersionPublicada: 'Historic credits (≤1.1.0 landscape greeter)',
   elPaquetePublicadoHorneroGreeter:
     'Up to 1.1.0, hornero-greeter showed these licensed Argentine scenes (the hornero-greeter-media-base package). Since 1.2.0 the Signal greeter does not use or bundle them; the credits stay here as the historic record of that era.',
@@ -149,6 +201,26 @@ const en: Messages = {
   elGreeterSignalYLa: 'The real Signal greeter and lock screen',
   estasSonLasCapturasReales:
     'Real captures of the Signal lock screen and the v0.2.0 SDDM greeter.',
+  nextSteps: [
+    {
+      href: '/desktop',
+      meta: 'Desktop',
+      label: 'Desktop Edition',
+      description: 'What comes after login: Hornero Shell, compositors, and Control Center.',
+    },
+    {
+      href: '/companion',
+      meta: 'Shell',
+      label: 'Javi, the companion',
+      description: 'The hornero from the greeter and lock screen, with its nest and skins.',
+    },
+    {
+      href: '/install',
+      meta: 'Download',
+      label: 'Install HorneroOS',
+      description: 'Download the v0.3.0 ISO with the Signal Greeter built in out of the box.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
-import GamingExplorer from '../GamingExplorer.astro';
+import PageNextSteps from '../../components/PageNextSteps.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
 import AppLogo from '../../components/AppLogo.astro';
@@ -44,6 +43,13 @@ const statusTag = (app: GamingApp) => {
 const stats = gamingCatalogue
   ? m.stats(gamingCatalogue.specializations.length, gamingCatalogue.applications.length)
   : [];
+const specsForApp = (appId: string) =>
+  specializations.filter((spec) => spec.applications.includes(appId)).map((spec) => spec.id);
+const specLabel = (specId: string, fallbackTitle: string) => m.specLabels[specId] ?? fallbackTitle;
+const totalApps = applications.length;
+const initialCountLabel = m.filterCountTemplate
+  .replace('{shown}', String(totalApps))
+  .replace('{total}', String(totalApps));
 ---
 
 <SiteLayout
@@ -52,7 +58,7 @@ const stats = gamingCatalogue
   socialImageAlt={m.lasAplicacionesDelCatalogoGaming}
   description={m.horneroosGamingEsUnaEdicion}
 >
-  <section class="section intro">
+  <section class="section page-hero intro">
     <p class="plate-id">
       <strong>CH 03</strong>
       <span>{m.edicionGaming}</span>
@@ -72,8 +78,6 @@ const stats = gamingCatalogue
           <span class="lineup-item">
             <AppLogo id={app.id} name={app.title} />
             <span>{app.title}</span>
-            {app.licenseClass === 'proprietary' ? <span class="tag">{m.propietarioAEleccion}</span> : null}
-            {app.source === 'aur' ? <span class="tag">{m.aurManual}</span> : null}
           </span>
         ))}
       </div>
@@ -132,17 +136,35 @@ const stats = gamingCatalogue
   ) : null}
 
   {gamingCatalogue ? (
-    <section class="section" aria-labelledby="apps-title">
-      <h2 id="apps-title">{m.aplicacionesFuentesYLicencias}</h2>
-      <p class="section-copy">{m.esteCatalogoSeGeneraDesde(short(pins.hornero.sha))}</p>
+    <section class="section" aria-labelledby="apps-title" data-gaming-catalog>
+      <div class="section-head">
+        <h2 id="apps-title">{m.aplicacionesFuentesYLicencias}</h2>
+        <p>{m.esteCatalogoSeGeneraDesde(short(pins.hornero.sha))}</p>
+      </div>
+
+      <div class="spec-filter-bar" role="group" aria-label={m.filterLabel}>
+        <div class="spec-pills">
+          <button type="button" class="spec-pill" data-spec-filter="all" aria-pressed="true">
+            {m.filterAll}
+          </button>
+          {specializations.map((spec) => (
+            <button type="button" class="spec-pill" data-spec-filter={spec.id} aria-pressed="false">
+              {specLabel(spec.id, spec.title)}
+            </button>
+          ))}
+        </div>
+        <p class="spec-count" data-gaming-count data-template={m.filterCountTemplate} data-total={totalApps} aria-live="polite">
+          {initialCountLabel}
+        </p>
+      </div>
+
       <ul class="app-grid" role="list">
         {applications.map((app) => (
-          <li class="app-tile">
+          <li class="app-tile" data-app-specs={specsForApp(app.id).join(' ')}>
             <div class="app-head">
               <AppLogo id={app.id} name={app.title} />
               <h3>{app.title}</h3>
               <span class="tag">{statusTag(app)}</span>
-              {app.source === 'aur' ? <span class="tag">{m.aurManualYOpcional}</span> : null}
             </div>
             <dl class="app-meta">
               <div>
@@ -151,7 +173,7 @@ const stats = gamingCatalogue
               </div>
               <div>
                 <dt>{m.fuente}</dt>
-                <dd>{app.source ?? '—'}</dd>
+                <dd>{app.source === 'aur' ? m.aurManualYOpcional : (app.source ?? '—')}</dd>
               </div>
               <div>
                 <dt>{m.licencia}</dt>
@@ -188,13 +210,25 @@ const stats = gamingCatalogue
     <p class="section-copy">{m.perfPlatformLead}</p>
     <div class="platform-grid">
       {m.perfPlatformCards.map((card) => (
-        <article class="platform-card">
+        <article class="panel-card is-accent platform-card">
           <div class="platform-head">
             <h3>{card.title}</h3>
             <span class="tag">{card.badge}</span>
           </div>
           <p>{card.body}</p>
-          <pre tabindex="0"><code>{card.command}</code></pre>
+          <div class="cmd-block">
+            <pre tabindex="0"><code>{card.command}</code></pre>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-btn
+              data-label-copy={m.copyLabel}
+              data-label-copied={m.copiedLabel}
+              aria-label={m.copyAria}
+            >
+              {m.copyLabel}
+            </button>
+          </div>
         </article>
       ))}
     </div>
@@ -208,7 +242,7 @@ const stats = gamingCatalogue
     <p class="section-copy">{m.epicLead}</p>
     <div class="platform-grid">
       {m.epicCards.map((card) => (
-        <article class="platform-card">
+        <article class="panel-card is-accent platform-card">
           <div class="platform-head">
             <AppLogo id={card.id} name={card.title} />
             <h3>{card.title}</h3>
@@ -216,7 +250,19 @@ const stats = gamingCatalogue
           </div>
           <p class="epic-license">{card.license}</p>
           <p>{card.body}</p>
-          <pre tabindex="0"><code>{card.command}</code></pre>
+          <div class="cmd-block">
+            <pre tabindex="0"><code>{card.command}</code></pre>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-btn
+              data-label-copy={m.copyLabel}
+              data-label-copied={m.copiedLabel}
+              aria-label={m.copyAria}
+            >
+              {m.copyLabel}
+            </button>
+          </div>
         </article>
       ))}
     </div>
@@ -259,9 +305,42 @@ const stats = gamingCatalogue
   </section>
 
   <CaptureGallery route="/gaming" locale={locale} exclude={['CAP-CC-14']} />
-  <GamingExplorer locale={locale} />
-  <EcosystemBatch2Nav locale={locale} current="/gaming" />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-gaming-catalog]');
+    if (!root) return;
+    const pills = [...root.querySelectorAll('[data-spec-filter]')];
+    const tiles = [...root.querySelectorAll('.app-tile[data-app-specs]')];
+    const countEl = root.querySelector('[data-gaming-count]');
+    const template = countEl?.getAttribute('data-template') || '{shown} / {total}';
+    const total = tiles.length;
+
+    const applyFilter = (specId) => {
+      let shown = 0;
+      for (const tile of tiles) {
+        const specs = (tile.getAttribute('data-app-specs') || '').split(/\s+/).filter(Boolean);
+        const visible = specId === 'all' || specs.includes(specId);
+        tile.hidden = !visible;
+        if (visible) shown += 1;
+      }
+      pills.forEach((pill) => {
+        pill.setAttribute('aria-pressed', pill.getAttribute('data-spec-filter') === specId ? 'true' : 'false');
+      });
+      if (countEl) {
+        countEl.textContent = template.replace('{shown}', String(shown)).replace('{total}', String(total));
+      }
+    };
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        applyFilter(pill.getAttribute('data-spec-filter') || 'all');
+      });
+    });
+  })();
+</script>
 
 <style>
   .lede {
@@ -512,16 +591,52 @@ const stats = gamingCatalogue
     font-family: var(--font-mono, monospace);
     font-size: 0.76rem;
   }
-  .platform-card pre {
-    margin: 0;
-    max-width: 100%;
-    overflow-x: auto;
-    padding: 0.55rem 0.75rem;
-    border: 1px solid var(--rule);
-    border-left: 2px solid var(--signal);
+  .platform-card .cmd-block {
+    margin-top: auto;
+  }
+  .spec-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .spec-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .spec-pill {
+    min-height: 2.25rem;
+    padding: 0.28rem 0.72rem;
+    border: 1px solid var(--rule-strong);
     border-radius: var(--radius-small);
     background: var(--sunken);
-    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font: 500 0.76rem var(--font-mono);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard),
+      color var(--dur-short) var(--ease-standard);
+  }
+  .spec-pill:hover {
+    border-color: var(--cue);
+    color: var(--ink);
+  }
+  .spec-pill[aria-pressed='true'] {
+    border-color: var(--signal);
+    background: var(--signal-well);
+    color: var(--on-signal-well);
+    font-weight: 600;
+  }
+  .spec-count {
+    margin: 0;
+    color: var(--ink-muted);
+    font: 500 0.76rem var(--font-mono);
+  }
+  .app-tile[hidden] {
+    display: none;
   }
   @media (max-width: 40rem) {
     .track {

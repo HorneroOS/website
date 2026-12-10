@@ -9,6 +9,13 @@ interface Props {
 const { locale } = Astro.props;
 const m = messages[locale];
 const L = (path: string) => localizePath(path, locale);
+
+const destinations = [
+  { href: '/', label: m.inicio, note: m.inicioDesc, primary: true },
+  { href: '/docs/', label: m.docs, note: m.docsDesc, primary: false },
+  { href: '/install', label: m.instalar, note: m.instalarDesc, primary: false },
+  { href: '/search/', label: m.buscar, note: m.buscarDesc, primary: false },
+];
 ---
 
 <SiteLayout title={m.paginaNoEncontradaHorneroos} description={m.estaPaginaNoExiste} noindex>
@@ -24,20 +31,19 @@ const L = (path: string) => localizePath(path, locale);
         <i></i>
       </div>
       <h1>{m.paginaNoEncontrada}</h1>
-      <p>{m.noHayNingunaPaginaEn}</p>
-      <ul>
-        <li>
-          <a href={L('/')}>{m.inicio}</a>
-        </li>
-        <li>
-          <a href={L('/showroom')}>Showroom</a>
-        </li>
-        <li>
-          <a href={L('/roots')}>{m.raices}</a>
-        </li>
-        <li>
-          <a href={L('/install')}>{m.instalar}</a>
-        </li>
+      <p class="lost-lede">{m.noHayNingunaPaginaEn}</p>
+      <ul class="lost-grid" role="list">
+        {destinations.map((dest) => (
+          <li>
+            <a class:list={['lost-card', dest.primary && 'is-primary']} href={L(dest.href)}>
+              <span class="lost-card-title">
+                <span>{dest.label}</span>
+                <span aria-hidden="true">→</span>
+              </span>
+              <span class="lost-card-note">{dest.note}</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -45,13 +51,68 @@ const L = (path: string) => localizePath(path, locale);
 
 <style>
   .lost h1 {
-    margin-block: 0.8rem 0.5rem;
+    margin-block: 0.9rem 0.55rem;
   }
-  .lost ul {
-    margin-top: 0.8rem;
-    padding-left: 1.25rem;
+
+  .lost-lede {
+    max-width: var(--measure);
+    color: var(--ink-muted);
   }
-  .lost li + li {
-    margin-top: 0.35rem;
+
+  .lost-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lost-grid li {
+    display: flex;
+  }
+
+  .lost-card {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    width: 100%;
+    padding: 0.95rem 1.05rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--sunken);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard);
+  }
+
+  .lost-card.is-primary {
+    border-top: 2px solid var(--signal);
+  }
+
+  .lost-card:hover {
+    border-color: var(--cue);
+    background: var(--raised);
+  }
+
+  .lost-card-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font: 600 var(--step-1)/1.2 var(--font-display);
+  }
+
+  .lost-card-title span:last-child {
+    color: var(--signal);
+    font-family: var(--font-mono);
+  }
+
+  .lost-card-note {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
   }
 </style>

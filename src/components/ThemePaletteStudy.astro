@@ -200,9 +200,9 @@ const colorRoles = [
 
   .palette-intro h2 {
     margin-block: 0.4rem 0.75rem;
-    font-size: clamp(2rem, 3.3vw, 3.3rem);
-    line-height: 1.04;
-    letter-spacing: -0.045em;
+    font-size: clamp(1.9rem, 3.2vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
 
   .palette-intro > p:not(.eyebrow) {
@@ -234,13 +234,14 @@ const colorRoles = [
     min-width: 0;
     padding: 0.7rem;
     border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
     background: var(--panel);
     color: var(--ink);
     text-align: left;
     cursor: pointer;
     transition:
-      border-color 160ms ease,
-      background-color 160ms ease;
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard);
   }
 
   .palette-choice:hover,
@@ -307,11 +308,10 @@ const colorRoles = [
     min-width: 0;
     padding: clamp(1rem, 3vw, 2rem);
     border: 1px solid color-mix(in srgb, var(--study-primary) 65%, var(--study-surface));
+    border-radius: var(--radius);
     background: var(--study-background);
     color: var(--study-text);
-    box-shadow:
-      0.55rem 0.55rem 0 -0.1rem var(--base),
-      0.55rem 0.55rem 0 var(--study-primary);
+    box-shadow: var(--elevation);
   }
 
   .specimen-heading {
@@ -353,6 +353,7 @@ const colorRoles = [
     margin-top: 1rem;
     padding: 0.42rem 0.65rem;
     border: 1px solid var(--study-primary);
+    border-radius: var(--radius-small);
     color: var(--study-primary);
     font-size: 0.78rem;
     font-weight: 600;
@@ -377,6 +378,7 @@ const colorRoles = [
     gap: 0.2rem 0.45rem;
     padding: 0.45rem;
     border: 1px solid color-mix(in srgb, var(--study-text) 16%, transparent);
+    border-radius: var(--radius-small);
     background: var(--study-surface);
   }
 

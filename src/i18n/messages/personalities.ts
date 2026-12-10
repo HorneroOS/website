@@ -1,4 +1,7 @@
 import type { Locale } from '../ui';
+import { packageVersions } from '../../data/product';
+
+const shellVersion = packageVersions.shell;
 
 export interface PersonalityCard {
   id: 'cozy' | 'kawaii' | 'signal' | 'quiet' | 'neo' | 'arcade';
@@ -19,19 +22,25 @@ export interface PersonalityExplorerCopy {
   date: string;
   playlist: string;
   nestsCta: string;
+  copyLabel: string;
+  copiedLabel: string;
+  copyAria: string;
   note: string;
   personalities: PersonalityCard[];
 }
 
 const es = {
   eyebrow: 'Personalidades visuales',
-  eyebrowSub: 'Shell 2.1 · 6 estilos nativos',
+  eyebrowSub: `Shell ${shellVersion} · 6 estilos nativos`,
   title: 'Un escritorio. Muchas personalidades.',
   lede: 'Cambiá el carácter del escritorio sin perder tus atajos ni tu layout: geometría, tipografía, medidores, bordes y companion cambian juntos en vivo.',
   date: 'Miércoles, 2 dic',
   playlist: 'Playlist de la tarde',
   nestsCta: 'Explorar Hornero Nests',
-  note: 'Vista interactiva de los tokens reales de VisualTokens.qml; debajo ves las capturas reales de Hornero Shell.',
+  copyLabel: 'Copiar',
+  copiedLabel: 'Copiado',
+  copyAria: 'Copiar comando de personalidad al portapapeles',
+  note: 'Vista interactiva de los tokens reales de VisualTokens.qml; al lado y debajo ves las capturas reales de Hornero Shell.',
   personalities: [
     {
       id: 'cozy',
@@ -98,13 +107,16 @@ const es = {
 
 const en: typeof es = {
   eyebrow: 'Visual Personalities',
-  eyebrowSub: 'Shell 2.1 · 6 native modes',
+  eyebrowSub: `Shell ${shellVersion} · 6 native styles`,
   title: 'One desktop. Many personalities.',
   lede: 'Shift the entire desktop mood without rebuilding your workflow — corner geometry, typography, meters, borders, and companion presence adapt together.',
   date: 'Wednesday, 2 Dec',
   playlist: 'Evening playlist',
   nestsCta: 'Explore Hornero Nests',
-  note: 'Interactive preview driven by VisualTokens.qml rules; real Hornero Shell captures appear right below.',
+  copyLabel: 'Copy',
+  copiedLabel: 'Copied',
+  copyAria: 'Copy personality command to clipboard',
+  note: 'Interactive preview driven by VisualTokens.qml rules; real Hornero Shell captures follow right below.',
   personalities: [
     {
       id: 'cozy',

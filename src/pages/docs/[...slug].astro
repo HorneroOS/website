@@ -1,12 +1,12 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import DocsPage from '../../components/pages/DocsPage.astro';
+import { canonicalOf } from '../../data/docs-nav';
 
 // Spanish translations live under es/ in HorneroOS/docs, mirroring the
 // English paths. Each canonical slug renders its Spanish entry when one
 // exists and falls back to the English entry (declared as such) when not.
 export async function getStaticPaths() {
-  const canonicalOf = (id: string) => (id === 'es' ? 'index' : id.startsWith('es/') ? id.slice(3) : id);
   const entries = await getCollection('docs');
   const byCanonical = new Map<string, CollectionEntry<'docs'>>();
   for (const entry of entries) {

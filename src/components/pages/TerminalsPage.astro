@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
-import TerminalExplorer from '../TerminalExplorer.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import { terminalCatalogue } from '../../data/product';
 import CaptureFigure from '../../components/CaptureFigure.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
@@ -47,7 +46,19 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
         {m.esLaEleccionDeFabrica}
       </p>
       {exampleTerminal && (
-        <code class="command">horneroctl config default-apps set terminal {exampleTerminal.id} --yes</code>
+        <div class="cmd-block">
+          <pre tabindex="0"><code>{`horneroctl config default-apps set terminal ${exampleTerminal.id} --yes`}</code></pre>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-text={`horneroctl config default-apps set terminal ${exampleTerminal.id} --yes`}
+            data-label-copy={m.copiar}
+            data-label-copied={m.copiado}
+            aria-label={m.copiarComando(exampleTerminal.name)}
+          >
+            {m.copiar}
+          </button>
+        </div>
       )}
       {exampleTerminal && alternativeTerminalIds.length > 0 && (
         <small>
@@ -102,11 +113,35 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
           <div class="terminal-config" role="group" aria-label={m.ejemploDeConfiguracionDe(terminal.name)}>
             <div class="terminal-package">
               <span class="config-label">{m.instalaDesdeLosRepositoriosDe}</span>
-              <code>sudo pacman -S --needed {terminal.package}</code>
+              <div class="cmd-block">
+                <pre tabindex="0"><code>{`sudo pacman -S --needed ${terminal.package}`}</code></pre>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy-text={`sudo pacman -S --needed ${terminal.package}`}
+                  data-label-copy={m.copiar}
+                  data-label-copied={m.copiado}
+                  aria-label={m.copiarComando(`${terminal.name} pacman`)}
+                >
+                  {m.copiar}
+                </button>
+              </div>
             </div>
             <div class="terminal-factory-config">
               <span class="config-label">{m.configuracionDeFabrica}</span>
-              <code>{terminal.configExample}</code>
+              <div class="cmd-block">
+                <pre tabindex="0"><code>{terminal.configExample}</code></pre>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy-text={terminal.configExample}
+                  data-label-copy={m.copiar}
+                  data-label-copied={m.copiado}
+                  aria-label={m.copiarComando(terminal.name)}
+                >
+                  {m.copiar}
+                </button>
+              </div>
             </div>
           </div>
           <dl class="terminal-output">
@@ -172,8 +207,7 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
   </section>
 
   <CaptureGallery route="/terminals" locale={locale} exclude={['CAP-TERM-06']} />
-  <TerminalExplorer locale={locale} />
-  <EcosystemBatch2Nav locale={locale} current="/terminals" />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <style>
@@ -188,9 +222,9 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
   .terminal-heading h1 {
     max-width: 14ch;
     margin-top: 1rem;
-    font-size: clamp(3.5rem, 6.6vw, 6rem);
-    line-height: 0.9;
-    letter-spacing: -0.078em;
+    font-size: clamp(3rem, 6vw, 5.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
   .terminal-heading h1 em {
     color: var(--signal);
@@ -210,9 +244,12 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
   .terminal-note {
     display: grid;
     gap: 0.85rem;
-    padding: 1.2rem 0 0 1.2rem;
+    min-width: 0;
+    padding: 1.15rem 1.2rem;
+    border: 1px solid var(--rule);
     border-top: 2px solid var(--cue);
-    border-left: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
   }
   .config-label {
     color: var(--phosphor);
@@ -253,11 +290,11 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
     max-width: 42rem;
   }
   .proof-copy h2 {
-    max-width: 12ch;
+    max-width: 14ch;
     margin-top: 0.5rem;
-    font-size: clamp(2rem, 4vw, 3.6rem);
-    line-height: 1;
-    letter-spacing: -0.055em;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
   .proof-copy > p:not(.eyebrow) {
     margin-top: 1rem;
@@ -342,8 +379,10 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
     display: grid;
     gap: 0.9rem;
     min-width: 0;
-    padding: 0.75rem;
+    padding: 0.85rem;
+    border: 1px solid var(--rule);
     border-left: 2px solid var(--signal);
+    border-radius: var(--radius);
     background: var(--panel);
   }
   .terminal-package,

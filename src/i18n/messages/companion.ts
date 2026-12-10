@@ -72,6 +72,30 @@ const es = {
   framesDe: 'Frames de',
   enElCommit: 'en el commit',
   losAssetsQueDibujaLa: ', los assets que dibuja la shell, generados desde masters SVG parametrizados.',
+  copiar: 'Copiar',
+  copiado: 'Copiado',
+  copiarIpc: 'Copiar comandos IPC de Javi',
+  copiarAsistente: 'Copiar comandos del asistente opcional',
+  nextSteps: [
+    {
+      href: '/extensions',
+      meta: 'PluginKit 3',
+      label: 'Extensiones oficiales',
+      description: 'Capi, Bitín y más compañeros y widgets empaquetados como datos declarativos.',
+    },
+    {
+      href: '/welcome',
+      meta: 'Primer inicio',
+      label: 'Hornero Welcome',
+      description: 'Elegí skin y comportamiento de Javi en vivo durante First Flight.',
+    },
+    {
+      href: '/greeter',
+      meta: 'Login',
+      label: 'Signal Greeter',
+      description: 'Javi saludando según la hora desde la pantalla de inicio de sesión SDDM y greetd.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -143,6 +167,30 @@ const en: Messages = {
   framesDe: 'Frames from',
   enElCommit: 'at commit',
   losAssetsQueDibujaLa: ', the assets the shell draws, generated from parameterized SVG masters.',
+  copiar: 'Copy',
+  copiado: 'Copied',
+  copiarIpc: 'Copy Javi IPC commands',
+  copiarAsistente: 'Copy optional assistant commands',
+  nextSteps: [
+    {
+      href: '/extensions',
+      meta: 'PluginKit 3',
+      label: 'Official extensions',
+      description: 'Capi, Bitín, and more companions and widgets packaged as declarative data.',
+    },
+    {
+      href: '/welcome',
+      meta: 'First run',
+      label: 'Hornero Welcome',
+      description: 'Pick Javi’s skin and behavior live during the First Flight tour.',
+    },
+    {
+      href: '/greeter',
+      meta: 'Login',
+      label: 'Signal Greeter',
+      description: 'Javi greeting by the hour right from the SDDM and greetd login screen.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

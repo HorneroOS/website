@@ -59,10 +59,10 @@ const clipId = `clip-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${bars.le
 <svg class="diagram" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
   <defs>
     <clipPath id={clipId}>
-      <rect x="1" y="1" width={W - 2} height={H - 2} rx="5.5" />
+      <rect x="1" y="1" width={W - 2} height={H - 2} rx="4.5" />
     </clipPath>
   </defs>
-  <rect class="screen" x="0.5" y="0.5" width={W - 1} height={H - 1} rx="6"></rect>
+  <rect class="screen" x="0.5" y="0.5" width={W - 1} height={H - 1} rx="5"></rect>
   <g clip-path={`url(#${clipId})`}>
     {bars.flatMap((b) =>
       shapes(b).map((s) => (

@@ -11,7 +11,7 @@ const es = {
   eyebrowCli: 'horneroctl welcome',
   heroTitle: 'Tu estación de partida, del primer vuelo al uso diario.',
   heroLede:
-    'Hornero Welcome reúne tres modos en una sola ventana serena de 1080×680: First Flight para el primer inicio, Explore Hornero como guía permanente de funciones y atajos, y What’s New tras cada actualización. Viene integrado de fábrica en la ISO offline-capable firmada v0.2.0 (7.0 GB), en el QCOW2 Desktop preinstalado v0.2.0 (2.0 GB) y en AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1) junto a Hornero Signal y Hornero Apps.',
+    'Hornero Welcome reúne tres modos en una sola ventana serena de 1080×680: First Flight para el primer inicio, Explore Hornero como guía permanente de funciones y atajos, y What’s New tras cada actualización. Viene integrado de fábrica en la ISO offline-capable firmada v0.3.0 (3.2 GB), en el QCOW2 Desktop preinstalado v0.3.0 (2.0 GB) y en los paquetes AUR junto a Hornero Signal y Hornero Apps.',
   ctaWalkthrough: 'Ver recorrido en video',
   ctaModes: 'Explorar los 3 modos',
   ctaDocs: 'Leer guía técnica',
@@ -147,12 +147,33 @@ const es = {
 horneroctl welcome status
 horneroctl welcome set-show-on-login false --yes
 horneroctl welcome reset --yes`,
-  relatedLinksTitle: 'Documentación y siguientes pasos',
+  relatedLinksTitle: 'Documentación relacionada',
   relatedLinks: [
     { label: 'Guía de Hornero Welcome', href: '/docs/desktop/hornero-welcome/' },
     { label: 'ADR: Arquitectura de Hornero Welcome', href: '/docs/architecture/adr-hornero-welcome/' },
-    { label: 'Explorar Hornero Apps', href: '/apps' },
-    { label: 'Probar HorneroOS sin instalar', href: '/try' },
+  ],
+  copiar: 'Copiar',
+  copiado: 'Copiado',
+  copiarCli: 'Copiar comandos de horneroctl welcome',
+  nextSteps: [
+    {
+      href: '/apps',
+      meta: 'Software',
+      label: 'Hornero Apps',
+      description: 'Explorá todo el catálogo de aplicaciones y los 9 perfiles de estación de trabajo.',
+    },
+    {
+      href: '/try',
+      meta: 'Probar sin instalar',
+      label: 'Probar HorneroOS en VM',
+      description: 'Arrancá la imagen QCOW2 v0.3.0 con Welcome y Signal ya preinstalados.',
+    },
+    {
+      href: '/nests',
+      meta: 'Composiciones',
+      label: 'Hornero Nests',
+      description: 'Guardá o aplicá composiciones completas de escritorio en un JSON portátil.',
+    },
   ],
 };
 
@@ -168,7 +189,7 @@ const en: Messages = {
   eyebrowCli: 'horneroctl welcome',
   heroTitle: 'Your starting deck, from first flight to everyday use.',
   heroLede:
-    'Hornero Welcome brings three modes together in a calm 1080×680 window: First Flight for initial arrival, Explore Hornero as a permanent feature and shortcut hub, and What’s New after upgrades. Built into the signed offline-capable v0.2.0 ISO (7.0 GB), the signed v0.2.0 preinstalled Desktop QCOW2 (2.0 GB), and AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1) alongside Hornero Signal and Hornero Apps.',
+    'Hornero Welcome brings three modes together in a calm 1080×680 window: First Flight for initial arrival, Explore Hornero as a permanent feature and shortcut hub, and What’s New after upgrades. Built into the signed offline-capable v0.3.0 ISO (3.2 GB), the signed v0.3.0 preinstalled Desktop QCOW2 (2.0 GB), and AUR packages alongside Hornero Signal and Hornero Apps.',
   ctaWalkthrough: 'Watch walkthrough clip',
   ctaModes: 'Explore the 3 modes',
   ctaDocs: 'Read technical guide',
@@ -304,12 +325,33 @@ const en: Messages = {
 horneroctl welcome status
 horneroctl welcome set-show-on-login false --yes
 horneroctl welcome reset --yes`,
-  relatedLinksTitle: 'Documentation & next steps',
+  relatedLinksTitle: 'Related documentation',
   relatedLinks: [
     { label: 'Hornero Welcome guide', href: '/docs/desktop/hornero-welcome/' },
     { label: 'ADR: Hornero Welcome architecture', href: '/docs/architecture/adr-hornero-welcome/' },
-    { label: 'Explore Hornero Apps', href: '/apps' },
-    { label: 'Try HorneroOS without installing', href: '/try' },
+  ],
+  copiar: 'Copy',
+  copiado: 'Copied',
+  copiarCli: 'Copy horneroctl welcome commands',
+  nextSteps: [
+    {
+      href: '/apps',
+      meta: 'Software',
+      label: 'Hornero Apps',
+      description: 'Explore the full verified application catalog and all 9 workstation profiles.',
+    },
+    {
+      href: '/try',
+      meta: 'Try without installing',
+      label: 'Try HorneroOS in a VM',
+      description: 'Boot the v0.3.0 QCOW2 image with Welcome and Signal already preinstalled.',
+    },
+    {
+      href: '/nests',
+      meta: 'Compositions',
+      label: 'Hornero Nests',
+      description: 'Save or apply complete desktop compositions in one portable JSON file.',
+    },
   ],
 };
 

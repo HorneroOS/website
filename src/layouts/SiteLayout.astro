@@ -34,16 +34,14 @@ interface Props {
 interface NavLink {
   href: string;
   label: string;
+  description?: string;
   external?: boolean;
 }
 
-interface NavGroup {
-  label: string;
-  wide?: boolean;
+interface NavSubgroup {
+  title: string;
   links: NavLink[];
 }
-
-type NavItem = ({ kind: 'link' } & NavLink) | ({ kind: 'group' } & NavGroup);
 
 const { title, description, noindex, socialImage, socialImageAlt, structuredData } = Astro.props;
 const locale: Locale = Astro.currentLocale === 'en' ? 'en' : localeFromPath(Astro.url.pathname);
@@ -51,6 +49,8 @@ const L = (path: string) => localizePath(path, locale);
 const pathForSwitch = Astro.url.pathname.includes('404') ? '/' : Astro.url.pathname;
 const esHref = localizePath(pathForSwitch, 'es');
 const enHref = localizePath(pathForSwitch, 'en');
+const searchHref = L('/search/');
+
 const community = {
   org: 'https://github.com/HorneroOS',
   star: 'https://github.com/HorneroOS/hornero',
@@ -58,55 +58,72 @@ const community = {
   siteIssue: 'https://github.com/HorneroOS/website/issues/new/choose',
   discord: discordInvite,
 };
-// 5 clean top-level links: Explore · Editions · Community · Docs · Download
-const exploreLinks: NavLink[] = [
-  { href: L('/desktop'), label: t(locale, 'navDesktopEdition') },
-  { href: L('/themes'), label: t(locale, 'navThemes') },
-  { href: L('/layouts'), label: t(locale, 'navLayouts') },
-  { href: L('/chromatic'), label: t(locale, 'navChromatic') },
-  { href: L('/welcome'), label: t(locale, 'navWelcome') },
-  { href: L('/apps'), label: t(locale, 'navApps') },
-  { href: L('/showroom'), label: t(locale, 'navShowroom') },
-  { href: L('/nests'), label: t(locale, 'navNests') },
-  { href: L('/try'), label: t(locale, 'navTry') },
-  { href: L('/greeter'), label: t(locale, 'navGreeter') },
-  { href: L('/terminals'), label: t(locale, 'navTerminals') },
-  { href: L('/modes'), label: t(locale, 'navModes') },
-  { href: L('/extensions'), label: t(locale, 'navExtensions') },
-  { href: L('/companion'), label: t(locale, 'navCompanion') },
-  { href: L('/wallpapers'), label: t(locale, 'navWallpapers') },
-  { href: L('/search/'), label: t(locale, 'navSearch') },
-];
+
 const editionsLinks: NavLink[] = [
-  { href: L('/editions'), label: t(locale, 'footerAllEditions') },
-  { href: L('/desktop'), label: t(locale, 'navDesktopEdition') },
-  { href: L('/studio'), label: t(locale, 'navStudio') },
-  { href: L('/gaming'), label: t(locale, 'navGaming') },
-  { href: L('/why-horneroos'), label: t(locale, 'navWhy') },
+  { href: L('/editions'), label: t(locale, 'footerAllEditions'), description: t(locale, 'navEditionsOverviewDesc') },
+  { href: L('/desktop'), label: t(locale, 'navDesktopEdition'), description: t(locale, 'navDesktopDesc') },
+  { href: L('/studio'), label: t(locale, 'navStudio'), description: t(locale, 'navStudioDesc') },
+  { href: L('/gaming'), label: t(locale, 'navGaming'), description: t(locale, 'navGamingDesc') },
+  { href: L('/organizations'), label: t(locale, 'navOrganizations'), description: t(locale, 'navOrganizationsDesc') },
+  { href: L('/why-horneroos'), label: t(locale, 'navWhy'), description: t(locale, 'navWhyDesc') },
 ];
+
+const experienceGroups: NavSubgroup[] = [
+  {
+    title: t(locale, 'navGroupLook'),
+    links: [
+      { href: L('/nests'), label: t(locale, 'navNests') },
+      { href: L('/modes'), label: t(locale, 'navModes') },
+      { href: L('/layouts'), label: t(locale, 'navLayouts') },
+      { href: L('/themes'), label: t(locale, 'navThemes') },
+      { href: L('/chromatic'), label: t(locale, 'navChromatic') },
+      { href: L('/wallpapers'), label: t(locale, 'navWallpapers') },
+      { href: L('/greeter'), label: t(locale, 'navGreeter') },
+    ],
+  },
+  {
+    title: t(locale, 'navGroupSoftware'),
+    links: [
+      { href: L('/apps'), label: t(locale, 'navApps') },
+      { href: L('/extensions'), label: t(locale, 'navExtensions') },
+      { href: L('/terminals'), label: t(locale, 'navTerminals') },
+      { href: L('/companion'), label: t(locale, 'navCompanion') },
+      { href: L('/welcome'), label: t(locale, 'navWelcome') },
+      { href: L('/showroom'), label: t(locale, 'navShowroom') },
+      { href: L('/try'), label: t(locale, 'navTry') },
+    ],
+  },
+];
+
 const communityLinks: NavLink[] = [
   { href: L('/roots'), label: t(locale, 'navRoots') },
   { href: L('/releases'), label: t(locale, 'navReleases') },
-  { href: L('/organizations'), label: t(locale, 'navOrganizations') },
-  { href: L('/validation/'), label: t(locale, 'navValidation') },
   { href: L('/stats/'), label: t(locale, 'navStats') },
-  { href: L('/why-horneroos'), label: t(locale, 'navWhy') },
+  { href: L('/validation/'), label: t(locale, 'navValidation') },
   { href: community.org, label: 'GitHub', external: true },
   { href: community.discord, label: t(locale, 'discordLabel'), external: true },
 ];
-const nav: NavItem[] = [
-  { kind: 'group', label: t(locale, 'navExplore'), wide: true, links: exploreLinks },
-  { kind: 'link', href: L('/editions'), label: t(locale, 'navEditions') },
-  { kind: 'group', label: t(locale, 'navCommunity'), links: communityLinks },
-  { kind: 'link', href: L('/docs/'), label: t(locale, 'navDocs') },
+
+const footerExploreLinks: NavLink[] = [
+  { href: L('/nests'), label: t(locale, 'navNests') },
+  { href: L('/modes'), label: t(locale, 'navModes') },
+  { href: L('/layouts'), label: t(locale, 'navLayouts') },
+  { href: L('/themes'), label: t(locale, 'navThemes') },
+  { href: L('/chromatic'), label: t(locale, 'navChromatic') },
+  { href: L('/apps'), label: t(locale, 'navApps') },
+  { href: L('/welcome'), label: t(locale, 'navWelcome') },
+  { href: L('/try'), label: t(locale, 'navTry') },
+  { href: L('/showroom'), label: t(locale, 'navShowroom') },
 ];
+
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => {
   if (href.startsWith('http')) return false;
   const h = href.replace(/\/$/, '') || '/';
   return current === h || (h !== '/' && current.startsWith(`${h}/`));
 };
-const groupCurrent = (group: NavGroup) => group.links.some((l) => !l.external && !l.href.includes('#') && isCurrent(l.href));
+const linksActive = (links: NavLink[]) => links.some((l) => !l.external && !l.href.includes('#') && isCurrent(l.href));
+const experienceActive = experienceGroups.some((g) => linksActive(g.links));
 ---
 
 <!doctype html>
@@ -121,212 +138,289 @@ const groupCurrent = (group: NavGroup) => group.links.some((l) => !l.external &&
       structuredData={structuredData}
     />
   </head>
-  <body>
+  <body data-copied-label={t(locale, 'copiedLabel')} data-search-href={searchHref}>
     <a class="skip-link" href="#main">
       {t(locale, 'skipToContent')}
     </a>
     <header class="site-nav">
       <a href={L('/')} class="brand">
-        <LogoDark class="brand-mark mark-on-dark" width="32" height="32" aria-hidden="true" focusable="false" />
-        <LogoLight class="brand-mark mark-on-light" width="32" height="32" aria-hidden="true" focusable="false" />
-        <span class="brand-copy">
-          <span class="brand-name">HorneroOS</span>
-          <small>{t(locale, 'brandTagline')}</small>
-        </span>
+        <LogoDark class="brand-mark mark-on-dark" width="30" height="30" aria-hidden="true" focusable="false" />
+        <LogoLight class="brand-mark mark-on-light" width="30" height="30" aria-hidden="true" focusable="false" />
+        <span class="brand-name">HorneroOS</span>
       </a>
+
       <nav class="main-nav" aria-label={t(locale, 'mainNavLabel')}>
         <ul>
-          {nav.map((item) =>
-            item.kind === 'link' ? (
-              <li>
-                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                  {item.label}
-                </a>
-              </li>
-            ) : (
-              <li class="nav-more-item">
-                <details class:list={['nav-menu', 'nav-more', { 'nav-more-wide': item.wide }]}>
-                  <summary class={groupCurrent(item) ? 'more-current' : undefined}>
-                    {item.label} <span aria-hidden="true">⌄</span>
-                  </summary>
-                  <ul aria-label={item.label}>
-                    {item.links.map((l) => (
-                      <li>
-                        <a
-                          href={l.href}
-                          rel={l.external ? 'noopener noreferrer' : undefined}
-                          target={l.external ? '_blank' : undefined}
-                          aria-current={isCurrent(l.href) ? 'page' : undefined}
-                        >
-                          {l.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              </li>
-            ),
-          )}
+          <li class="nav-more-item">
+            <details class="nav-menu nav-more nav-more-editions">
+              <summary class={linksActive(editionsLinks) ? 'more-current' : undefined}>
+                <span>{t(locale, 'navEditions')}</span>
+                <svg class="nav-chevron" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12" fill="none">
+                  <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <ul class="nav-editions-list" aria-label={t(locale, 'navEditions')}>
+                {editionsLinks.map((l) => (
+                  <li>
+                    <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                      <span class="nav-link-title">{l.label}</span>
+                      {l.description && <span class="nav-link-desc">{l.description}</span>}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+
+          <li class="nav-more-item">
+            <details class="nav-menu nav-more nav-more-wide">
+              <summary class={experienceActive ? 'more-current' : undefined}>
+                <span>{t(locale, 'navExperience')}</span>
+                <svg class="nav-chevron" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12" fill="none">
+                  <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="nav-popover">
+                {experienceGroups.map((group) => (
+                  <div class="nav-popover-group">
+                    <p class="nav-group-title">{group.title}</p>
+                    <ul aria-label={group.title}>
+                      {group.links.map((l) => (
+                        <li>
+                          <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                            {l.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </details>
+          </li>
+
           <li>
-            <a href={L('/install')} class="nav-install" aria-current={isCurrent(L('/install')) ? 'page' : undefined}>
-              {t(locale, 'navDownload')}
+            <a href={L('/docs/')} aria-current={isCurrent(L('/docs/')) ? 'page' : undefined}>
+              {t(locale, 'navDocs')}
             </a>
+          </li>
+
+          <li class="nav-more-item">
+            <details class="nav-menu nav-more">
+              <summary class={linksActive(communityLinks) ? 'more-current' : undefined}>
+                <span>{t(locale, 'navCommunity')}</span>
+                <svg class="nav-chevron" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12" fill="none">
+                  <path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <ul aria-label={t(locale, 'navCommunity')}>
+                {communityLinks.map((l) => (
+                  <li>
+                    <a
+                      href={l.href}
+                      rel={l.external ? 'noopener noreferrer' : undefined}
+                      target={l.external ? '_blank' : undefined}
+                      aria-current={isCurrent(l.href) ? 'page' : undefined}
+                    >
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </li>
         </ul>
       </nav>
-      <details class="mobile-menu">
-        <summary>
-          <span>{t(locale, 'menu')}</span>
-          <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none">
-            <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+
+      <div class="nav-utils">
+        <a
+          href={searchHref}
+          class="nav-search"
+          aria-label={t(locale, 'searchAria')}
+          aria-current={isCurrent(searchHref) ? 'page' : undefined}
+          title={t(locale, 'searchAria')}
+        >
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none">
+            <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5" />
+            <path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
           </svg>
-        </summary>
-        <nav aria-label={t(locale, 'mobileNavLabel')}>
-          <ul>
-            {nav.map((item) =>
-              item.kind === 'link' ? (
-                <li>
-                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                    {item.label}
-                  </a>
-                </li>
-              ) : (
-                <li class="mobile-group">
-                  <p>{item.label}</p>
-                  <ul aria-label={item.label}>
-                    {item.links.map((l) => (
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </a>
+
+        <nav class="lang-switch" aria-label={t(locale, 'language')}>
+          <a
+            href={esHref}
+            hreflang="es"
+            aria-current={locale === 'es' ? 'true' : undefined}
+            data-lang="es"
+            class={locale === 'es' ? 'lang-current' : undefined}
+          >
+            <span>ES</span>
+          </a>
+          <a
+            href={enHref}
+            hreflang="en"
+            aria-current={locale === 'en' ? 'true' : undefined}
+            data-lang="en"
+            class={locale === 'en' ? 'lang-current' : undefined}
+          >
+            <span>EN</span>
+          </a>
+        </nav>
+
+        <fieldset class="color-switch" data-color-switch>
+          <legend>{t(locale, 'colorMode')}</legend>
+          <label title={t(locale, 'colorSystem')}>
+            <input type="radio" name="color-theme" value="system" checked />
+            <span>
+              <svg aria-hidden="true" viewBox="0 0 16 16" focusable="false">
+                <rect x="1.5" y="2" width="13" height="9" rx="1.5" />
+                <path d="M5.5 14h5M8 11v3M8 3v7" />
+              </svg>
+              <b class="mode-name">{t(locale, 'colorSystem')}</b>
+            </span>
+          </label>
+          <label title={t(locale, 'colorLight')}>
+            <input type="radio" name="color-theme" value="light" />
+            <span>
+              <svg aria-hidden="true" viewBox="0 0 16 16" focusable="false">
+                <circle cx="8" cy="8" r="3" />
+                <path d="M8 1v1.5M8 13.5V15M1 8h1.5m11 0H15M3.05 3.05l1.06 1.06m7.78 7.78 1.06 1.06m0-9.9-1.06 1.06m-7.78 7.78-1.06 1.06" />
+              </svg>
+              <b class="mode-name">{t(locale, 'colorLight')}</b>
+            </span>
+          </label>
+          <label title={t(locale, 'colorDark')}>
+            <input type="radio" name="color-theme" value="dark" />
+            <span>
+              <svg aria-hidden="true" viewBox="0 0 16 16" focusable="false">
+                <path d="M12.8 10.3A5.7 5.7 0 0 1 5.7 3.2a5.8 5.8 0 1 0 7.1 7.1Z" />
+                <path d="m11.8 2 .35 1.05L13.2 3.4l-1.05.35L11.8 4.8l-.35-1.05L10.4 3.4l1.05-.35L11.8 2Z" />
+              </svg>
+              <b class="mode-name">{t(locale, 'colorDark')}</b>
+            </span>
+          </label>
+        </fieldset>
+
+        <a href={L('/install')} class="nav-install" aria-current={isCurrent(L('/install')) ? 'page' : undefined}>
+          {t(locale, 'navDownload')}
+        </a>
+
+        <details class="mobile-menu">
+          <summary aria-label={t(locale, 'menu')}>
+            <span>{t(locale, 'menu')}</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none">
+              <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+          </summary>
+          <nav aria-label={t(locale, 'mobileNavLabel')}>
+            <div class="mobile-actions">
+              <a href={searchHref} class="mobile-search-link" aria-current={isCurrent(searchHref) ? 'page' : undefined}>
+                <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none">
+                  <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <span>{t(locale, 'searchLabel')}</span>
+              </a>
+              <a href={L('/install')} class="nav-install" aria-current={isCurrent(L('/install')) ? 'page' : undefined}>
+                {t(locale, 'navDownload')}
+              </a>
+            </div>
+
+            <div class="mobile-sections">
+              <div class="mobile-group">
+                <p>{t(locale, 'navEditions')}</p>
+                <ul aria-label={t(locale, 'navEditions')}>
+                  {editionsLinks.map((l) => (
+                    <li>
+                      <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {experienceGroups.map((group) => (
+                <div class="mobile-group">
+                  <p>{group.title}</p>
+                  <ul aria-label={group.title}>
+                    {group.links.map((l) => (
                       <li>
-                        <a
-                          href={l.href}
-                          rel={l.external ? 'noopener noreferrer' : undefined}
-                          target={l.external ? '_blank' : undefined}
-                          aria-current={isCurrent(l.href) ? 'page' : undefined}
-                        >
+                        <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
                           {l.label}
                         </a>
                       </li>
                     ))}
                   </ul>
-                </li>
-              ),
-            )}
-            <li>
-              <a href={L('/install')} class="nav-install" aria-current={isCurrent(L('/install')) ? 'page' : undefined}>
-                {t(locale, 'navDownload')}
-              </a>
-            </li>
-          </ul>
-          <ul class="mobile-community" aria-label={t(locale, 'communityLabel')}>
-            <li><a href={community.star}>{t(locale, 'starOnGitHub')}</a></li>
-            <li><a href={community.org}>{t(locale, 'orgOnGitHub')}</a></li>
-            <li><a href={community.discord}>{t(locale, 'discordJoin')}</a></li>
-            <li><a href={community.bug}>{t(locale, 'reportBug')}</a></li>
-            <li><a href={community.siteIssue}>{t(locale, 'reportSiteIssue')}</a></li>
-          </ul>
-        </nav>
-      </details>
-      <ul class="community" aria-label={t(locale, 'communityLabel')}>
-        <li>
-          <a href={community.org} class="community-org" aria-label={t(locale, 'orgAria')}>
-            <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18" focusable="false">
-              <path
-                fill="currentColor"
-                d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.27.83 2.15 0 3.08-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
-              />
-            </svg>
-          </a>
-        </li>
-        <li>
-          <a href={community.discord} class="community-discord" rel="noopener" aria-label={t(locale, 'discordLabel')}>
-            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" focusable="false">
-              <path
-                fill="currentColor"
-                d="M13.55 2.9A12.8 12.8 0 0 0 10.4 1.9a8.8 8.8 0 0 0-.4.83 11.9 11.9 0 0 0-3.99 0A8.3 8.3 0 0 0 5.6 1.9 12.7 12.7 0 0 0 2.45 2.9C.46 5.9-.08 8.8.19 11.66a12.9 12.9 0 0 0 3.87 1.96c.31-.43.59-.89.83-1.37-.46-.17-.9-.38-1.31-.63.11-.08.22-.17.32-.26a9.2 9.2 0 0 0 7.94 0c.1.09.21.18.32.26-.42.25-.86.46-1.32.63.24.48.52.94.83 1.37a12.8 12.8 0 0 0 3.87-1.96c.32-3.31-.55-6.18-2.82-8.76ZM5.35 9.9c-.76 0-1.38-.7-1.38-1.55s.61-1.55 1.38-1.55c.77 0 1.39.7 1.38 1.55 0 .86-.61 1.55-1.38 1.55Zm5.1 0c-.76 0-1.38-.7-1.38-1.55s.61-1.55 1.38-1.55c.77 0 1.39.7 1.38 1.55 0 .86-.61 1.55-1.38 1.55Z"
-              />
-            </svg>
-            <span>{t(locale, 'discordLabel')}</span>
-          </a>
-        </li>
-        <li>
-          <a href={community.star} class="community-star" aria-label={t(locale, 'starAria')}>
-            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" focusable="false">
-              <path
-                fill="currentColor"
-                d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.8 4.2.61a.75.75 0 0 1 .41 1.28l-3.04 2.96.72 4.18a.75.75 0 0 1-1.09.79L8 12.35l-3.75 1.97a.75.75 0 0 1-1.09-.79l.72-4.18L1.84 6.36a.75.75 0 0 1 .41-1.28l4.2-.61 1.88-3.8A.75.75 0 0 1 8 .25Z"
-              />
-            </svg>
-            <span>Star</span>
-          </a>
-        </li>
-      </ul>
-      <nav class="lang-switch" aria-label={t(locale, 'language')}>
-        <a href={esHref} hreflang="es" aria-current={locale === 'es' ? 'true' : undefined} data-lang="es" class={locale === 'es' ? 'lang-current' : undefined}>
-          <svg aria-hidden="true" viewBox="0 0 24 16" width="20" height="14" focusable="false" class="flag-ar">
-            <rect width="24" height="16" fill="#f7f7f7" />
-            <rect width="24" height="5.34" fill="#74acdf" />
-            <rect y="10.66" width="24" height="5.34" fill="#74acdf" />
-            <circle cx="12" cy="8" r="1.7" fill="#f6b40e" stroke="#d48806" stroke-width="0.4" />
-          </svg>
-          <span>ES</span>
-        </a>
-        <a href={enHref} hreflang="en" aria-current={locale === 'en' ? 'true' : undefined} data-lang="en" class={locale === 'en' ? 'lang-current' : undefined}>
-          <span>EN</span>
-        </a>
-      </nav>
-      <button
-        type="button"
-        class="crt-toggle"
-        data-crt-toggle
-        aria-pressed="true"
-        aria-label={t(locale, 'crtToggleAria')}
-        title={t(locale, 'crtToggleTitle')}
-      >
-        <span class="crt-led" aria-hidden="true"></span>
-        <span>CRT</span>
-      </button>
-      <fieldset class="color-switch" data-color-switch>
-        <legend>{t(locale, 'colorMode')}</legend>
-        <label title={t(locale, 'colorSystem')}>
-          <input type="radio" name="color-theme" value="system" checked />
-          <span>
-            <svg aria-hidden="true" viewBox="0 0 16 16" focusable="false">
-              <rect x="1.5" y="2" width="13" height="9" rx="1.5" />
-              <path d="M5.5 14h5M8 11v3M8 3v7" />
-            </svg>
-            <b class="mode-name">{t(locale, 'colorSystem')}</b>
-          </span>
-        </label>
-        <label title={t(locale, 'colorLight')}>
-          <input type="radio" name="color-theme" value="light" />
-          <span>
-            <svg aria-hidden="true" viewBox="0 0 16 16" focusable="false">
-              <circle cx="8" cy="8" r="3" />
-              <path d="M8 1v1.5M8 13.5V15M1 8h1.5m11 0H15M3.05 3.05l1.06 1.06m7.78 7.78 1.06 1.06m0-9.9-1.06 1.06m-7.78 7.78-1.06 1.06" />
-            </svg>
-            <b class="mode-name">{t(locale, 'colorLight')}</b>
-          </span>
-        </label>
-        <label title={t(locale, 'colorDark')}>
-          <input type="radio" name="color-theme" value="dark" />
-          <span>
-            <svg aria-hidden="true" viewBox="0 0 16 16" focusable="false">
-              <path d="M12.8 10.3A5.7 5.7 0 0 1 5.7 3.2a5.8 5.8 0 1 0 7.1 7.1Z" />
-              <path d="m11.8 2 .35 1.05L13.2 3.4l-1.05.35L11.8 4.8l-.35-1.05L10.4 3.4l1.05-.35L11.8 2Z" />
-            </svg>
-            <b class="mode-name">{t(locale, 'colorDark')}</b>
-          </span>
-        </label>
-      </fieldset>
+                </div>
+              ))}
+
+              <div class="mobile-group">
+                <p>{t(locale, 'navCommunity')}</p>
+                <ul aria-label={t(locale, 'navCommunity')}>
+                  <li>
+                    <a href={L('/docs/')} aria-current={isCurrent(L('/docs/')) ? 'page' : undefined}>
+                      {t(locale, 'footerDocsFull')}
+                    </a>
+                  </li>
+                  {communityLinks.map((l) => (
+                    <li>
+                      <a
+                        href={l.href}
+                        rel={l.external ? 'noopener noreferrer' : undefined}
+                        target={l.external ? '_blank' : undefined}
+                        aria-current={isCurrent(l.href) ? 'page' : undefined}
+                      >
+                        {l.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <ul class="mobile-community" aria-label={t(locale, 'communityLabel')}>
+              <li><a href={community.star} rel="noopener noreferrer" target="_blank">{t(locale, 'starOnGitHub')}</a></li>
+              <li><a href={community.bug} rel="noopener noreferrer" target="_blank">{t(locale, 'reportBug')}</a></li>
+              <li><a href={community.siteIssue} rel="noopener noreferrer" target="_blank">{t(locale, 'reportSiteIssue')}</a></li>
+            </ul>
+          </nav>
+        </details>
+      </div>
     </header>
+
     <main id="main" class="app" tabindex="-1" data-pagefind-body={noindex ? undefined : ''}>
       <slot />
     </main>
+
     <footer class="site-footer">
       <div class="footer-grid">
         <div class="footer-brand">
-          <p>HorneroOS</p>
+          <p class="footer-brand-name">HorneroOS</p>
           <p>{t(locale, 'footerPositioning')}</p>
-          <a href={L('/install')} class="cta primary">{t(locale, 'getHorneroOS')}</a>
+          <div class="footer-cta-row">
+            <a href={L('/install')} class="cta primary">{t(locale, 'getHorneroOS')}</a>
+            <button
+              type="button"
+              class="crt-toggle"
+              data-crt-toggle
+              aria-pressed="true"
+              aria-label={t(locale, 'crtToggleAria')}
+              title={t(locale, 'crtToggleTitle')}
+            >
+              <span class="crt-led" aria-hidden="true"></span>
+              <span class="crt-label">{t(locale, 'crtToggleLabel')}</span>
+              <span
+                class="crt-state"
+                data-crt-state
+                data-crt-state-on={t(locale, 'crtStateOn')}
+                data-crt-state-off={t(locale, 'crtStateOff')}
+              >
+                {t(locale, 'crtStateOn')}
+              </span>
+            </button>
+          </div>
           <div class="footer-ar-sig" aria-hidden="true">
             <PixelArt kind="sol" size={18} />
             <span>AR // BUENOS AIRES · LA PLATA</span>
@@ -343,22 +437,23 @@ const groupCurrent = (group: NavGroup) => group.links.some((l) => !l.external &&
         <nav aria-labelledby="footer-explore">
           <h2 id="footer-explore">{t(locale, 'footerExplore')}</h2>
           <ul>
-            {exploreLinks.slice(0, 7).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            {footerExploreLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
           </ul>
         </nav>
         <nav aria-labelledby="footer-community">
           <h2 id="footer-community">{t(locale, 'footerCommunity')}</h2>
           <ul>
-            {communityLinks.filter((l) => !l.external).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
             <li><a href={L('/docs/')}>{t(locale, 'footerDocsFull')}</a></li>
             <li><a href={L('/docs/development/design-language/')}>{t(locale, 'footerDesignLanguage')}</a></li>
+            {communityLinks.filter((l) => !l.external).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+            <li><a href={searchHref}>{t(locale, 'searchLabel')}</a></li>
             <li><a href={L('/roots#repositories')}>{t(locale, 'footerProjectMap')}</a></li>
-            <li><a href={community.org}>GitHub</a></li>
-            <li><a href={community.discord} rel="noopener">{t(locale, 'discordJoin')}</a></li>
-            <li><a href="https://github.com/HorneroOS/.github/blob/main/CONTRIBUTING.md">{t(locale, 'footerContribute')}</a></li>
-            <li><a href="https://github.com/sponsors/ulises-jeremias">{t(locale, 'footerSponsor')}</a></li>
-            <li><a href={community.bug}>{t(locale, 'reportBug')}</a></li>
-            <li><a href={community.siteIssue}>{t(locale, 'reportSiteIssue')}</a></li>
+            <li><a href={community.org} rel="noopener noreferrer" target="_blank">GitHub</a></li>
+            <li><a href={community.discord} rel="noopener noreferrer" target="_blank">{t(locale, 'discordJoin')}</a></li>
+            <li><a href="https://github.com/HorneroOS/.github/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" target="_blank">{t(locale, 'footerContribute')}</a></li>
+            <li><a href="https://github.com/sponsors/ulises-jeremias" rel="noopener noreferrer" target="_blank">{t(locale, 'footerSponsor')}</a></li>
+            <li><a href={community.bug} rel="noopener noreferrer" target="_blank">{t(locale, 'reportBug')}</a></li>
+            <li><a href={community.siteIssue} rel="noopener noreferrer" target="_blank">{t(locale, 'reportSiteIssue')}</a></li>
           </ul>
         </nav>
       </div>
@@ -370,6 +465,7 @@ const groupCurrent = (group: NavGroup) => group.links.some((l) => !l.external &&
         {t(locale, 'footerFineC')}
       </p>
     </footer>
+
     <script is:inline>
       (() => {
         document.querySelectorAll('[data-lang]').forEach((link) => {
@@ -381,10 +477,13 @@ const groupCurrent = (group: NavGroup) => group.links.some((l) => !l.external &&
             }
           });
         });
+
         const menus = [...document.querySelectorAll('.nav-menu, .mobile-menu')];
-        const closeAll = (except) => menus.forEach((menu) => {
-          if (menu !== except && menu.open) menu.open = false;
-        });
+        const closeAll = (except) => {
+          menus.forEach((menu) => {
+            if (menu !== except && menu.open) menu.open = false;
+          });
+        };
         menus.forEach((menu) => menu.addEventListener('toggle', () => menu.open && closeAll(menu)));
         document.addEventListener('pointerdown', (event) => {
           menus.forEach((menu) => {
@@ -392,11 +491,28 @@ const groupCurrent = (group: NavGroup) => group.links.some((l) => !l.external &&
           });
         });
         document.addEventListener('keydown', (event) => {
-          if (event.key !== 'Escape') return;
-          const open = menus.find((menu) => menu.open);
-          if (!open) return;
-          open.open = false;
-          open.querySelector('summary')?.focus();
+          if (event.key === 'Escape') {
+            const open = menus.find((menu) => menu.open);
+            if (!open) return;
+            open.open = false;
+            open.querySelector('summary')?.focus();
+            return;
+          }
+
+          if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+            const path = typeof event.composedPath === 'function' ? event.composedPath() : [event.target];
+            const editable = path.some((node) => {
+              if (!(node instanceof HTMLElement)) return false;
+              if (node.matches('input, textarea, select, [contenteditable]')) return true;
+              return node.isContentEditable || Boolean(node.closest('[contenteditable]'));
+            });
+            if (editable) return;
+            const targetHref = document.body.dataset.searchHref;
+            if (targetHref && window.location.pathname !== targetHref) {
+              event.preventDefault();
+              window.location.assign(targetHref);
+            }
+          }
         });
 
         const key = 'hornero-color-mode';
@@ -431,26 +547,21 @@ const groupCurrent = (group: NavGroup) => group.links.some((l) => !l.external &&
         media.addEventListener('change', () => {
           if (preference === 'system') apply('system', false);
         });
-        window.addEventListener('storage', (event) => {
-          if (event.key === key || event.key === null) {
-            const next = ['system', 'light', 'dark'].includes(event.newValue) ? event.newValue : 'system';
-            apply(next, false);
-          }
-          if (event.key === 'hornero-crt' || event.key === null) {
-            const nextCrt = event.newValue === 'off' ? 'off' : 'on';
-            applyCrt(nextCrt, false);
-          }
-        });
-        apply(preference, false);
 
         const crtKey = 'hornero-crt';
         const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
         const crtToggle = document.querySelector('[data-crt-toggle]');
+        const crtStateEl = document.querySelector('[data-crt-state]');
         const applyCrt = (next, persist = true) => {
           const resolved = reducedMotion.matches ? 'off' : next === 'off' ? 'off' : 'on';
           document.documentElement.dataset.crt = resolved;
           if (crtToggle) {
             crtToggle.setAttribute('aria-pressed', resolved === 'on' ? 'true' : 'false');
+          }
+          if (crtStateEl) {
+            const onLabel = crtStateEl.getAttribute('data-crt-state-on') || 'On';
+            const offLabel = crtStateEl.getAttribute('data-crt-state-off') || 'Off';
+            crtStateEl.textContent = resolved === 'on' ? onLabel : offLabel;
           }
           if (persist) {
             try {
@@ -469,7 +580,82 @@ const groupCurrent = (group: NavGroup) => group.links.some((l) => !l.external &&
         reducedMotion.addEventListener('change', (event) => {
           if (event.matches) applyCrt('off', false);
         });
+
+        window.addEventListener('storage', (event) => {
+          if (event.key === key || event.key === null) {
+            const next = ['system', 'light', 'dark'].includes(event.newValue) ? event.newValue : 'system';
+            apply(next, false);
+          }
+          if (event.key === crtKey || event.key === null) {
+            const nextCrt = event.newValue === 'off' ? 'off' : 'on';
+            applyCrt(nextCrt, false);
+          }
+        });
+        apply(preference, false);
         applyCrt(document.documentElement.dataset.crt || 'on', false);
+
+        // Preserve original labels before any per-page listener mutates button text.
+        document.querySelectorAll('[data-copy-text], [data-copy-btn]').forEach((btn) => {
+          if (btn instanceof HTMLElement && !btn.dataset.copyOrig) {
+            btn.dataset.copyOrig = btn.dataset.labelCopy || btn.textContent?.trim() || '';
+          }
+        });
+
+        const copyString = async (text) => {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(text);
+              return true;
+            } catch {
+              // Fall back to execCommand below.
+            }
+          }
+          try {
+            const area = document.createElement('textarea');
+            area.value = text;
+            area.setAttribute('readonly', '');
+            area.style.position = 'fixed';
+            area.style.opacity = '0';
+            document.body.appendChild(area);
+            area.select();
+            const ok = document.execCommand('copy');
+            area.remove();
+            return ok;
+          } catch {
+            return false;
+          }
+        };
+
+        document.addEventListener('click', async (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const btn = target.closest('[data-copy-text], [data-copy-btn]');
+          if (!(btn instanceof HTMLElement)) return;
+
+          const text =
+            btn.getAttribute('data-copy-text') ||
+            btn.closest('.cmd-block, .code-box, .cli-box, .cmd-wrap, .nest-cmd-row')?.querySelector('pre code, pre, code')?.textContent?.trim() ||
+            btn.parentElement?.querySelector('pre code, pre, code')?.textContent?.trim() ||
+            '';
+          if (!text) return;
+
+          if (!btn.dataset.copyOrig) {
+            btn.dataset.copyOrig = btn.dataset.labelCopy || btn.textContent?.trim() || '';
+          }
+          const origLabel = btn.dataset.copyOrig;
+          const copiedLabel = btn.dataset.labelCopied || document.body.dataset.copiedLabel || 'Copied';
+
+          const ok = await copyString(text);
+          if (!ok) return;
+
+          btn.textContent = copiedLabel;
+          btn.dataset.copied = 'true';
+          if (btn._copyTimer) clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(() => {
+            btn.textContent = origLabel;
+            btn.removeAttribute('data-copied');
+          }, 1600);
+        });
       })();
     </script>
   </body>

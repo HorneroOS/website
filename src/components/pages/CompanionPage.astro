@@ -2,7 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import FlagshipNav from '../FlagshipNav.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import CompanionStage from '../CompanionStage.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
@@ -117,10 +117,22 @@ const paletteOf = (s: string) => Object.entries(manifest.skins[s]?.palette ?? {}
       ))}
     </ul>
     <p>{m.cadaPersonajeEsLaMisma}</p>
-    <pre><code>qs ipc call companion summon
+    <div class="cmd-block">
+      <pre tabindex="0"><code>{`qs ipc call companion summon
 qs ipc call companion setSkin gaucho
 qs ipc call companion play celebrate
-qs ipc call companion say "Back in five minutes" 5000</code></pre>
+qs ipc call companion say "Back in five minutes" 5000`}</code></pre>
+      <button
+        type="button"
+        class="copy-btn"
+        data-copy-text={`qs ipc call companion summon\nqs ipc call companion setSkin gaucho\nqs ipc call companion play celebrate\nqs ipc call companion say "Back in five minutes" 5000`}
+        data-label-copy={m.copiar}
+        data-label-copied={m.copiado}
+        aria-label={m.copiarIpc}
+      >
+        {m.copiar}
+      </button>
+    </div>
   </section>
 
   <section class="section">
@@ -162,9 +174,21 @@ qs ipc call companion say "Back in five minutes" 5000</code></pre>
       {m.yNuncaCorreComoRoot}
     </p>
     <p>{m.activaloDesdeUnaTerminal}</p>
-    <pre><code>horneroctl assistant enable
+    <div class="cmd-block">
+      <pre tabindex="0"><code>{`horneroctl assistant enable
 horneroctl assistant status
-horneroctl assistant ask "what updates are available?"</code></pre>
+horneroctl assistant ask "what updates are available?"`}</code></pre>
+      <button
+        type="button"
+        class="copy-btn"
+        data-copy-text={`horneroctl assistant enable\nhorneroctl assistant status\nhorneroctl assistant ask "what updates are available?"`}
+        data-label-copy={m.copiar}
+        data-label-copied={m.copiado}
+        aria-label={m.copiarAsistente}
+      >
+        {m.copiar}
+      </button>
+    </div>
     <p>{m.mientrasUnaEjecucionEstaEn}</p>
     <ul>
       {Object.entries(manifest.assistantStates ?? {}).map(([state, anim]) => (
@@ -223,7 +247,7 @@ horneroctl assistant ask "what updates are available?"</code></pre>
   </section>
 
   <CaptureGallery route="/companion" locale={locale} exclude={['CAP-JAVI-08']} />
-  <FlagshipNav locale={locale} />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <style>
@@ -240,7 +264,7 @@ horneroctl assistant ask "what updates are available?"</code></pre>
     justify-items: center;
     gap: 0.5rem;
     padding: 1rem;
-    border-radius: 2px;
+    border-radius: var(--radius);
 
     background: var(--panel);
     border: 1px solid var(--rule);
@@ -268,6 +292,7 @@ horneroctl assistant ask "what updates are available?"</code></pre>
     width: 14px;
     height: 14px;
     border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
     display: inline-block;
   }
 
@@ -324,5 +349,10 @@ horneroctl assistant ask "what updates are available?"</code></pre>
   .optional-band {
     padding: clamp(1.1rem, 3vw, 2rem);
     border: 1px dashed var(--phosphor);
+    border-radius: var(--radius);
+  }
+  .optional-band .cmd-block,
+  section > .cmd-block {
+    align-items: start;
   }
 </style>

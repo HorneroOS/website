@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
-import ShowroomExplorer from '../ShowroomExplorer.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import nestsData from '../../data/nests.json';
 import { localizePath, type Locale } from '../../i18n/ui';
@@ -25,35 +24,39 @@ const nestIdByName = new Map(nestsData.nests.map((n) => [n.name, n.id]));
   title="Showroom | HorneroOS"
   description={m.elShowroomDeHorneroosCapturas(totalShowroomItems)}
 >
-  <section class="showcase-hero section" id="capture-ledger">
+  <section class="page-hero section" id="capture-ledger">
     <div class="hero-copy">
       <p class="plate-id">
         <strong>{m.capturasSeleccionadas}</strong>
         <span>{m.enPublico}</span>
       </p>
       <h1>{m.heroTitle}</h1>
-      <p>{m.unaSeleccionCuradaDeCapturas(totalShowroomItems)}</p>
-      <p>{editorial.provenance[locale]}</p>
+      <p class="lede">{m.unaSeleccionCuradaDeCapturas(totalShowroomItems)}</p>
+      <p class="hero-provenance">{editorial.provenance[locale]}</p>
       <p class="hero-action-links">
         <a class="text-link" href={L('/nests')}>
           {m.aplicarComoNest}
         </a>
-        ·{' '}
+        <span aria-hidden="true">·</span>
         <a class="text-link" href={L('/validation/')}>
           {m.verArchivoQa}
         </a>
-        ·{' '}
+        <span aria-hidden="true">·</span>
         <a class="text-link" href={L('/wallpapers')}>
           {m.losFondosConLicencia}
         </a>
       </p>
-      <nav class="hero-links" aria-label={m.gruposDelShowroom}>
-        {groups.map((group, i) => (
-          <a href={`#group-${i + 1}`}>{group.group[locale]}</a>
-        ))}
-      </nav>
     </div>
   </section>
+
+  <nav class="showroom-jump-bar" aria-label={m.gruposDelShowroom}>
+    {groups.map((group, i) => (
+      <a class="jump-pill" href={`#group-${i + 1}`}>
+        <span class="jump-name">{group.group[locale]}</span>
+        <span class="jump-count">{group.slots.length}</span>
+      </a>
+    ))}
+  </nav>
 
   {groups.map((group, i) => {
     const nestId = nestIdByName.get(group.group.en);
@@ -61,16 +64,20 @@ const nestIdByName = new Map(nestsData.nests.map((n) => [n.name, n.id]));
       <section class="section session" id={`group-${i + 1}`} aria-labelledby={`title-group-${i + 1}`}>
         <header class="session-head">
           <div class="session-title-wrap">
+            <span class="session-index" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
             <h2 id={`title-group-${i + 1}`}>{group.group[locale]}</h2>
-            {nestId && (
-              <a class="text-link nest-jump" href={L(`/nests/#${nestId}`)}>
-                {m.aplicarEsteNest} →
-              </a>
-            )}
+            <span class="session-count">
+              {group.slots.length} {m.capturas}
+            </span>
           </div>
-          <p>
-            {group.slots.length} {m.capturas}
-          </p>
+          {nestId && (
+            <a class="nest-badge" href={L(`/nests/#${nestId}`)}>
+              <span>{m.aplicarEsteNest}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
         </header>
         <div class="wall">
           {group.slots.map((sid) => (
@@ -82,18 +89,14 @@ const nestIdByName = new Map(nestsData.nests.map((n) => [n.name, n.id]));
       </section>
     );
   })}
-  <ShowroomExplorer locale={locale} />
-  <EcosystemBatch2Nav locale={locale} current="/showroom" />
+
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <style>
-  .showcase-hero {
-    padding-block: clamp(1rem, 4vw, 3.5rem) 1rem;
-  }
-
   .hero-copy {
     display: grid;
-    gap: 1rem;
+    gap: 0.85rem;
     max-width: 72ch;
   }
 
@@ -101,15 +104,64 @@ const nestIdByName = new Map(nestsData.nests.map((n) => [n.name, n.id]));
     margin: 0;
   }
 
+  .hero-provenance {
+    max-width: var(--measure);
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+  }
+
   .hero-action-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.65rem;
     color: var(--ink-muted);
   }
 
-  .hero-links {
+  .showroom-jump-bar {
+    position: sticky;
+    top: 4.1rem;
+    z-index: 12;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 0.9rem;
-    font: 500 0.78rem var(--font-mono);
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    overflow-x: auto;
+    margin-top: 1.5rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+    scrollbar-width: thin;
+  }
+
+  .jump-pill {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.35rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    color: var(--ink);
+    font: 500 0.8rem var(--font-mono);
+    text-decoration: none;
+    transition:
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard);
+  }
+
+  .jump-pill:hover {
+    border-color: var(--signal);
+    background: var(--raised);
+  }
+
+  .jump-count {
+    padding: 0.05rem 0.35rem;
+    border-radius: var(--radius-small);
+    background: var(--panel);
+    color: var(--signal);
+    font-size: 0.72rem;
   }
 
   .session {
@@ -120,27 +172,49 @@ const nestIdByName = new Map(nestsData.nests.map((n) => [n.name, n.id]));
   .session-head {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
-    gap: 0.4rem 1rem;
-    margin-bottom: 1.2rem;
+    gap: 0.6rem 1rem;
+    margin-bottom: 1.25rem;
   }
 
   .session-title-wrap {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0.6rem 1.1rem;
+    gap: 0.55rem 0.9rem;
   }
 
-  .nest-jump {
-    font: 500 0.78rem var(--font-mono);
+  .session-index {
+    color: var(--signal);
+    font: 600 0.82rem var(--font-mono);
   }
 
-  .session-head p {
-    margin: 0;
+  .session-count {
     color: var(--ink-muted);
     font: 500 0.78rem var(--font-mono);
+  }
+
+  .nest-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--signal);
+    border-radius: var(--radius-small);
+    background: var(--signal-well);
+    color: var(--on-signal-well);
+    font: 500 0.76rem var(--font-mono);
+    text-decoration: none;
+    transition:
+      background-color var(--dur-short) var(--ease-standard),
+      border-color var(--dur-short) var(--ease-standard);
+  }
+
+  .nest-badge:hover {
+    background: var(--signal);
+    color: var(--on-signal);
   }
 
   .wall {

@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
-import ReleaseExplorer from '../ReleaseExplorer.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import SourcePlate from '../../components/SourcePlate.astro';
 import {
   candidate,
@@ -31,12 +30,24 @@ const statusText: Record<Release['status'], string> = m.statusText;
 const hornero = (path: string) => `${pins.hornero.repo}/blob/${pins.hornero.sha}/${path}`;
 const shell = pins.shell.repo;
 const config = pins.config.repo;
+const statusCounts = {
+  all: releases.length,
+  tagged: releases.filter((r) => r.status === 'tagged').length,
+  published: releases.filter((r) => r.status === 'published').length,
+  candidate: releases.filter((r) => r.status === 'candidate').length,
+};
+const filterButtons = [
+  { id: 'all', label: m.filterAll, count: statusCounts.all },
+  { id: 'tagged', label: m.filterTagged, count: statusCounts.tagged },
+  { id: 'published', label: m.filterPublished, count: statusCounts.published },
+  { id: 'candidate', label: m.filterCandidate, count: statusCounts.candidate },
+];
 ---
 
 <SiteLayout title={m.releasesHorneroos} description={m.releasesDescription(latestTagged?.name)}>
   <section class="section">
     <p class="plate-id">
-      <strong>Archivo de transmisiones</strong>
+      <strong>{m.plateLabel}</strong>
       <span>{m.historialDeReleases}</span>
     </p>
     <h1>Releases</h1>
@@ -75,9 +86,28 @@ const config = pins.config.repo;
     <SourcePlate source="hornero" path="releases" locale={locale} />
   </section>
 
-  <ol class="timeline" role="list">
+  <div class="release-toolbar" data-release-filter-bar>
+    <div class="release-filters" role="group" aria-label={m.filterAriaLabel}>
+      {filterButtons.map((btn, idx) => (
+        <button
+          type="button"
+          class="release-filter-btn"
+          data-release-filter={btn.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          <span>{btn.label}</span>
+          <span class="filter-count">{btn.count}</span>
+        </button>
+      ))}
+    </div>
+    <p class="release-filter-meta" data-release-count aria-live="polite">
+      {m.showingCount(releases.length, releases.length)}
+    </p>
+  </div>
+
+  <ol class="timeline" role="list" data-release-timeline>
     {releases.map((r) => (
-      <li class:list={['release', r.status]} id={r.name}>
+      <li class:list={['release', r.status]} id={r.name} data-release-status={r.status}>
         <div class="release-head">
           <h2>{title(r)}</h2>
           <span class="status">{statusText[r.status]}</span>
@@ -128,9 +158,45 @@ const config = pins.config.repo;
       </li>
     ))}
   </ol>
-  <ReleaseExplorer locale={locale} />
-  <EcosystemBatch2Nav locale={locale} current="/releases" />
+
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
+
+<script is:inline>
+  (() => {
+    const bar = document.querySelector('[data-release-filter-bar]');
+    const timeline = document.querySelector('[data-release-timeline]');
+    if (!bar || !timeline) return;
+    const buttons = [...bar.querySelectorAll('[data-release-filter]')];
+    const items = [...timeline.querySelectorAll('[data-release-status]')];
+    const countEl = bar.querySelector('[data-release-count]');
+    const total = items.length;
+    const template = countEl?.textContent || '';
+
+    const updateCount = (visible) => {
+      if (!countEl) return;
+      if (template.includes(String(total))) {
+        countEl.textContent = template.replace(String(total), String(visible));
+      } else {
+        countEl.textContent = `${visible} / ${total}`;
+      }
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-release-filter') || 'all';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+        let visible = 0;
+        items.forEach((item) => {
+          const match = filter === 'all' || item.getAttribute('data-release-status') === filter;
+          item.hidden = !match;
+          if (match) visible += 1;
+        });
+        updateCount(visible);
+      });
+    });
+  })();
+</script>
 
 <style>
   .now {
@@ -148,12 +214,73 @@ const config = pins.config.repo;
     color: var(--phosphor);
   }
 
+  .release-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .release-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .release-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.35rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    color: var(--ink-muted);
+    font: 500 0.78rem var(--font-mono);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard),
+      color var(--dur-short) var(--ease-standard);
+  }
+
+  .release-filter-btn:hover {
+    border-color: var(--cue);
+    color: var(--ink);
+  }
+
+  .release-filter-btn[aria-pressed='true'] {
+    border-color: var(--signal);
+    background: var(--signal-well);
+    color: var(--on-signal-well);
+  }
+
+  .filter-count {
+    padding: 0.05rem 0.35rem;
+    border-radius: var(--radius-small);
+    background: var(--panel);
+    font-size: 0.7rem;
+  }
+
+  .release-filter-meta {
+    margin: 0;
+    color: var(--ink-muted);
+    font: 500 0.78rem var(--font-mono);
+  }
+
   .timeline {
     display: grid;
     gap: 1rem;
     list-style: none;
     padding: 0;
-    margin: 0 0 3rem;
+    margin: 0 0 2.5rem;
   }
 
   .release {
@@ -163,6 +290,19 @@ const config = pins.config.repo;
     border-radius: var(--radius);
     border: 1px solid var(--rule);
     background: var(--panel);
+  }
+
+  .release[hidden] {
+    display: none;
+  }
+
+  .release.tagged,
+  .release.published {
+    border-top: 2px solid var(--signal);
+  }
+
+  .release.candidate {
+    border-top: 2px solid var(--cue);
   }
 
   .release.untagged {

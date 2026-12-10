@@ -186,6 +186,26 @@ const es = {
   linkFaq: 'Preguntas frecuentes',
   linkTroubleshooting: 'Problemas por síntoma',
   linkReleases: 'Releases y paquetes vigentes',
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Instalación limpia',
+      label: 'Descargar la ISO v0.3.0',
+      note: 'Imagen x86_64 firmada con Calamares, particionado Btrfs y ediciones Desktop, Studio y Gaming.',
+    },
+    {
+      href: '/docs/getting-started/install-on-arch/',
+      kicker: 'Documentación',
+      label: 'Guía detallada sobre Arch',
+      note: 'Referencias completas de paquetes, seeding de configuración y convivencia con otros escritorios.',
+    },
+    {
+      href: '/try',
+      kicker: 'Evaluación',
+      label: 'Probar en VM local (QCOW2)',
+      note: 'Explorá el escritorio completo a 60 FPS en QEMU/KVM antes de tocar tu máquina principal.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -370,6 +390,26 @@ const en: Messages = {
   linkFaq: 'FAQ',
   linkTroubleshooting: 'Troubleshooting by symptom',
   linkReleases: 'Current releases & packages',
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Fresh install',
+      label: 'Download the v0.3.0 ISO',
+      note: 'Signed x86_64 image with Calamares, Btrfs layout, and Desktop, Studio & Gaming editions.',
+    },
+    {
+      href: '/docs/getting-started/install-on-arch/',
+      kicker: 'Documentation',
+      label: 'Detailed Arch install guide',
+      note: 'Full package breakdown, dotfile seeding behavior, and multi-desktop coexistence notes.',
+    },
+    {
+      href: '/try',
+      kicker: 'Evaluation',
+      label: 'Try in a local VM (QCOW2)',
+      note: 'Test the complete 60 FPS desktop in QEMU/KVM before layering packages onto your host.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

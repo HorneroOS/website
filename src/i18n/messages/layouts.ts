@@ -12,6 +12,7 @@ const es = {
     inset: 'barra encajada',
   },
   layoutsHorneroos: 'Layouts | HorneroOS',
+  eyebrowCatalogo: 'Catálogo de formas',
   layoutsDeLaShellDe: (v0: string | number | null | undefined): string =>
     `${v0} layouts de la shell de Hornero, cada uno con su captura real del escritorio: rieles laterales, barras de a dos, barras transparentes, islas y docks.`,
   poneLaShellSobreUn:
@@ -48,6 +49,26 @@ const es = {
     { id: 'islands', slot: 'CAP-LAYOUT-04', text: 'Islas flotantes separadas que agrupan los controles.' },
     { id: 'dock-bottom', slot: 'CAP-LAYOUT-05', text: 'Un dock sobre el borde inferior.' },
   ],
+  nextSteps: [
+    {
+      href: '/modes',
+      meta: 'Comportamiento',
+      label: 'Modos de experiencia',
+      description: 'Cinco climas (Focus, Everyday, Signal, Gaming, Studio) que se combinan con cualquier layout.',
+    },
+    {
+      href: '/themes',
+      meta: 'Apariencia',
+      label: 'Temas y paletas',
+      description: '25 aspectos coordinados que colorean la shell, GTK y las terminales en el layout elegido.',
+    },
+    {
+      href: '/nests',
+      meta: 'Composiciones',
+      label: 'Hornero Nests',
+      description: 'Aplicá un layout, tema, personalidad y modo juntos desde un archivo JSON.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -55,6 +76,7 @@ export type Messages = typeof es;
 const en: Messages = {
   styleNames: { attached: 'edge bar', floating: 'floating bar', dock: 'dock', islands: 'islands', inset: 'inset bar' },
   layoutsHorneroos: 'Layouts | HorneroOS',
+  eyebrowCatalogo: 'Shape catalog',
   layoutsDeLaShellDe: (v0: string | number | null | undefined): string =>
     `${v0} Hornero shell layouts, each with its real desktop capture: side rails, paired bars, clear bars, islands and docks.`,
   poneLaShellSobreUn:
@@ -101,6 +123,26 @@ const en: Messages = {
       id: 'dock-bottom',
       slot: 'CAP-LAYOUT-05',
       text: 'A dock along the bottom edge.',
+    },
+  ],
+  nextSteps: [
+    {
+      href: '/modes',
+      meta: 'Behavior',
+      label: 'Experience modes',
+      description: 'Five atmospheres (Focus, Everyday, Signal, Gaming, Studio) that compose with any layout.',
+    },
+    {
+      href: '/themes',
+      meta: 'Appearance',
+      label: 'Themes & palettes',
+      description: '25 coordinated looks that style the shell, GTK apps, and terminals across every layout.',
+    },
+    {
+      href: '/nests',
+      meta: 'Compositions',
+      label: 'Hornero Nests',
+      description: 'Apply a layout, theme, personality, and mode together from a portable JSON file.',
     },
   ],
 };

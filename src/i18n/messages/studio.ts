@@ -40,7 +40,7 @@ const es = {
   chequeaTuStackCreativoCuando: ' chequea tu stack creativo cuando quieras. Mirá ',
   instalar: 'Instalar',
   paraDescargarlaLimitacionConcretaLa:
-    ' para descargarla (o probá el QCOW2 v0.2.0 en /try). Studio se usa a diario en equipos físicos reales; revisá la compatibilidad de tu interfaz de audio o GPU específica antes de producir.',
+    ' para descargarla (o probá el QCOW2 v0.3.0 en /try). Studio se usa a diario en equipos físicos reales; revisá la compatibilidad de tu interfaz de audio o GPU específica antes de producir.',
   unaSesionReal: 'Una sesión real',
   lasEspecializacionesYLasAplicaciones:
     'Las especializaciones y las aplicaciones individuales se eligen desde un único catálogo canónico, el mismo modelo que usan el diseño del instalador, ',
@@ -116,6 +116,42 @@ const es = {
   cualquierAfirmacionDeCertificacionDe:
     'No emitimos certificaciones formales por modelo de interfaz de audio, MIDI o GPU de terceros: verificá tu stack con horneroctl studio doctor en tu equipo.',
   seguiLaHojaDeRuta: 'Seguí la hoja de ruta de preparación de Studio',
+  filterLabel: 'Filtrar aplicaciones por especialización',
+  filterAll: 'Todas',
+  filterCountTemplate: 'Mostrando {shown} de {total} aplicaciones',
+  specLabels: {
+    'audio-music-production': 'Audio y Música',
+    'video-editing-post-production': 'Video y Edición',
+    'streaming-content-creation': 'Streaming',
+    'graphic-design-illustration': 'Diseño Gráfico',
+    'photography-raw-processing': 'Fotografía RAW',
+    '3d-animation-vfx': '3D y VFX',
+    'game-development': 'Desarrollo de Juegos',
+    'maker-cad': 'Maker y CAD',
+  } as Record<string, string>,
+  copyLabel: 'Copiar',
+  copiedLabel: 'Copiado',
+  copyAria: 'Copiar comandos al portapapeles',
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Descarga',
+      label: 'Instalar HorneroOS Studio',
+      note: 'Elegí Studio y tus especializaciones directamente en la ISO v0.3.0.',
+    },
+    {
+      href: '/apps#profiles',
+      kicker: 'Catálogo completo',
+      label: 'Perfiles de estación en Hornero Apps',
+      note: 'Explorá los 9 perfiles de apps con procedencia verificada e instalación reversible.',
+    },
+    {
+      href: '/docs/applications/studio-live-routing/',
+      kicker: 'Documentación',
+      label: 'Guía de ruteo de audio en vivo',
+      note: 'Configurá PipeWire para DAWs, micrófonos y llamadas sin acoples en un clic.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -157,7 +193,7 @@ const en: Messages = {
   chequeaTuStackCreativoCuando: ' checks your creative stack whenever you want. See ',
   instalar: 'Install',
   paraDescargarlaLimitacionConcretaLa:
-    ' to download it (or try the v0.2.0 QCOW2 on /try). Studio is daily-driven on real physical computers; verify your specific audio interface and GPU drivers before production work.',
+    ' to download it (or try the v0.3.0 QCOW2 on /try). Studio is daily-driven on real physical computers; verify your specific audio interface and GPU drivers before production work.',
   unaSesionReal: 'A real session',
   lasEspecializacionesYLasAplicaciones:
     'Specializations and individual applications are selected from one canonical catalogue, the same model used by the installer design, by ',
@@ -231,6 +267,42 @@ const en: Messages = {
   cualquierAfirmacionDeCertificacionDe:
     'We do not issue formal vendor certification per third-party audio interface, MIDI controller, or GPU model: verify your own stack with horneroctl studio doctor.',
   seguiLaHojaDeRuta: 'Follow the Studio readiness roadmap',
+  filterLabel: 'Filter applications by specialization',
+  filterAll: 'All',
+  filterCountTemplate: 'Showing {shown} of {total} applications',
+  specLabels: {
+    'audio-music-production': 'Audio & Music',
+    'video-editing-post-production': 'Video & Post',
+    'streaming-content-creation': 'Streaming',
+    'graphic-design-illustration': 'Design & Illustration',
+    'photography-raw-processing': 'Photography RAW',
+    '3d-animation-vfx': '3D & VFX',
+    'game-development': 'Game Dev',
+    'maker-cad': 'Maker & CAD',
+  } as Record<string, string>,
+  copyLabel: 'Copy',
+  copiedLabel: 'Copied',
+  copyAria: 'Copy commands to clipboard',
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Download',
+      label: 'Install HorneroOS Studio',
+      note: 'Pick Studio and your creative specializations straight from the v0.3.0 ISO.',
+    },
+    {
+      href: '/apps#profiles',
+      kicker: 'Full catalog',
+      label: 'Workstation profiles in Hornero Apps',
+      note: 'Browse all 9 provenance-verified workstation profiles and reversible bundles.',
+    },
+    {
+      href: '/docs/applications/studio-live-routing/',
+      kicker: 'Documentation',
+      label: 'Live audio routing guide',
+      note: 'Set up zero-feedback PipeWire routing for DAWs, mics, and calls in one click.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

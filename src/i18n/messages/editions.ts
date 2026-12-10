@@ -72,6 +72,26 @@ const es = {
     'Studio y Gaming se basan en Desktop; Agents se basa en Server. El compositor es una elección de backend de Desktop: tanto Hyprland como Niri están soportados y probados en uso diario sobre equipos físicos.',
   losEstadosDeEstaPagina:
     'Los estados de esta página vienen del catálogo de composición fijado de Hornero, el mismo modelo que usan la CLI, el instalador y las herramientas de aceptación. La ISO actual se instala mediante el camino provisorio con Calamares; el instalador a medida de Panda Foss sigue siendo el camino oficial futuro.',
+  nextSteps: [
+    {
+      href: '/desktop',
+      kicker: 'CH 01 · Base',
+      label: 'Explorar HorneroOS Desktop',
+      note: 'Layouts, temas, modos de experiencia, compositores y plataforma de rendimiento.',
+    },
+    {
+      href: '/studio',
+      kicker: 'CH 02 · Creativo',
+      label: 'Explorar HorneroOS Studio',
+      note: 'Especializaciones para música, video, streaming, diseño y 3D sobre la misma ISO.',
+    },
+    {
+      href: '/gaming',
+      kicker: 'CH 03 · Juego',
+      label: 'Explorar HorneroOS Gaming',
+      note: 'Kernels multi-proveedor, perfiles SCX, app-games.slice y lanzadores a elección.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -145,6 +165,26 @@ const en: Messages = {
     'Studio and Gaming build on Desktop; Agents builds on Server. The compositor is a Desktop backend choice: both Hyprland and Niri are supported and daily-driven on physical hardware.',
   losEstadosDeEstaPagina:
     'The states on this page come from the pinned Hornero composition catalogue, the same model used by the CLI, the installer and acceptance tooling. The current ISO installs via the provisional Calamares path; Panda Foss’s custom installer remains the future official path.',
+  nextSteps: [
+    {
+      href: '/desktop',
+      kicker: 'CH 01 · Base',
+      label: 'Explore HorneroOS Desktop',
+      note: 'Layouts, themes, experience modes, compositors, and the performance platform.',
+    },
+    {
+      href: '/studio',
+      kicker: 'CH 02 · Creative',
+      label: 'Explore HorneroOS Studio',
+      note: 'Specializations for audio, video, streaming, design, and 3D from the same ISO.',
+    },
+    {
+      href: '/gaming',
+      kicker: 'CH 03 · Gaming',
+      label: 'Explore HorneroOS Gaming',
+      note: 'Multi-provider kernels, SCX profiles, app-games.slice, and opt-in launchers.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

@@ -125,6 +125,40 @@ const es = {
   laPaginaDeInstalacion: 'la página de instalación',
   explorarHorneroApps: 'Hornero Apps',
   probarEnPlayground: 'Probar sin instalar',
+  filterLabel: 'Filtrar aplicaciones por perfil Gaming',
+  filterAll: 'Todas',
+  filterCountTemplate: 'Mostrando {shown} de {total} aplicaciones',
+  specLabels: {
+    'desktop-gaming': 'Desktop Gaming',
+    handheld: 'Handheld',
+    streaming: 'Streaming',
+    'multi-launcher': 'Multi-Launcher',
+    vr: 'VR',
+    'advanced-compat': 'Compatibilidad Avanzada',
+  } as Record<string, string>,
+  copyLabel: 'Copiar',
+  copiedLabel: 'Copiado',
+  copyAria: 'Copiar comando al portapapeles',
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Descarga',
+      label: 'Descargar la ISO v0.3.0',
+      note: 'Elegí Gaming durante la instalación con kernels multi-proveedor y perfil SCX.',
+    },
+    {
+      href: '/apps',
+      kicker: 'Catálogo',
+      label: 'Explorar Hornero Apps',
+      note: 'Consultá lanzadores, soporte Wayland, estado Anti-Cheat y procedencia verificada.',
+    },
+    {
+      href: '/try',
+      kicker: 'Evaluación',
+      label: 'Probar sin instalar',
+      note: 'Arrancá el QCOW2 o un Live USB antes de modificar tus discos.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -251,6 +285,40 @@ const en: Messages = {
   laPaginaDeInstalacion: 'the install page',
   explorarHorneroApps: 'Hornero Apps',
   probarEnPlayground: 'Try without installing',
+  filterLabel: 'Filter applications by Gaming profile',
+  filterAll: 'All',
+  filterCountTemplate: 'Showing {shown} of {total} applications',
+  specLabels: {
+    'desktop-gaming': 'Desktop Gaming',
+    handheld: 'Handheld',
+    streaming: 'Streaming',
+    'multi-launcher': 'Multi-Launcher',
+    vr: 'VR',
+    'advanced-compat': 'Advanced Compat',
+  } as Record<string, string>,
+  copyLabel: 'Copy',
+  copiedLabel: 'Copied',
+  copyAria: 'Copy command to clipboard',
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Download',
+      label: 'Download the v0.3.0 ISO',
+      note: 'Select Gaming during setup with multi-provider kernels and live SCX scheduling.',
+    },
+    {
+      href: '/apps',
+      kicker: 'Catalog',
+      label: 'Explore Hornero Apps',
+      note: 'Check launcher metadata, Wayland support, Anti-Cheat status, and verified provenance.',
+    },
+    {
+      href: '/try',
+      kicker: 'Evaluation',
+      label: 'Try without installing',
+      note: 'Boot the Desktop QCOW2 or Live USB before touching your internal disks.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

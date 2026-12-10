@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import ThemeExplorer from '../../components/ThemeExplorer.astro';
-import EcosystemNav from '../../components/EcosystemNav.astro';
+import PageNextSteps from '../../components/PageNextSteps.astro';
 import { localizePath, type Locale } from '../../i18n/ui';
 
 interface Props {
@@ -44,8 +43,8 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
   <section class="intro section">
     <div class="intro-copy-column">
       <p class="plate-id">
-        <strong>Catálogo de apariencias</strong>
-        <span>Temas · paletas · fondos</span>
+        <strong>{m.eyebrowCatalogo}</strong>
+        <span>{m.eyebrowSub}</span>
       </p>
       <h1>{m.temas}</h1>
       <p class="intro-copy">{m.unAspectoDefineMasQue}</p>
@@ -98,117 +97,147 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
       </div>
       <p>{m.primeroVanLosHorneroOriginals}</p>
     </div>
-    <div class="collection-label" id="hornero-originals">
-      <div>
-        <h3>Hornero Originals</h3>
+
+    <div class="theme-filter-bar" data-themes-controls data-locale={locale} data-total={String(themes.length)}>
+      <div class="theme-filter-chips" role="group" aria-label={m.filtrarAspectosLabel}>
+        <button type="button" class="theme-chip" data-theme-filter="all" aria-pressed="true">
+          {m.filtroTodos} ({themes.length})
+        </button>
+        <button type="button" class="theme-chip" data-theme-filter="light" aria-pressed="false">
+          {m.filtroClaros} ({themes.filter((t) => t.mode === 'light').length})
+        </button>
+        <button type="button" class="theme-chip" data-theme-filter="dark" aria-pressed="false">
+          {m.filtroOscuros} ({themes.filter((t) => t.mode === 'dark').length})
+        </button>
+        <button type="button" class="theme-chip" data-theme-filter="originals" aria-pressed="false">
+          {m.filtroOriginals} ({originals.length})
+        </button>
+        <button type="button" class="theme-chip" data-theme-filter="community" aria-pressed="false">
+          {m.filtroComunidad} ({otherLooks.length})
+        </button>
       </div>
-      <p>{m.aspectosPropiosBasadosEnLa}</p>
+      <p class="theme-filter-status" data-themes-status aria-live="polite">
+        {m.mostrandoAspectos(themes.length, themes.length)}
+      </p>
     </div>
-    <ul class="look-grid" role="list">
-      {originals.map((theme) => (
-        <li class="look-card" id={theme.id}>
-          <div class="look-art">
-            {photosByTheme.has(theme.id) ? (
-              <a class="look-photo" href={L(`/wallpapers#${theme.id}`)} aria-label={m.verLaFotoDeY(theme.name)}>
-                <img
-                  src={photosByTheme.get(theme.id)!.previewSmall}
-                  srcset={`${photosByTheme.get(theme.id)!.previewSmall} 720w, ${photosByTheme.get(theme.id)!.preview} 1280w`}
+
+    <div data-theme-group="originals">
+      <div class="collection-label" id="hornero-originals">
+        <div>
+          <h3>Hornero Originals</h3>
+        </div>
+        <p>{m.aspectosPropiosBasadosEnLa}</p>
+      </div>
+      <ul class="look-grid" role="list">
+        {originals.map((theme) => (
+          <li class="look-card" id={theme.id} data-theme-card data-mode={theme.mode} data-collection="originals">
+            <div class="look-art">
+              {photosByTheme.has(theme.id) ? (
+                <a class="look-photo" href={L(`/wallpapers#${theme.id}`)} aria-label={m.verLaFotoDeY(theme.name)}>
+                  <img
+                    src={photosByTheme.get(theme.id)!.previewSmall}
+                    srcset={`${photosByTheme.get(theme.id)!.previewSmall} 720w, ${photosByTheme.get(theme.id)!.preview} 1280w`}
+                    sizes="(min-width: 1100px) 28vw, (min-width: 720px) 44vw, calc(100vw - 2rem)"
+                    alt={photosByTheme.get(theme.id)!.previewAlt}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              ) : theme.palette ? (
+                <div
+                  class="palette-study"
+                  style={`--palette-background:${theme.palette.background};--palette-surface:${theme.palette.surface};--palette-text:${theme.palette.text};--palette-primary:${theme.palette.primary};--palette-secondary:${theme.palette.secondary};--palette-accent:${theme.palette.accent}`}
+                  role="img"
+                  aria-label={m.paletaDeColorFondoPrimario(
+                    theme.name,
+                    theme.palette.background,
+                    theme.palette.primary,
+                    theme.palette.secondary,
+                    theme.palette.accent,
+                  )}
+                >
+                  <div class="palette-arch" aria-hidden="true">
+                    <span></span>
+                  </div>
+                  <div class="palette-swatches" aria-hidden="true">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                  </div>
+                  <span class="palette-caption" aria-hidden="true">
+                    {m.estudioDeColor} · {theme.mode}
+                  </span>
+                </div>
+              ) : (
+                <div class="artwork-unavailable">
+                  <span aria-hidden="true">◌</span>
+                  <span>{m.elegiUnFondo}</span>
+                </div>
+              )}
+              <span class="look-mode">{modes(theme.mode)}</span>
+              <span class="look-category">Hornero Original</span>
+            </div>
+            <div class="look-copy">
+              <h4>{theme.name}</h4>
+              <p>{themeDescription(theme)}</p>
+              {photosByTheme.get(theme.id) ? (
+                <p class="look-credit">
+                  {photosByTheme.get(theme.id)!.photographer} ·{' '}
+                  <a href={photosByTheme.get(theme.id)!.licenseUrl}>{photosByTheme.get(theme.id)!.license}</a>
+                </p>
+              ) : (
+                <p class="look-credit">{m.paletaDeColorDeHornero}</p>
+              )}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div data-theme-group="community">
+      <div class="collection-label other-label" id="more-looks">
+        <div>
+          <h3>{m.otrosAspectos}</h3>
+        </div>
+        <p>{m.otrasDireccionesElegidasPorComo}</p>
+      </div>
+      <ul class="look-grid" role="list">
+        {otherLooks.map((theme) => (
+          <li class="look-card" id={theme.id} data-theme-card data-mode={theme.mode} data-collection="community">
+            <div class="look-art">
+              {wallpaperMedia[theme.id as keyof typeof wallpaperMedia] ? (
+                <Picture
+                  src={wallpaperMedia[theme.id as keyof typeof wallpaperMedia]}
+                  alt={m.wallpaperAlt(PHOTO_THEME_IDS.includes(theme.id), theme.name)}
+                  fallbackFormat="webp"
+                  widths={[520, 800]}
                   sizes="(min-width: 1100px) 28vw, (min-width: 720px) 44vw, calc(100vw - 2rem)"
-                  alt={photosByTheme.get(theme.id)!.previewAlt}
-                  width="1280"
-                  height="720"
                   loading="lazy"
                   decoding="async"
                 />
-              </a>
-            ) : theme.palette ? (
-              <div
-                class="palette-study"
-                style={`--palette-background:${theme.palette.background};--palette-surface:${theme.palette.surface};--palette-text:${theme.palette.text};--palette-primary:${theme.palette.primary};--palette-secondary:${theme.palette.secondary};--palette-accent:${theme.palette.accent}`}
-                role="img"
-                aria-label={m.paletaDeColorFondoPrimario(
-                  theme.name,
-                  theme.palette.background,
-                  theme.palette.primary,
-                  theme.palette.secondary,
-                  theme.palette.accent,
-                )}
-              >
-                <div class="palette-arch" aria-hidden="true">
-                  <span></span>
+              ) : (
+                <div class="artwork-unavailable">
+                  <span aria-hidden="true">◌</span>
+                  <span>{m.combinaConTuFondo}</span>
                 </div>
-                <div class="palette-swatches" aria-hidden="true">
-                  <i></i>
-                  <i></i>
-                  <i></i>
-                  <i></i>
-                </div>
-                <span class="palette-caption" aria-hidden="true">
-                  {m.estudioDeColor} · {theme.mode}
-                </span>
-              </div>
-            ) : (
-              <div class="artwork-unavailable">
-                <span aria-hidden="true">◌</span>
-                <span>{m.elegiUnFondo}</span>
-              </div>
-            )}
-            <span class="look-mode">{modes(theme.mode)}</span>
-            <span class="look-category">Hornero Original</span>
-          </div>
-          <div class="look-copy">
-            <h4>{theme.name}</h4>
-            <p>{themeDescription(theme)}</p>
-            {photosByTheme.get(theme.id) ? (
-              <p class="look-credit">
-                {photosByTheme.get(theme.id)!.photographer} ·{' '}
-                <a href={photosByTheme.get(theme.id)!.licenseUrl}>{photosByTheme.get(theme.id)!.license}</a>
-              </p>
-            ) : (
-              <p class="look-credit">{m.paletaDeColorDeHornero}</p>
-            )}
-          </div>
-        </li>
-      ))}
-    </ul>
-    <div class="collection-label other-label" id="more-looks">
-      <div>
-        <h3>{m.otrosAspectos}</h3>
-      </div>
-      <p>{m.otrasDireccionesElegidasPorComo}</p>
+              )}
+              <span class="look-mode">{modes(theme.mode)}</span>
+              <span class="look-category">
+                {wallpaperMedia[theme.id as keyof typeof wallpaperMedia] ? m.aspectoConFondo : m.guiadoPorElFondo}
+              </span>
+            </div>
+            <div class="look-copy">
+              <h4>{theme.name}</h4>
+              <p>{themeDescription(theme)}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
-    <ul class="look-grid" role="list">
-      {otherLooks.map((theme) => (
-        <li class="look-card" id={theme.id}>
-          <div class="look-art">
-            {wallpaperMedia[theme.id as keyof typeof wallpaperMedia] ? (
-              <Picture
-                src={wallpaperMedia[theme.id as keyof typeof wallpaperMedia]}
-                alt={m.wallpaperAlt(PHOTO_THEME_IDS.includes(theme.id), theme.name)}
-                fallbackFormat="webp"
-                widths={[520, 800]}
-                sizes="(min-width: 1100px) 28vw, (min-width: 720px) 44vw, calc(100vw - 2rem)"
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <div class="artwork-unavailable">
-                <span aria-hidden="true">◌</span>
-                <span>{m.combinaConTuFondo}</span>
-              </div>
-            )}
-            <span class="look-mode">{modes(theme.mode)}</span>
-            <span class="look-category">
-              {wallpaperMedia[theme.id as keyof typeof wallpaperMedia] ? m.aspectoConFondo : m.guiadoPorElFondo}
-            </span>
-          </div>
-          <div class="look-copy">
-            <h4>{theme.name}</h4>
-            <p>{themeDescription(theme)}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <p class="themes-empty" data-themes-empty hidden>{m.ningunAspectoCoincide}</p>
     <p class="artwork-note">
       {m.estasTarjetasMuestranLaEscena} <a href={L('/wallpapers')}>{m.coleccionFotograficaDeFondos}</a>{' '}
       {m.paraVerLugaresFotografosY} <a href={L('/showroom')}>{m.miraLasCapturasDelEscritorio}</a>.
@@ -232,7 +261,19 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
           <span>{m.incluidaPorDefecto}</span>
         </div>
         <p>{m.laConfigEmpaquetadaIncluyeLa}</p>
-        <pre><code>include ~/.cache/hornero/smart-colors/colors-kitty.conf</code></pre>
+        <div class="cmd-block">
+          <pre tabindex="0"><code>include ~/.cache/hornero/smart-colors/colors-kitty.conf</code></pre>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-text="include ~/.cache/hornero/smart-colors/colors-kitty.conf"
+            data-label-copy={m.copiar}
+            data-label-copied={m.copiado}
+            aria-label={m.copiarSnippet('Kitty')}
+          >
+            {m.copiar}
+          </button>
+        </div>
       </article>
       <article class="terminal-card">
         <div class="terminal-card-heading">
@@ -243,7 +284,19 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
           <span>{m.opcional}</span>
         </div>
         <p>{m.unImportTomlNativoMantiene}</p>
-        <pre><code>import = ["hornero-dark.toml", "hornero-colors.toml"]</code></pre>
+        <div class="cmd-block">
+          <pre tabindex="0"><code>import = ["hornero-dark.toml", "hornero-colors.toml"]</code></pre>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-text='import = ["hornero-dark.toml", "hornero-colors.toml"]'
+            data-label-copy={m.copiar}
+            data-label-copied={m.copiado}
+            aria-label={m.copiarSnippet('Alacritty')}
+          >
+            {m.copiar}
+          </button>
+        </div>
       </article>
       <article class="terminal-card">
         <div class="terminal-card-heading">
@@ -254,7 +307,19 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
           <span>{m.opcional}</span>
         </div>
         <p>{m.elNombreDeTemaEstable}</p>
-        <pre><code>theme = Hornero Dynamic</code></pre>
+        <div class="cmd-block">
+          <pre tabindex="0"><code>theme = Hornero Dynamic</code></pre>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-text="theme = Hornero Dynamic"
+            data-label-copy={m.copiar}
+            data-label-copied={m.copiado}
+            aria-label={m.copiarSnippet('Ghostty')}
+          >
+            {m.copiar}
+          </button>
+        </div>
       </article>
     </div>
     <p class="terminal-note">
@@ -300,9 +365,57 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
       </a>
     </div>
   </section>
-  <ThemeExplorer locale={locale} />
-  <EcosystemNav locale={locale} current="/themes" />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
+
+<script is:inline>
+  (() => {
+    const controls = document.querySelector('[data-themes-controls]');
+    if (!controls) return;
+    const buttons = [...controls.querySelectorAll('[data-theme-filter]')];
+    const cards = [...document.querySelectorAll('[data-theme-card]')];
+    const groups = [...document.querySelectorAll('[data-theme-group]')];
+    const status = controls.querySelector('[data-themes-status]');
+    const empty = document.querySelector('[data-themes-empty]');
+    const total = Number(controls.dataset.total || cards.length);
+    const esLocale = controls.dataset.locale === 'es';
+
+    const applyFilter = (filter) => {
+      let visible = 0;
+      for (const card of cards) {
+        const mode = card.dataset.mode;
+        const collection = card.dataset.collection;
+        const show =
+          filter === 'all' ||
+          (filter === 'light' && mode === 'light') ||
+          (filter === 'dark' && mode === 'dark') ||
+          (filter === 'originals' && collection === 'originals') ||
+          (filter === 'community' && collection === 'community');
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+      for (const group of groups) {
+        const anyVisible = [...group.querySelectorAll('[data-theme-card]')].some((c) => !c.hidden);
+        group.hidden = !anyVisible;
+      }
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-filter') === filter ? 'true' : 'false');
+      });
+      if (status) {
+        status.textContent = esLocale
+          ? `Mostrando ${visible} de ${total} aspectos`
+          : `Showing ${visible} of ${total} looks`;
+      }
+      if (empty) empty.hidden = visible !== 0;
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.getAttribute('data-theme-filter') || 'all');
+      });
+    });
+  })();
+</script>
 
 <style>
   :global(main.app) {
@@ -333,10 +446,9 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    border: 1px solid color-mix(in srgb, var(--cue) 45%, var(--rule));
-    box-shadow:
-      0.7rem 0.7rem 0 -0.1rem var(--base),
-      0.7rem 0.7rem 0 var(--cue);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    box-shadow: var(--elevation);
   }
   .intro-preview > p {
     display: grid;
@@ -365,9 +477,9 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
   }
   .intro h1 {
     margin-top: 0.7rem;
-    font-size: clamp(3rem, 3.65vw, 4.3rem);
-    line-height: 0.98;
-    letter-spacing: -0.055em;
+    font-size: clamp(2.8rem, 3.65vw, 4.3rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
   .intro h1 em {
     color: var(--signal);
@@ -435,6 +547,63 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
     max-width: 48ch;
     color: var(--ink-muted);
     font-size: 0.9rem;
+  }
+  .theme-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    margin-bottom: 1.4rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .theme-filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .theme-chip {
+    min-height: 2.25rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--base);
+    color: var(--ink-muted);
+    font: 500 0.78rem var(--font-mono);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard),
+      color var(--dur-short) var(--ease-standard);
+  }
+  .theme-chip:hover {
+    border-color: var(--rule-strong);
+    color: var(--ink);
+  }
+  .theme-chip[aria-pressed='true'] {
+    border-color: var(--signal);
+    background: var(--signal-well);
+    color: var(--on-signal-well);
+  }
+  .theme-filter-status {
+    color: var(--cue);
+    font: 500 0.76rem var(--font-mono);
+  }
+  .look-card[hidden],
+  [data-theme-group][hidden],
+  .themes-empty[hidden] {
+    display: none;
+  }
+  .themes-empty {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border: 1px dashed var(--rule-strong);
+    border-radius: var(--radius);
+    color: var(--ink-muted);
+    text-align: center;
   }
   .look-grid {
     display: grid;
@@ -630,7 +799,11 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
     min-width: 0;
     padding: clamp(1rem, 2vw, 1.4rem);
     border: 1px solid var(--rule);
+    border-radius: var(--radius);
     background: var(--panel);
+  }
+  .terminal-card .cmd-block {
+    margin-top: auto;
   }
   .terminal-card-heading {
     display: flex;

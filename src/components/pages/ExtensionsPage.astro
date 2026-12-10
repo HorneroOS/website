@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import EcosystemNav from '../../components/EcosystemNav.astro';
+import PageNextSteps from '../../components/PageNextSteps.astro';
 import CaptureFigure from '../../components/CaptureFigure.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
 import AppLogo from '../../components/AppLogo.astro';
@@ -38,7 +38,7 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
   <section class="extension-intro section" aria-labelledby="extensions-title">
     <div class="intro-copy">
       <p class="plate-id">
-        <strong>Extensiones Hornero</strong>
+        <strong>{m.eyebrowExtensiones}</strong>
         <span>{m.catalogoOficial}</span>
       </p>
       <h1 id="extensions-title">{m.extensiones}</h1>
@@ -134,7 +134,7 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
       <p>{m.cadaTarjetaMuestraDondeAparece}</p>
     </div>
 
-    <div class="catalogue-controls" data-catalogue-controls data-locale={locale} hidden>
+    <div class="catalogue-controls" data-catalogue-controls data-locale={locale}>
       <label class="catalogue-search">
         <span>{m.buscarExtensiones}</span>
         <input type="search" data-catalogue-search placeholder={m.nombreFuncionOUbicacion} autocomplete="off" />
@@ -166,6 +166,9 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
           ))}
         </select>
       </label>
+      <button type="button" class="reset-btn" data-catalogue-reset>
+        {m.limpiarFiltros}
+      </button>
       <p class="catalogue-result-count" data-catalogue-count aria-live="polite" aria-atomic="true">
         {plugins.length} {m.extensionesOficiales}
       </p>
@@ -207,18 +210,15 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
                   <AppLogo id={plugin.id} name={plugin.name} />
                 </span>
                 <div>
-                  <p class="extension-id">
-                    <span>{plugin.trust}</span>
-                    <code>{plugin.id}</code>
-                  </p>
                   <h3 id={`${plugin.id}-title`}>{plugin.name}</h3>
+                  <code class="extension-id-code">{plugin.id}</code>
                 </div>
                 <span class="placement-tag">{plugin.placement}</span>
               </header>
               <p class="card-version">
-                <code>v{plugin.version}</code>
                 <span>{plugin.category}</span>
                 <span>{plugin.trust}</span>
+                <code>v{plugin.version}</code>
               </p>
               <p class="card-description">{plugin.description}</p>
 
@@ -263,30 +263,15 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
               </div>
 
               <ul class="declared" role="list" aria-label={m.declaradoPorElPluginNo}>
-                <li>
-                  {plugin.processCommands.length
-                    ? `${m.declaraComandos}: ${plugin.processCommands.join(', ')}`
-                    : m.sinComandosDeProcesoDeclarados}
-                </li>
-                <li>
-                  {plugin.networkHosts.length
-                    ? `${m.declaraHosts}: ${plugin.networkHosts.join(', ')}`
-                    : m.sinHostsDeRedDeclarados}
+                <li class:list={[{ 'is-clean': plugin.processCommands.length === 0 && plugin.networkHosts.length === 0 }]}>
+                  {plugin.processCommands.length > 0 || plugin.networkHosts.length > 0
+                    ? m.comandosYRed(plugin.processCommands.length, plugin.networkHosts.length)
+                    : m.soloLocalSinComandosNiRed}
                 </li>
                 <li>
                   {settings.length
                     ? `${settings.length} ${settings.length === 1 ? m.ajusteDeclarado : m.ajustesDeclarados} ${m.text}`.trim()
                     : m.sinAjustesDeclarados}
-                </li>
-                <li>
-                  {plugin.surfaces.length
-                    ? `${m.superficies}: ${plugin.surfaces.join(', ')}`
-                    : m.sinSuperficiesExtraDeclaradas}
-                </li>
-                <li>
-                  {plugin.minShellVersion
-                    ? `Shell >= ${plugin.minShellVersion} (${m.declaradoNoVerificado})`
-                    : m.compatibilidadConLaShellNo}
                 </li>
               </ul>
 
@@ -379,9 +364,19 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
                     {m.revisaSusCapacidadesDeclaradasE}
                   </p>
                   <p class="install-alt">{m.alternativaPorTerminal}</p>
-                  <code class="install-command">
-                    horneroctl plugin catalog install {plugin.id} --revision {pins.plugins.sha} --yes
-                  </code>
+                  <div class="cmd-block">
+                    <pre tabindex="0"><code>{`horneroctl plugin catalog install ${plugin.id} --revision ${pins.plugins.sha} --yes`}</code></pre>
+                    <button
+                      type="button"
+                      class="copy-btn"
+                      data-copy-text={`horneroctl plugin catalog install ${plugin.id} --revision ${pins.plugins.sha} --yes`}
+                      data-label-copy={m.copiar}
+                      data-label-copied={m.copiado}
+                      aria-label={m.copiarComandoPara(plugin.name)}
+                    >
+                      {m.copiar}
+                    </button>
+                  </div>
                   <small class="install-requirement">
                     {m.requiere}
                     <a href={cliSourceUrl}>{m.horneroctlEnEstaRevision}</a> {m.oPosteriorPreview29NoSoporta}
@@ -423,7 +418,7 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
   </section>
 
   <CaptureGallery route="/extensions" locale={locale} exclude={['CAP-EXT-04']} />
-  <EcosystemNav locale={locale} current="/extensions" />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <script>
@@ -432,6 +427,7 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
   const category = document.querySelector<HTMLSelectElement>('[data-catalogue-category]');
   const placement = document.querySelector<HTMLSelectElement>('[data-catalogue-placement]');
   const trust = document.querySelector<HTMLSelectElement>('[data-catalogue-trust]');
+  const reset = document.querySelector<HTMLButtonElement>('[data-catalogue-reset]');
   const count = document.querySelector<HTMLElement>('[data-catalogue-count]');
   const empty = document.querySelector<HTMLElement>('[data-catalogue-empty]');
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-extension-card]'));
@@ -461,7 +457,7 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
           controls.dataset.locale === 'es'
             ? `${visible} ${visible === 1 ? 'extensión encontrada' : 'extensiones encontradas'}`
             : `${visible} ${visible === 1 ? 'extension' : 'extensions'} found`;
-      }, 300);
+      }, 150);
       empty.hidden = visible !== 0;
     };
 
@@ -469,7 +465,13 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
     category.addEventListener('change', updateCatalogue);
     placement.addEventListener('change', updateCatalogue);
     trust.addEventListener('change', updateCatalogue);
-    controls.hidden = false;
+    reset?.addEventListener('click', () => {
+      search.value = '';
+      category.value = 'all';
+      placement.value = 'all';
+      trust.value = 'all';
+      updateCatalogue();
+    });
   }
 </script>
 
@@ -482,11 +484,11 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
     padding-block: clamp(1.5rem, 4vw, 3rem);
   }
   .intro-copy h1 {
-    max-width: 13ch;
+    max-width: 14ch;
     margin-top: 1rem;
-    font-size: clamp(3.4rem, 7vw, 6.4rem);
-    line-height: 0.88;
-    letter-spacing: -0.08em;
+    font-size: clamp(3rem, 6vw, 5.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
   .intro-copy h1 em {
     color: var(--signal);
@@ -508,6 +510,7 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
     padding: 1.25rem;
     border: 1px solid var(--rule);
     border-top: 3px solid var(--signal);
+    border-radius: var(--radius);
     background: var(--panel);
   }
   .stamp-heading {
@@ -526,8 +529,8 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
   }
   .stamp-count strong {
     color: var(--signal);
-    font: 5.5rem/0.85 var(--font-display);
-    letter-spacing: -0.1em;
+    font: 5.5rem/0.9 var(--font-display);
+    letter-spacing: -0.03em;
   }
   .stamp-count span {
     color: var(--ink-muted);
@@ -604,8 +607,9 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
   .extension-catalogue .section-heading h2,
   .developer-section h2 {
     margin-top: 0.45rem;
-    font-size: clamp(2rem, 4vw, 3.5rem);
-    letter-spacing: -0.055em;
+    font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
   .extension-catalogue .section-heading > p {
     max-width: 50ch;
@@ -614,12 +618,13 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
   }
   .catalogue-controls {
     display: grid;
-    grid-template-columns: minmax(14rem, 1fr) repeat(3, minmax(9rem, 0.4fr)) auto;
+    grid-template-columns: minmax(14rem, 1fr) repeat(3, minmax(8.5rem, 0.42fr)) auto;
     align-items: end;
-    gap: 1rem;
+    gap: 0.85rem 1rem;
     margin-bottom: 1.2rem;
     padding: 1rem;
-    border-block: 1px solid var(--rule);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
     background: var(--panel);
   }
   .catalogue-controls[hidden],
@@ -630,6 +635,7 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
   .catalogue-controls label {
     display: grid;
     gap: 0.35rem;
+    min-width: 0;
   }
   .catalogue-controls label > span {
     color: var(--phosphor);
@@ -638,10 +644,12 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
   }
   .catalogue-controls input,
   .catalogue-controls select {
-    min-height: 2.8rem;
-    padding: 0.55rem 0.7rem;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.7rem;
     border: 1px solid var(--rule);
-    border-radius: var(--radius);
+    border-radius: var(--radius-small);
     background: var(--base);
     color: var(--ink);
     font: inherit;
@@ -650,33 +658,53 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
     color: var(--ink-muted);
     opacity: 1;
   }
+  .reset-btn {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-small);
+    background: var(--raised);
+    color: var(--ink);
+    font: 500 0.78rem var(--font-mono);
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .reset-btn:hover {
+    border-color: var(--signal);
+    color: var(--signal);
+  }
   .catalogue-result-count {
-    align-self: center;
-    color: var(--ink-muted);
-    font: 0.68rem var(--font-mono);
-    white-space: nowrap;
+    grid-column: 1 / -1;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--rule);
+    color: var(--cue);
+    font: 500 0.76rem var(--font-mono);
   }
   .catalogue-empty {
     padding: 2rem 1rem;
     border: 1px dashed var(--rule);
+    border-radius: var(--radius);
     color: var(--ink-muted);
     text-align: center;
   }
   .extension-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    padding: 1px;
-    background: var(--rule);
+    gap: 1rem;
+    padding: 0;
     list-style: none;
   }
   .extension-card {
     min-width: 0;
-    background: var(--base);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
   }
   .extension-card article {
+    display: flex;
+    flex-direction: column;
     height: 100%;
-    padding: clamp(1.1rem, 2.3vw, 1.8rem);
+    padding: clamp(1.1rem, 2.2vw, 1.5rem);
   }
   .card-heading {
     display: flex;
@@ -698,47 +726,43 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
       width: 6.5rem;
     }
   }
-  .extension-id {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem;
-    color: var(--phosphor);
-    font: 0.63rem var(--font-mono);
-    text-transform: uppercase;
-  }
-  .extension-id span {
-    padding: 0.18rem 0.35rem;
-    border: 1px solid var(--phosphor);
-  }
-  .extension-id code {
+  .extension-id-code {
+    display: inline-block;
+    margin-top: 0.2rem;
+    font-size: 0.72rem;
     overflow-wrap: anywhere;
   }
   .card-heading h3 {
-    margin-top: 0.65rem;
-    font-size: clamp(1.4rem, 2.1vw, 2rem);
-    letter-spacing: -0.04em;
+    margin: 0;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
   }
   .placement-tag {
     flex: 0 0 auto;
-    padding: 0.35rem 0.5rem;
+    padding: 0.28rem 0.5rem;
     border: 1px solid var(--cue);
-    color: var(--cue);
-    font: 0.62rem var(--font-mono);
+    border-radius: var(--radius-small);
+    background: var(--cue-well);
+    color: var(--on-cue-well);
+    font: 500 0.64rem var(--font-mono);
     text-transform: uppercase;
   }
   .card-version {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.7rem;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
     color: var(--ink-muted);
-    font: 0.68rem var(--font-mono);
+    font: 0.7rem var(--font-mono);
     text-transform: uppercase;
   }
   .card-version span {
-    padding: 0.15rem 0.4rem;
+    padding: 0.15rem 0.45rem;
     border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
   }
   .card-description {
     margin-top: 0.85rem;
@@ -788,15 +812,21 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
   .declared {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.45rem;
     margin-top: 1rem;
     list-style: none;
   }
   .declared li {
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.55rem;
     border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
     color: var(--ink);
-    font-size: 0.78rem;
+    font: 500 0.76rem var(--font-mono);
+  }
+  .declared li.is-clean {
+    border-color: var(--phosphor);
+    color: var(--phosphor);
   }
   .evidence {
     margin-top: 1.2rem;
@@ -850,7 +880,8 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
     margin-top: 1rem;
     padding: 0.85rem;
     border-left: 2px solid var(--signal);
-    background: var(--panel);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
   }
   .integrity-fact code {
     overflow-wrap: anywhere;
@@ -943,9 +974,9 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
     gap: 1rem clamp(1.5rem, 5vw, 5rem);
   }
   .where-copy h2 {
-    font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.4rem);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
+    font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
   .where-copy p {
     max-width: 54ch;

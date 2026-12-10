@@ -19,6 +19,7 @@ const es = {
     'Cada esquema dibuja los campos del modo (movimiento, barra, escritorio) tal como los documenta el proyecto. Son dibujos, no capturas: debajo van las capturas reales de cada modo.',
   layoutPreferido: 'Layout preferido',
   movimiento: 'Movimiento',
+  modeColumnHeader: 'Modo',
   barra: 'Barra',
   escritorio: 'Escritorio',
   comoSeCombinan: 'Cómo se combinan',
@@ -45,6 +46,26 @@ const es = {
   cadaModoEsUnPaquete:
     'Cada modo es un paquete de campos que podés inspeccionar y cambiar uno por uno; además se coordina con los 7 perfiles sched-ext/SCX de horneroctl perf sin tocar tu layout ni tu tema.',
   leeLaDocumentacionDeLos: 'Leé la documentación de los modos',
+  nextSteps: [
+    {
+      href: '/layouts',
+      meta: 'Disposición',
+      label: 'Los 13 layouts de barras',
+      description: 'Topologías intercambiables que podés combinar o vincular a cada modo.',
+    },
+    {
+      href: '/chromatic',
+      meta: 'RFC 0002',
+      label: 'Hornero Chromatic',
+      description: 'Color dinámico desde tu fondo con puertas de contraste OKLab.',
+    },
+    {
+      href: '/nests',
+      meta: 'Composiciones',
+      label: 'Hornero Nests',
+      description: 'Aplicá un modo, tema y layout completos desde un JSON portátil.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -65,6 +86,7 @@ const en: Messages = {
     'Each schematic draws the mode’s fields (motion, bar, desktop) as the project documents them. They are drawings, not screenshots: real captures of each mode follow below.',
   layoutPreferido: 'Preferred layout',
   movimiento: 'Motion',
+  modeColumnHeader: 'Mode',
   barra: 'Bar',
   escritorio: 'Desktop',
   comoSeCombinan: 'How they compose',
@@ -91,6 +113,26 @@ const en: Messages = {
   cadaModoEsUnPaquete:
     'Each mode is a bundle of fields you can inspect and change one by one; it also pairs cleanly with horneroctl perf’s 7 sched-ext/SCX profiles without touching your layout or theme.',
   leeLaDocumentacionDeLos: 'Read the modes documentation',
+  nextSteps: [
+    {
+      href: '/layouts',
+      meta: 'Layout',
+      label: 'All 13 bar layouts',
+      description: 'Swappable bar topologies you can compose or pair with each mode.',
+    },
+    {
+      href: '/chromatic',
+      meta: 'RFC 0002',
+      label: 'Hornero Chromatic',
+      description: 'Dynamic colour from your wallpaper with OKLab contrast gates.',
+    },
+    {
+      href: '/nests',
+      meta: 'Compositions',
+      label: 'Hornero Nests',
+      description: 'Apply a complete mode, theme, and layout bundle from a portable JSON file.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

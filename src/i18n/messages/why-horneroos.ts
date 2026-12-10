@@ -49,7 +49,7 @@ const es = {
     'Adoptá HorneroOS upstream con un overlay liviano de manifiestos de apps, políticas de store y perfiles por rol — sin mantener un fork privado ni quitarle libertad de personalización a cada persona.',
   limitesYEstado: 'Límites y estado',
   laIsoActualEsLa:
-    'La versión actual es la v0.2.0 tanto para la ISO instalable offline-capable firmada (7.0 GB, repo offline de 1.107 paquetes) como para el QCOW2 Desktop preinstalado (2.0 GB) y los paquetes AUR, probados en uso diario sobre al menos 3 computadoras físicas y en KVM. Desktop, Studio, Gaming, Hyprland y Niri están soportados; la instalación UEFI sin cifrado y los menús de arranque en vivo UEFI y BIOS están validados, mientras que la instalación automatizada en BIOS heredado y el cifrado LUKS siguen como caminos avanzados sin validación y el rollback atómico de SO sigue planificado.',
+    'La versión actual es la v0.3.0 tanto para la ISO instalable offline-capable firmada (3.2 GB) como para el QCOW2 Desktop preinstalado (2.0 GB) y los paquetes AUR, probados en uso diario sobre al menos 3 computadoras físicas y en KVM. Desktop, Studio, Gaming, Hyprland y Niri están soportados; la instalación UEFI sin cifrado y los menús de arranque en vivo UEFI y BIOS están validados, mientras que la instalación automatizada en BIOS heredado y el cifrado LUKS siguen como caminos avanzados sin validación y el rollback atómico de SO sigue planificado.',
   elSitioMuestraUnaSeleccion: (v0: string | number | null | undefined): string =>
     `El sitio muestra una selección curada de ${v0} capturas tomadas de un host real; el resto del archivo queda guardado sin mostrarse.`,
   verElShowroom: 'Ver el showroom',
@@ -59,6 +59,26 @@ const es = {
   elRollbackDelSistemaEsta:
     'El rollback del sistema está planificado en el registro del proyecto; no se anuncia como una capacidad actual.',
   preguntasFrecuentes: 'Preguntas frecuentes',
+  nextSteps: [
+    {
+      href: '/editions',
+      kicker: 'Ediciones',
+      label: 'Comparar las ediciones',
+      note: 'Desktop, Studio y Gaming sobre una sola base Arch, más Server y Agents en camino.',
+    },
+    {
+      href: '/install',
+      kicker: 'Instalación',
+      label: 'Descargar la ISO actual',
+      note: 'ISO offline-capable firmada, checksums SHA-256/GPG y guía para Arch.',
+    },
+    {
+      href: '/organizations',
+      kicker: 'Equipos',
+      label: 'HorneroOS para organizaciones',
+      note: 'Estándar compartido sin mantener un fork privado ni perder libertad personal.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -108,7 +128,7 @@ const en: Messages = {
     'Adopt upstream HorneroOS with a lightweight overlay of app manifests, store policies, and role profiles — without maintaining a private Linux fork or locking down employee customization.',
   limitesYEstado: 'Limits and status',
   laIsoActualEsLa:
-    'The current release is v0.2.0 across the signed offline-capable installable ISO (7.0 GB, 1,107-package offline-repo), the signed preinstalled Desktop QCOW2 (2.0 GB), and AUR packages, daily-driven and tested on 3+ physical computers and in KVM. Desktop, Studio, Gaming, Hyprland, and Niri are supported; unencrypted UEFI installation and both UEFI and Legacy BIOS live boot menus are validated, while automated Legacy BIOS disk installation and LUKS remain advanced/unvalidated paths and atomic OS rollback is still planned.',
+    'The current release is v0.3.0 across the signed offline-capable installable ISO (3.2 GB), the signed preinstalled Desktop QCOW2 (2.0 GB), and AUR packages, daily-driven and tested on 3+ physical computers and in KVM. Desktop, Studio, Gaming, Hyprland, and Niri are supported; unencrypted UEFI installation and both UEFI and Legacy BIOS live boot menus are validated, while automated Legacy BIOS disk installation and LUKS remain advanced/unvalidated paths and atomic OS rollback is still planned.',
   elSitioMuestraUnaSeleccion: (v0: string | number | null | undefined): string =>
     `The site shows a curated selection of ${v0} captures taken on a real host; the rest of the archive stays kept, unshown.`,
   verElShowroom: 'See the showroom',
@@ -118,6 +138,26 @@ const en: Messages = {
   elRollbackDelSistemaEsta:
     'System rollback is planned in the project ledger; it is not announced as a current capability.',
   preguntasFrecuentes: 'Frequently asked questions',
+  nextSteps: [
+    {
+      href: '/editions',
+      kicker: 'Editions',
+      label: 'Compare editions',
+      note: 'Desktop, Studio, and Gaming on one Arch base, plus Server and Agents on the roadmap.',
+    },
+    {
+      href: '/install',
+      kicker: 'Installation',
+      label: 'Download the current ISO',
+      note: 'Signed offline-capable ISO, SHA-256/GPG verification, and existing Arch guide.',
+    },
+    {
+      href: '/organizations',
+      kicker: 'Teams',
+      label: 'HorneroOS for Organizations',
+      note: 'A shared upstream standard without maintaining a private Linux fork.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

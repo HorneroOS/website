@@ -15,7 +15,27 @@ const es = {
   losFondosConLicencia: 'Fondos con licencia',
   gruposDelShowroom: 'Composiciones del Showroom',
   capturas: 'piezas',
-  aplicarEsteNest: 'Aplicar como Nest',
+  aplicarEsteNest: 'Aplicar este Nest',
+  nextSteps: [
+    {
+      href: '/nests',
+      kicker: 'Preset en un comando',
+      label: 'Hornero Nests',
+      note: 'Aplicá cualquiera de estas 6 composiciones con horneroctl nest apply.',
+    },
+    {
+      href: '/themes',
+      kicker: 'Paletas y modos',
+      label: 'Temas y Hornero Originals',
+      note: 'Explorá los 25 temas coordinados y el inspector de roles Signal.',
+    },
+    {
+      href: '/validation/',
+      kicker: 'Evidencia QA',
+      label: 'Archivo de validación QA',
+      note: 'Consultá la matriz de compositores y el inventario de capturas archivadas.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -34,7 +54,27 @@ const en: Messages = {
   losFondosConLicencia: 'Licensed wallpapers',
   gruposDelShowroom: 'Showroom compositions',
   capturas: 'items',
-  aplicarEsteNest: 'Apply as a Nest',
+  aplicarEsteNest: 'Apply this Nest',
+  nextSteps: [
+    {
+      href: '/nests',
+      kicker: 'One-command presets',
+      label: 'Hornero Nests',
+      note: 'Apply any of these 6 compositions directly via horneroctl nest apply.',
+    },
+    {
+      href: '/themes',
+      kicker: 'Palettes & modes',
+      label: 'Themes & Hornero Originals',
+      note: 'Browse all 25 coordinated themes and the Signal semantic palette study.',
+    },
+    {
+      href: '/validation/',
+      kicker: 'QA evidence',
+      label: 'QA Validation Archive',
+      note: 'Review the compositor support matrix and archived capture provenance.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

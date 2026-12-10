@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
-import GreeterExplorer from '../GreeterExplorer.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import CaptureFigure from '../../components/CaptureFigure.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
 import { greeter, pins, short } from '../../data/product';
@@ -164,38 +163,45 @@ const description = m.laPantallaDeLoginDe;
         </p>
         <p>
           <span>{m.esquemaDeColor}</span>
-          <strong>colorScheme={defaults.colorScheme}</strong>
+          <strong>{defaults.colorScheme === 'auto' ? m.esquemaAutomatico : m.esquemaFijo(defaults.colorScheme)}</strong>
+          <span class="fact-codes"><code>colorScheme={defaults.colorScheme}</code></span>
         </p>
         <p>
           <span>{m.vozDelSaludo}</span>
-          <strong>voice={defaults.voice}</strong>
+          <strong>{defaults.voice === 'cozy' ? m.vozCalida : m.vozNeutra}</strong>
+          <span class="fact-codes"><code>voice={defaults.voice}</code></span>
         </p>
         <p>
           <span>Javi</span>
-          <strong>mascot={String(defaults.mascot)}</strong>
+          <strong>{defaults.mascot ? m.activadoPorDefecto : m.desactivadoPorDefecto}</strong>
+          <span class="fact-codes"><code>mascot={String(defaults.mascot)}</code></span>
         </p>
         <p>
           <span>{m.canalesDeCuenta}</span>
-          <strong>
-            showUserChannels={String(defaults.showUserChannels)} · allowOtherUser={String(defaults.allowOtherUser)}
-          </strong>
+          <strong>{m.canalesResumen(defaults.showUserChannels, defaults.allowOtherUser)}</strong>
+          <span class="fact-codes">
+            <code>showUserChannels={String(defaults.showUserChannels)}</code>
+            <code>allowOtherUser={String(defaults.allowOtherUser)}</code>
+          </span>
         </p>
         <p>
           <span>{m.confirmarEnergia}</span>
-          <strong>confirmPower={String(defaults.confirmPower)}</strong>
+          <strong>{m.confirmarEnergiaResumen(defaults.confirmPower)}</strong>
+          <span class="fact-codes"><code>confirmPower={String(defaults.confirmPower)}</code></span>
         </p>
         <p>
           <span>{m.accesibilidad}</span>
-          <strong>
-            highContrast={String(defaults.highContrast)} · largeText={String(defaults.largeText)} · reducedMotion=
-            {String(defaults.reducedMotion)}
-          </strong>
+          <strong>{m.accesibilidadResumen}</strong>
+          <span class="fact-codes">
+            <code>highContrast={String(defaults.highContrast)}</code>
+            <code>largeText={String(defaults.largeText)}</code>
+            <code>reducedMotion={String(defaults.reducedMotion)}</code>
+          </span>
         </p>
         <p>
           <span>{m.idiomas}</span>
-          <strong>
-            {greeter.languages.join(' · ')} (language={defaults.language})
-          </strong>
+          <strong>{greeter.languages.join(' · ')}</strong>
+          <span class="fact-codes"><code>{m.idiomaPorDefecto}: language={defaults.language}</code></span>
         </p>
         <p>
           <span>{m.multimediaIncluida}</span>
@@ -258,30 +264,26 @@ const description = m.laPantallaDeLoginDe;
     heading={m.elGreeterSignalYLa}
     intro={m.estasSonLasCapturasReales}
   />
-  <GreeterExplorer locale={locale} />
-  <EcosystemBatch2Nav locale={locale} current="/greeter" />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <style>
   .greeter-page {
     display: grid;
-    gap: clamp(3rem, 7vw, 6rem);
-    padding-bottom: clamp(3rem, 8vw, 7rem);
+    gap: clamp(3rem, 7vw, 5.5rem);
   }
   .greeter-hero {
     display: grid;
     grid-template-columns: minmax(18rem, 0.8fr) minmax(0, 1.2fr);
     gap: clamp(2rem, 5vw, 4rem);
     align-items: center;
-    width: min(100%, 1600px);
-    margin-inline: auto;
-    padding-inline: var(--gutter);
   }
   .greeter-intro h1 {
     margin-top: 1.1rem;
     max-width: 12ch;
-    font-size: clamp(3rem, 4.4vw, 4.5rem);
-    line-height: 0.98;
+    font-size: clamp(2.8rem, 4.4vw, 4.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
   .intro-copy {
     max-width: 60ch;
@@ -295,11 +297,8 @@ const description = m.laPantallaDeLoginDe;
   .greeter-hero-capture {
     min-width: 0;
   }
-  .section {
-    width: min(100%, 1480px);
+  .greeter-page .section {
     margin-block: 0;
-    margin-inline: auto;
-    padding-inline: var(--gutter);
   }
   .section-head {
     display: grid;
@@ -312,8 +311,9 @@ const description = m.laPantallaDeLoginDe;
     line-height: 1.65;
   }
   h2 {
-    font-size: clamp(2rem, 4vw, 3.4rem);
-    line-height: 1.05;
+    font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
   .design-list,
   .credit-list {
@@ -376,8 +376,9 @@ const description = m.laPantallaDeLoginDe;
   }
   .tech-facts p {
     display: grid;
-    gap: 0.3rem;
-    padding: 0.9rem;
+    align-content: start;
+    gap: 0.4rem;
+    padding: 0.95rem 1rem;
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     background: var(--panel);
@@ -388,6 +389,18 @@ const description = m.laPantallaDeLoginDe;
     font: 600 0.65rem var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+  .tech-facts .fact-codes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.15rem;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .tech-facts .fact-codes code {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
   }
   .get-links {
     display: flex;

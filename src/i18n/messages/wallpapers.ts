@@ -17,6 +17,8 @@ const es = {
   nueveFotografiasHechasEnArgentina:
     'Nueve fotografías hechas en Argentina, usadas como escenas por defecto de los temas Hornero Originals, con ubicación, fotógrafo, fuente y licencia Creative Commons. El paquete trae además la colección completa de fondos de los demás temas (unas 50 imágenes).',
   fondos: 'Fondos',
+  eyebrowPhoto: 'Fotografía argentina',
+  eyebrowCredits: 'Autor y licencia en cada obra',
   fotografiasHechasEnArgentinaCombinadas:
     'Fotografías hechas en Argentina, combinadas con los temas regionales Hornero Originals: el canal Beagle en la hora azul, los Esteros del Iberá, Buenos Aires de noche.',
   fotografias: 'fotografías',
@@ -57,6 +59,26 @@ const es = {
   clientPhotographBy: 'Fotografía de {name}',
   clientUnknownPhotographer: 'fotógrafo desconocido',
   clientLicenseDetails: 'Detalles de la licencia',
+  nextSteps: [
+    {
+      href: '/themes',
+      meta: 'Apariencia',
+      label: 'Temas Hornero Originals',
+      description: 'Mirá cómo cada fotografía coordina los colores de la shell, GTK y terminales.',
+    },
+    {
+      href: '/chromatic',
+      meta: 'RFC 0002',
+      label: 'Hornero Chromatic',
+      description: 'Generá una paleta Signal completa a partir de cualquiera de estas fotografías.',
+    },
+    {
+      href: '/showroom',
+      meta: 'Capturas',
+      label: 'Showroom de escritorio',
+      description: 'Capturas reales 1080p y clips en movimiento con estas escenas en uso.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -75,6 +97,8 @@ const en: Messages = {
   nueveFotografiasHechasEnArgentina:
     'Nine photographs made in Argentina, used as the default scenes of the Hornero Originals themes, with location, photographer, source and Creative Commons license. The package also ships the full wallpaper collection of the other themes (about 50 images).',
   fondos: 'Wallpapers',
+  eyebrowPhoto: 'Argentine photography',
+  eyebrowCredits: 'Author and license on every work',
   fotografiasHechasEnArgentinaCombinadas:
     'Photographs made in Argentina, paired with the regional Hornero Originals themes: the Beagle Channel at blue hour, the Iberá wetlands, Buenos Aires at night.',
   fotografias: 'photographs',
@@ -115,6 +139,26 @@ const en: Messages = {
   clientPhotographBy: 'Photograph by {name}',
   clientUnknownPhotographer: 'unknown photographer',
   clientLicenseDetails: 'License details',
+  nextSteps: [
+    {
+      href: '/themes',
+      meta: 'Appearance',
+      label: 'Hornero Originals themes',
+      description: 'See how each photograph coordinates shell, GTK, and terminal colors.',
+    },
+    {
+      href: '/chromatic',
+      meta: 'RFC 0002',
+      label: 'Hornero Chromatic',
+      description: 'Generate a full Signal palette from any of these photographs.',
+    },
+    {
+      href: '/showroom',
+      meta: 'Captures',
+      label: 'Desktop Showroom',
+      description: 'Real 1080p captures and motion clips showing these scenes in live sessions.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

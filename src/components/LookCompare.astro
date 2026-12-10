@@ -113,11 +113,25 @@ const captionText = caption ?? editorialCaption(dark, locale) ?? getSlot(dark).t
     background: var(--signal);
     pointer-events: none;
   }
+  .is-live .look-divider::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 28px;
+    border: 1px solid var(--signal);
+    border-radius: var(--radius-small);
+    background: var(--panel);
+    box-shadow: var(--elevation);
+    transform: translate(-50%, -50%);
+    content: '';
+  }
   .is-live .look-range {
     position: absolute;
     inset: 0;
     z-index: 2;
     display: block;
+    border-radius: var(--radius);
   }
   .is-live .look-range input {
     position: absolute;

@@ -1,0 +1,187 @@
+---
+/**
+ * Curated 2–3 item editorial continuation strip shown at the end of a page.
+ * Replaces multi-row footer-before-footer link dumps with focused, route-relevant
+ * next steps in Hornero Signal style.
+ */
+import { localizePath, t, type Locale } from '../i18n/ui';
+
+export interface NextStepItem {
+  href: string;
+  label: string;
+  meta?: string;
+  kicker?: string;
+  description?: string;
+  note?: string;
+}
+
+interface Props {
+  locale: Locale;
+  heading?: string;
+  items: ReadonlyArray<NextStepItem>;
+}
+
+const { locale, heading, items } = Astro.props;
+const title = heading ?? t(locale, 'nextStepsHeading');
+const L = (path: string) => localizePath(path, locale);
+const headingId = 'page-next-steps-title';
+---
+
+{
+  items.length > 0 && (
+    <section class="section next-steps" aria-labelledby={headingId}>
+      <header class="next-steps-head">
+        <p class="eyebrow">
+          <b>//</b>
+          <span>{title}</span>
+        </p>
+        <h2 id={headingId} class="visually-hidden">
+          {title}
+        </h2>
+      </header>
+      <ul class="next-steps-grid" role="list">
+        {items.map((item) => {
+          const meta = item.meta ?? item.kicker;
+          const desc = item.description ?? item.note;
+          return (
+            <li>
+              <a class="next-step-card" href={L(item.href)}>
+                {meta && <span class="next-step-meta">{meta}</span>}
+                <span class="next-step-title">
+                  <span>{item.label}</span>
+                  <span class="next-step-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </span>
+                {desc && <span class="next-step-desc">{desc}</span>}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .next-steps {
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .next-steps-head {
+    margin-bottom: 1rem;
+  }
+
+  .next-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .next-steps-grid li {
+    display: flex;
+    min-width: 0;
+  }
+
+  .next-step-card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    width: 100%;
+    padding: 1.05rem 1.15rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard),
+      box-shadow var(--dur-short) var(--ease-standard);
+  }
+
+  .next-step-card::before {
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 2px;
+    height: 10px;
+    background: var(--signal);
+    content: '';
+    opacity: 0.55;
+    transition:
+      opacity var(--dur-short) var(--ease-standard),
+      height var(--dur-short) var(--ease-standard);
+  }
+
+  .next-step-card:hover {
+    border-color: var(--rule-strong);
+    background: var(--raised);
+  }
+
+  .next-step-card:hover::before,
+  .next-step-card:focus-visible::before {
+    height: 16px;
+    opacity: 1;
+  }
+
+  .next-step-card:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .next-step-meta {
+    color: var(--ink-muted);
+    font: 500 0.68rem/1.4 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .next-step-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    color: var(--ink);
+    font: 600 var(--step-1)/1.18 var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .next-step-arrow {
+    flex: none;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    transition: transform var(--dur-short) var(--ease-standard);
+  }
+
+  .next-step-card:hover .next-step-arrow {
+    transform: translateX(3px);
+  }
+
+  .next-step-desc {
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .next-step-card:hover .next-step-arrow {
+      transform: none;
+    }
+  }
+</style>

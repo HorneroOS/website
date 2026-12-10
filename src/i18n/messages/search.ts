@@ -16,6 +16,37 @@ const es = {
   laBusquedaNecesitaJavascriptExplora: 'La búsqueda necesita JavaScript. Explorá la ',
   documentacion: 'documentación',
   enSuLugar: ' en su lugar.',
+  topicsLabel: 'Temas populares',
+  topicsAria: 'Búsquedas rápidas sugeridas',
+  topics: [
+    { label: 'horneroctl', query: 'horneroctl' },
+    { label: 'Hyprland', query: 'Hyprland' },
+    { label: 'Chromatic', query: 'Chromatic' },
+    { label: 'Instalar', query: 'Instalar' },
+    { label: 'Studio', query: 'Studio' },
+    { label: 'Gaming', query: 'Gaming' },
+    { label: 'Nests', query: 'Nests' },
+  ],
+  nextSteps: [
+    {
+      href: '/docs/',
+      kicker: 'Manual',
+      label: 'Documentación completa',
+      note: 'Guías paso a paso por área, hardware, troubleshooting y arquitectura.',
+    },
+    {
+      href: '/apps',
+      kicker: 'Catálogo',
+      label: 'Hornero Apps',
+      note: 'Aplicaciones verificadas con procedencia explícita por backend y perfiles.',
+    },
+    {
+      href: '/nests',
+      kicker: 'Presets',
+      label: 'Personalidades y Nests',
+      note: 'Aplicá un escritorio completo en un comando con horneroctl nest apply.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -33,6 +64,37 @@ const en: Messages = {
   laBusquedaNecesitaJavascriptExplora: 'Search needs JavaScript. Browse the ',
   documentacion: 'documentation',
   enSuLugar: ' instead.',
+  topicsLabel: 'Quick topics',
+  topicsAria: 'Suggested quick search topics',
+  topics: [
+    { label: 'horneroctl', query: 'horneroctl' },
+    { label: 'Hyprland', query: 'Hyprland' },
+    { label: 'Chromatic', query: 'Chromatic' },
+    { label: 'Install', query: 'Install' },
+    { label: 'Studio', query: 'Studio' },
+    { label: 'Gaming', query: 'Gaming' },
+    { label: 'Nests', query: 'Nests' },
+  ],
+  nextSteps: [
+    {
+      href: '/docs/',
+      kicker: 'Handbook',
+      label: 'Full documentation',
+      note: 'Guides by area, hardware notes, troubleshooting, and architecture.',
+    },
+    {
+      href: '/apps',
+      kicker: 'Catalogue',
+      label: 'Hornero Apps',
+      note: 'Verified applications with explicit backend provenance and role profiles.',
+    },
+    {
+      href: '/nests',
+      kicker: 'Presets',
+      label: 'Personalities & Nests',
+      note: 'Apply a complete desktop look in one command via horneroctl nest apply.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };
