@@ -1,0 +1,235 @@
+import download from '../src/data/download.json' with { type: 'json' };
+import playground from '../src/data/playground.json' with { type: 'json' };
+import { readDownloadStats } from './_lib/metrics-store.ts';
+
+const DISPLAY_THRESHOLD = 100;
+const GITHUB_ORG = 'HorneroOS';
+const RELEASE_REPOS = ['hornero', 'installer', 'horneroctl', 'shell'];
+const AUR_PACKAGES = [
+  'hornero-shell',
+  'hornero-config',
+  'hornero-greeter',
+  'hornero-greeter-greetd',
+  'horneroctl-bin',
+];
+
+interface GitHubRepo {
+  archived?: boolean;
+  stargazers_count?: number;
+  forks_count?: number;
+}
+
+interface GitHubRelease {
+  assets?: Array<{ download_count?: number }>;
+}
+
+interface AurPackageInfo {
+  Name: string;
+  Version: string;
+  NumVotes: number;
+  Popularity: number;
+}
+
+interface PkgstatsResponse {
+  name?: string;
+  samples?: number;
+  count?: number;
+  popularity?: number;
+  startMonth?: number;
+  endMonth?: number;
+}
+
+function githubHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'horneroos-website-open-metrics',
+  };
+  const token = process.env.GITHUB_STATS_TOKEN ?? process.env.GITHUB_TOKEN;
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+  return headers;
+}
+
+async function fetchGitHubStats(): Promise<{
+  available: boolean;
+  stars: number;
+  forks: number;
+  repositories: number;
+  releaseDownloads: number;
+}> {
+  const headers = githubHeaders();
+
+  const [reposRes, ...releaseResponses] = await Promise.allSettled([
+    fetch(`https://api.github.com/orgs/${GITHUB_ORG}/repos?per_page=100&type=public`, {
+      headers,
+      signal: AbortSignal.timeout(4000),
+    }),
+    ...RELEASE_REPOS.map((repo) =>
+      fetch(`https://api.github.com/repos/${GITHUB_ORG}/${repo}/releases?per_page=50`, {
+        headers,
+        signal: AbortSignal.timeout(4000),
+      }),
+    ),
+  ]);
+
+  let available = false;
+  let stars = 0;
+  let forks = 0;
+  let repositories = 0;
+  let releaseDownloads = 0;
+
+  if (reposRes.status === 'fulfilled' && reposRes.value.ok) {
+    const repos = (await reposRes.value.json()) as GitHubRepo[];
+    available = true;
+    for (const repo of repos) {
+      if (repo.archived) continue;
+      repositories += 1;
+      stars += Number(repo.stargazers_count ?? 0);
+      forks += Number(repo.forks_count ?? 0);
+    }
+  }
+
+  for (const res of releaseResponses) {
+    if (res.status === 'fulfilled' && res.value.ok) {
+      available = true;
+      const releases = (await res.value.json()) as GitHubRelease[];
+      for (const rel of releases) {
+        for (const asset of rel.assets ?? []) {
+          releaseDownloads += Number(asset.download_count ?? 0);
+        }
+      }
+    }
+  }
+
+  return { available, stars, forks, repositories, releaseDownloads };
+}
+
+async function fetchAurStats(): Promise<{
+  available: boolean;
+  totalVotes: number;
+  peakPopularity: number;
+  packages: Array<{ name: string; version: string; votes: number; popularity: number }>;
+}> {
+  const query = AUR_PACKAGES.map((pkg) => `arg[]=${encodeURIComponent(pkg)}`).join('&');
+  const res = await fetch(`https://aur.archlinux.org/rpc/v5/info?${query}`, {
+    headers: { 'User-Agent': 'horneroos-website-open-metrics' },
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!res.ok) {
+    return { available: false, totalVotes: 0, peakPopularity: 0, packages: [] };
+  }
+  const data = (await res.json()) as { results?: AurPackageInfo[] };
+  const rows = (data.results ?? []).map((pkg) => ({
+    name: pkg.Name,
+    version: pkg.Version,
+    votes: Number(pkg.NumVotes ?? 0),
+    popularity: Number(pkg.Popularity ?? 0),
+  }));
+  const totalVotes = rows.reduce((sum, item) => sum + item.votes, 0);
+  const peakPopularity = rows.reduce((max, item) => Math.max(max, item.popularity), 0);
+  return { available: true, totalVotes, peakPopularity, packages: rows };
+}
+
+async function fetchPkgstats(): Promise<{
+  available: boolean;
+  packageName: string;
+  count: number;
+  samples: number;
+  popularity: number;
+  month: number | null;
+}> {
+  const res = await fetch('https://pkgstats.archlinux.de/api/packages/hornero-shell', {
+    headers: { 'User-Agent': 'horneroos-website-open-metrics' },
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!res.ok) {
+    return {
+      available: false,
+      packageName: 'hornero-shell',
+      count: 0,
+      samples: 0,
+      popularity: 0,
+      month: null,
+    };
+  }
+  const data = (await res.json()) as PkgstatsResponse;
+  return {
+    available: true,
+    packageName: data.name ?? 'hornero-shell',
+    count: Number(data.count ?? 0),
+    samples: Number(data.samples ?? 0),
+    popularity: Number(data.popularity ?? 0),
+    month: typeof data.endMonth === 'number' ? data.endMonth : null,
+  };
+}
+
+export async function GET(): Promise<Response> {
+  const [mediaRes, githubRes, aurRes, pkgstatsRes] = await Promise.allSettled([
+    readDownloadStats(),
+    fetchGitHubStats(),
+    fetchAurStats(),
+    fetchPkgstats(),
+  ]);
+
+  const media =
+    mediaRes.status === 'fulfilled'
+      ? mediaRes.value
+      : { iso: 0, vm: 0, total: 0, last30Days: 0, store: 'unconfigured' as const };
+  const github =
+    githubRes.status === 'fulfilled'
+      ? githubRes.value
+      : { available: false, stars: 0, forks: 0, repositories: 0, releaseDownloads: 0 };
+  const aur =
+    aurRes.status === 'fulfilled'
+      ? aurRes.value
+      : { available: false, totalVotes: 0, peakPopularity: 0, packages: [] };
+  const pkgstats =
+    pkgstatsRes.status === 'fulfilled'
+      ? pkgstatsRes.value
+      : { available: false, packageName: 'hornero-shell', count: 0, samples: 0, popularity: 0, month: null };
+
+  const totalDownloads = media.total + github.releaseDownloads;
+
+  const payload = {
+    schema: 'hornero.website.stats/1',
+    updatedAt: new Date().toISOString(),
+    displayThreshold: DISPLAY_THRESHOLD,
+    releases: {
+      isoVersion: download.version,
+      vmVersion: playground.vmImage.version,
+    },
+    downloads: {
+      iso: media.iso,
+      vm: media.vm,
+      mediaTotal: media.total,
+      mediaLast30Days: media.last30Days,
+      githubReleases: github.releaseDownloads,
+      total: totalDownloads,
+      store: media.store,
+    },
+    github: {
+      available: github.available,
+      stars: github.stars,
+      forks: github.forks,
+      repositories: github.repositories,
+    },
+    aur,
+    pkgstats,
+    privacy: {
+      cookies: false,
+      clientAnalytics: false,
+      ipStored: false,
+      osTelemetry: false,
+      deduplicationWindow: '24h rotating daily HMAC',
+    },
+  };
+
+  return new Response(JSON.stringify(payload, null, 2), {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
+    },
+  });
+}

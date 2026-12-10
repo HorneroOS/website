@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import DownloadStatsChip from '../DownloadStatsChip.astro';
 import EcosystemNav from '../../components/EcosystemNav.astro';
 import ReleaseClarity from '../../components/ReleaseClarity.astro';
 import { download } from '../../data/download';
@@ -183,10 +184,11 @@ const tryStructuredData = {
       <h3 id="qcow2-title">{m.vmDownloadTitle}</h3>
       <p class="muted-copy">{m.vmDownloadBody}</p>
       <p class="cta-row">
-        <a class="cta primary" href={vmImage.url}>
+        <a class="cta primary" href="/dl/vm">
           {m.vmDownloadCta(vmImage.version, vmImage.sizeLabel)}
         </a>
       </p>
+      <DownloadStatsChip locale={locale} metric="total" />
       <p class="qcow2-links">
         <a href={vmImage.sha256Url}>{m.vmDownloadShaLabel}</a> ·{' '}
         <a href={vmImage.signatureUrl}>{m.vmDownloadSigLabel}</a> ·{' '}

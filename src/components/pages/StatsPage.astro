@@ -1,0 +1,326 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { localizePath, type Locale } from '../../i18n/ui';
+import { messages } from '../../i18n/messages/stats';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const m = messages[locale];
+const L = (path: string) => localizePath(path, locale);
+const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
+---
+
+<SiteLayout title={m.pageTitle} description={m.pageDescription}>
+  <section class="section stats-hero" aria-labelledby="stats-title">
+    <p class="plate-id">
+      <strong>{m.eyebrowKicker}</strong>
+      <span>{m.eyebrowRoute}</span>
+      <span>{m.eyebrowNote}</span>
+    </p>
+    <h1 id="stats-title">{m.heroTitle}</h1>
+    <p class="lede">{m.heroLede}</p>
+    <p class="cta-row">
+      <a class="cta primary" href={L('/install')}>{m.ctaInstall}</a>
+      <a class="cta secondary" href={L('/try')}>{m.ctaTry}</a>
+      <a class="cta secondary" href="/api/stats">{m.ctaJson}</a>
+    </p>
+  </section>
+
+  <section class="section" aria-labelledby="stats-summary-title">
+    <header class="section-head">
+      <h2 id="stats-summary-title">{m.summaryTitle}</h2>
+      <p>{m.summaryIntro}</p>
+    </header>
+    <p
+      class="stats-status"
+      data-stats-status
+      data-label-ready={m.statusReady}
+      data-label-unavailable={m.statusUnavailable}
+      data-number-locale={numberLocale}
+      aria-live="polite"
+    >
+      {m.statusLoading}
+    </p>
+
+    <div class="stats-grid">
+      <article class="stat-card">
+        <p class="stat-label">{m.cardTotalDownloads}</p>
+        <p class="stat-value" data-stat="downloads.total">—</p>
+        <p class="stat-sub">{m.cardTotalDownloadsSub}</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">{m.cardIsoDownloads}</p>
+        <p class="stat-value" data-stat="downloads.iso">—</p>
+        <p class="stat-sub">{m.cardIsoDownloadsSub}</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">{m.cardVmDownloads}</p>
+        <p class="stat-value" data-stat="downloads.vm">—</p>
+        <p class="stat-sub">{m.cardVmDownloadsSub}</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">{m.cardLast30}</p>
+        <p class="stat-value" data-stat="downloads.mediaLast30Days">—</p>
+        <p class="stat-sub">{m.cardLast30Sub}</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">{m.cardGithubStars}</p>
+        <p class="stat-value" data-stat="github.stars">—</p>
+        <p class="stat-sub">{m.cardGithubStarsSub}</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">{m.cardPkgstats}</p>
+        <p class="stat-value" data-stat="pkgstats.count">—</p>
+        <p class="stat-sub">{m.cardPkgstatsSub}</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stats-sources-title">
+    <header class="section-head">
+      <h2 id="stats-sources-title">{m.sourcesTitle}</h2>
+      <p>{m.sourcesIntro}</p>
+    </header>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            {m.sourcesHeaders.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {m.sourceRows.map((row) => (
+            <tr>
+              <th scope="row"><code>{row.source}</code></th>
+              <td><code data-source-value={row.id}>—</code></td>
+              <td>{row.what}</td>
+              <td>{row.limit}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stats-aur-title">
+    <header class="section-head">
+      <h2 id="stats-aur-title">{m.aurTitle}</h2>
+      <p>{m.aurIntro}</p>
+    </header>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            {m.aurHeaders.map((h) => (
+              <th scope="col">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody data-aur-tbody data-empty-label={m.aurEmpty}>
+          <tr>
+            <td colspan="4">{m.statusLoading}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stats-privacy-title">
+    <h2 id="stats-privacy-title">{m.privacyTitle}</h2>
+    <dl class="stats-ledger">
+      {m.privacyRows.map((row) => (
+        <div class="stats-row">
+          <dt>
+            <strong>{row.scope}</strong>
+            <span class="stats-badge">{row.status}</span>
+          </dt>
+          <dd>{row.detail}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const statusEl = document.querySelector('[data-stats-status]');
+      if (!statusEl) return;
+      const numLocale = statusEl.dataset.numberLocale || 'en-US';
+      const fmt = new Intl.NumberFormat(numLocale);
+      const setStat = (key, val) => {
+        const el = document.querySelector(`[data-stat="${key}"]`);
+        if (el) el.textContent = typeof val === 'number' ? fmt.format(val) : String(val);
+      };
+      const setSource = (id, val) => {
+        const el = document.querySelector(`[data-source-value="${id}"]`);
+        if (el) el.textContent = val;
+      };
+
+      fetch('/api/stats', { headers: { Accept: 'application/json' } })
+        .then((res) => {
+          if (!res.ok) throw new Error('stats-http-error');
+          return res.json();
+        })
+        .then((data) => {
+          setStat('downloads.total', data.downloads?.total ?? 0);
+          setStat('downloads.iso', data.downloads?.iso ?? 0);
+          setStat('downloads.vm', data.downloads?.vm ?? 0);
+          setStat('downloads.mediaLast30Days', data.downloads?.mediaLast30Days ?? 0);
+          setStat('github.stars', data.github?.available ? data.github.stars : '—');
+          setStat('pkgstats.count', data.pkgstats?.available ? data.pkgstats.count : '—');
+
+          setSource('media-iso', fmt.format(data.downloads?.iso ?? 0));
+          setSource('media-vm', fmt.format(data.downloads?.vm ?? 0));
+          setSource('gh-releases', data.github?.available ? fmt.format(data.downloads?.githubReleases ?? 0) : '—');
+          setSource(
+            'aur-votes',
+            data.aur?.available
+              ? `${fmt.format(data.aur.totalVotes)} / ${Number(data.aur.peakPopularity ?? 0).toFixed(2)}`
+              : '—',
+          );
+          setSource(
+            'arch-pkgstats',
+            data.pkgstats?.available
+              ? `${fmt.format(data.pkgstats.count)} / ${fmt.format(data.pkgstats.samples)}`
+              : '—',
+          );
+
+          const tbody = document.querySelector('[data-aur-tbody]');
+          if (tbody) {
+            tbody.textContent = '';
+            const pkgs = Array.isArray(data.aur?.packages) ? data.aur.packages : [];
+            if (!pkgs.length) {
+              const tr = document.createElement('tr');
+              const td = document.createElement('td');
+              td.colSpan = 4;
+              td.textContent = tbody.dataset.emptyLabel || '—';
+              tr.appendChild(td);
+              tbody.appendChild(tr);
+            } else {
+              for (const pkg of pkgs) {
+                const tr = document.createElement('tr');
+                const th = document.createElement('th');
+                th.scope = 'row';
+                const codeName = document.createElement('code');
+                codeName.textContent = pkg.name;
+                th.appendChild(codeName);
+                const tdVer = document.createElement('td');
+                const codeVer = document.createElement('code');
+                codeVer.textContent = pkg.version;
+                tdVer.appendChild(codeVer);
+                const tdVotes = document.createElement('td');
+                tdVotes.textContent = fmt.format(pkg.votes ?? 0);
+                const tdPop = document.createElement('td');
+                tdPop.textContent = Number(pkg.popularity ?? 0).toFixed(2);
+                tr.append(th, tdVer, tdVotes, tdPop);
+                tbody.appendChild(tr);
+              }
+            }
+          }
+
+          const updated = data.updatedAt ? new Date(data.updatedAt).toLocaleString(numLocale) : '';
+          statusEl.textContent = updated
+            ? `${statusEl.dataset.labelReady}: ${updated}`
+            : statusEl.dataset.labelReady || '';
+        })
+        .catch(() => {
+          statusEl.textContent = statusEl.dataset.labelUnavailable || '';
+          const tbody = document.querySelector('[data-aur-tbody]');
+          if (tbody) {
+            tbody.textContent = '';
+            const tr = document.createElement('tr');
+            const td = document.createElement('td');
+            td.colSpan = 4;
+            td.textContent = tbody.dataset.emptyLabel || '—';
+            tr.appendChild(td);
+            tbody.appendChild(tr);
+          }
+        });
+    })();
+  </script>
+</SiteLayout>
+
+<style>
+  .stats-hero h1 {
+    max-width: 22ch;
+  }
+
+  .stats-status {
+    margin: 0 0 1rem;
+    color: var(--ink-muted);
+    font: 500 0.8rem var(--font-mono);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-card {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .stat-label {
+    margin: 0;
+    color: var(--ink-muted);
+    font: 500 0.78rem var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .stat-value {
+    margin: 0;
+    color: var(--ink);
+    font: 600 2rem/1.1 var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-sub {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+  }
+
+  .stats-ledger {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  .stats-row {
+    display: grid;
+    gap: 0.4rem;
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .stats-row dt {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .stats-badge {
+    color: var(--signal);
+    font: 500 0.75rem var(--font-mono);
+  }
+
+  .stats-row dd {
+    margin: 0;
+    color: var(--ink-muted);
+    max-width: var(--measure);
+  }
+</style>

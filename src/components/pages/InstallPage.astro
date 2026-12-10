@@ -3,6 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import EcosystemNav from '../../components/EcosystemNav.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
 import ReleaseClarity from '../../components/ReleaseClarity.astro';
+import DownloadStatsChip from '../../components/DownloadStatsChip.astro';
 import { candidate, editions, latestTagged, releases } from '../../data/product';
 import { download, downloadTag, packageRelease, packageTag } from '../../data/download';
 import { features } from '../../data/features';
@@ -84,7 +85,7 @@ const installStructuredData = {
       </p>
     </div>
     <p class="cta-row download-row">
-      <a class="cta primary" href={download.iso.url}>
+      <a class="cta primary" href="/dl/iso">
         {m.descargarLaIsoActual(download.iso.sizeLabel)}
       </a>
       <a class="cta secondary" href={L('/try')}>
@@ -100,6 +101,7 @@ const installStructuredData = {
         {m.orgsCtaLabel}
       </a>
     </p>
+    <DownloadStatsChip locale={locale} metric="total" />
     <p>
       {m.tambienAnunciadaEnLa} <a href={download.releaseUrl}>{m.paginaDeLaRelease(downloadTag)}</a>.{' '}
       {m.verificaCadaCopiaConEl} <a href={download.checksumUrl}>{m.checksumSha256}</a> {m.yLa}{' '}

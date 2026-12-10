@@ -15,8 +15,21 @@ const walk = (dir) => {
 };
 walk(DIST);
 
+const VERCEL_CONFIG = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+const SERVERLESS_PREFIXES = [
+  '/api/',
+  ...(Array.isArray(VERCEL_CONFIG.rewrites)
+    ? VERCEL_CONFIG.rewrites
+        .map((rule) => String(rule.source ?? '').split(':')[0])
+        .filter((prefix) => prefix.startsWith('/') && prefix.length > 1)
+    : []),
+];
+
 const exists = (path) => {
   const clean = decodeURIComponent(path.split(/[?#]/)[0]);
+  if (SERVERLESS_PREFIXES.some((prefix) => clean === prefix.replace(/\/$/, '') || clean.startsWith(prefix))) {
+    return true;
+  }
   const target = join(DIST, clean);
   return (
     (existsSync(target) && (statSync(target).isFile() || existsSync(join(target, 'index.html')))) ||

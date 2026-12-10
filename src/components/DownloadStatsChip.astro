@@ -1,0 +1,81 @@
+---
+import { localizePath, type Locale } from '../i18n/ui';
+import { messages } from '../i18n/messages/stats';
+
+interface Props {
+  locale: Locale;
+  metric?: 'total' | 'iso' | 'vm';
+}
+
+const { locale, metric = 'total' } = Astro.props;
+const m = messages[locale];
+const statsHref = localizePath('/stats/', locale);
+const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
+---
+
+<p
+  class="dl-stats-chip"
+  data-dl-stats-chip
+  data-metric={metric}
+  data-number-locale={numberLocale}
+  data-suffix={m.chipVerifiedSuffix}
+  hidden
+>
+  <span class="dl-stats-count" data-dl-stats-value></span>
+  <span aria-hidden="true">·</span>
+  <a href={statsHref}>{m.chipOpenMetricsLink}</a>
+</p>
+
+<script is:inline>
+  (() => {
+    const chips = [...document.querySelectorAll('[data-dl-stats-chip]')];
+    if (!chips.length) return;
+    fetch('/api/stats', { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !data.downloads) return;
+        const threshold = Number(data.displayThreshold ?? 100);
+        const total = Number(data.downloads.total ?? 0);
+        if (total < threshold) return;
+        for (const chip of chips) {
+          const metric = chip.dataset.metric || 'total';
+          const value = Number(data.downloads[metric] ?? total);
+          if (value <= 0) continue;
+          const fmt = new Intl.NumberFormat(chip.dataset.numberLocale || 'en-US');
+          const valueEl = chip.querySelector('[data-dl-stats-value]');
+          if (valueEl) {
+            valueEl.textContent = `${fmt.format(value)} ${chip.dataset.suffix || ''}`.trim();
+          }
+          chip.hidden = false;
+        }
+      })
+      .catch(() => {
+        // Keep chip hidden when /api/stats is unavailable (e.g. local static preview).
+      });
+  })();
+</script>
+
+<style>
+  .dl-stats-chip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.25rem 0 0.75rem;
+    padding: 0.28rem 0.65rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--panel);
+    color: var(--ink-muted);
+    font: 500 0.78rem var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dl-stats-chip[hidden] {
+    display: none;
+  }
+
+  .dl-stats-count {
+    color: var(--ink);
+  }
+</style>
