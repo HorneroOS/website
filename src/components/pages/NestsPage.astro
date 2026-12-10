@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import nestsData from '../../data/nests.json';
 import { localizePath, type Locale } from '../../i18n/ui';
@@ -79,12 +80,12 @@ const nests = nestsData.nests;
               </dl>
               <div class="nest-cmd">
                 <span class="nest-cmd-label">{m.applyCmdLabel}</span>
-                <div class="nest-cmd-row">
+                <div class="cmd-block">
                   <pre tabindex="0"><code>{applyCmd}</code></pre>
                   <button
                     type="button"
                     class="copy-btn"
-                    data-copy-nest={applyCmd}
+                    data-copy-text={applyCmd}
                     data-label-copy={m.copyLabel}
                     data-label-copied={m.copiedLabel}
                     aria-label={m.copyAria(nest.name)}
@@ -116,7 +117,19 @@ const nests = nestsData.nests;
       {m.cliCommands.map((item) => (
         <article class="cli-card">
           <p>{item.label}</p>
-          <pre tabindex="0"><code>{item.cmd}</code></pre>
+          <div class="cmd-block">
+            <pre tabindex="0"><code>{item.cmd}</code></pre>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-text={item.cmd}
+              data-label-copy={m.copyLabel}
+              data-label-copied={m.copiedLabel}
+              aria-label={m.copyAria(item.label)}
+            >
+              {m.copyLabel}
+            </button>
+          </div>
         </article>
       ))}
     </div>
@@ -144,39 +157,15 @@ const nests = nestsData.nests;
       </a>
     </p>
   </section>
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
-
-<script is:inline>
-  (() => {
-    document.querySelectorAll('[data-copy-nest]').forEach((btn) => {
-      let timer = null;
-      btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy-nest') || '';
-        if (!text) return;
-        const copyLabel = btn.getAttribute('data-label-copy') || 'Copy';
-        const copiedLabel = btn.getAttribute('data-label-copied') || 'Copied';
-        try {
-          await navigator.clipboard.writeText(text);
-          btn.textContent = copiedLabel;
-          btn.setAttribute('data-copied', 'true');
-          if (timer) clearTimeout(timer);
-          timer = setTimeout(() => {
-            btn.textContent = copyLabel;
-            btn.removeAttribute('data-copied');
-          }, 1600);
-        } catch {
-          // Clipboard may be unavailable.
-        }
-      });
-    });
-  })();
-</script>
 
 <style>
   .nests-hero h1 {
     max-width: 20ch;
     font-size: clamp(2.2rem, 1.4rem + 3vw, 3.8rem);
-    line-height: 0.98;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
 
   .nests-grid {
@@ -268,43 +257,6 @@ const nests = nestsData.nests;
     letter-spacing: 0.05em;
   }
 
-  .nest-cmd-row {
-    display: flex;
-    align-items: stretch;
-    gap: 0.5rem;
-    min-width: 0;
-  }
-
-  .nest-cmd-row pre {
-    flex: 1;
-    min-width: 0;
-    margin: 0;
-    padding: 0.55rem 0.75rem;
-    font-size: 0.82rem;
-  }
-
-  .copy-btn {
-    flex: none;
-    padding: 0.35rem 0.75rem;
-    border: 1px solid var(--rule-strong);
-    border-radius: var(--radius-small);
-    background: var(--sunken);
-    color: var(--ink);
-    font: 500 0.72rem var(--font-mono);
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-
-  .copy-btn:hover {
-    border-color: var(--signal);
-  }
-
-  .copy-btn[data-copied='true'] {
-    border-color: var(--phosphor);
-    background: var(--phosphor-well);
-    color: var(--on-phosphor-well);
-  }
-
   .safety-list {
     display: grid;
     gap: 0.55rem;
@@ -340,10 +292,8 @@ const nests = nestsData.nests;
     font-size: 0.9rem;
   }
 
-  .cli-card pre {
-    margin: 0;
-    padding: 0.65rem 0.8rem;
-    font-size: 0.8rem;
+  .cli-card .cmd-block {
+    margin-top: auto;
   }
 
   @media (max-width: 900px) {

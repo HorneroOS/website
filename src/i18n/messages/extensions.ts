@@ -14,6 +14,7 @@ const es = {
   elCatalogoOficialDeExtensiones:
     'El catálogo oficial de extensiones de Hornero Shell, con revisiones de código, hashes de payload, capacidades declaradas y comandos de instalación.',
   catalogoOficial: 'Catálogo oficial',
+  eyebrowExtensiones: 'Extensiones Hornero',
   extensiones: 'Extensiones',
   extensionesPropiasParaHorneroShell: 'Extensiones propias para Hornero Shell, publicadas en ',
   elCentroDeControlY: 'El Centro de control y ',
@@ -48,7 +49,10 @@ const es = {
   todasLasUbicaciones: 'Todas las ubicaciones',
   confianza: 'Confianza',
   todosLosNiveles: 'Todos los niveles',
+  limpiarFiltros: 'Limpiar',
   extensionesOficiales: 'extensiones oficiales',
+  comandosYRed: (cmds: number, hosts: number): string => `Comandos: ${cmds} · Red: ${hosts}`,
+  soloLocalSinComandosNiRed: 'Solo local · sin comandos ni red',
   viveEnLaBarra: 'Vive en la barra',
   viveEnElEscritorio: 'Vive en el escritorio',
   correEnSegundoPlano: 'Corre en segundo plano',
@@ -87,7 +91,7 @@ const es = {
   alternativaPorTerminal: 'Alternativa por terminal:',
   requiere: 'Requiere ',
   horneroctlEnEstaRevision: 'horneroctl en esta revisión',
-  oPosteriorPreview29NoSoporta: 'o posterior; las ISOs actuales (como v0.2.0) incluyen el mínimo requerido para ',
+  oPosteriorPreview29NoSoporta: 'o posterior; las ISOs actuales (v0.3.0) incluyen el mínimo requerido para ',
   ningunaExtensionCoincideProbaCon: 'Ninguna extensión coincide. Probá con otra búsqueda o ajustá los filtros.',
   escribiUnaExtension: 'Escribí una extensión',
   lasSuperficiesYLaCompatibilidad:
@@ -95,7 +99,30 @@ const es = {
   todaviaNoHayUnCatalogo: 'Todavía no hay un catálogo público de la comunidad.',
   plantillaInicial: 'Plantilla inicial',
   guiaDeContribucion: 'Guía de contribución',
+  copiar: 'Copiar',
+  copiado: 'Copiado',
+  copiarComandoPara: (v0: string): string => `Copiar comando de instalación para ${v0}`,
   modeloDeSeguridad: 'Modelo de seguridad',
+  nextSteps: [
+    {
+      href: '/apps',
+      meta: 'Software',
+      label: 'Hornero Apps',
+      description: 'Catálogo verificado de aplicaciones con procedencia explícita y perfiles de trabajo.',
+    },
+    {
+      href: '/companion',
+      meta: 'Shell',
+      label: 'Javi, el compañero',
+      description: 'Personajes solo-datos y estados del asistente opcional sobre la misma capa de extensiones.',
+    },
+    {
+      href: '/nests',
+      meta: 'Composiciones',
+      label: 'Hornero Nests',
+      description: 'Combiná extensiones sugeridas, tema, layout y modo en un JSON portátil.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -111,6 +138,7 @@ const en: Messages = {
   elCatalogoOficialDeExtensiones:
     'The official Hornero Shell extension catalogue, with source revisions, payload hashes, declared capabilities and install commands.',
   catalogoOficial: 'Official catalogue',
+  eyebrowExtensiones: 'Hornero Extensions',
   extensiones: 'Extensions',
   extensionesPropiasParaHorneroShell: 'First-party extensions for Hornero Shell, published in ',
   elCentroDeControlY: 'Control Center and ',
@@ -145,7 +173,10 @@ const en: Messages = {
   todasLasUbicaciones: 'All placements',
   confianza: 'Trust',
   todosLosNiveles: 'All trust levels',
+  limpiarFiltros: 'Reset',
   extensionesOficiales: 'official extensions',
+  comandosYRed: (cmds: number, hosts: number): string => `Commands: ${cmds} · Network: ${hosts}`,
+  soloLocalSinComandosNiRed: 'Local only · no commands or network',
   viveEnLaBarra: 'Lives in the bar',
   viveEnElEscritorio: 'Lives on the desktop',
   correEnSegundoPlano: 'Runs in the background',
@@ -184,7 +215,7 @@ const en: Messages = {
   alternativaPorTerminal: 'Terminal alternative:',
   requiere: 'Requires ',
   horneroctlEnEstaRevision: 'horneroctl at this revision',
-  oPosteriorPreview29NoSoporta: 'or later; current ISOs (such as v0.2.0) include the minimum horneroctl needed for ',
+  oPosteriorPreview29NoSoporta: 'or later; current ISOs (v0.3.0) include the minimum horneroctl needed for ',
   ningunaExtensionCoincideProbaCon: 'No extensions match. Try another search or adjust the filters.',
   escribiUnaExtension: 'Write an extension',
   lasSuperficiesYLaCompatibilidad:
@@ -192,7 +223,30 @@ const en: Messages = {
   todaviaNoHayUnCatalogo: 'There is no public community catalogue yet.',
   plantillaInicial: 'Starter template',
   guiaDeContribucion: 'Contribution guide',
+  copiar: 'Copy',
+  copiado: 'Copied',
+  copiarComandoPara: (v0: string): string => `Copy install command for ${v0}`,
   modeloDeSeguridad: 'Security model',
+  nextSteps: [
+    {
+      href: '/apps',
+      meta: 'Software',
+      label: 'Hornero Apps',
+      description: 'Verified application catalog with explicit provenance and workstation profiles.',
+    },
+    {
+      href: '/companion',
+      meta: 'Shell',
+      label: 'Javi, the companion',
+      description: 'Data-only characters and optional assistant states built on the same extension layer.',
+    },
+    {
+      href: '/nests',
+      meta: 'Compositions',
+      label: 'Hornero Nests',
+      description: 'Bundle suggested extensions, theme, layout, and mode into one portable JSON file.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

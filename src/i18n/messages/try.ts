@@ -1,5 +1,6 @@
 // Message catalog for TryPage.astro — Rioplatense Spanish source shape + English parity.
 import type { Locale } from '../ui';
+import { appsCatalog } from '../../data/product';
 
 const es = {
   pageTitle: 'Probar HorneroOS | Hornero Playground (Navegador, VM local y Live USB)',
@@ -88,6 +89,7 @@ docker compose -f browser/streaming/docker-compose.yml up -d`,
   vmDownloadSigLabel: 'Firma GPG .sig',
   vmDownloadManifestLabel: 'Manifiesto .manifest.json',
   vmDownloadReleaseLabel: 'Release v0.3.0',
+  copyShaAria: 'Copiar SHA-256 del QCOW2',
   vmDownloadQuickstartLabel: 'Inicio rápido en QEMU/KVM (descomprimir, verificar y bootear con overlay efímero)',
   vmDownloadQuickstartCmd: (name: string): string => `# 1. Verificá integridad y firma antes de descomprimir
 sha256sum -c ${name}.sha256
@@ -195,7 +197,7 @@ zstd -d ${name}
   --verify-sha256 /ruta/a/horneroos.qcow2.sha256 \\
   --ephemeral
 
-# O bootear directo la ISO oficial v0.2.0:
+# O bootear directo la ISO oficial v0.3.0:
 ./launchers/qemu/hornero-vm-run.sh --iso /ruta/a/horneroos-0.3.0-x86_64.iso`,
       caveat: 'Requiere /dev/kvm y qemu-system-x86_64 en Linux. Usá --dry-run para inspeccionar los argumentos antes de lanzar.',
     },
@@ -314,9 +316,29 @@ horneroctl capture record`,
   nextLinksTitle: 'Seguir explorando',
   nextLinks: [
     { label: 'Descargar ISO o instalar en Arch', href: '/install' },
-    { label: 'Explorar Hornero Apps (287 apps)', href: '/apps' },
+    { label: `Explorar Hornero Apps (${appsCatalog.total_apps} apps)`, href: '/apps' },
     { label: 'Recorrer Hornero Welcome', href: '/welcome' },
     { label: 'Guía completa en Docs', href: '/docs/getting-started/try-horneroos/' },
+  ],
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Instalación',
+      label: 'Descargar la ISO v0.3.0',
+      note: 'Pasate a disco real con la ISO x86_64 firmada o instalá los paquetes sobre Arch.',
+    },
+    {
+      href: '/welcome',
+      kicker: 'Primer arranque',
+      label: 'Recorrer Hornero Welcome',
+      note: 'Conocé el vuelo inicial de 9 escenas que aparece al iniciar la sesión por primera vez.',
+    },
+    {
+      href: '/docs/getting-started/try-horneroos/',
+      kicker: 'Documentación',
+      label: 'Guía completa en Docs',
+      note: 'Detalles de QEMU/KVM, flags de VirGL, aceleración 3D y diagnóstico en vivo.',
+    },
   ],
 };
 
@@ -409,6 +431,7 @@ docker compose -f browser/streaming/docker-compose.yml up -d`,
   vmDownloadSigLabel: 'GPG signature .sig',
   vmDownloadManifestLabel: 'Manifest .manifest.json',
   vmDownloadReleaseLabel: 'Release v0.3.0',
+  copyShaAria: 'Copy QCOW2 SHA-256 checksum',
   vmDownloadQuickstartLabel: 'Quickstart on QEMU/KVM (verify, decompress, and boot with ephemeral CoW overlay)',
   vmDownloadQuickstartCmd: (name: string): string => `# 1. Verify checksum and GPG signature before decompressing
 sha256sum -c ${name}.sha256
@@ -635,9 +658,29 @@ horneroctl capture record`,
   nextLinksTitle: 'Keep exploring',
   nextLinks: [
     { label: 'Download ISO or install on Arch', href: '/install' },
-    { label: 'Explore Hornero Apps (287 apps)', href: '/apps' },
+    { label: `Explore Hornero Apps (${appsCatalog.total_apps} apps)`, href: '/apps' },
     { label: 'Tour Hornero Welcome', href: '/welcome' },
     { label: 'Read full Try guide in Docs', href: '/docs/getting-started/try-horneroos/' },
+  ],
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Installation',
+      label: 'Download the v0.3.0 ISO',
+      note: 'Move to real hardware with the signed x86_64 ISO or layer packages onto Arch.',
+    },
+    {
+      href: '/welcome',
+      kicker: 'First boot',
+      label: 'Tour Hornero Welcome',
+      note: 'Preview the 9-scene Signal Flight onboarding shown on your first desktop login.',
+    },
+    {
+      href: '/docs/getting-started/try-horneroos/',
+      kicker: 'Documentation',
+      label: 'Read full Try guide in Docs',
+      note: 'QEMU/KVM flags, VirGL acceleration notes, and live-session troubleshooting.',
+    },
   ],
 };
 

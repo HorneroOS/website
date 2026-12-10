@@ -79,6 +79,29 @@ const es = {
       command: 'systemctl status app-agents.slice app-models.slice app-games.slice',
     },
   ],
+  copyLabel: 'Copiar',
+  copiedLabel: 'Copiado',
+  copyAria: 'Copiar comando al portapapeles',
+  nextSteps: [
+    {
+      href: '/nests',
+      kicker: 'Personalización',
+      label: 'Personalidades Visuales y Nests',
+      note: 'Elegí un preset completo (Cozy, Signal, Kawaii, Quiet, Neo o Arcade) y aplicalo con un comando.',
+    },
+    {
+      href: '/studio',
+      kicker: 'CH 02 · Creativo',
+      label: 'Conocer HorneroOS Studio',
+      note: 'Especializaciones de audio, video, diseño y 3D construidas sobre esta misma base.',
+    },
+    {
+      href: '/gaming',
+      kicker: 'CH 03 · Juego',
+      label: 'Conocer HorneroOS Gaming',
+      note: 'Kernels multi-proveedor, perfiles SCX, app-games.slice y lanzadores a elección.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -158,6 +181,29 @@ const en: Messages = {
       title: 'Systemd slices for mixed workloads',
       text: 'app-agents.slice (CPUWeight=50, MemoryHigh=60%) and app-models.slice (CPUWeight=20, MemoryHigh=50%) bound coding agents and local models, while app-studio.slice (CPUWeight=150) and app-games.slice (CPUWeight=200) protect interactive creative and gaming sessions.',
       command: 'systemctl status app-agents.slice app-models.slice app-games.slice',
+    },
+  ],
+  copyLabel: 'Copy',
+  copiedLabel: 'Copied',
+  copyAria: 'Copy command to clipboard',
+  nextSteps: [
+    {
+      href: '/nests',
+      kicker: 'Personalization',
+      label: 'Visual Personalities & Nests',
+      note: 'Pick a curated starter setup (Cozy, Signal, Kawaii, Quiet, Neo, or Arcade) in one command.',
+    },
+    {
+      href: '/studio',
+      kicker: 'CH 02 · Creative',
+      label: 'Explore HorneroOS Studio',
+      note: 'Audio, video, design, and 3D specializations layered on top of this same desktop.',
+    },
+    {
+      href: '/gaming',
+      kicker: 'CH 03 · Gaming',
+      label: 'Explore HorneroOS Gaming',
+      note: 'Multi-provider kernels, SCX profiles, app-games.slice, and opt-in launchers.',
     },
   ],
 };

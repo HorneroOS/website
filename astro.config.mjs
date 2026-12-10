@@ -11,7 +11,9 @@ import rehypeTaskLabels from './src/lib/rehype-task-labels.mjs';
 // (scripts/sync-product-data.mjs --fetch-only); see docs/PRODUCT_DATA.md.
 const pins = JSON.parse(readFileSync(new URL('./src/data/product/pins.json', import.meta.url), 'utf8'));
 const captureData = JSON.parse(readFileSync(new URL('./src/data/capture-slots.json', import.meta.url), 'utf8'));
-const capturedSlots = (Array.isArray(captureData) ? captureData : captureData.slots).filter((s) => s.status === 'captured' && s.file);
+const capturedSlots = (Array.isArray(captureData) ? captureData : captureData.slots).filter(
+  (s) => s.status === 'captured' && s.file && s.kind !== 'clip',
+);
 const capturedFiles = Object.fromEntries(capturedSlots.map((s) => [s.id, s.file]));
 
 // Copy website-master captures referenced by HorneroOS/docs into dist/captures/

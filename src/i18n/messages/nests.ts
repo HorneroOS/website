@@ -58,6 +58,26 @@ const es = {
     '¿Armaste una combinación propia con Shell 2.0.0 y Personalidades Visuales? Exportá tu JSON con horneroctl nest export, verificá que cumpla con nest.schema.json (licencia abierta y sin rutas locales) y abrí un Pull Request en HorneroOS/config.',
   contributeCtaRepo: 'Ver perfiles y esquema en HorneroOS/config',
   contributeCtaPr: 'Guía de contribución',
+  nextSteps: [
+    {
+      href: '/showroom',
+      meta: 'Capturas y clips',
+      label: 'Ver Nests en el Showroom',
+      description: 'Recorré las capturas 1080p y clips reales de movimiento de cada composición.',
+    },
+    {
+      href: '/themes',
+      meta: 'Apariencia',
+      label: 'Temas y paletas',
+      description: 'Explorá los 25 aspectos que podés combinar dentro de tu propio Nest.',
+    },
+    {
+      href: '/layouts',
+      meta: 'Topología',
+      label: 'Los 13 layouts de barras',
+      description: 'Inspeccioná cada preset de barra antes de exportarlo en un Nest.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -118,6 +138,26 @@ const en: Messages = {
     'Built a clean composition with Shell 2.0.0 and Visual Personalities? Export your JSON with horneroctl nest export, confirm it validates against nest.schema.json (open license, no personal paths), and open a Pull Request in HorneroOS/config.',
   contributeCtaRepo: 'Inspect Nests & schema in HorneroOS/config',
   contributeCtaPr: 'Contribution guide',
+  nextSteps: [
+    {
+      href: '/showroom',
+      meta: 'Stills & clips',
+      label: 'See Nests in the Showroom',
+      description: 'Browse 1080p captures and live motion clips for every starter composition.',
+    },
+    {
+      href: '/themes',
+      meta: 'Appearance',
+      label: 'Themes & palettes',
+      description: 'Explore all 25 coordinated looks you can bundle inside your own Nest.',
+    },
+    {
+      href: '/layouts',
+      meta: 'Topology',
+      label: 'All 13 bar layouts',
+      description: 'Inspect every bar preset before exporting it into a portable Nest.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

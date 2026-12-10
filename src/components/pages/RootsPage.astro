@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
-import RootsExplorer from '../RootsExplorer.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import StoryTimeline from '../../components/StoryTimeline.astro';
 import poster199x from '../../assets/brand/hornero-199x-poster.jpg';
 import { story } from '../../data/story';
@@ -29,8 +28,8 @@ const currentRelease = releases.find((release) => release.status === 'tagged');
 >
   <section class="intro section">
     <p class="plate-id">
-      <strong>Archivo 2018 — hoy</strong>
-      <span>Las raíces del proyecto</span>
+      <strong>{m.plateKicker}</strong>
+      <span>{m.plateSub}</span>
     </p>
     <h1>{m.raices}</h1>
     <p>{m.horneroEmpezoComoUnaConfiguracion}</p>
@@ -215,19 +214,19 @@ const currentRelease = releases.find((release) => release.status === 'tagged');
       .
     </p>
   </section>
-  <RootsExplorer locale={locale} />
-  <EcosystemBatch2Nav locale={locale} current="/roots" />
+
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <style>
   .intro {
-    padding-block: clamp(1rem, 4vw, 4rem) 1.5rem;
+    padding-block: clamp(1rem, 4vw, 3.5rem) 1.5rem;
   }
   .intro h1 {
     margin-top: 0.7rem;
-    font-size: clamp(3rem, 2rem + 5vw, 6.2rem);
-    line-height: 0.98;
-    letter-spacing: -0.055em;
+    font-size: var(--step-3);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
   .intro h1 em {
     color: var(--signal);
@@ -364,9 +363,9 @@ const currentRelease = releases.find((release) => release.status === 'tagged');
     margin-bottom: 1.5rem;
   }
   .timeline-head h2 {
-    font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.4rem);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
+    font-size: var(--step-2);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
   .timeline-head p {
     max-width: 58ch;
@@ -380,7 +379,9 @@ const currentRelease = releases.find((release) => release.status === 'tagged');
   .poster {
     margin: 0;
     border: 1px solid var(--rule);
+    border-radius: var(--radius);
     background: var(--panel);
+    overflow: hidden;
   }
   .poster img {
     width: 100%;
@@ -398,9 +399,9 @@ const currentRelease = releases.find((release) => release.status === 'tagged');
     gap: 1rem;
   }
   .identity-copy h2 {
-    font-size: clamp(1.7rem, 1.2rem + 2vw, 2.8rem);
-    line-height: 1.05;
-    letter-spacing: -0.04em;
+    font-size: var(--step-2);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
   .identity-copy p {
     max-width: 50ch;
@@ -414,15 +415,5 @@ const currentRelease = releases.find((release) => release.status === 'tagged');
     .identity {
       grid-template-columns: 1.1fr 0.9fr;
     }
-  }
-</style>
-
-<style>
-  /* Per-page direction: roots as an archival timeline. */
-  .repo-mark {
-    font-family: var(--font-mono);
-  }
-  .lineage-grid > * {
-    border-radius: 2px;
   }
 </style>

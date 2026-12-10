@@ -14,7 +14,12 @@ const { items, locale } = Astro.props;
 <div class="faq-list">
   {items.map((item) => (
     <details class="faq-item" id={`faq-${item.id}`}>
-      <summary>{item.question[locale]}</summary>
+      <summary>
+        <span>{item.question[locale]}</span>
+        <svg class="faq-chevron" aria-hidden="true" viewBox="0 0 14 14" width="14" height="14" fill="none">
+          <path d="M3 5.25 7 9.25l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </summary>
       <p>{item.answer[locale]}</p>
     </details>
   ))}
@@ -31,19 +36,47 @@ const { items, locale } = Astro.props;
   }
 
   .faq-item summary {
-    padding: 1rem 0.25rem;
-    font: 600 var(--step-0) var(--font-display);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    padding: 0.95rem 0.5rem;
+    color: var(--ink);
+    font: 600 var(--step-0)/1.35 var(--font-display);
     cursor: pointer;
+    list-style: none;
+    transition: background-color var(--dur-short) var(--ease-standard);
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary:hover {
+    background: color-mix(in srgb, var(--panel) 65%, transparent);
   }
 
   .faq-item summary:focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: 3px;
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-small);
+  }
+
+  .faq-chevron {
+    flex: none;
+    color: var(--signal);
+    transition: transform var(--dur-short) var(--ease-standard);
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
   }
 
   .faq-item p {
-    max-width: 68ch;
-    padding: 0 0.25rem 1.1rem;
+    max-width: var(--measure);
+    padding: 0 0.5rem 1.15rem;
     color: var(--ink-muted);
+    line-height: 1.62;
   }
 </style>

@@ -11,7 +11,7 @@ const es = {
   eyebrowArch: 'x86_64 · Arch + Flatpak + WebApp',
   heroTitle: 'Un solo lugar para software con procedencia real.',
   heroLede:
-    'Hornero Apps unifica repositorios oficiales de Arch, Flathub, canales firmados de proveedores, AppImages, Web Apps aisladas y AUR opt-in detrás de un catálogo declarativo firmado (catalog/apps.v1.json). Viene integrado de fábrica en la ISO offline-capable firmada v0.2.0 (7.0 GB), en el QCOW2 Desktop preinstalado v0.2.0 (2.0 GB) y en AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1), junto a Hornero Signal y Hornero Welcome.',
+    'Hornero Apps unifica repositorios oficiales de Arch, Flathub, canales firmados de proveedores, AppImages, Web Apps aisladas y AUR opt-in detrás de un catálogo declarativo firmado (catalog/apps.v1.json). Viene integrado de fábrica en la ISO offline-capable firmada v0.3.0 (3.2 GB), en el QCOW2 Desktop preinstalado v0.3.0 (2.0 GB) y en los paquetes AUR junto a Hornero Signal y Hornero Welcome.',
   ctaCatalog: 'Explorar el catálogo',
   ctaProfiles: 'Ver perfiles de trabajo',
   ctaDocs: 'Leer guía técnica',
@@ -61,6 +61,8 @@ const es = {
   allProvenances: 'Todas las procedencias',
   resetFilters: 'Limpiar filtros',
   resultCount: (visible: number, total: number): string => `Mostrando ${visible} de ${total} aplicaciones`,
+  showMoreApps: (remaining: number): string => `Mostrar más aplicaciones (${remaining} restantes)`,
+  showAllApps: 'Mostrar todas',
   emptyTitle: 'Ninguna aplicación coincide con esos filtros.',
   emptyHint: 'Probá limpiando los filtros o buscando por otro término.',
   featuredBadge: 'Destacada',
@@ -130,6 +132,7 @@ const es = {
     },
   ],
   limitsEyebrow: 'Límites honestos',
+  limitsSubEyebrow: 'Transparencia',
   limitsTitle: 'Lo que Hornero Apps promete y lo que no',
   limitsItems: [
     {
@@ -154,8 +157,26 @@ const es = {
     { label: 'Guía de Hornero Apps', href: '/docs/desktop/hornero-apps/' },
     { label: 'ADR: Arquitectura de Hornero Apps', href: '/docs/architecture/adr-hornero-apps/' },
     { label: 'Modelo de amenazas', href: '/docs/architecture/hornero-apps-threat-model/' },
-    { label: 'Explorar Hornero Welcome', href: '/welcome' },
-    { label: 'HorneroOS para organizaciones (manifiestos y políticas)', href: '/organizations' },
+  ],
+  nextSteps: [
+    {
+      href: '/welcome',
+      meta: 'Primer inicio',
+      label: 'Hornero Welcome',
+      description: 'Elegí perfiles de estación de trabajo desde First Flight con vista previa reversible.',
+    },
+    {
+      href: '/extensions',
+      meta: 'PluginKit 3',
+      label: 'Extensiones del shell',
+      description: 'Widgets y paneles oficiales con permisos declarados y verificación SHA-256.',
+    },
+    {
+      href: '/organizations',
+      meta: 'Gobernanza',
+      label: 'HorneroOS para organizaciones',
+      description: 'Políticas verified-only, manifiestos reproducibles y auditoría local para flotas.',
+    },
   ],
 };
 
@@ -171,7 +192,7 @@ const en: Messages = {
   eyebrowArch: 'x86_64 · Arch + Flatpak + WebApp',
   heroTitle: 'One place for software with clear provenance.',
   heroLede:
-    'Hornero Apps unifies official Arch repositories, Flathub, signed vendor channels, AppImages, isolated Web Apps, and opt-in AUR behind a signed declarative catalog (catalog/apps.v1.json). Built into the signed offline-capable v0.2.0 ISO (7.0 GB), the signed v0.2.0 preinstalled Desktop QCOW2 (2.0 GB), and AUR (hornero-shell 1.6.1-2, hornero-config 0.6.0-1, horneroctl-bin 0.2.0_preview63-1) alongside Hornero Signal and Hornero Welcome.',
+    'Hornero Apps unifies official Arch repositories, Flathub, signed vendor channels, AppImages, isolated Web Apps, and opt-in AUR behind a signed declarative catalog (catalog/apps.v1.json). Built into the signed offline-capable v0.3.0 ISO (3.2 GB), the signed v0.3.0 preinstalled Desktop QCOW2 (2.0 GB), and AUR packages alongside Hornero Signal and Hornero Welcome.',
   ctaCatalog: 'Explore catalog',
   ctaProfiles: 'Workstation profiles',
   ctaDocs: 'Read technical guide',
@@ -221,6 +242,8 @@ const en: Messages = {
   allProvenances: 'All provenance tiers',
   resetFilters: 'Reset filters',
   resultCount: (visible: number, total: number): string => `Showing ${visible} of ${total} applications`,
+  showMoreApps: (remaining: number): string => `Show more applications (${remaining} remaining)`,
+  showAllApps: 'Show all',
   emptyTitle: 'No applications match those filters.',
   emptyHint: 'Try clearing filters or searching with a broader term.',
   featuredBadge: 'Featured',
@@ -290,6 +313,7 @@ const en: Messages = {
     },
   ],
   limitsEyebrow: 'Honest limits',
+  limitsSubEyebrow: 'Transparency',
   limitsTitle: 'What Hornero Apps guarantees and what it does not',
   limitsItems: [
     {
@@ -314,8 +338,26 @@ const en: Messages = {
     { label: 'Hornero Apps guide', href: '/docs/desktop/hornero-apps/' },
     { label: 'ADR: Hornero Apps architecture', href: '/docs/architecture/adr-hornero-apps/' },
     { label: 'Hornero Apps threat model', href: '/docs/architecture/hornero-apps-threat-model/' },
-    { label: 'Explore Hornero Welcome', href: '/welcome' },
-    { label: 'HorneroOS for Organizations (manifests & policies)', href: '/organizations' },
+  ],
+  nextSteps: [
+    {
+      href: '/welcome',
+      meta: 'First run',
+      label: 'Hornero Welcome',
+      description: 'Pick workstation profiles during First Flight with reversible previews.',
+    },
+    {
+      href: '/extensions',
+      meta: 'PluginKit 3',
+      label: 'Shell extensions',
+      description: 'Official widgets and panels with declared capabilities and SHA-256 verification.',
+    },
+    {
+      href: '/organizations',
+      meta: 'Governance',
+      label: 'HorneroOS for Organizations',
+      description: 'Verified-only policies, reproducible manifests, and local audit trails for fleets.',
+    },
   ],
 };
 

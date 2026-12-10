@@ -102,6 +102,26 @@ const es = {
         'Si usás HorneroOS en diario y querés ayudar a visibilizar instalaciones activas de forma anónima, podés instalar el paquete estándar pkgstats de Arch Linux.',
     },
   ],
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Gateway /dl/iso',
+      label: 'Descargar ISO y verificar',
+      note: 'Obtené la ISO x86_64 firmada con verificación SHA-256/GPG en el navegador.',
+    },
+    {
+      href: '/try',
+      kicker: 'Gateway /dl/vm',
+      label: 'Probar en VM (QCOW2)',
+      note: 'Evaluá HorneroOS en QEMU/KVM, Quickemu o un entorno self-hosted.',
+    },
+    {
+      href: '/validation/',
+      kicker: 'Evidencia QA',
+      label: 'Matriz de validación',
+      note: 'Soporte de compositores Wayland, cobertura de hardware y archivo de capturas.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -205,6 +225,26 @@ const en: Messages = {
       status: 'Optional',
       detail:
         'If you daily-drive HorneroOS and want to contribute anonymously to active-install counts, you can install Arch Linux’s standard pkgstats package.',
+    },
+  ],
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Gateway /dl/iso',
+      label: 'Download & verify ISO',
+      note: 'Get the signed x86_64 ISO with in-browser SHA-256/GPG verification.',
+    },
+    {
+      href: '/try',
+      kicker: 'Gateway /dl/vm',
+      label: 'Try in a VM (QCOW2)',
+      note: 'Evaluate HorneroOS in QEMU/KVM, Quickemu, or a self-hosted playground.',
+    },
+    {
+      href: '/validation/',
+      kicker: 'QA evidence',
+      label: 'Validation matrix',
+      note: 'Wayland compositor guarantees, hardware coverage, and capture provenance.',
     },
   ],
 };

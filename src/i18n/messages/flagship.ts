@@ -12,15 +12,6 @@ const es = {
   wallLede: 'Carrusel en paralelogramo diagonal de 45° con los fondos reales del catálogo y explorador de reveals. Demo de navegador, no captura: los modos reales son circular, diagonal, aperture, crossfade y scanline.',
   wallPrev: 'Anterior', wallNext: 'Siguiente', wallPlay: 'Reproducir reveal', wallPause: 'Pausar', wallMode: 'Modo de reveal', wallProgress: 'Progreso del reveal',
   wallNote: 'La animación corre solo si está visible y en reproducción; con movimiento reducido queda estática. Costo en reposo: cero.',
-  navTitle: 'Recorrido flagship Living Desktop', navLede: 'Las seis superficies insignia, con datos del catálogo de producto.',
-  navItems: {
-    desktopLabel: 'Desktop', desktopNote: (l: number, th: number) => `${l} layouts · ${th} temas`,
-    modesLabel: 'Modos', modesNote: '5 modos × 4 perfiles',
-    chromaticLabel: 'Chromatic', chromaticNote: 'semilla OKLab → roles',
-    wallpapersLabel: 'Fondos', wallpapersNote: (w: number) => `${w} fotografías · 5 reveals`,
-    welcomeLabel: 'Welcome', welcomeNote: 'Recorrido inicial',
-    companionLabel: 'Javi / Companion', companionNote: (e: number) => `${e} extensiones`,
-  },
 };
 export type Messages = typeof es;
 const en: Messages = {
@@ -36,14 +27,5 @@ const en: Messages = {
   wallLede: 'A 45° diagonal parallelogram carousel with the real catalogue wallpapers plus a reveal explorer. Browser demo, not a screenshot: the real modes are circular, diagonal, aperture, crossfade and scanline.',
   wallPrev: 'Previous', wallNext: 'Next', wallPlay: 'Play reveal', wallPause: 'Pause', wallMode: 'Reveal mode', wallProgress: 'Reveal progress',
   wallNote: 'Animation runs only while visible and playing; with reduced motion it stays static. Idle cost: zero.',
-  navTitle: 'Flagship Living Desktop tour', navLede: 'The six flagship surfaces, with product catalogue data.',
-  navItems: {
-    desktopLabel: 'Desktop', desktopNote: (l: number, th: number) => `${l} layouts · ${th} themes`,
-    modesLabel: 'Modes', modesNote: '5 modes × 4 profiles',
-    chromaticLabel: 'Chromatic', chromaticNote: 'OKLab seed → roles',
-    wallpapersLabel: 'Wallpapers', wallpapersNote: (w: number) => `${w} photographs · 5 reveals`,
-    welcomeLabel: 'Welcome', welcomeNote: 'First-run tour',
-    companionLabel: 'Javi / Companion', companionNote: (e: number) => `${e} extensions`,
-  },
 };
 export const messages: Record<Locale, Messages> = { es, en };

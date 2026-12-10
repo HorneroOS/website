@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import FlagshipNav from '../FlagshipNav.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/welcome';
 
@@ -156,7 +156,19 @@ const L = (path: string) => localizePath(path, locale);
 
     <div class="cli-box">
       <p class="eyebrow"><b>{m.cliEyebrow}</b></p>
-      <pre tabindex="0"><code>{m.cliCommands}</code></pre>
+      <div class="cmd-block">
+        <pre tabindex="0"><code>{m.cliCommands}</code></pre>
+        <button
+          type="button"
+          class="copy-btn"
+          data-copy-text={m.cliCommands}
+          data-label-copy={m.copiar}
+          data-label-copied={m.copiado}
+          aria-label={m.copiarCli}
+        >
+          {m.copiar}
+        </button>
+      </div>
     </div>
 
     <div class="related-strip">
@@ -170,14 +182,15 @@ const L = (path: string) => localizePath(path, locale);
       </ul>
     </div>
   </section>
-  <FlagshipNav locale={locale} />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <style>
   .welcome-hero h1 {
     max-width: 19ch;
     font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.4rem);
-    line-height: 0.98;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
 
   .dual-hero-captures {
@@ -386,22 +399,16 @@ const L = (path: string) => localizePath(path, locale);
   }
 
   .cli-box {
+    display: grid;
+    gap: 0.6rem;
     margin-top: 1.4rem;
     padding: 1rem 1.15rem;
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     background: var(--panel);
   }
-
-  .cli-box pre {
-    margin: 0.6rem 0 0;
-    overflow-x: auto;
-    padding: 0.75rem 0.9rem;
-    border: 1px solid var(--rule);
-    border-left: 2px solid var(--signal);
-    border-radius: var(--radius-small);
-    background: var(--sunken);
-    font-size: 0.85rem;
+  .cli-box .cmd-block {
+    align-items: start;
   }
 
   .related-strip {

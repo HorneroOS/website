@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import LayoutExplorer from '../../components/LayoutExplorer.astro';
-import EcosystemNav from '../../components/EcosystemNav.astro';
+import PageNextSteps from '../../components/PageNextSteps.astro';
 import { localizePath, type Locale } from '../../i18n/ui';
 import LayoutDiagram from '../../components/LayoutDiagram.astro';
 import CaptureFigure from '../../components/CaptureFigure.astro';
@@ -29,7 +28,7 @@ const selected = m.selected;
 <SiteLayout title={m.layoutsHorneroos} description={m.layoutsDeLaShellDe(layouts.length)}>
   <section class="intro section">
     <p class="plate-id">
-      <strong>Catálogo de formas</strong>
+      <strong>{m.eyebrowCatalogo}</strong>
       <span>{layouts.length} layouts</span>
     </p>
     <h1>Layouts</h1>
@@ -110,8 +109,7 @@ const selected = m.selected;
     locale={locale}
     exclude={['CAP-LAYOUT-01', 'CAP-LAYOUT-02', 'CAP-LAYOUT-04', 'CAP-LAYOUT-05', 'CAP-LAYOUT-11', 'CAP-LAYOUT-12']}
   />
-  <LayoutExplorer locale={locale} />
-  <EcosystemNav locale={locale} current="/layouts" />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <style>
@@ -120,9 +118,9 @@ const selected = m.selected;
   }
   .intro h1 {
     margin-top: 0.65rem;
-    font-size: clamp(3rem, 2rem + 5vw, 6.4rem);
-    line-height: 0.98;
-    letter-spacing: -0.055em;
+    font-size: clamp(2.8rem, 2rem + 4.4vw, 5.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
   .intro h1 em {
     color: var(--signal);
@@ -149,7 +147,7 @@ const selected = m.selected;
     padding: 0.05em 0.4em;
     border: 1px solid var(--rule);
     border-bottom-width: 2px;
-    border-radius: 5px;
+    border-radius: var(--radius-small);
   }
   .gallery {
     display: grid;
@@ -303,7 +301,7 @@ const selected = m.selected;
 <style>
   /* Per-page direction: layouts as mechanical shape specimens. */
   .layout-card {
-    border-radius: 2px;
+    border-radius: var(--radius);
   }
   .layout-title {
     font-family: var(--font-display);

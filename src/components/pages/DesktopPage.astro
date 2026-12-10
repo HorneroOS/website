@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import FlagshipNav from '../FlagshipNav.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import MaturityMeter from '../MaturityMeter.astro';
 import StageBadge from '../StageBadge.astro';
 import CaptureFigure from '../CaptureFigure.astro';
@@ -134,7 +134,7 @@ const keys = [
   socialImageAlt={m.horneroosDesktopConElEstado}
   description={m.horneroosDesktopEsLaEdicion}
 >
-  <section class="section desk-intro" aria-labelledby="desk-title">
+  <section class="section page-hero desk-intro" aria-labelledby="desk-title">
     <p class="plate-id">
       <strong>CH 01</strong>
       <span>{m.edicionDesktop}</span>
@@ -147,7 +147,7 @@ const keys = [
       <MaturityMeter maturity={desktop.maturity} locale={locale} />
     </div>
     <p class="lede">{m.desktopEsElEscritorioSobre}</p>
-    <p class="hero-ctas">
+    <p class="cta-row">
       <a class="cta primary" href={L('/install')}>
         {m.descargaLaIsoActual}
       </a>
@@ -165,8 +165,10 @@ const keys = [
   </section>
 
   <section class="section" aria-labelledby="levers-title">
-    <h2 id="levers-title">{m.ajustesDelEscritorio}</h2>
-    <p class="desk-copy">{m.horneroosTraeValoresPorDefecto}</p>
+    <div class="section-head">
+      <h2 id="levers-title">{m.ajustesDelEscritorio}</h2>
+      <p>{m.horneroosTraeValoresPorDefecto}</p>
+    </div>
     <ul class="desk-levers" role="list">
       {levers.map((l) => (
         <li>
@@ -181,13 +183,15 @@ const keys = [
   </section>
 
   <section class="section" aria-labelledby="flow-title">
-    <h2 id="flow-title">{m.unDiaDeTrabajoCon}</h2>
-    <p class="desk-copy">
-      {m.losAtajosDeLaConfiguracion}{' '}
-      <a class="text-link" href={L('/docs/desktop/shortcuts/')}>
-        {m.todosLosAtajos}
-      </a>
-    </p>
+    <div class="section-head">
+      <h2 id="flow-title">{m.unDiaDeTrabajoCon}</h2>
+      <p>
+        {m.losAtajosDeLaConfiguracion}{' '}
+        <a class="text-link" href={L('/docs/desktop/shortcuts/')}>
+          {m.todosLosAtajos}
+        </a>
+      </p>
+    </div>
     <dl class="desk-keys">
       {keys.map((key) => (
         <div>
@@ -209,8 +213,10 @@ const keys = [
   </section>
 
   <section class="section" aria-labelledby="comp-title">
-    <h2 id="comp-title">{m.compositores}</h2>
-    <p class="desk-copy">{m.matrizCompositores}</p>
+    <div class="section-head">
+      <h2 id="comp-title">{m.compositores}</h2>
+      <p>{m.matrizCompositores}</p>
+    </div>
     <ul class="desk-comps" role="list">
       {compositors.map((c) => (
         <li>
@@ -241,8 +247,10 @@ const keys = [
   </section>
 
   <section class="section" aria-labelledby="sysint-title">
-    <h2 id="sysint-title">{m.systemIntegrationTitle}</h2>
-    <p class="desk-copy">{m.systemIntegrationLead}</p>
+    <div class="section-head">
+      <h2 id="sysint-title">{m.systemIntegrationTitle}</h2>
+      <p>{m.systemIntegrationLead}</p>
+    </div>
     <ul class="desk-comps" role="list">
       {m.systemIntegrationItems.map((item) => (
         <li>
@@ -254,23 +262,39 @@ const keys = [
   </section>
 
   <section class="section" aria-labelledby="perf-title">
-    <h2 id="perf-title">{m.perfTitle}</h2>
-    <p class="desk-copy">{m.perfLead}</p>
+    <div class="section-head">
+      <h2 id="perf-title">{m.perfTitle}</h2>
+      <p>{m.perfLead}</p>
+    </div>
     <div class="desk-perf-grid">
       {m.perfItems.map((item) => (
-        <article class="desk-perf-card">
+        <article class="panel-card is-accent desk-perf-card">
           <h3>{item.title}</h3>
           <p>{item.text}</p>
-          <pre tabindex="0"><code>{item.command}</code></pre>
+          <div class="cmd-block">
+            <pre tabindex="0"><code>{item.command}</code></pre>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-btn
+              data-label-copy={m.copyLabel}
+              data-label-copied={m.copiedLabel}
+              aria-label={m.copyAria}
+            >
+              {m.copyLabel}
+            </button>
+          </div>
         </article>
       ))}
     </div>
   </section>
 
   <section class="section" aria-labelledby="more-title">
-    <h2 id="more-title">{m.yDespuesStudioOGaming}</h2>
-    <p class="desk-copy">{m.studioYGamingSonDesktop}</p>
-    <p class="hero-ctas">
+    <div class="section-head">
+      <h2 id="more-title">{m.yDespuesStudioOGaming}</h2>
+      <p>{m.studioYGamingSonDesktop}</p>
+    </div>
+    <p class="cta-row">
       <a class="cta secondary" href={L('/studio')}>
         Studio
       </a>
@@ -284,12 +308,16 @@ const keys = [
   </section>
 
   <CaptureGallery route="/desktop" locale={locale} exclude={['CAP-DESKTOP-01', 'CAP-DESKTOP-02']} />
-  <FlagshipNav locale={locale} />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <style>
   .desk-intro h1 .tagline {
     display: block;
+  }
+
+  .desk-intro .hero-head h1 {
+    letter-spacing: -0.02em;
   }
 
   .desk-copy {
@@ -304,16 +332,13 @@ const keys = [
   .desk-levers {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
+    gap: 0.75rem;
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--rule);
-    border-left: 1px solid var(--rule);
   }
 
   .desk-levers li {
-    border-right: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
+    min-width: 0;
   }
 
   .desk-levers a {
@@ -321,13 +346,19 @@ const keys = [
     height: 100%;
     align-content: start;
     gap: 0.5rem;
-    padding: 1.1rem;
+    padding: 1.05rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
     color: inherit;
     text-decoration: none;
-    transition: background-color var(--dur-short) var(--ease-standard);
+    transition:
+      background-color var(--dur-short) var(--ease-standard),
+      border-color var(--dur-short) var(--ease-standard);
   }
 
   .desk-levers a:hover {
+    border-color: var(--rule-strong);
     background: var(--raised);
   }
 
@@ -403,19 +434,10 @@ const keys = [
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
     gap: 0.9rem;
-    margin-top: 1.2rem;
   }
 
   .desk-perf-card {
-    display: grid;
-    align-content: start;
     gap: 0.55rem;
-    padding: 1rem 1.1rem;
-    border: 1px solid var(--rule);
-    border-top: 2px solid var(--signal);
-    border-radius: var(--radius);
-    background: var(--panel);
-    min-width: 0;
   }
 
   .desk-perf-card h3 {
@@ -429,16 +451,8 @@ const keys = [
     font-size: var(--step--1);
   }
 
-  .desk-perf-card pre {
-    margin: 0;
-    max-width: 100%;
-    overflow-x: auto;
-    padding: 0.5rem 0.7rem;
-    border: 1px solid var(--rule);
-    border-left: 2px solid var(--signal);
-    border-radius: var(--radius-small);
-    background: var(--sunken);
-    font-size: 0.78rem;
+  .desk-perf-card .cmd-block {
+    margin-top: auto;
   }
 
   @media (max-width: 900px) {

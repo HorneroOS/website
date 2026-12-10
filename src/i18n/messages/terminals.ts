@@ -51,6 +51,29 @@ const es = {
     `Hornero escribe paletas nativas nuevas para las ${v0} integraciones; la terminal activa lee su propio archivo.`,
   estaPaginaDescribeLaIntegracion:
     'Esta página describe la integración actual con paquetes de Arch. Los paquetes de terminales son independientes de Hornero Shell, así que instalar Hornero no requiere todos los emuladores.',
+  copiar: 'Copiar',
+  copiado: 'Copiado',
+  copiarComando: (v0: string): string => `Copiar comando para ${v0}`,
+  nextSteps: [
+    {
+      href: '/themes',
+      meta: 'Paletas',
+      label: 'Temas y paletas',
+      description: 'Las 25 apariencias que se exportan al formato nativo de Kitty, Alacritty y Ghostty.',
+    },
+    {
+      href: '/desktop',
+      meta: 'Edición',
+      label: 'Edición Desktop',
+      description: 'Cómo Hornero Shell, yazi y las herramientas de terminal trabajan juntas.',
+    },
+    {
+      href: '/docs/applications/terminal/',
+      meta: 'Documentación',
+      label: 'Guía técnica de terminales',
+      description: 'Rutas de configuración, recarga de colores y respaldos paso a paso.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -103,6 +126,29 @@ const en: Messages = {
     `Hornero writes fresh native palettes for all ${v0} integrations; the active terminal reads its own file.`,
   estaPaginaDescribeLaIntegracion:
     'This page describes the current Arch package integration. Terminal packages are separate from Hornero Shell, so installing Hornero does not require every emulator.',
+  copiar: 'Copy',
+  copiado: 'Copied',
+  copiarComando: (v0: string): string => `Copy command for ${v0}`,
+  nextSteps: [
+    {
+      href: '/themes',
+      meta: 'Palettes',
+      label: 'Themes & palettes',
+      description: 'All 25 looks that export natively to Kitty, Alacritty, and Ghostty.',
+    },
+    {
+      href: '/desktop',
+      meta: 'Edition',
+      label: 'Desktop Edition',
+      description: 'How Hornero Shell, yazi, and terminal tooling fit together.',
+    },
+    {
+      href: '/docs/applications/terminal/',
+      meta: 'Documentation',
+      label: 'Terminal technical guide',
+      description: 'Config paths, color reloads, and fallbacks step by step.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

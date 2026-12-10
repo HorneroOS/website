@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import EcosystemNav from '../../components/EcosystemNav.astro';
+import PageNextSteps from '../../components/PageNextSteps.astro';
 import { appsCatalog, pins, short } from '../../data/product';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/apps';
@@ -255,16 +255,16 @@ const appsStructuredData = {
 
               <div class="app-badges">
                 <span class="meta-pill">{backendLabel}</span>
-                {primary?.sandboxed && <span class="meta-pill meta-sandbox">{m.sandboxedLabel}</span>}
-                <span class:list={['meta-pill', app.is_open_source ? 'meta-oss' : 'meta-prop']}>
-                  {app.is_open_source ? m.openSourceBadge : m.proprietaryBadge} · {app.license}
-                </span>
-                {app.featured && <span class="meta-pill meta-featured">{m.featuredBadge}</span>}
-                {app.requires_account && <span class="meta-pill">{m.accountBadge}</span>}
-                {app.launcher_managed && <span class="meta-pill">{m.launcherManagedBadge}</span>}
-                {app.proprietary_consent?.required && <span class="meta-pill meta-prop">{m.consentBadge}</span>}
-                {app.anti_cheat?.linux_support === 'proton-eac-v2' && (
+                {app.proprietary_consent?.required ? (
+                  <span class="meta-pill meta-prop">{m.consentBadge}</span>
+                ) : app.anti_cheat?.linux_support === 'proton-eac-v2' ? (
                   <span class="meta-pill meta-eac">{m.eacLinuxV2Badge}</span>
+                ) : primary?.sandboxed ? (
+                  <span class="meta-pill meta-sandbox">{m.sandboxedLabel}</span>
+                ) : (
+                  <span class:list={['meta-pill', app.is_open_source ? 'meta-oss' : 'meta-prop']}>
+                    {app.is_open_source ? m.openSourceBadge : m.proprietaryBadge} · {app.license}
+                  </span>
                 )}
               </div>
 
@@ -285,8 +285,8 @@ const appsStructuredData = {
                   <code tabindex="0">{cmd}</code>
                   <button
                     type="button"
-                    class="copy-cmd-btn"
-                    data-copy-cmd={cmd}
+                    class="copy-btn"
+                    data-copy-text={cmd}
                     data-label-copy={m.copyLabel}
                     data-label-copied={m.copiedLabel}
                     aria-label={m.copyAria(app.name)}
@@ -305,6 +305,15 @@ const appsStructuredData = {
         );
       })}
     </ul>
+
+    <div class="catalog-more" data-apps-more hidden>
+      <button type="button" class="cta secondary" data-apps-show-more>
+        {m.showMoreApps(Math.max(0, appsCatalog.total_apps - 24))}
+      </button>
+      <button type="button" class="reset-btn" data-apps-show-all>
+        {m.showAllApps} ({appsCatalog.total_apps})
+      </button>
+    </div>
 
     <div class="empty-state" data-apps-empty hidden>
       <p><strong>{m.emptyTitle}</strong></p>
@@ -367,7 +376,19 @@ const appsStructuredData = {
         <article class="enterprise-card">
           <h3>{card.title}</h3>
           <p>{card.body}</p>
-          <pre tabindex="0"><code>{card.command}</code></pre>
+          <div class="cmd-block">
+            <pre tabindex="0"><code>{card.command}</code></pre>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-text={card.command}
+              data-label-copy={m.copyLabel}
+              data-label-copied={m.copiedLabel}
+              aria-label={m.copyAria(card.title)}
+            >
+              {m.copyLabel}
+            </button>
+          </div>
         </article>
       ))}
     </div>
@@ -377,7 +398,7 @@ const appsStructuredData = {
     <header class="section-head-compact">
       <p class="eyebrow">
         <b>{m.limitsEyebrow}</b>
-        <span>Transparencia</span>
+        <span>{m.limitsSubEyebrow}</span>
       </p>
       <h2 id="limits-title">{m.limitsTitle}</h2>
     </header>
@@ -402,7 +423,7 @@ const appsStructuredData = {
       </ul>
     </div>
   </section>
-  <EcosystemNav locale={locale} current="/apps" />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <script is:inline>
@@ -412,10 +433,16 @@ const appsStructuredData = {
     const resetBtn = document.querySelector('[data-apps-reset]');
     const status = document.querySelector('[data-apps-status]');
     const empty = document.querySelector('[data-apps-empty]');
+    const moreWrap = document.querySelector('[data-apps-more]');
+    const showMoreBtn = document.querySelector('[data-apps-show-more]');
+    const showAllBtn = document.querySelector('[data-apps-show-all]');
     const catBtns = [...document.querySelectorAll('[data-filter-cat]')];
     const colBtns = [...document.querySelectorAll('[data-filter-col]')];
     const cards = [...document.querySelectorAll('[data-app-card]')];
 
+    const INITIAL_CAP = 24;
+    const STEP = 36;
+    let revealedCap = INITIAL_CAP;
     let activeCat = 'all';
     let activeCol = 'all';
 
@@ -423,6 +450,8 @@ const appsStructuredData = {
       if (!search || !provenance || !status || !empty) return;
       const q = search.value.trim().toLocaleLowerCase();
       const prov = provenance.value;
+      const isFiltered = Boolean(q) || activeCat !== 'all' || activeCol !== 'all' || prov !== 'all';
+      let matched = 0;
       let visible = 0;
 
       for (const card of cards) {
@@ -430,17 +459,34 @@ const appsStructuredData = {
         const matchesCol = activeCol === 'all' || (card.dataset.collections || '').split(' ').includes(activeCol);
         const matchesProv = prov === 'all' || (card.dataset.provenances || '').split(' ').includes(prov);
         const matchesQuery = !q || (card.dataset.search || '').includes(q);
-        const show = matchesCat && matchesCol && matchesProv && matchesQuery;
-        card.hidden = !show;
-        if (show) visible += 1;
+        const matches = matchesCat && matchesCol && matchesProv && matchesQuery;
+
+        if (!matches) {
+          card.hidden = true;
+          continue;
+        }
+        matched += 1;
+        const withinCap = isFiltered || matched <= revealedCap;
+        card.hidden = !withinCap;
+        if (withinCap) visible += 1;
       }
 
       const total = Number(status.dataset.total || cards.length);
-      status.textContent =
-        status.dataset.locale === 'es'
-          ? `Mostrando ${visible} de ${total} aplicaciones`
-          : `Showing ${visible} of ${total} applications`;
-      empty.hidden = visible !== 0;
+      const esLocale = status.dataset.locale === 'es';
+      status.textContent = esLocale
+        ? `Mostrando ${visible} de ${total} aplicaciones`
+        : `Showing ${visible} of ${total} applications`;
+      empty.hidden = matched !== 0;
+
+      if (moreWrap && showMoreBtn) {
+        const remaining = matched - visible;
+        moreWrap.hidden = isFiltered || remaining <= 0;
+        if (remaining > 0) {
+          showMoreBtn.textContent = esLocale
+            ? `Mostrar más aplicaciones (${remaining} restantes)`
+            : `Show more applications (${remaining} remaining)`;
+        }
+      }
     };
 
     const setPressed = (buttons, attr, value) => {
@@ -467,57 +513,26 @@ const appsStructuredData = {
 
     search?.addEventListener('input', applyFilters);
     provenance?.addEventListener('change', applyFilters);
+    showMoreBtn?.addEventListener('click', () => {
+      revealedCap += STEP;
+      applyFilters();
+    });
+    showAllBtn?.addEventListener('click', () => {
+      revealedCap = cards.length;
+      applyFilters();
+    });
     resetBtn?.addEventListener('click', () => {
       if (search) search.value = '';
       if (provenance) provenance.value = 'all';
       activeCat = 'all';
       activeCol = 'all';
+      revealedCap = INITIAL_CAP;
       setPressed(catBtns, 'data-filter-cat', 'all');
       setPressed(colBtns, 'data-filter-col', 'all');
       applyFilters();
     });
 
-    document.querySelectorAll('[data-copy-cmd]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const cmd = btn.getAttribute('data-copy-cmd');
-        if (!cmd) return;
-        const labelCopy = btn.getAttribute('data-label-copy') || 'Copy';
-        const labelCopied = btn.getAttribute('data-label-copied') || 'Copied';
-        let ok = false;
-        try {
-          if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(cmd);
-            ok = true;
-          }
-        } catch {
-          ok = false;
-        }
-        if (!ok) {
-          try {
-            const area = document.createElement('textarea');
-            area.value = cmd;
-            area.setAttribute('readonly', '');
-            area.style.position = 'fixed';
-            area.style.opacity = '0';
-            document.body.appendChild(area);
-            area.select();
-            document.execCommand('copy');
-            area.remove();
-            ok = true;
-          } catch {
-            ok = false;
-          }
-        }
-        if (ok) {
-          btn.textContent = labelCopied;
-          btn.setAttribute('data-copied', 'true');
-          setTimeout(() => {
-            btn.textContent = labelCopy;
-            btn.removeAttribute('data-copied');
-          }, 1600);
-        }
-      });
-    });
+    applyFilters();
   })();
 </script>
 
@@ -525,7 +540,8 @@ const appsStructuredData = {
   .apps-hero h1 {
     max-width: 18ch;
     font-size: clamp(2.4rem, 1.4rem + 3.4vw, 4.4rem);
-    line-height: 0.98;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
 
   .apps-stats {
@@ -625,9 +641,9 @@ const appsStructuredData = {
 
   .catalog-controls {
     display: grid;
-    gap: 1rem;
-    padding: 1.1rem;
-    margin-bottom: 1.4rem;
+    gap: 0.75rem;
+    padding: 0.95rem 1rem;
+    margin-bottom: 1.25rem;
     border: 1px solid var(--rule-strong);
     border-radius: var(--radius);
     background: var(--panel);
@@ -704,24 +720,31 @@ const appsStructuredData = {
 
   .chip-group {
     display: grid;
-    gap: 0.45rem;
+    gap: 0.35rem;
+    min-width: 0;
   }
 
   .chip-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
+    gap: 0.35rem;
   }
 
   .filter-chip {
-    min-height: 2.2rem;
-    padding: 0.3rem 0.75rem;
+    flex: none;
+    min-height: 2rem;
+    padding: 0.22rem 0.65rem;
     border: 1px solid var(--rule);
     border-radius: var(--radius-small);
     background: var(--base);
     color: var(--ink-muted);
-    font: 500 0.8rem var(--font-sans);
+    font: 500 0.78rem var(--font-sans);
+    white-space: nowrap;
     cursor: pointer;
+    transition:
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard),
+      color var(--dur-short) var(--ease-standard);
   }
 
   .filter-chip:hover {
@@ -890,6 +913,7 @@ const appsStructuredData = {
     max-width: 100%;
     padding: 0.35rem 0.55rem;
     border: 1px solid var(--rule);
+    border-inline-start: 2px solid var(--cue);
     border-radius: var(--radius-small);
     background: var(--sunken);
   }
@@ -905,28 +929,17 @@ const appsStructuredData = {
     background: transparent;
   }
 
-  .copy-cmd-btn {
-    flex: none;
-    min-height: 1.9rem;
-    padding: 0.2rem 0.55rem;
-    border: 1px solid var(--rule-strong);
-    border-radius: var(--radius-small);
-    background: var(--panel);
-    color: var(--ink);
-    font: 500 0.7rem var(--font-mono);
-    text-transform: uppercase;
-    cursor: pointer;
+  .catalog-more {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
   }
 
-  .copy-cmd-btn:hover {
-    border-color: var(--signal);
-    color: var(--signal);
-  }
-
-  .copy-cmd-btn[data-copied='true'] {
-    border-color: var(--phosphor);
-    background: var(--phosphor-well);
-    color: var(--on-phosphor-well);
+  .catalog-more[hidden] {
+    display: none;
   }
 
   .app-home {
@@ -1070,6 +1083,13 @@ const appsStructuredData = {
     .capture-grid,
     .controls-top {
       grid-template-columns: 1fr;
+    }
+
+    .chip-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      scrollbar-width: thin;
     }
 
     .apps-stats {

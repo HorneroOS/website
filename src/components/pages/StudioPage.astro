@@ -1,7 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
-import StudioExplorer from '../StudioExplorer.astro';
+import PageNextSteps from '../../components/PageNextSteps.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
 import AppLogo from '../../components/AppLogo.astro';
@@ -50,6 +49,16 @@ const stats = m.stats(
   studioCatalogue.applications.length,
   studioCatalogue.audioModes.length,
 );
+const filterSpecializations = studioCatalogue.specializations.filter(
+  (spec) => spec.applications.length > 0 && spec.id !== 'complete-creative-workstation',
+);
+const specsForApp = (appId: string) =>
+  filterSpecializations.filter((spec) => spec.applications.includes(appId)).map((spec) => spec.id);
+const specLabel = (specId: string, fallbackTitle: string) => m.specLabels[specId] ?? fallbackTitle;
+const totalApps = studioCatalogue.applications.length;
+const initialCountLabel = m.filterCountTemplate
+  .replace('{shown}', String(totalApps))
+  .replace('{total}', String(totalApps));
 ---
 
 <SiteLayout
@@ -58,7 +67,7 @@ const stats = m.stats(
   socialImageAlt={m.lasAplicacionesInsigniaDeHorneroos}
   description={m.horneroosStudioEsUnaEdicion}
 >
-  <section class="section intro">
+  <section class="section page-hero intro">
     <p class="plate-id">
       <strong>CH 02</strong>
       <span>{m.edicionStudio}</span>
@@ -155,12 +164,31 @@ const stats = m.stats(
     </ol>
   </section>
 
-  <section class="section" aria-labelledby="apps-title">
-    <h2 id="apps-title">{m.aplicacionesFuentesYLicencias}</h2>
-    <p class="section-copy">{m.esteCatalogoSeGeneraDesde(short(pins.hornero.sha))}</p>
+  <section class="section" aria-labelledby="apps-title" data-studio-catalog>
+    <div class="section-head">
+      <h2 id="apps-title">{m.aplicacionesFuentesYLicencias}</h2>
+      <p>{m.esteCatalogoSeGeneraDesde(short(pins.hornero.sha))}</p>
+    </div>
+
+    <div class="spec-filter-bar" role="group" aria-label={m.filterLabel}>
+      <div class="spec-pills">
+        <button type="button" class="spec-pill" data-spec-filter="all" aria-pressed="true">
+          {m.filterAll}
+        </button>
+        {filterSpecializations.map((spec) => (
+          <button type="button" class="spec-pill" data-spec-filter={spec.id} aria-pressed="false">
+            {specLabel(spec.id, spec.title)}
+          </button>
+        ))}
+      </div>
+      <p class="spec-count" data-studio-count data-template={m.filterCountTemplate} data-total={totalApps} aria-live="polite">
+        {initialCountLabel}
+      </p>
+    </div>
+
     <ul class="app-grid" role="list">
       {studioCatalogue.applications.map((app) => (
-        <li class="app-tile">
+        <li class="app-tile" data-app-specs={specsForApp(app.id).join(' ')}>
           <div class="app-head">
             <AppLogo id={app.id} name={app.title} />
             <h3>{app.title}</h3>
@@ -232,7 +260,19 @@ const stats = m.stats(
           <li>{m.cambioConDiffYConfirmacion15s}</li>
           <li>{m.lanzamientoOpcionalDeCompanionApps}</li>
         </ul>
-        <pre class="profile-cmd"><code set:text={m.profileCliCommands} /></pre>
+        <div class="cmd-block profile-cmd">
+          <pre tabindex="0"><code set:text={m.profileCliCommands} /></pre>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-btn
+            data-label-copy={m.copyLabel}
+            data-label-copied={m.copiedLabel}
+            aria-label={m.copyAria}
+          >
+            {m.copyLabel}
+          </button>
+        </div>
       </article>
 
       <article class="profile-panel">
@@ -250,7 +290,19 @@ const stats = m.stats(
           <li>{m.selectorPorAppYCeroVolumen}</li>
           <li>{m.qpwgraphYControlCenterEnUnClic}</li>
         </ul>
-        <pre class="profile-cmd"><code set:text={m.routingCliCommands} /></pre>
+        <div class="cmd-block profile-cmd">
+          <pre tabindex="0"><code set:text={m.routingCliCommands} /></pre>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-btn
+            data-label-copy={m.copyLabel}
+            data-label-copied={m.copiedLabel}
+            aria-label={m.copyAria}
+          >
+            {m.copyLabel}
+          </button>
+        </div>
       </article>
     </div>
 
@@ -299,9 +351,42 @@ const stats = m.stats(
   </section>
 
   <CaptureGallery route="/studio" locale={locale} exclude={['CAP-MODE-05']} />
-  <StudioExplorer locale={locale} />
-  <EcosystemBatch2Nav locale={locale} current="/studio" />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-studio-catalog]');
+    if (!root) return;
+    const pills = [...root.querySelectorAll('[data-spec-filter]')];
+    const tiles = [...root.querySelectorAll('.app-tile[data-app-specs]')];
+    const countEl = root.querySelector('[data-studio-count]');
+    const template = countEl?.getAttribute('data-template') || '{shown} / {total}';
+    const total = tiles.length;
+
+    const applyFilter = (specId) => {
+      let shown = 0;
+      for (const tile of tiles) {
+        const specs = (tile.getAttribute('data-app-specs') || '').split(/\s+/).filter(Boolean);
+        const visible = specId === 'all' || specs.includes(specId);
+        tile.hidden = !visible;
+        if (visible) shown += 1;
+      }
+      pills.forEach((pill) => {
+        pill.setAttribute('aria-pressed', pill.getAttribute('data-spec-filter') === specId ? 'true' : 'false');
+      });
+      if (countEl) {
+        countEl.textContent = template.replace('{shown}', String(shown)).replace('{total}', String(total));
+      }
+    };
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        applyFilter(pill.getAttribute('data-spec-filter') || 'all');
+      });
+    });
+  })();
+</script>
 
 <style>
   .hero-ctas {
@@ -619,10 +704,53 @@ const stats = m.stats(
     margin-top: 0.3rem;
   }
   .profile-cmd {
-    margin: auto 0 0;
-    padding: 0.75rem 0.9rem;
+    margin-top: auto;
+    align-items: flex-start;
     border-inline-start-color: var(--signal);
-    font-size: 0.82rem;
+  }
+  .spec-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .spec-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .spec-pill {
+    min-height: 2.25rem;
+    padding: 0.28rem 0.72rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    color: var(--ink-muted);
+    font: 500 0.76rem var(--font-mono);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard),
+      color var(--dur-short) var(--ease-standard);
+  }
+  .spec-pill:hover {
+    border-color: var(--cue);
+    color: var(--ink);
+  }
+  .spec-pill[aria-pressed='true'] {
+    border-color: var(--signal);
+    background: var(--signal-well);
+    color: var(--on-signal-well);
+    font-weight: 600;
+  }
+  .spec-count {
+    margin: 0;
+    color: var(--ink-muted);
+    font: 500 0.76rem var(--font-mono);
+  }
+  .app-tile[hidden] {
+    display: none;
   }
   @media (max-width: 40rem) {
     .track,

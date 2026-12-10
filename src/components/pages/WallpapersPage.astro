@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import { themes, wallpapers } from '../../data/product';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/wallpapers';
@@ -46,8 +47,8 @@ const filters = m.idAllLabelTodasLas
     <header class="wallpaper-intro">
       <div class="wallpaper-intro-copy">
         <p class="plate-id">
-          <strong>Fotografía argentina</strong>
-          <span>Autor y licencia en cada obra</span>
+          <strong>{m.eyebrowPhoto}</strong>
+          <span>{m.eyebrowCredits}</span>
         </p>
         <h1>{m.fondos}</h1>
         <p>{m.fotografiasHechasEnArgentinaCombinadas}</p>
@@ -245,6 +246,8 @@ const filters = m.idAllLabelTodasLas
         <a href={L('/themes')}>{m.exploraTodosLosTemas}</a>
       </div>
     </section>
+
+    <PageNextSteps locale={locale} items={m.nextSteps} />
   </div>
 </SiteLayout>
 
@@ -356,9 +359,7 @@ const filters = m.idAllLabelTodasLas
 
 <style>
   .wallpapers-page {
-    max-width: 88rem;
-    margin: auto;
-    padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 4vw, 3.5rem) 5rem;
+    width: 100%;
   }
   .wallpaper-intro {
     display: grid;
@@ -377,10 +378,10 @@ const filters = m.idAllLabelTodasLas
     text-transform: uppercase;
   }
   h1 {
-    margin: 1rem 0 1.5rem;
-    font-size: clamp(2.8rem, 5.6vw, 4.75rem);
-    line-height: 0.95;
-    letter-spacing: -0.07em;
+    margin: 1rem 0 1.25rem;
+    font-size: clamp(2.8rem, 5.2vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
   h1 em,
   h2 em {
@@ -421,6 +422,8 @@ const filters = m.idAllLabelTodasLas
     position: relative;
     overflow: hidden;
     aspect-ratio: 16 / 10;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
     background: var(--raised);
   }
   .wallpaper-feature img {
@@ -437,9 +440,10 @@ const filters = m.idAllLabelTodasLas
     position: absolute;
     top: 0.8rem;
     left: 0.8rem;
-    padding: 0.5rem 0.65rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--radius-small);
     color: white;
-    background: rgb(8 11 20 / 78%);
+    background: color-mix(in srgb, var(--scrim) 80%, transparent);
     font: 0.62rem var(--font-mono);
     letter-spacing: 0.08em;
   }
@@ -491,9 +495,9 @@ const filters = m.idAllLabelTodasLas
   }
   h2 {
     margin: 0.6rem 0;
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    line-height: 1;
-    letter-spacing: -0.06em;
+    font-size: clamp(2rem, 4.2vw, 3.4rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
   .gallery-heading > p {
     max-width: 27rem;
@@ -553,7 +557,9 @@ const filters = m.idAllLabelTodasLas
   .wallpaper-card {
     grid-column: span 3;
     min-width: 0;
+    overflow: hidden;
     border: 1px solid var(--rule);
+    border-radius: var(--radius);
     background: var(--panel);
   }
   .wallpaper-card:nth-child(3n + 1) {
@@ -566,7 +572,7 @@ const filters = m.idAllLabelTodasLas
     display: block;
     position: relative;
     overflow: hidden;
-    background: #101114;
+    background: var(--sunken);
     aspect-ratio: 16 / 9;
   }
   .wallpaper-image img {
@@ -583,9 +589,10 @@ const filters = m.idAllLabelTodasLas
     position: absolute;
     right: 0.8rem;
     bottom: 0.8rem;
-    padding: 0.45rem 0.65rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-small);
     color: white;
-    background: #090a0dcc;
+    background: color-mix(in srgb, var(--scrim) 80%, transparent);
     font: 0.65rem var(--font-mono);
   }
   .wallpaper-caption {
@@ -608,8 +615,9 @@ const filters = m.idAllLabelTodasLas
   }
   .wallpaper-title h3 {
     margin-top: 0.45rem;
-    font-size: clamp(1.3rem, 2vw, 1.8rem);
-    letter-spacing: -0.04em;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
   }
   .theme-link,
   .source-link,
@@ -643,9 +651,10 @@ const filters = m.idAllLabelTodasLas
     font-size: 0.75rem;
   }
   .photo-note {
-    margin-top: clamp(4rem, 9vw, 8rem);
-    padding: clamp(1.4rem, 4vw, 3rem);
+    margin-top: clamp(3rem, 7vw, 6rem);
+    padding: clamp(1.4rem, 4vw, 2.5rem);
     border: 1px solid var(--rule);
+    border-radius: var(--radius);
     background: var(--panel);
   }
   .photo-note > p:not(.eyebrow) {
@@ -670,10 +679,11 @@ const filters = m.idAllLabelTodasLas
     margin: auto;
     padding: clamp(0.75rem, 2vw, 1.25rem);
     overflow: auto;
-    border: 1px solid var(--rule);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-large);
     background: var(--base);
     color: var(--ink);
-    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 55%);
+    box-shadow: var(--elevation);
   }
   .wallpaper-lightbox::backdrop {
     background: color-mix(in srgb, var(--scrim) 82%, transparent);
@@ -710,8 +720,9 @@ const filters = m.idAllLabelTodasLas
     height: auto;
     max-height: min(68vh, 48rem);
     aspect-ratio: 16 / 9;
+    border-radius: var(--radius-small);
     object-fit: contain;
-    background: #080b14;
+    background: var(--ground);
   }
   .wallpaper-lightbox figcaption {
     display: grid;
@@ -829,7 +840,7 @@ const filters = m.idAllLabelTodasLas
   /* Per-page direction: photography as a printed contact sheet. */
   .gallery figure,
   .gallery .photo-card {
-    border-radius: 2px;
+    border-radius: var(--radius);
   }
   .feature-index {
     font-family: var(--font-mono);

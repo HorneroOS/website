@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import {
   appsCatalog,
   extensionCatalogue,
@@ -236,10 +237,15 @@ const readouts = [
         <li class="prov-item">
           <div class="prov-head">
             <h3>{step.title}</h3>
+          </div>
+          <p>{step.summary}</p>
+          <div class="cmd-block">
+            <pre tabindex="0"><code>{step.command}</code></pre>
             <button
               type="button"
               class="copy-btn"
-              data-copy-cmd={step.command}
+              data-copy-btn
+              data-copy-text={step.command}
               data-label-copy={m.copyLabel}
               data-label-copied={m.copiedLabel}
               aria-label={`${m.copyLabel}: ${step.title}`}
@@ -247,8 +253,6 @@ const readouts = [
               {m.copyLabel}
             </button>
           </div>
-          <p>{step.summary}</p>
-          <pre tabindex="0"><code>{step.command}</code></pre>
         </li>
       ))}
     </ol>
@@ -365,55 +369,9 @@ const readouts = [
       ))}
     </dl>
   </section>
-</SiteLayout>
 
-<script is:inline>
-  (() => {
-    document.querySelectorAll('[data-copy-cmd]').forEach((btn) => {
-      let timer = null;
-      btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy-cmd') || '';
-        if (!text) return;
-        const copyLabel = btn.getAttribute('data-label-copy') || 'Copy';
-        const copiedLabel = btn.getAttribute('data-label-copied') || 'Copied';
-        let ok = false;
-        try {
-          if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-          }
-        } catch {
-          ok = false;
-        }
-        if (!ok) {
-          try {
-            const area = document.createElement('textarea');
-            area.value = text;
-            area.setAttribute('readonly', '');
-            area.style.position = 'fixed';
-            area.style.opacity = '0';
-            document.body.appendChild(area);
-            area.select();
-            document.execCommand('copy');
-            area.remove();
-            ok = true;
-          } catch {
-            ok = false;
-          }
-        }
-        if (ok) {
-          btn.textContent = copiedLabel;
-          btn.setAttribute('data-copied', 'true');
-          if (timer) clearTimeout(timer);
-          timer = setTimeout(() => {
-            btn.textContent = copyLabel;
-            btn.removeAttribute('data-copied');
-          }, 1600);
-        }
-      });
-    });
-  })();
-</script>
+  <PageNextSteps locale={locale} items={m.nextSteps} />
+</SiteLayout>
 
 <style>
   .org-hero h1 {
@@ -471,15 +429,16 @@ const readouts = [
   .org-section-head {
     display: grid;
     gap: 0.55rem;
-    margin-bottom: 1.4rem;
+    margin-bottom: 1.5rem;
     padding-top: 1rem;
     border-top: 1px solid var(--rule);
   }
 
   .org-section-head h2 {
-    max-width: 24ch;
-    font-size: var(--step-3);
-    line-height: 1.04;
+    max-width: 28ch;
+    font-size: var(--step-2);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
 
   .muted-copy {
@@ -680,8 +639,8 @@ const readouts = [
 
   .prov-item {
     display: grid;
-    gap: 0.55rem;
-    padding: 1rem 1.1rem;
+    gap: 0.6rem;
+    padding: clamp(1rem, 2vw, 1.25rem);
     border: 1px solid var(--rule);
     border-radius: var(--radius);
     background: var(--panel);
@@ -706,41 +665,6 @@ const readouts = [
     color: var(--ink-muted);
   }
 
-  .prov-item pre {
-    margin: 0;
-    max-width: 100%;
-    overflow-x: auto;
-    padding: 0.7rem 0.9rem;
-    border: 1px solid var(--rule);
-    border-left: 2px solid var(--signal);
-    border-radius: var(--radius-small);
-    background: var(--sunken);
-    font-size: 0.82rem;
-  }
-
-  .copy-btn {
-    min-height: 2rem;
-    padding: 0.25rem 0.7rem;
-    border: 1px solid var(--rule-strong);
-    border-radius: var(--radius-small);
-    background: var(--raised);
-    color: var(--ink);
-    font: 500 0.72rem var(--font-mono);
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-
-  .copy-btn:hover {
-    border-color: var(--signal);
-    color: var(--signal);
-  }
-
-  .copy-btn[data-copied='true'] {
-    border-color: var(--phosphor);
-    background: var(--phosphor-well);
-    color: var(--on-phosphor-well);
-  }
-
   .org-captures {
     margin-top: 2rem;
   }
@@ -759,10 +683,15 @@ const readouts = [
   .capture-card {
     display: grid;
     margin: 0;
-    border: 1px solid var(--rule-strong);
+    border: 1px solid var(--rule);
     border-radius: var(--radius);
     background: var(--panel);
     overflow: hidden;
+    transition: border-color var(--dur-short) var(--ease-standard);
+  }
+
+  .capture-card:hover {
+    border-color: var(--rule-strong);
   }
 
   .capture-bar {

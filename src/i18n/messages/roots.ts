@@ -7,6 +7,8 @@ const es = {
   laLineaDeTiempoDe:
     'La línea de tiempo de HorneroOS de 2018 a 2026, con la etapa de 2018 en trazo discontinuo porque se apoya en el relato del maintainer.',
   raicesHorneroos: 'Raíces | HorneroOS',
+  plateKicker: 'Archivo 2018 — hoy',
+  plateSub: 'Las raíces del proyecto',
   comoHorneroPasoDeUna:
     'Cómo Hornero pasó de una configuración personal de escritorio a proyectos abiertos separados, con una fuente para cada paso y crédito a su upstream.',
   raices: 'Raíces',
@@ -72,6 +74,26 @@ const es = {
   lasFuentesFijadasDefinen: 'Las fuentes fijadas definen',
   packsDeTemas: 'packs de temas',
   eIncluyenLaComposicionEtiquetada: 'e incluyen la composición etiquetada',
+  nextSteps: [
+    {
+      href: '/releases',
+      kicker: 'Historial técnico',
+      label: 'Releases y manifiestos',
+      note: 'Cada versión con los commits fijados de shell y config, manifiestos y checklists.',
+    },
+    {
+      href: '/showroom',
+      kicker: 'Shell 2.0.0',
+      label: 'Showroom visual',
+      note: 'Las 6 composiciones curadas en 1920×1080 que muestran dónde llegó el sistema.',
+    },
+    {
+      href: '/docs/development/design-language/',
+      kicker: 'RFC 0001',
+      label: 'Lenguaje de diseño Hornero Signal',
+      note: 'Roles semánticos, tipografía, movimiento y decisiones de interfaz en abierto.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -80,6 +102,8 @@ const en: Messages = {
   laLineaDeTiempoDe:
     "The HorneroOS timeline from 2018 to 2026, with the 2018 stage dashed because it rests on the maintainer's account.",
   raicesHorneroos: 'Roots | HorneroOS',
+  plateKicker: 'Archive 2018 — today',
+  plateSub: 'Origins of the project',
   comoHorneroPasoDeUna:
     'How Hornero went from a personal desktop configuration to separate open projects, with a source for each step and credit to its upstream.',
   raices: 'Roots',
@@ -142,6 +166,26 @@ const en: Messages = {
   lasFuentesFijadasDefinen: 'The pinned sources define',
   packsDeTemas: 'theme packs',
   eIncluyenLaComposicionEtiquetada: 'and include the tagged composition',
+  nextSteps: [
+    {
+      href: '/releases',
+      kicker: 'Technical ledger',
+      label: 'Releases & manifests',
+      note: 'Every release with pinned shell and config commits, manifests, and checklists.',
+    },
+    {
+      href: '/showroom',
+      kicker: 'Shell 2.0.0',
+      label: 'Visual Showroom',
+      note: 'The 6 curated 1920×1080 compositions showing where the desktop stands today.',
+    },
+    {
+      href: '/docs/development/design-language/',
+      kicker: 'RFC 0001',
+      label: 'Hornero Signal design language',
+      note: 'Semantic roles, typography, motion, and interface decisions in the open.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

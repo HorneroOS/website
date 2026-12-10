@@ -123,7 +123,7 @@ const es = {
   archUpstreamTag: 'Compartido · código abierto',
   archUpstreamItems: [
     'Base Arch Linux x86_64, kernel, drivers Mesa/Vulkan y tunings de estación de trabajo',
-    'Pipeline de ISO offline-capable firmada (v0.2.0), QCOW2 de VM y paquetes AUR',
+    'Pipeline de ISO offline-capable firmada (v0.3.0, 3.2 GB), QCOW2 de VM (2.0 GB) y paquetes AUR',
     'Hornero Shell (Hyprland + Niri), SDDM/greetd Signal Greeter y Hornero Welcome',
     'Sistema visual Hornero Signal, {themes} temas, {layouts} layouts, Chromatic y 5 modos de experiencia',
     'Catálogo de Hornero Apps ({apps} apps verificadas en 6 backends) y CLI horneroctl en V',
@@ -273,7 +273,7 @@ const es = {
     {
       n: '01',
       title: 'Evaluá sin riesgo',
-      text: 'Probá la ISO v0.2.0 o el QCOW2 preinstalado en KVM/QEMU o en tu stack interno de Playground antes de tocar equipos reales.',
+      text: 'Probá la ISO v0.3.0 (3.2 GB) o el QCOW2 preinstalado (2.0 GB) en KVM/QEMU o en tu stack interno de Playground antes de tocar equipos reales.',
       href: '/try',
       link: 'Abrir Probar HorneroOS',
     },
@@ -327,7 +327,27 @@ const es = {
     },
     {
       q: '¿Qué hardware y esquemas de arranque están validados actualmente?',
-      a: 'HorneroOS apunta a equipos x86_64 (probado a diario en más de 3 computadoras físicas y en KVM/QEMU con aceleración VirGL/OVMF). La instalación UEFI sin cifrado y los menús de arranque en vivo UEFI y BIOS están validados en la ISO v0.2.0; la instalación automatizada en BIOS heredado y LUKS siguen como caminos avanzados sin validación completa, y Apple Silicon ARM64 no está soportado.',
+      a: 'HorneroOS apunta a equipos x86_64 (probado a diario en más de 3 computadoras físicas y en KVM/QEMU con aceleración VirGL/OVMF). La instalación UEFI sin cifrado y los menús de arranque en vivo UEFI y BIOS están validados en la ISO v0.3.0; la instalación automatizada en BIOS heredado y LUKS siguen como caminos avanzados sin validación completa, y Apple Silicon ARM64 no está soportado.',
+    },
+  ],
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Despliegue base',
+      label: 'Descargar ISO y verificar',
+      note: 'ISO x86_64 firmada, verificación SHA-256/GPG e instalación sobre Arch existente.',
+    },
+    {
+      href: '/docs/organizations/',
+      kicker: 'Guía técnica',
+      label: 'Documentación para organizaciones',
+      note: 'Referencia completa de manifiestos, políticas de origen, org-template y perfiles.',
+    },
+    {
+      href: '/try',
+      kicker: 'Evaluación segura',
+      label: 'Probar en VM (QCOW2)',
+      note: 'Evaluá HorneroOS en KVM/QEMU o browser antes de desplegar en estaciones reales.',
     },
   ],
 };
@@ -455,7 +475,7 @@ const en: Messages = {
   archUpstreamTag: 'Shared · open source',
   archUpstreamItems: [
     'Arch Linux x86_64 base, kernel, Mesa/Vulkan stack, and workstation sysctl/systemd tuning',
-    'Signed offline-capable ISO (v0.2.0), preinstalled QCOW2 VM image, and AUR packages',
+    'Signed offline-capable ISO (v0.3.0, 3.2 GB), preinstalled QCOW2 VM image (2.0 GB), and AUR packages',
     'Hornero Shell (Hyprland + Niri), Signal SDDM/greetd greeter, and Hornero Welcome',
     'Hornero Signal design system, {themes} coordinated themes, {layouts} layouts, Chromatic, and 5 modes',
     'Hornero Apps catalog ({apps} verified apps across 6 backends) and native V horneroctl CLI',
@@ -605,7 +625,7 @@ const en: Messages = {
     {
       n: '01',
       title: 'Evaluate safely',
-      text: 'Boot the signed v0.2.0 Live ISO or preinstalled QCOW2 in KVM/QEMU or a self-hosted Playground stack before touching production laptops.',
+      text: 'Boot the signed v0.3.0 Live ISO (3.2 GB) or preinstalled QCOW2 (2.0 GB) in KVM/QEMU or a self-hosted Playground stack before touching production laptops.',
       href: '/try',
       link: 'Open Try HorneroOS',
     },
@@ -659,7 +679,27 @@ const en: Messages = {
     },
     {
       q: 'What hardware and boot environments are currently validated?',
-      a: 'HorneroOS targets x86_64 hardware and is daily-driven on 3+ physical computers plus KVM/QEMU (VirGL/OVMF). Unencrypted UEFI installation and both UEFI and Legacy BIOS live boot menus are validated on the v0.2.0 ISO; automated Legacy BIOS disk installation and LUKS remain advanced/unvalidated paths, and Apple Silicon ARM64 is unsupported.',
+      a: 'HorneroOS targets x86_64 hardware and is daily-driven on 3+ physical computers plus KVM/QEMU (VirGL/OVMF). Unencrypted UEFI installation and both UEFI and Legacy BIOS live boot menus are validated on the v0.3.0 ISO; automated Legacy BIOS disk installation and LUKS remain advanced/unvalidated paths, and Apple Silicon ARM64 is unsupported.',
+    },
+  ],
+  nextSteps: [
+    {
+      href: '/install',
+      kicker: 'Base deployment',
+      label: 'Download & verify ISO',
+      note: 'Signed x86_64 ISO, SHA-256/GPG verification, and existing Arch installation.',
+    },
+    {
+      href: '/docs/organizations/',
+      kicker: 'Technical guide',
+      label: 'Organizations documentation',
+      note: 'Full reference for app manifests, store trust policies, org-template, and profiles.',
+    },
+    {
+      href: '/try',
+      kicker: 'Safe evaluation',
+      label: 'Try in a VM (QCOW2)',
+      note: 'Evaluate HorneroOS in KVM/QEMU or a browser playground before fleet rollout.',
     },
   ],
 };

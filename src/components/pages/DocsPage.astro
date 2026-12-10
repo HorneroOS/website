@@ -1,10 +1,16 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
+import PageNextSteps from '../PageNextSteps.astro';
+import AppLogo from '../AppLogo.astro';
 import { localizePath, type Locale } from '../../i18n/ui';
-import AppLogo from '../../components/AppLogo.astro';
-import { docsAreas } from '../../data/docs-nav';
+import {
+  canonicalOf,
+  docsAreas,
+  docsTiers,
+  isMaintenanceArtifact,
+  type DocsTierId,
+} from '../../data/docs-nav';
 import { docsApps } from '../../data/docs-apps';
 import { pins, short } from '../../data/product';
 import { messages } from '../../i18n/messages/docs';
@@ -19,12 +25,12 @@ const m = messages[locale];
 const L = (path: string) => localizePath(path, locale);
 const { Content, headings } = await render(entry);
 const allRaw = await getCollection('docs');
-// Canonical slug of an entry: Spanish translations mirror English paths
-// under es/ (es/README.md -> 'es', the Spanish docs home).
-const canonicalOf = (id: string) => (id === 'es' ? 'index' : id.startsWith('es/') ? id.slice(3) : id);
+
 const isSpanishEntry = entry.id === 'es' || entry.id.startsWith('es/');
 const translated = locale === 'es' && isSpanishEntry;
 const canonicalId = canonicalOf(entry.id);
+const isHub = canonicalId === 'index';
+
 // Navigation lists each canonical page once, preferring this locale's
 // entry so Spanish pages show Spanish titles where translations exist.
 const byCanonicalNav = new Map<string, CollectionEntry<'docs'>>();
@@ -36,7 +42,7 @@ for (const e of allRaw) {
 }
 const all = [...byCanonicalNav.values()];
 
-type Heading = { depth: number; text: string };
+type Heading = { depth: number; slug: string; text: string };
 const titleOf = (e: CollectionEntry<'docs'>) =>
   (e.rendered?.metadata?.headings as Heading[] | undefined)?.find((h) => h.depth === 1)?.text ?? e.id;
 const hrefOf = (id: string) => L(id === 'index' ? '/docs/' : `/docs/${canonicalOf(id)}/`);
@@ -47,219 +53,827 @@ const firstLine =
   (entry.body ?? '')
     .split('\n')
     .map((l) => l.trim())
-    .find((l) => l && !/^(#|>|\||-|\*|```|!\[)/.test(l)) ?? '';
+    .find((l) => l && !/^(#|>|\||-|\*|```|!\[|\[!\[)/.test(l)) ?? '';
 const englishDescription = firstLine
   .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
   .replace(/[`*_]/g, '')
   .slice(0, 180);
-// Untranslated docs are English upstream: say so in Spanish metadata
-// instead of shipping an English description under an es-AR page.
-// Translated pages use their own (Spanish) first line.
 const description = locale === 'es' && !translated ? m.untranslatedDescription(title) : englishDescription;
 
 const featuredApps = docsApps[canonicalId] ?? [];
 const sourcePath = (entry.filePath ?? '').replace(/^\.?\/?\.cache\/product-src\/docs\//, '');
 const docsPin = pins.docs;
-const toc = headings.filter((h) => h.depth === 2);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 
-const areaLabelsEs: Record<string, string> = {
-  'getting-started': 'Primeros pasos',
-  organizations: 'Organizaciones',
-  desktop: 'Escritorio',
-  applications: 'Aplicaciones y flujos',
-  hardware: 'Hardware',
-  troubleshooting: 'Solución de problemas',
-  security: 'Seguridad y privacidad',
-  architecture: 'Arquitectura',
-  infrastructure: 'Infraestructura',
-  studio: 'Studio y multimedia',
-  contributing: 'Contribuir',
-  development: 'Desarrollo',
-};
-const areas = docsAreas.map((a) => ({
-  ...a,
-  label: locale === 'es' ? (areaLabelsEs[a.id] ?? a.label) : a.label,
-  index: all.find((e) => canonicalOf(e.id) === a.id),
-  pages: all
+const areas = docsAreas.map((a) => {
+  const index = all.find((e) => canonicalOf(e.id) === a.id);
+  const childPages = all
     .filter((e) => canonicalOf(e.id).startsWith(`${a.id}/`))
-    .sort((x, y) => titleOf(x).localeCompare(titleOf(y))),
+    .sort((x, y) => titleOf(x).localeCompare(titleOf(y)));
+  const primaryPages = childPages.filter((p) => !isMaintenanceArtifact(canonicalOf(p.id)));
+  const archivePages = childPages.filter((p) => isMaintenanceArtifact(canonicalOf(p.id)));
+  const isActiveArea = canonicalId === a.id || canonicalId.startsWith(`${a.id}/`);
+  const hasActiveArchive = archivePages.some((p) => canonicalOf(p.id) === canonicalId);
+  const entryTarget = index ?? primaryPages[0] ?? archivePages[0];
+
+  return {
+    ...a,
+    label: m.areaLabels[a.id] ?? a.label,
+    description: m.areaDescriptions[a.id] ?? '',
+    index,
+    primaryPages,
+    archivePages,
+    totalCount: (index ? 1 : 0) + childPages.length,
+    isActiveArea,
+    hasActiveArchive,
+    isOpenByDefault: a.id === 'getting-started' || isActiveArea,
+    entryHref: entryTarget ? hrefOf(entryTarget.id) : L('/docs/'),
+  };
+});
+
+const tiersWithAreas = docsTiers.map((tier) => ({
+  ...tier,
+  label: m.tiers[tier.id as DocsTierId],
+  areas: areas.filter((a) => a.tier === tier.id),
 }));
-const current = canonicalId;
+
+const totalGuideCount = all.length;
+const currentArea = areas.find((a) => a.isActiveArea);
+
+// Sequential reading order for Prev/Next chapter navigation.
+const readingOrder: CollectionEntry<'docs'>[] = [];
+for (const area of areas) {
+  if (area.index) readingOrder.push(area.index);
+  readingOrder.push(...area.primaryPages);
+  if (area.hasActiveArchive) readingOrder.push(...area.archivePages);
+}
+const currentOrderIndex = readingOrder.findIndex((e) => canonicalOf(e.id) === canonicalId);
+const prevDoc = currentOrderIndex > 0 ? readingOrder[currentOrderIndex - 1] : null;
+const nextDoc =
+  currentOrderIndex >= 0 && currentOrderIndex < readingOrder.length - 1
+    ? readingOrder[currentOrderIndex + 1]
+    : null;
+
+// Render-time HTML transforms for .prose:
+// 1. Localize internal root-relative links (`localizePath`) while preserving
+//    static asset/API prefixes (`/captures/`, `/api/`, `/dl/`, etc.).
+// 2. Curate Hub index HTML by removing the duplicate H1, raw 30-row "Choose a
+//    path" table, and raw 15-bullet "Areas" list while keeping status + capture.
+// 3. Wrap `<pre>` code blocks in `.doc-code-block.code-box` with CSP-safe copy
+//    buttons handled by SiteLayout.astro's global delegation script.
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const NON_LOCALIZED_PREFIXES = ['/captures/', '/api/', '/dl/', '/validation/compositors.json'];
+
+const localizeProseLinks = (html: string) =>
+  html.replace(/<a\b([^>]*?)href="(\/[^"]*)"([^>]*)>/gi, (full, pre, href, post) => {
+    if (
+      href.startsWith('//') ||
+      NON_LOCALIZED_PREFIXES.some((prefix) => href === prefix || href.startsWith(prefix))
+    ) {
+      return full;
+    }
+    return `<a${pre}href="${escapeHtml(L(href))}"${post}>`;
+  });
+
+const curateHubHtml = (html: string) => {
+  let out = html.replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>\s*/i, '');
+  // Remove "Choose a path" / "Elegí un camino" heading and its table wrapper,
+  // preserving the CAP-SHELL-08 figure that follows right after the table.
+  out = out.replace(
+    /<h2\b[^>]*id="(?:choose-a-path|eleg[^"]*camino)"[^>]*>[\s\S]*?<\/h2>\s*<div class="table-scroll"[^>]*>[\s\S]*?<\/div>\s*/i,
+    '',
+  );
+  // Remove raw "Areas" / "Áreas" heading and its 15-bullet list.
+  out = out.replace(/<h2\b[^>]*id="[aá]reas"[^>]*>[\s\S]*?<\/h2>\s*<ul>[\s\S]*?<\/ul>\s*/i, '');
+  return out;
+};
+
+const wrapCodeBlocks = (html: string) =>
+  html.replace(/<pre\b([^>]*)>([\s\S]*?)<\/pre>/gi, (_full, attrs, inner) => {
+    const langMatch = /\bdata-language="([^"]+)"/i.exec(attrs);
+    const lang = langMatch?.[1] ?? 'code';
+    return (
+      `<div class="doc-code-block code-box">` +
+      `<div class="doc-code-bar">` +
+      `<span class="doc-code-lang">${escapeHtml(lang)}</span>` +
+      `<button type="button" class="copy-btn doc-copy-btn" data-copy-btn ` +
+      `data-label-copy="${escapeHtml(m.copyCode)}" ` +
+      `data-label-copied="${escapeHtml(m.copiedCode)}" ` +
+      `aria-label="${escapeHtml(m.copyCodeAria)}">${escapeHtml(m.copyCode)}</button>` +
+      `</div>` +
+      `<pre${attrs}>${inner}</pre>` +
+      `</div>`
+    );
+  });
+
+const rawHtml = entry.rendered?.html;
+const processedHtml =
+  typeof rawHtml === 'string'
+    ? wrapCodeBlocks(localizeProseLinks(isHub ? curateHubHtml(rawHtml) : rawHtml))
+    : null;
+
+const showRightToc = !isHub && toc.length > 1;
+const coreTiers = tiersWithAreas.filter((tier) => tier.id !== 'archive');
+const archiveTier = tiersWithAreas.find((tier) => tier.id === 'archive');
 ---
 
-<SiteLayout title={m.documentacionDeHorneroOs(title)} description={description || m.documentacionDeHorneroOs2(title)}>
-  <div class="docs">
-    <nav class="docs-nav" aria-label={m.documentacion}>
-      <a href={L('/docs/')} aria-current={current === 'index' ? 'page' : undefined} class="docs-home">
-        {m.resumen}
-      </a>
-      {areas.map((a) => (
-        <div class="area">
-          {a.index ? (
-            <a href={hrefOf(a.id)} aria-current={current === a.id ? 'page' : undefined} class="area-title">
-              {a.label}
-            </a>
-          ) : (
-            <span class="area-title">{a.label}</span>
-          )}
-          {a.pages.length > 0 && (
-            <ul role="list">
-              {a.pages.map((p) => (
-                <li>
-                  <a href={hrefOf(p.id)} aria-current={current === p.id ? 'page' : undefined}>
-                    {titleOf(p)}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+<SiteLayout
+  title={m.documentacionDeHorneroOs(title)}
+  description={description || m.documentacionDeHorneroOs2(title)}
+>
+  <div class:list={['docs', { 'docs--hub': isHub, 'docs--no-toc': !showRightToc }]}>
+    <aside class="docs-sidebar">
+      <nav class="docs-nav" aria-label={m.sidebarNavLabel} data-docs-nav>
+        <div class="docs-filter">
+          <label for="docs-sidebar-filter" class="visually-hidden">{m.filterDocsLabel}</label>
+          <input
+            id="docs-sidebar-filter"
+            type="search"
+            placeholder={m.filterDocsPlaceholder}
+            autocomplete="off"
+            data-docs-filter
+          />
+          <p class="docs-filter-status" data-docs-filter-status aria-live="polite" hidden></p>
         </div>
-      ))}
-      <a href={L('/search/')} class="docs-search">
-        {m.buscarEnElSitio}
-      </a>
-    </nav>
 
-    <article
-      lang={locale === 'es' && !translated ? 'en' : undefined}
-      class="prose"
-    >
-      {featuredApps.length > 0 && (
-        <div class="doc-tools" role="group" aria-label={m.herramientasDestacadasEnEstaPagina}>
-          <span class="doc-tools-label">{m.herramientasDestacadas}</span>
-          <ul role="list">
-            {featuredApps.map((app) => (
-              <li>
-                <AppLogo id={app.id} />
-                <span>{app.name}</span>
+        <a
+          href={L('/docs/')}
+          aria-current={canonicalId === 'index' ? 'page' : undefined}
+          class="docs-home"
+        >
+          <span>{m.resumen}</span>
+        </a>
+
+        <div class="docs-tiers" data-docs-tiers>
+          {tiersWithAreas.map((tier) => (
+            <div class="docs-tier" data-docs-tier>
+              <p class="docs-tier-label">{tier.label}</p>
+              {tier.areas.map((a) => (
+                <details
+                  class="docs-area-group"
+                  data-area-group={a.id}
+                  open={a.isOpenByDefault ? true : undefined}
+                >
+                  <summary class="docs-area-summary">
+                    <span class="docs-area-name">{a.label}</span>
+                    <span class="docs-area-count">{a.totalCount}</span>
+                    <svg class="docs-chevron" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12" fill="none">
+                      <path
+                        d="M2.5 4.5 6 8l3.5-3.5"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </summary>
+                  <div class="docs-area-body">
+                    <ul role="list" class="docs-area-list">
+                      {a.index && (
+                        <li data-doc-item data-doc-title={`${a.label} ${m.areaOverviewLabel}`}>
+                          <a
+                            href={hrefOf(a.index.id)}
+                            aria-current={canonicalId === a.id ? 'page' : undefined}
+                          >
+                            {m.areaOverviewLabel}
+                          </a>
+                        </li>
+                      )}
+                      {a.primaryPages.map((p) => {
+                        const pageTitle = titleOf(p);
+                        return (
+                          <li data-doc-item data-doc-title={pageTitle}>
+                            <a
+                              href={hrefOf(p.id)}
+                              aria-current={canonicalId === canonicalOf(p.id) ? 'page' : undefined}
+                            >
+                              {pageTitle}
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    {a.archivePages.length > 0 && (
+                      <details
+                        class="docs-subarchive"
+                        data-docs-subarchive
+                        open={a.hasActiveArchive ? true : undefined}
+                      >
+                        <summary>
+                          <span>{m.auditsAndDrafts}</span>
+                          <span class="docs-area-count">{a.archivePages.length}</span>
+                        </summary>
+                        <ul role="list" class="docs-area-list">
+                          {a.archivePages.map((p) => {
+                            const pageTitle = titleOf(p);
+                            return (
+                              <li data-doc-item data-doc-title={pageTitle}>
+                                <a
+                                  href={hrefOf(p.id)}
+                                  aria-current={canonicalId === canonicalOf(p.id) ? 'page' : undefined}
+                                >
+                                  {pageTitle}
+                                </a>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </details>
+                    )}
+                  </div>
+                </details>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <a href={L('/search/')} class="docs-search-link">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none">
+            <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5" />
+            <path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span>{m.buscarEnElSitio}</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="docs-main-col">
+      <div class:list={['docs-mobile-toolbar', { 'docs-mobile-toolbar--drawer-only': !showRightToc }]}>
+        <details class="docs-drawer" data-docs-drawer>
+          <summary>
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="none">
+              <path d="M2.5 4h11M2.5 8h11M2.5 12h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span>{m.sectionsButton}</span>
+            {currentArea && <span class="docs-toolbar-current">{currentArea.label}</span>}
+          </summary>
+          <div class="docs-drawer-panel">
+            <nav class="docs-drawer-nav" aria-label={m.mobileSectionsNavLabel}>
+              <a
+                href={L('/docs/')}
+                aria-current={canonicalId === 'index' ? 'page' : undefined}
+                class="docs-home"
+              >
+                {m.resumen}
+              </a>
+              {tiersWithAreas.map((tier) => (
+                <div class="docs-tier">
+                  <p class="docs-tier-label">{tier.label}</p>
+                  {tier.areas.map((a) => (
+                    <details class="docs-area-group" open={a.isActiveArea ? true : undefined}>
+                      <summary class="docs-area-summary">
+                        <span class="docs-area-name">{a.label}</span>
+                        <span class="docs-area-count">{a.totalCount}</span>
+                        <svg class="docs-chevron" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12" fill="none">
+                          <path
+                            d="M2.5 4.5 6 8l3.5-3.5"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </summary>
+                      <div class="docs-area-body">
+                        <ul role="list" class="docs-area-list">
+                          {a.index && (
+                            <li>
+                              <a
+                                href={hrefOf(a.index.id)}
+                                aria-current={canonicalId === a.id ? 'page' : undefined}
+                              >
+                                {m.areaOverviewLabel}
+                              </a>
+                            </li>
+                          )}
+                          {a.primaryPages.map((p) => (
+                            <li>
+                              <a
+                                href={hrefOf(p.id)}
+                                aria-current={canonicalId === canonicalOf(p.id) ? 'page' : undefined}
+                              >
+                                {titleOf(p)}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                        {a.archivePages.length > 0 && (
+                          <details class="docs-subarchive" open={a.hasActiveArchive ? true : undefined}>
+                            <summary>
+                              <span>{m.auditsAndDrafts}</span>
+                              <span class="docs-area-count">{a.archivePages.length}</span>
+                            </summary>
+                            <ul role="list" class="docs-area-list">
+                              {a.archivePages.map((p) => (
+                                <li>
+                                  <a
+                                    href={hrefOf(p.id)}
+                                    aria-current={canonicalId === canonicalOf(p.id) ? 'page' : undefined}
+                                  >
+                                    {titleOf(p)}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </details>
+                        )}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              ))}
+            </nav>
+          </div>
+        </details>
+
+        {showRightToc && (
+          <details class="docs-mobile-toc" data-docs-mobile-toc>
+            <summary>
+              <span>{m.onThisPageButton}</span>
+              <svg class="docs-chevron" aria-hidden="true" viewBox="0 0 12 12" width="12" height="12" fill="none">
+                <path
+                  d="M2.5 4.5 6 8l3.5-3.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </summary>
+            <div class="docs-drawer-panel">
+              <nav class="docs-mobile-toc-nav" aria-label={m.mobileTocNavLabel}>
+                <ul role="list" class="docs-toc-list">
+                  {toc.map((h) => (
+                    <li data-depth={h.depth}>
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </details>
+        )}
+      </div>
+
+      {isHub ? (
+        <div class="docs-hub">
+          <header class="hub-hero">
+            <p class="plate-id">
+              <strong>{m.hubEyebrow}</strong>
+              <span>{m.hubPinnedAt(short(docsPin.sha))}</span>
+              <span>{m.hubPagesCount(totalGuideCount)}</span>
+            </p>
+            <h1>{title}</h1>
+            <p class="lede">{m.hubLede}</p>
+            <form class="hub-search" action={L('/search/')} method="get">
+              <label for="docs-hub-search" class="visually-hidden">{m.hubSearchLabel}</label>
+              <input
+                id="docs-hub-search"
+                type="search"
+                name="q"
+                placeholder={m.hubSearchPlaceholder}
+                autocomplete="off"
+              />
+              <button type="submit" class="cta primary">{m.hubSearchButton}</button>
+            </form>
+          </header>
+
+          <section class="hub-section" aria-labelledby="hub-paths-title">
+            <div class="section-head">
+              <p class="eyebrow"><b>//</b><span>{m.hubPathsEyebrow}</span></p>
+              <h2 id="hub-paths-title">{m.hubPathsTitle}</h2>
+            </div>
+            <div class="hub-paths-grid">
+              {m.hubQuickPaths.map((card) => (
+                <article class="panel-card cyber-bezel hub-path-card">
+                  <p class="eyebrow"><b>{card.kicker}</b></p>
+                  <h3>
+                    <a href={L(card.href)}>{card.title}</a>
+                  </h3>
+                  <p class="hub-path-desc">{card.description}</p>
+                  <ul role="list" class="hub-path-links">
+                    {card.links.map((link) => (
+                      <li>
+                        <a href={L(link.href)}>
+                          <span>{link.label}</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section class="hub-section" aria-labelledby="hub-directory-title">
+            <div class="section-head">
+              <p class="eyebrow"><b>//</b><span>{m.hubDirectoryEyebrow}</span></p>
+              <h2 id="hub-directory-title">{m.hubDirectoryTitle}</h2>
+              <p>{m.hubDirectoryLede}</p>
+            </div>
+
+            {coreTiers.map((tier) => (
+              <div class="hub-tier-block">
+                <h3 class="hub-tier-heading">{tier.label}</h3>
+                <div class="hub-directory-grid">
+                  {tier.areas.map((a) => (
+                    <article class="panel-card hub-area-card">
+                      <div class="hub-area-head">
+                        <h4>
+                          <a href={a.entryHref}>{a.label}</a>
+                        </h4>
+                        <span class="hub-count-pill">{m.hubGuidesCount(a.totalCount)}</span>
+                      </div>
+                      {a.description && <p class="hub-area-desc">{a.description}</p>}
+                      {a.primaryPages.length > 0 && (
+                        <ul role="list" class="hub-area-links">
+                          {a.primaryPages.slice(0, 4).map((p) => (
+                            <li>
+                              <a href={hrefOf(p.id)}>{titleOf(p)}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {a.primaryPages.length > 4 && (
+                        <a href={a.entryHref} class="hub-more-link">
+                          <span>{m.hubExploreAll}</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            {archiveTier && (
+              <details class="hub-archive-details">
+                <summary>
+                  <span>{m.hubArchiveHeading}</span>
+                  <span class="hub-count-pill">
+                    {m.hubGuidesCount(archiveTier.areas.reduce((sum, a) => sum + a.totalCount, 0))}
+                  </span>
+                </summary>
+                <div class="hub-directory-grid">
+                  {archiveTier.areas.map((a) => (
+                    <article class="panel-card hub-area-card">
+                      <div class="hub-area-head">
+                        <h4>
+                          <a href={a.entryHref}>{a.label}</a>
+                        </h4>
+                        <span class="hub-count-pill">{m.hubGuidesCount(a.totalCount)}</span>
+                      </div>
+                      {a.description && <p class="hub-area-desc">{a.description}</p>}
+                      <ul role="list" class="hub-area-links">
+                        {[...a.primaryPages, ...a.archivePages].slice(0, 4).map((p) => (
+                          <li>
+                            <a href={hrefOf(p.id)}>{titleOf(p)}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ))}
+                </div>
+              </details>
+            )}
+          </section>
+
+          <article lang={locale === 'es' && !translated ? 'en' : undefined} class="prose hub-prose">
+            {processedHtml !== null ? <Fragment set:html={processedHtml} /> : <Content />}
+            <footer class="doc-foot">
+              <p>
+                {m.desde}
+                <a href={`${docsPin.repo}/blob/${docsPin.sha}/${sourcePath}`}>
+                  <code>HorneroOS/docs/{sourcePath}</code>
+                </a>
+                {m.enElCommit}
+                <a href={`${docsPin.repo}/commit/${docsPin.sha}`}>
+                  <code>{short(docsPin.sha)}</code>
+                </a>
+                · <a href={`${docsPin.repo}/edit/main/${sourcePath}`}>{m.sugeriUnCambioEnGithub}</a>
+              </p>
+            </footer>
+          </article>
+        </div>
+      ) : (
+        <article lang={locale === 'es' && !translated ? 'en' : undefined} class="prose">
+          <nav class="docs-breadcrumbs" aria-label={m.breadcrumbsLabel}>
+            <ol role="list">
+              <li><a href={L('/docs/')}>{m.documentacion}</a></li>
+              {currentArea && canonicalId !== currentArea.id && (
+                <li><a href={currentArea.entryHref}>{currentArea.label}</a></li>
+              )}
+              <li aria-current="page"><span>{title}</span></li>
+            </ol>
+          </nav>
+
+          {featuredApps.length > 0 && (
+            <div class="doc-tools" role="group" aria-label={m.herramientasDestacadasEnEstaPagina}>
+              <span class="doc-tools-label">{m.herramientasDestacadas}</span>
+              <ul role="list">
+                {featuredApps.map((app) => (
+                  <li>
+                    <AppLogo id={app.id} />
+                    <span>{app.name}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {locale === 'es' && !translated && (
+            <aside class="docs-lang-note">
+              <p class="docs-lang-note-title">{m.fallbackNoticeTitle}</p>
+              <p>{m.fallbackNoticeBody}</p>
+            </aside>
+          )}
+
+          {processedHtml !== null ? <Fragment set:html={processedHtml} /> : <Content />}
+
+          {(prevDoc || nextDoc) && (
+            <nav class="docs-pagination" aria-label={m.paginationNavLabel}>
+              {prevDoc ? (
+                <a class="docs-page-link docs-page-prev" href={hrefOf(prevDoc.id)}>
+                  <span class="docs-page-dir">← {m.prevGuide}</span>
+                  <span class="docs-page-title">{titleOf(prevDoc)}</span>
+                </a>
+              ) : (
+                <span />
+              )}
+              {nextDoc && (
+                <a class="docs-page-link docs-page-next" href={hrefOf(nextDoc.id)}>
+                  <span class="docs-page-dir">{m.nextGuide} →</span>
+                  <span class="docs-page-title">{titleOf(nextDoc)}</span>
+                </a>
+              )}
+            </nav>
+          )}
+
+          <footer class="doc-foot">
+            <p>
+              {m.desde}
+              <a href={`${docsPin.repo}/blob/${docsPin.sha}/${sourcePath}`}>
+                <code>HorneroOS/docs/{sourcePath}</code>
+              </a>
+              {m.enElCommit}
+              <a href={`${docsPin.repo}/commit/${docsPin.sha}`}>
+                <code>{short(docsPin.sha)}</code>
+              </a>
+              · <a href={`${docsPin.repo}/edit/main/${sourcePath}`}>{m.sugeriUnCambioEnGithub}</a>
+            </p>
+          </footer>
+        </article>
+      )}
+    </div>
+
+    {showRightToc && (
+      <aside class="docs-toc-rail">
+        <nav class="docs-toc" aria-label={m.enEstaPagina}>
+          <p class="eyebrow">{m.enEstaPagina}</p>
+          <ul role="list" class="docs-toc-list" data-docs-toc>
+            {toc.map((h) => (
+              <li data-depth={h.depth}>
+                <a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a>
               </li>
             ))}
           </ul>
-        </div>
-      )}
-      {locale === 'es' && !translated && (
-        <p class="docs-lang-note">
-          Esta documentación todavía está en inglés. Sale del repositorio HorneroOS/docs y su traducción al español está
-          pendiente ahí. La navegación del sitio ya está en español.
-        </p>
-      )}
-      <Content />
-      <footer class="doc-foot">
-        <p>
-          {m.desde}{' '}
-          <a href={`${docsPin.repo}/blob/${docsPin.sha}/${sourcePath}`}>
-            <code>HorneroOS/docs/{sourcePath}</code>
-          </a>
-          {m.enElCommit}{' '}
-          <a href={`${docsPin.repo}/commit/${docsPin.sha}`}>
-            <code>{short(docsPin.sha)}</code>
-          </a>
-          . <a href={`${docsPin.repo}/edit/main/${sourcePath}`}>{m.sugeriUnCambioEnGithub}</a>.
-        </p>
-      </footer>
-    </article>
-
-    {toc.length > 1 && (
-      <nav class="toc" aria-label={m.enEstaPagina}>
-        <p class="eyebrow">{m.enEstaPagina}</p>
-        <ul role="list">
-          {toc.map((h) => (
-            <li>
-              <a href={`#${h.slug}`}>{h.text}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+        </nav>
+      </aside>
     )}
   </div>
-  <EcosystemBatch2Nav locale={locale} current="/docs" />
+
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
+<script
+  is:inline
+  define:vars={{
+    filterResultsNone: m.filterNoResults,
+    filterOneLabel: m.filterResultsCount(1),
+    filterManyTemplate: m.filterResultsCount(999).replace('999', '{n}'),
+  }}
+>
+  (() => {
+    const fold = (value) =>
+      String(value || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+    const filterInput = document.querySelector('[data-docs-filter]');
+    const filterStatus = document.querySelector('[data-docs-filter-status]');
+    const navRoot = document.querySelector('[data-docs-nav]');
+
+    if (filterInput instanceof HTMLInputElement && navRoot) {
+      const areaGroups = [...navRoot.querySelectorAll('[data-area-group]')];
+      const subArchives = [...navRoot.querySelectorAll('[data-docs-subarchive]')];
+      const tiers = [...navRoot.querySelectorAll('[data-docs-tier]')];
+      const items = [...navRoot.querySelectorAll('[data-doc-item]')];
+
+      for (const el of [...areaGroups, ...subArchives]) {
+        if (el instanceof HTMLDetailsElement) {
+          el.dataset.initialOpen = el.open ? 'true' : 'false';
+        }
+      }
+
+      filterInput.addEventListener('input', () => {
+        const query = fold(filterInput.value.trim());
+        if (!query) {
+          items.forEach((li) => {
+            li.hidden = false;
+          });
+          subArchives.forEach((el) => {
+            if (el instanceof HTMLDetailsElement) {
+              el.hidden = false;
+              el.open = el.dataset.initialOpen === 'true';
+            }
+          });
+          areaGroups.forEach((el) => {
+            if (el instanceof HTMLDetailsElement) {
+              el.hidden = false;
+              el.open = el.dataset.initialOpen === 'true';
+            }
+          });
+          tiers.forEach((t) => {
+            t.hidden = false;
+          });
+          if (filterStatus) {
+            filterStatus.hidden = true;
+            filterStatus.textContent = '';
+          }
+          return;
+        }
+
+        let matches = 0;
+        items.forEach((li) => {
+          const label = fold(li.getAttribute('data-doc-title') || li.textContent);
+          const ok = label.includes(query);
+          li.hidden = !ok;
+          if (ok) matches += 1;
+        });
+
+        subArchives.forEach((sub) => {
+          if (!(sub instanceof HTMLDetailsElement)) return;
+          const visible = sub.querySelectorAll('[data-doc-item]:not([hidden])').length;
+          sub.hidden = visible === 0;
+          sub.open = visible > 0;
+        });
+
+        areaGroups.forEach((group) => {
+          if (!(group instanceof HTMLDetailsElement)) return;
+          const visible = group.querySelectorAll('[data-doc-item]:not([hidden])').length;
+          group.hidden = visible === 0;
+          group.open = visible > 0;
+        });
+
+        tiers.forEach((tier) => {
+          const visibleGroups = tier.querySelectorAll('[data-area-group]:not([hidden])').length;
+          tier.hidden = visibleGroups === 0;
+        });
+
+        if (filterStatus) {
+          filterStatus.hidden = false;
+          filterStatus.textContent =
+            matches === 0
+              ? filterResultsNone
+              : matches === 1
+                ? filterOneLabel
+                : filterManyTemplate.replace('{n}', String(matches));
+        }
+      });
+    }
+
+    // Close mobile toolbar drawers when selecting a link, pressing Escape, or clicking outside.
+    const drawers = [...document.querySelectorAll('[data-docs-drawer], [data-docs-mobile-toc]')].filter(
+      (el) => el instanceof HTMLDetailsElement,
+    );
+    drawers.forEach((drawer) => {
+      drawer.addEventListener('click', (event) => {
+        const target = event.target;
+        if (target instanceof Element && target.closest('a')) {
+          drawer.open = false;
+        }
+      });
+      drawer.addEventListener('toggle', () => {
+        if (drawer.open) {
+          drawers.forEach((other) => {
+            if (other !== drawer) other.open = false;
+          });
+        }
+      });
+    });
+    document.addEventListener('pointerdown', (event) => {
+      drawers.forEach((drawer) => {
+        if (drawer.open && !drawer.contains(event.target)) drawer.open = false;
+      });
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const openDrawer = drawers.find((d) => d.open);
+      if (openDrawer) {
+        openDrawer.open = false;
+        openDrawer.querySelector('summary')?.focus();
+      }
+    });
+
+    // Lightweight IntersectionObserver scroll-spy for desktop right-rail TOC.
+    const tocList = document.querySelector('[data-docs-toc]');
+    if (tocList && 'IntersectionObserver' in window) {
+      const links = [...tocList.querySelectorAll('[data-toc-link]')];
+      const bySlug = new Map(links.map((a) => [a.getAttribute('data-toc-link'), a]));
+      const headings = [...document.querySelectorAll('.prose h2[id], .prose h3[id]')].filter((el) =>
+        bySlug.has(el.id),
+      );
+      if (headings.length > 0) {
+        let activeSlug = headings[0].id;
+        const setActive = (slug) => {
+          activeSlug = slug;
+          links.forEach((a) => {
+            const match = a.getAttribute('data-toc-link') === slug;
+            a.classList.toggle('is-active', match);
+            if (match) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+          });
+        };
+        setActive(activeSlug);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length > 0) {
+              setActive(visible[0].target.id);
+            }
+          },
+          { rootMargin: '-96px 0px -65% 0px', threshold: 0 },
+        );
+        headings.forEach((h) => observer.observe(h));
+      }
+    }
+  })();
+</script>
+
 <style>
-  .docs-lang-note {
-    padding: 0.7rem 0.9rem;
-    border: 1px solid var(--rule);
-    background: var(--panel);
-    color: var(--ink-muted);
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
-  .doc-tools {
-    --app-logo-size: 1.7rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.6rem 1rem;
-    margin-bottom: 1.4rem;
-    padding: 0.7rem 0.9rem;
-    border: 1px solid var(--rule);
-    background: var(--panel);
-  }
-  .doc-tools-label {
-    color: var(--phosphor);
-    font: 0.62rem var(--font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .doc-tools ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .doc-tools li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-family: var(--font-display);
-    font-size: 0.88rem;
-    font-weight: 600;
-  }
+  /* -------------------------------------------------- 3-col workstation shell --- */
+
   .docs {
     display: grid;
-    /* One shrinkable column on phones: wide code blocks scroll inside their
-       <pre> instead of widening the page. */
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 1.5rem 2.25rem;
+    align-items: start;
   }
 
-  /* Phones: the page first, the documentation map after it. */
-  @media (max-width: 899px) {
-    .docs-nav {
-      order: 2;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--rule);
-    }
-
-    .toc {
-      display: none;
-    }
+  .docs-sidebar {
+    display: none;
   }
 
-  @media (min-width: 900px) {
+  .docs-main-col {
+    min-width: 0;
+  }
+
+  .docs-toc-rail {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
     .docs {
-      grid-template-columns: 14rem minmax(0, 1fr);
+      grid-template-columns: 16.5rem minmax(0, 1fr);
+    }
+
+    .docs-sidebar {
+      display: block;
+      position: sticky;
+      top: 5rem;
+      max-height: calc(100vh - 6rem);
+      overflow-y: auto;
+      padding-right: 0.4rem;
     }
   }
 
-  @media (min-width: 1180px) {
-    .docs {
-      grid-template-columns: 14rem minmax(0, 1fr) 12rem;
+  @media (min-width: 1200px) {
+    .docs:not(.docs--hub):not(.docs--no-toc) {
+      grid-template-columns: 16.5rem minmax(0, 1fr) 13rem;
     }
-  }
 
-  .docs-nav,
-  .toc {
-    display: grid;
-    gap: 1rem;
-    align-content: start;
-    font-size: 0.93rem;
-  }
-
-  @media (min-width: 900px) {
-    .docs-nav,
-    .toc {
+    .docs:not(.docs--hub):not(.docs--no-toc) .docs-toc-rail {
+      display: block;
       position: sticky;
       top: 5rem;
       max-height: calc(100vh - 6rem);
@@ -267,94 +881,642 @@ const current = canonicalId;
     }
   }
 
-  .docs-nav a,
-  .toc a {
+  /* ------------------------------------------------ mobile & tablet toolbar --- */
+
+  .docs-mobile-toolbar {
+    position: sticky;
+    top: 3.75rem;
+    z-index: 15;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+    background: var(--base);
+  }
+
+  .docs-drawer,
+  .docs-mobile-toc {
+    position: static;
+  }
+
+  @media (min-width: 1024px) {
+    .docs-drawer,
+    .docs-mobile-toolbar--drawer-only {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .docs-mobile-toolbar {
+      display: none;
+    }
+  }
+
+  .docs-drawer > summary,
+  .docs-mobile-toc > summary {
+    display: inline-flex;
+    min-height: 2.35rem;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-small);
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .docs-drawer > summary::-webkit-details-marker,
+  .docs-mobile-toc > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .docs-drawer[open] > summary,
+  .docs-mobile-toc[open] > summary {
+    border-color: var(--signal);
+    background: var(--raised);
+  }
+
+  .docs-toolbar-current {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding-left: 0.35rem;
+    border-left: 1px solid var(--rule);
+  }
+
+  .docs-drawer-panel {
+    position: absolute;
+    top: calc(100% + 0.35rem);
+    left: 0;
+    z-index: 18;
+    width: min(24rem, 100%);
+    max-height: min(70vh, 32rem);
+    overflow-y: auto;
+    padding: 0.8rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: var(--elevation);
+  }
+
+  /* -------------------------------------------------------- sidebar controls --- */
+
+  .docs-nav,
+  .docs-drawer-nav {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+    font-size: 0.9rem;
+  }
+
+  .docs-filter input {
+    width: 100%;
+    min-height: 2.3rem;
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    color: var(--ink);
+    font: 400 0.86rem var(--font-sans);
+  }
+
+  .docs-filter input::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .docs-filter-status {
+    margin-top: 0.35rem;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .docs-home,
+  .docs-search-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.15rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--panel);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard);
+  }
+
+  .docs-home:hover,
+  .docs-search-link:hover {
+    border-color: var(--rule-strong);
+    background: var(--raised);
+  }
+
+  .docs-home[aria-current='page'] {
+    border-color: var(--signal);
+    background: var(--raised);
+    box-shadow: inset 2px 0 0 var(--signal);
+  }
+
+  .docs-tiers {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .docs-tier {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .docs-tier-label {
+    padding: 0 0.2rem 0.25rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-muted);
+    font: 500 0.66rem/1.3 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .docs-area-group {
+    border-radius: var(--radius-small);
+  }
+
+  .docs-area-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.1rem;
+    padding: 0.25rem 0.35rem;
+    border-radius: var(--radius-small);
+    color: var(--ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color var(--dur-short) var(--ease-standard);
+  }
+
+  .docs-area-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .docs-area-summary:hover {
+    background: var(--panel);
+  }
+
+  .docs-area-name {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .docs-area-count {
+    color: var(--ink-faint);
+    font: 500 0.68rem var(--font-mono);
+  }
+
+  .docs-chevron {
+    flex: none;
+    color: var(--ink-muted);
+    transition: transform var(--dur-short) var(--ease-standard);
+  }
+
+  .docs-area-group[open] > .docs-area-summary .docs-chevron,
+  .docs-mobile-toc[open] > summary .docs-chevron {
+    transform: rotate(180deg);
+  }
+
+  .docs-area-body {
+    padding: 0.2rem 0 0.35rem 0.55rem;
+  }
+
+  .docs-area-list {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0 0 0 0.55rem;
+    border-left: 1px solid var(--rule);
+    list-style: none;
+  }
+
+  .docs-area-list a {
+    display: block;
+    padding: 0.26rem 0.45rem;
+    border-radius: var(--radius-small);
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    line-height: 1.38;
+    text-decoration: none;
+    transition:
+      color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard);
+  }
+
+  .docs-area-list a:hover {
+    background: var(--panel);
+    color: var(--ink);
+  }
+
+  .docs-area-list a[aria-current='page'] {
+    background: var(--raised);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: inset 2px 0 0 var(--signal);
+  }
+
+  .docs-subarchive {
+    margin-top: 0.45rem;
+    padding-left: 0.55rem;
+  }
+
+  .docs-subarchive > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    padding: 0.25rem 0.4rem;
+    border-radius: var(--radius-small);
+    color: var(--ink-muted);
+    font: 500 0.72rem var(--font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .docs-subarchive > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .docs-subarchive > summary:hover {
+    background: var(--panel);
+    color: var(--ink);
+  }
+
+  /* --------------------------------------------------------------- Docs Hub --- */
+
+  .docs-hub {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .hub-hero {
+    display: grid;
+    gap: 0.9rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hub-hero h1 {
+    max-width: 24ch;
+  }
+
+  .hub-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    max-width: 38rem;
+    margin-top: 0.35rem;
+  }
+
+  .hub-search input {
+    flex: 1 1 16rem;
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    color: var(--ink);
+    font: 400 0.96rem var(--font-sans);
+  }
+
+  .hub-search input::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .hub-section {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .hub-paths-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+  }
+
+  .hub-path-card h3 {
+    font-size: var(--step-1);
+    margin: 0;
+  }
+
+  .hub-path-card h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .hub-path-card h3 a:hover {
+    color: var(--signal);
+  }
+
+  .hub-path-desc {
+    color: var(--ink-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .hub-path-links {
+    display: grid;
+    gap: 0.3rem;
+    margin-top: 0.35rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--rule);
+    list-style: none;
+  }
+
+  .hub-path-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--cue);
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+
+  .hub-path-links a:hover {
+    text-decoration: underline;
+  }
+
+  .hub-tier-block {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  .hub-tier-heading {
+    color: var(--ink-muted);
+    font: 500 0.74rem/1.4 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hub-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.9rem;
+  }
+
+  .hub-area-card {
+    gap: 0.55rem;
+  }
+
+  .hub-area-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .hub-area-head h4 {
+    font-size: 1.08rem;
+  }
+
+  .hub-area-head h4 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .hub-area-head h4 a:hover {
+    color: var(--signal);
+  }
+
+  .hub-count-pill {
+    flex: none;
+    padding: 0.08rem 0.4rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    color: var(--ink-muted);
+    font: 500 0.68rem/1.3 var(--font-mono);
+  }
+
+  .hub-area-desc {
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .hub-area-links {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0.2rem 0 0;
+    padding: 0.5rem 0 0;
+    border-top: 1px solid var(--rule);
+    list-style: none;
+  }
+
+  .hub-area-links a {
+    color: var(--ink);
+    font-size: 0.86rem;
+    text-decoration: none;
+  }
+
+  .hub-area-links a:hover {
+    color: var(--cue);
+    text-decoration: underline;
+  }
+
+  .hub-more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.2rem;
+    color: var(--signal);
+    font: 500 0.78rem var(--font-mono);
+    text-decoration: none;
+  }
+
+  .hub-more-link:hover {
+    text-decoration: underline;
+  }
+
+  .hub-archive-details {
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .hub-archive-details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    color: var(--ink);
+    font: 600 0.95rem var(--font-display);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .hub-archive-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .hub-archive-details[open] > summary {
+    margin-bottom: 1rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hub-prose {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ------------------------------------------------------ article & prose --- */
+
+  .docs-breadcrumbs {
+    margin-bottom: 1rem;
+    color: var(--ink-muted);
+    font: 500 0.75rem/1.4 var(--font-mono);
+  }
+
+  .docs-breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .docs-breadcrumbs li + li::before {
+    margin-right: 0.5rem;
+    color: var(--ink-faint);
+    content: '/';
+  }
+
+  .docs-breadcrumbs a {
     color: var(--ink-muted);
     text-decoration: none;
   }
 
-  .docs-nav a:hover,
-  .toc a:hover {
+  .docs-breadcrumbs a:hover {
+    color: var(--cue);
+    text-decoration: underline;
+  }
+
+  .docs-breadcrumbs [aria-current='page'] {
     color: var(--ink);
   }
 
-  .docs-nav a[aria-current='page'] {
-    color: var(--ink);
-    font-weight: 600;
-    box-shadow: inset 2px 0 0 var(--signal);
-    padding-left: 0.6rem;
+  .docs-lang-note {
+    margin-bottom: 1.4rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--cue);
+    border-radius: var(--radius);
+    background: var(--panel);
+    color: var(--ink-muted);
+    font-size: 0.92rem;
   }
 
-  .area-title {
-    font-weight: 600;
-    color: var(--ink);
+  .docs-lang-note-title {
+    margin-bottom: 0.2rem;
+    color: var(--cue);
+    font: 500 0.72rem/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
-  .area ul,
-  .toc ul {
-    list-style: none;
+  .doc-tools {
+    --app-logo-size: 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.85rem;
+    margin-bottom: 1.3rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .doc-tools-label {
+    color: var(--phosphor);
+    font: 500 0.66rem var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .doc-tools ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.55rem;
+    margin: 0;
     padding: 0;
-    display: grid;
-    gap: 0.35rem;
-    margin-top: 0.4rem;
-    padding-left: 0.6rem;
-    border-left: 1px solid var(--rule);
+    list-style: none;
   }
 
-  .docs-search {
-    font-size: var(--step--1);
+  .doc-tools li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.16rem 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
   }
 
   .prose {
     min-width: 0;
-    max-width: 72ch;
+    max-width: 70ch;
   }
 
-  .prose :global(:is(h1, h2, h3)) {
-    scroll-margin-top: 10rem;
+  .prose :global(:is(h1, h2, h3, h4)) {
+    scroll-margin-top: 8.5rem;
   }
 
-  @media (min-width: 421px) and (max-width: 899px) {
-    .prose :global(:is(h1, h2, h3)) {
-      scroll-margin-top: 7rem;
-    }
-  }
-
-  @media (min-width: 900px) {
-    .prose :global(:is(h1, h2, h3)) {
-      scroll-margin-top: 5rem;
+  @media (min-width: 1200px) {
+    .prose :global(:is(h1, h2, h3, h4)) {
+      scroll-margin-top: 5.25rem;
     }
   }
 
   .prose :global(h1) {
     font-size: var(--step-3);
-    margin-bottom: 1rem;
+    margin-bottom: 1.1rem;
   }
 
   .prose :global(h2) {
-    display: flex;
-    align-items: baseline;
-    gap: 0.7rem;
+    display: block;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--signal);
     font-size: var(--step-2);
-    margin: 2.25rem 0 0.75rem;
-  }
-
-  .prose :global(h2)::before {
-    width: 1.1rem;
-    height: 2px;
-    flex: none;
-    background: var(--signal);
-    content: '';
-    transform: translateY(-0.28em);
+    margin: 2.25rem 0 0.85rem;
   }
 
   .prose :global(h3) {
     font-size: var(--step-1);
-    margin: 1.75rem 0 0.5rem;
+    margin: 1.75rem 0 0.55rem;
   }
 
-  .prose :global(:is(p, ul, ol, pre, table, blockquote)) {
-    margin-bottom: 1rem;
+  .prose :global(:is(p, ul, ol, blockquote, figure, .table-scroll, .doc-code-block)) {
+    margin-bottom: 1.05rem;
   }
 
   .prose :global(:is(ul, ol)) {
@@ -362,33 +1524,216 @@ const current = canonicalId;
   }
 
   .prose :global(li + li) {
-    margin-top: 0.3rem;
+    margin-top: 0.32rem;
   }
 
-  .prose :global(blockquote) {
-    padding: 0.75rem 1rem;
-    border-left: 3px solid var(--phosphor);
+  .prose :global(a) {
+    overflow-wrap: anywhere;
+  }
+
+  .prose :global(blockquote),
+  .prose :global(blockquote.doc-callout) {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--cue);
+    border-radius: var(--radius);
     background: var(--panel);
-    border-radius: 0 10px 10px 0;
     color: var(--ink-muted);
   }
 
-  .prose :global(table) {
-    display: block;
-    overflow-x: auto;
+  .prose :global(blockquote.doc-callout[data-callout='caution']) {
+    border-left-color: var(--signal);
+  }
+
+  .prose :global(blockquote.doc-callout[data-callout='status']) {
+    border-left-color: var(--phosphor);
+  }
+
+  .prose :global(blockquote > :last-child) {
+    margin-bottom: 0;
+  }
+
+  .prose :global(figure.doc-capture) {
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: var(--elevation);
+  }
+
+  .prose :global(figure.doc-capture img) {
+    width: 100%;
+    height: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .prose :global(figure.doc-capture figcaption) {
+    padding: 0.65rem 0.9rem;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+
+  .prose :global(.doc-capture-note) {
+    display: inline-block;
+    padding: 0.35rem 0.65rem;
+    border: 1px dashed var(--rule-strong);
+    border-radius: var(--radius-small);
+    background: var(--panel);
+    color: var(--ink-muted);
+    font-size: var(--step--1);
   }
 
   .prose :global(img) {
-    border-radius: 10px;
+    border-radius: var(--radius);
     border: 1px solid var(--rule);
     box-shadow: var(--elevation);
   }
 
-  .doc-foot {
-    margin-top: 3rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-    font-size: var(--step--1);
+  .prose :global(.doc-code-block) {
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    border-inline-start: 2px solid var(--cue);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+  }
+
+  .prose :global(.doc-code-bar) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.3rem 0.65rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--panel);
+  }
+
+  .prose :global(.doc-code-lang) {
     color: var(--ink-muted);
+    font: 500 0.68rem/1.3 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .prose :global(.doc-copy-btn) {
+    min-height: 1.65rem;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.68rem;
+  }
+
+  .prose :global(.doc-code-block pre) {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* --------------------------------------------------- prev/next & provenance --- */
+
+  .docs-pagination {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.85rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .docs-page-link {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+    text-decoration: none;
+    transition:
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard);
+  }
+
+  .docs-page-link:hover {
+    border-color: var(--rule-strong);
+    background: var(--raised);
+  }
+
+  .docs-page-next {
+    text-align: right;
+  }
+
+  .docs-page-dir {
+    color: var(--signal);
+    font: 500 0.72rem/1.3 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .docs-page-title {
+    color: var(--ink);
+    font: 600 1rem/1.25 var(--font-display);
+  }
+
+  .doc-foot {
+    margin-top: 2rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .doc-foot a {
+    color: var(--ink-muted);
+  }
+
+  .doc-foot a:hover {
+    color: var(--cue);
+  }
+
+  /* ---------------------------------------------------------- right rail TOC --- */
+
+  .docs-toc {
+    display: grid;
+    gap: 0.75rem;
+    font-size: 0.86rem;
+  }
+
+  .docs-toc-list {
+    display: grid;
+    gap: 0.28rem;
+    margin: 0;
+    padding: 0 0 0 0.65rem;
+    border-left: 1px solid var(--rule);
+    list-style: none;
+  }
+
+  .docs-toc-list li[data-depth='3'] {
+    padding-left: 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .docs-toc-list a {
+    display: block;
+    padding: 0.16rem 0.35rem;
+    border-radius: var(--radius-small);
+    color: var(--ink-muted);
+    line-height: 1.38;
+    text-decoration: none;
+    transition: color var(--dur-short) var(--ease-standard);
+  }
+
+  .docs-toc-list a:hover {
+    color: var(--ink);
+  }
+
+  .docs-toc-list a.is-active,
+  .docs-toc-list a[aria-current='location'] {
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: inset 2px 0 0 var(--signal);
+    padding-left: 0.55rem;
   }
 </style>

@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import EcosystemBatch2Nav from '../EcosystemBatch2Nav.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/search';
 
@@ -13,67 +13,222 @@ const L = (path: string) => localizePath(path, locale);
 ---
 
 <SiteLayout title={m.buscarHorneroos} description={m.buscaEnElSitioDe} noindex>
-  <section class="section">
+  <section class="page-hero section">
     <p class="plate-id">
       <strong>{m.plateLabel}</strong>
       <span>{m.plateMeta}</span>
     </p>
     <h1>{m.buscar}</h1>
-    <p>{m.buscaEnEsteSitioY}</p>
+    <p class="lede">{m.buscaEnEsteSitioY}</p>
+  </section>
+
+  <section class="section search-stage" aria-label={m.buscar}>
+    <div class="topic-bar" data-pagefind-ignore>
+      <span class="topic-label">{m.topicsLabel}</span>
+      <div class="topic-chips" role="group" aria-label={m.topicsAria}>
+        {m.topics.map((topic) => (
+          <button
+            type="button"
+            class="topic-chip"
+            data-topic-query={topic.query}
+            aria-pressed="false"
+          >
+            {topic.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
     <div class="search" data-pagefind-ignore>
       <pagefind-input placeholder={m.buscarEnHorneroos}></pagefind-input>
       <pagefind-summary default-message={m.buscaTemasLayoutsComandosY}></pagefind-summary>
       <pagefind-results></pagefind-results>
     </div>
+
     <noscript>
-      <p>
+      <p class="search-noscript">
         {m.laBusquedaNecesitaJavascriptExplora}
         <a href={L('/docs/')}>{m.documentacion}</a>
         {m.enSuLugar}
       </p>
     </noscript>
   </section>
-  <EcosystemBatch2Nav locale={locale} current="/search" />
+
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
 <script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
+<script is:inline>
+  (() => {
+    const chips = [...document.querySelectorAll('[data-topic-query]')];
+    const pfHost = document.querySelector('pagefind-input');
+    if (!pfHost) return;
+
+    const syncUrlAndChips = (value) => {
+      const normalized = (value || '').trim();
+      const url = new URL(window.location.href);
+      if (normalized) {
+        url.searchParams.set('q', normalized);
+      } else {
+        url.searchParams.delete('q');
+      }
+      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+      if (nextUrl !== `${window.location.pathname}${window.location.search}${window.location.hash}`) {
+        history.replaceState(null, '', nextUrl);
+      }
+      chips.forEach((chip) => {
+        const q = chip.getAttribute('data-topic-query') || '';
+        chip.setAttribute('aria-pressed', normalized.toLowerCase() === q.toLowerCase() ? 'true' : 'false');
+      });
+    };
+
+    const findInput = async () => {
+      await customElements.whenDefined('pagefind-input');
+      for (let i = 0; i < 30; i += 1) {
+        const input = pfHost.querySelector('input');
+        if (input instanceof HTMLInputElement) return input;
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      }
+      return null;
+    };
+
+    findInput().then((input) => {
+      if (!input) return;
+
+      const applyQuery = (query, focusInput = false) => {
+        input.value = query;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        syncUrlAndChips(query);
+        if (focusInput) input.focus();
+      };
+
+      const initialQ = new URLSearchParams(window.location.search).get('q');
+      if (initialQ && initialQ.trim()) {
+        applyQuery(initialQ.trim(), false);
+      }
+
+      input.addEventListener('input', () => {
+        syncUrlAndChips(input.value);
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const query = chip.getAttribute('data-topic-query') || '';
+          if (!query) return;
+          applyQuery(query, true);
+        });
+      });
+    });
+  })();
+</script>
 
 <style is:global>
+  .search-stage {
+    margin-top: 1.5rem;
+  }
+
+  .topic-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+    max-width: 72ch;
+    padding: 0.75rem 0.95rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .topic-label {
+    color: var(--ink-muted);
+    font: 500 0.72rem var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .topic-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .topic-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.15rem;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    color: var(--ink);
+    font: 500 0.78rem var(--font-mono);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-short) var(--ease-standard),
+      background-color var(--dur-short) var(--ease-standard),
+      color var(--dur-short) var(--ease-standard);
+  }
+
+  .topic-chip:hover {
+    border-color: var(--cue);
+    background: var(--raised);
+  }
+
+  .topic-chip[aria-pressed='true'] {
+    border-color: var(--signal);
+    background: var(--signal-well);
+    color: var(--on-signal-well);
+  }
+
   .search {
     --pf-text: var(--ink);
     --pf-text-secondary: var(--ink-muted);
     --pf-text-muted: var(--ink-muted);
-    --pf-background: var(--raised);
-    --pf-border: var(--rule);
+    --pf-background: var(--panel);
+    --pf-border: var(--rule-strong);
     --pf-border-focus: var(--focus);
-    --pf-hover: var(--panel);
+    --pf-hover: var(--raised);
     --pf-mark: var(--on-signal);
     --pf-font: var(--font-sans);
     --pf-outline-focus: var(--focus);
+    --pf-skeleton: var(--sunken);
+    --pf-skeleton-shine: var(--raised);
+    --pf-shadow-sm: none;
+    --pf-shadow-md: var(--elevation);
     --pf-input-height: 3.25rem;
     --pf-input-font-size: 1rem;
-    --pf-summary-font-size: 0.78rem;
+    --pf-summary-font-size: 0.8rem;
     --pf-result-title-font-size: 1.08rem;
-    --pf-result-excerpt-font-size: 0.95rem;
-    --pf-border-radius: 10px;
-    --pf-results-gap: 0.75rem;
-    margin-top: 1.5rem;
+    --pf-result-excerpt-font-size: 0.94rem;
+    --pf-border-radius: var(--radius);
+    --pf-results-gap: 0.85rem;
+    margin-top: 1.15rem;
     max-width: 72ch;
   }
 
   .search pagefind-summary {
     display: block;
-    margin: 1rem 0;
+    margin: 0.9rem 0;
     color: var(--ink-muted);
     font-family: var(--font-mono);
+  }
+
+  .search pagefind-results a {
+    text-decoration-thickness: 1px;
   }
 
   .search mark {
     /* Pagefind uses high-specificity selectors for highlighted excerpts. */
     background: var(--signal) !important;
-    border-radius: 0.15em;
-    padding-inline: 0.12em;
+    color: var(--on-signal) !important;
+    border-radius: var(--radius-small);
+    padding-inline: 0.14em;
+  }
+
+  .search-noscript {
+    margin-top: 1rem;
+    color: var(--ink-muted);
   }
 
   @media (max-width: 40rem) {

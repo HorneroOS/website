@@ -45,6 +45,26 @@ const es = {
     'La idea (semillas desde el fondo, variantes, sabores, modo inteligente) viene de Caelestia (GPL-3.0). Chromatic es una implementación nueva: no copia código ni tablas de Caelestia y no usa roles ni widgets de Material.',
   leeLaRfc0002: 'Leé la RFC 0002',
   evidencia: 'Evidencia',
+  nextSteps: [
+    {
+      href: '/themes',
+      meta: 'Paletas',
+      label: 'Temas curados y Originals',
+      description: 'Las 25 apariencias prearmadas con soporte de contraste verificado.',
+    },
+    {
+      href: '/wallpapers',
+      meta: 'Fotografía',
+      label: 'Fondos y transiciones',
+      description: 'Fotografías argentinas licenciadas para muestrear con Chromatic.',
+    },
+    {
+      href: '/modes',
+      meta: 'Comportamiento',
+      label: 'Modos de experiencia',
+      description: 'Cómo Focus y Gaming protegen contraste, movimiento y brillo sobre Chromatic.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -90,6 +110,26 @@ const en: Messages = {
     'The idea (wallpaper seeds, variants, flavours, smart mode) comes from Caelestia (GPL-3.0). Chromatic is a new implementation: it copies no Caelestia code or tables and uses no Material roles or widgets.',
   leeLaRfc0002: 'Read RFC 0002',
   evidencia: 'Evidence',
+  nextSteps: [
+    {
+      href: '/themes',
+      meta: 'Palettes',
+      label: 'Curated themes & Originals',
+      description: 'All 25 prebuilt looks with verified Signal contrast.',
+    },
+    {
+      href: '/wallpapers',
+      meta: 'Photography',
+      label: 'Wallpapers & transitions',
+      description: 'Licensed Argentine photographs ready to sample with Chromatic.',
+    },
+    {
+      href: '/modes',
+      meta: 'Behavior',
+      label: 'Experience modes',
+      description: 'How Focus and Gaming guard contrast, motion, and glow alongside Chromatic.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

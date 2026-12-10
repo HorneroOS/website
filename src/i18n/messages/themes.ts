@@ -10,6 +10,8 @@ const es = {
   temasLosHorneroOriginalsMas: (v0: string | number | null | undefined): string =>
     `${v0} temas: los Hornero Originals más aspectos naturales, minimalistas, cyberpunk, synthwave y clásicos. Cada aspecto coordina el escritorio y se ajusta desde el Centro de control.`,
   temas: 'Temas',
+  eyebrowCatalogo: 'Catálogo de apariencias',
+  eyebrowSub: 'Temas · paletas · fondos',
   unAspectoDefineMasQue:
     'Un aspecto define más que el fondo. Hornero coordina los colores de la shell, las apps GTK y los íconos, y te deja ajustar cada pieza.',
   aspectos: 'aspectos',
@@ -19,6 +21,17 @@ const es = {
   aspectosRealesSobreEscritoriosReales:
     'Aspectos reales sobre escritorios reales: el panel de apariencia con su contraste verificado y los fondos Originals con las barras Night y Day.',
   todosLosAspectos: 'Todos los aspectos',
+  filtrarAspectosLabel: 'Filtrar temas por modo o colección',
+  filtroTodos: 'Todos',
+  filtroClaros: 'Claros',
+  filtroOscuros: 'Oscuros',
+  filtroOriginals: 'Originals',
+  filtroComunidad: 'Comunidad',
+  mostrandoAspectos: (visible: number, total: number): string => `Mostrando ${visible} de ${total} aspectos`,
+  ningunAspectoCoincide: 'Ningún aspecto coincide con ese filtro.',
+  copiar: 'Copiar',
+  copiado: 'Copiado',
+  copiarSnippet: (v0: string): string => `Copiar configuración de ${v0}`,
   primeroVanLosHorneroOriginals:
     'Primero van los Hornero Originals, seguidos por aspectos clásicos, naturales, minimalistas, cyberpunk y synthwave. Cada tarjeta es una apariencia completa. Su imagen es la escena asociada al aspecto, no una captura del escritorio. Nueve Hornero Originals usan fotos con atribución de distintos lugares de Argentina.',
   aspectosPropiosBasadosEnLa: 'Aspectos propios, basados en la identidad visual de Hornero y en lugares de Argentina.',
@@ -68,6 +81,26 @@ const es = {
   ajustesApariencia: 'Ajustes → Apariencia',
   previsualizaUnAspectoAplicaloY: 'Previsualizá un aspecto, aplicalo y después ajustá el modo, el fondo y los colores.',
   miraElEscritorio: 'Mirá el escritorio',
+  nextSteps: [
+    {
+      href: '/wallpapers',
+      meta: 'Fotografía',
+      label: 'Fondos de HorneroOS',
+      description: 'Las nueve fotografías argentinas con licencia, créditos y explorador de transiciones GPU.',
+    },
+    {
+      href: '/chromatic',
+      meta: 'RFC 0002',
+      label: 'Hornero Chromatic',
+      description: 'Generación dinámica de roles Signal desde tu fondo con verificación OKLab.',
+    },
+    {
+      href: '/nests',
+      meta: 'Composiciones',
+      label: 'Hornero Nests',
+      description: 'Aplicá un escritorio completo (tema, personalidad, layout y modo) en un comando.',
+    },
+  ],
   themeDescriptions: {
     patagonia:
       'El glaciar Perito Moreno como panel de instrumentos: superficies azul basalto, señal de hielo glaciar y un ámbar bajo',
@@ -123,6 +156,8 @@ const en: Messages = {
   temasLosHorneroOriginalsMas: (v0: string | number | null | undefined): string =>
     `${v0} themes: the Hornero Originals plus natural, minimal, cyberpunk, synthwave and classic looks. Each look coordinates the desktop and is adjustable from the Control Center.`,
   temas: 'Themes',
+  eyebrowCatalogo: 'Appearance catalog',
+  eyebrowSub: 'Themes · palettes · wallpapers',
   unAspectoDefineMasQue:
     'A look sets more than the wallpaper. Hornero coordinates the colors of the shell, GTK apps and icons, and lets you adjust each piece.',
   aspectos: 'looks',
@@ -132,6 +167,17 @@ const en: Messages = {
   aspectosRealesSobreEscritoriosReales:
     'Real looks on real desktops: the appearance pane with its checked contrast, and the Originals wallpapers under Night and Day bars.',
   todosLosAspectos: 'All looks',
+  filtrarAspectosLabel: 'Filter looks by mode or collection',
+  filtroTodos: 'All',
+  filtroClaros: 'Light',
+  filtroOscuros: 'Dark',
+  filtroOriginals: 'Originals',
+  filtroComunidad: 'Community',
+  mostrandoAspectos: (visible: number, total: number): string => `Showing ${visible} of ${total} looks`,
+  ningunAspectoCoincide: 'No looks match that filter.',
+  copiar: 'Copy',
+  copiado: 'Copied',
+  copiarSnippet: (v0: string): string => `Copy ${v0} config snippet`,
   primeroVanLosHorneroOriginals:
     'The Hornero Originals come first, followed by classic, natural, minimal, cyberpunk and synthwave looks. Each card is a complete appearance. Its image is the scene associated with the look, not a desktop screenshot. Nine Hornero Originals use attributed photographs from across Argentina.',
   aspectosPropiosBasadosEnLa: 'First-party looks based on Hornero’s visual identity and on places in Argentina.',
@@ -181,6 +227,26 @@ const en: Messages = {
   ajustesApariencia: 'Settings → Appearance',
   previsualizaUnAspectoAplicaloY: 'Preview a look, apply it, then refine mode, wallpaper and colors.',
   miraElEscritorio: 'See the desktop',
+  nextSteps: [
+    {
+      href: '/wallpapers',
+      meta: 'Photography',
+      label: 'HorneroOS Wallpapers',
+      description: 'Nine licensed Argentine photographs with full credits and GPU reveal explorer.',
+    },
+    {
+      href: '/chromatic',
+      meta: 'RFC 0002',
+      label: 'Hornero Chromatic',
+      description: 'Dynamic Signal role generation from your wallpaper with OKLab contrast gates.',
+    },
+    {
+      href: '/nests',
+      meta: 'Compositions',
+      label: 'Hornero Nests',
+      description: 'Apply a full desktop composition (theme, personality, layout, and mode) in one command.',
+    },
+  ],
   themeDescriptions: {} as Record<string, string>,
   wallpaperAlt: (isPhoto: boolean, name: string): string =>
     `${isPhoto ? 'Photograph' : 'Wallpaper preview'} for ${name}.`,

@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import StageBadge from '../StageBadge.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
@@ -235,13 +236,14 @@ const roles = ['ground', 'panel', 'ink', 'signal', 'cue', 'phosphor', 'alert'];
 
   <ChromaticGate locale={locale} />
   <CaptureGallery route="/chromatic" locale={locale} exclude={['CAP-CHROMA-01', 'CAP-CHROMA-02', 'CAP-CHROMA-07']} />
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <style>
   .chroma-intro h1 {
-    font-size: clamp(3rem, 7vw, 6rem);
-    line-height: 0.92;
-    letter-spacing: -0.055em;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
   }
 
   .chroma-tag {

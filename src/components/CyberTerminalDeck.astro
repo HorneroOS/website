@@ -54,7 +54,7 @@ const deck = messages[locale].terminalDeck;
     ))}
   </div>
 
-  <div class="deck-screen">
+  <div class="deck-screen crt-surface">
     {deck.tabs.map((tab, index) => (
       <div
         role="tabpanel"
@@ -190,7 +190,7 @@ const deck = messages[locale].terminalDeck;
     gap: 0.5rem 0.9rem;
     padding: 0.55rem 0.9rem;
     border-bottom: 1px solid var(--rule);
-    background: repeating-linear-gradient(0deg, var(--scanline) 0 1px, transparent 1px 3px), var(--panel);
+    background: var(--panel);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.06em;
@@ -334,7 +334,7 @@ const deck = messages[locale].terminalDeck;
 
   .deck-screen {
     padding: clamp(0.9rem, 2vw, 1.35rem);
-    background: repeating-linear-gradient(0deg, var(--scanline) 0 1px, transparent 1px 3px), var(--ground);
+    background: var(--ground);
   }
 
   .deck-summary {

@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageNextSteps from '../PageNextSteps.astro';
 import { compositorMatrix } from '../../data/compositors';
 import { captureSlots, slotCounts } from '../../data/captures';
 import { localizePath, type Locale } from '../../i18n/ui';
@@ -64,7 +65,9 @@ const archivedSlots = captureSlots.filter((s) => s.status === 'archived');
   </section>
 
   <section class="section" aria-labelledby="hw-val-title">
-    <h2 id="hw-val-title">{m.hwTitle}</h2>
+    <header class="section-head">
+      <h2 id="hw-val-title">{m.hwTitle}</h2>
+    </header>
     <dl class="val-ledger">
       {m.hwRows.map((row) => (
         <div class="val-row">
@@ -106,11 +109,13 @@ const archivedSlots = captureSlots.filter((s) => s.status === 'archived');
       </table>
     </div>
   </section>
+
+  <PageNextSteps locale={locale} items={m.nextSteps} />
 </SiteLayout>
 
 <style>
   .val-hero h1 {
-    max-width: 20ch;
+    max-width: 22ch;
   }
 
   .val-tier {
@@ -140,9 +145,10 @@ const archivedSlots = captureSlots.filter((s) => s.status === 'archived');
 
   .val-row {
     display: grid;
-    gap: 0.4rem;
-    padding: 1rem;
+    gap: 0.45rem;
+    padding: 1.05rem 1.2rem;
     border: 1px solid var(--rule);
+    border-left: 3px solid var(--cue);
     border-radius: var(--radius);
     background: var(--panel);
   }
@@ -156,19 +162,29 @@ const archivedSlots = captureSlots.filter((s) => s.status === 'archived');
   }
 
   .val-status {
-    color: var(--signal);
-    font: 500 0.75rem var(--font-mono);
+    padding: 0.12rem 0.45rem;
+    border: 1px solid var(--signal);
+    border-radius: var(--radius-small);
+    background: var(--signal-well);
+    color: var(--on-signal-well);
+    font: 500 0.72rem var(--font-mono);
   }
 
   .val-row dd {
     margin: 0;
     color: var(--ink-muted);
     max-width: var(--measure);
+    line-height: 1.55;
   }
 
   .val-stats {
+    display: inline-block;
     margin-bottom: 1rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
     color: var(--ink-muted);
-    font: 500 0.85rem var(--font-mono);
+    font: 500 0.8rem var(--font-mono);
   }
 </style>

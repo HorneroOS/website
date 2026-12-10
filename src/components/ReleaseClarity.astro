@@ -35,8 +35,8 @@ const L = (path: string) => localizePath(path, locale);
     display: grid;
     gap: 0.9rem;
     margin-block: 1.5rem;
-    padding: clamp(1rem, 2.5vw, 1.4rem);
-    border: 1px solid var(--rule-strong);
+    padding: clamp(1rem, 2.5vw, 1.35rem);
+    border: 1px solid var(--rule);
     border-radius: var(--radius);
     background: var(--panel);
   }
@@ -44,6 +44,7 @@ const L = (path: string) => localizePath(path, locale);
   .clarity-box h2 {
     margin: 0;
     font-size: var(--step-1);
+    letter-spacing: -0.01em;
   }
 
   .clarity-grid {
@@ -57,7 +58,7 @@ const L = (path: string) => localizePath(path, locale);
     align-content: start;
     gap: 0.4rem;
     min-width: 0;
-    padding: 0.9rem;
+    padding: 0.9rem 1rem;
     border: 1px solid var(--rule);
     border-top: 2px solid var(--cue);
     border-radius: var(--radius-small);
@@ -70,14 +71,15 @@ const L = (path: string) => localizePath(path, locale);
 
   .clarity-tag {
     color: var(--ink-muted);
-    font: 500 0.68rem var(--font-mono);
-    letter-spacing: 0.05em;
+    font: 500 0.68rem/1.4 var(--font-mono);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   .clarity-card h3 {
     margin: 0;
     font-size: 1rem;
+    letter-spacing: -0.01em;
   }
 
   .clarity-card p {

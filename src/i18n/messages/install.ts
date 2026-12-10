@@ -35,8 +35,15 @@ const es = {
   windowsHintCmd: 'CertUtil -hashfile horneroos-0.3.0-x86_64.iso SHA256',
   launchGuideLabel: 'Guía de lanzamiento (Windows, Mac y Arch)',
   tryQcow2Cta: 'Descargar QCOW2 v0.3.0 en /try',
-  descargarLaIsoActual: (v0: string | number | null | undefined): string => `Descargar la ISO actual (${v0})`,
-  probarAntesEnPlayground: 'Probar en VM, browser o Live USB',
+  descargarLaIsoActual: (v0: string | number | null | undefined): string => `Descargar ISO v0.3.0 (${v0})`,
+  downloadCardEyebrow: 'Imagen oficial firmada',
+  downloadCardChecksumLink: '.sha256',
+  downloadCardSigLink: '.sig (GPG)',
+  downloadCardVerifyLink: 'Verificar descarga',
+  downloadCardOrgsLink: 'Organizaciones',
+  downloadCardArchLink: 'Ya usás Arch? Guía AUR',
+  downloadCardCompareLink: 'Comparar ediciones',
+  probarAntesEnPlayground: 'Probar en VM o Live USB',
   comparaLasEdiciones: 'Compará las ediciones',
   yaUsasArchInstalaLos: 'Ya usás Arch? Instalá los paquetes',
   tambienAnunciadaEnLa: 'También anunciada en la ',
@@ -71,6 +78,8 @@ const es = {
   copyShaAria: 'Copiar checksum SHA-256',
   copyFingerprintAria: 'Copiar huella GPG',
   copyVerifyCmdAria: 'Copiar comando de verificación',
+  copyUpdateCmdAria: 'Copiar comandos de actualización',
+  copyWindowsCmdAria: 'Copiar comando CertUtil para Windows',
   verifierEyebrow: 'Verificador de integridad',
   verifierHeading: 'Verificá tu descarga antes de grabar el USB',
   verifierIntro:
@@ -206,6 +215,26 @@ const es = {
     `Clave de releases de HorneroOS ${fingerprint}; verificá con la clave pública en el repositorio hornero (`,
   currentIsoNote: (tag: string): string =>
     `ISO offline-capable actual publicada y firmada (${tag}), verificada en guest y en host; una copia alterada falla la verificación de checksum y de firma.`,
+  nextSteps: [
+    {
+      href: '/try',
+      kicker: 'Alternativa sin riesgo',
+      label: 'Probar en VM local o Live USB',
+      note: 'Descargá el QCOW2 Desktop (2.0 GB) o explorá la matriz honesta de hipervisores.',
+    },
+    {
+      href: '/install/arch',
+      kicker: 'Ya usás Arch',
+      label: 'Instalar por paquetes del AUR',
+      note: 'Sumá Hornero Shell, config, greeter y horneroctl sobre tu sistema actual en 4 pasos.',
+    },
+    {
+      href: '/docs/getting-started/install-step-by-step/',
+      kicker: 'Documentación',
+      label: 'Guía de instalación paso a paso',
+      note: 'Particionado Btrfs, selección de kernel, perfil SCX y primeros pasos tras reiniciar.',
+    },
+  ],
 };
 
 export type Messages = typeof es;
@@ -242,8 +271,15 @@ const en: Messages = {
   windowsHintCmd: 'CertUtil -hashfile horneroos-0.3.0-x86_64.iso SHA256',
   launchGuideLabel: 'Launch Guide (Windows, Mac & Arch)',
   tryQcow2Cta: 'Download v0.3.0 QCOW2 on /try',
-  descargarLaIsoActual: (v0: string | number | null | undefined): string => `Download the current ISO (${v0})`,
-  probarAntesEnPlayground: 'Try in VM, browser, or Live USB',
+  descargarLaIsoActual: (v0: string | number | null | undefined): string => `Download v0.3.0 ISO (${v0})`,
+  downloadCardEyebrow: 'Official signed image',
+  downloadCardChecksumLink: '.sha256',
+  downloadCardSigLink: '.sig (GPG)',
+  downloadCardVerifyLink: 'Verify download',
+  downloadCardOrgsLink: 'Organizations',
+  downloadCardArchLink: 'Already on Arch? AUR guide',
+  downloadCardCompareLink: 'Compare editions',
+  probarAntesEnPlayground: 'Try in VM or Live USB',
   comparaLasEdiciones: 'Compare the editions',
   yaUsasArchInstalaLos: 'Already run Arch? Install the packages',
   tambienAnunciadaEnLa: 'Also announced on the ',
@@ -277,6 +313,8 @@ const en: Messages = {
   copyShaAria: 'Copy SHA-256 checksum',
   copyFingerprintAria: 'Copy GPG key fingerprint',
   copyVerifyCmdAria: 'Copy verification command',
+  copyUpdateCmdAria: 'Copy update commands',
+  copyWindowsCmdAria: 'Copy Windows CertUtil command',
   verifierEyebrow: 'Integrity verifier',
   verifierHeading: 'Verify your download before flashing a USB',
   verifierIntro:
@@ -412,6 +450,26 @@ const en: Messages = {
     `HorneroOS releases key ${fingerprint}; verify with the public key in the hornero repository (`,
   currentIsoNote: (tag: string): string =>
     `Current offline-capable ISO published and signed (${tag}), verified in guest and on host; a tampered copy fails checksum and signature verification.`,
+  nextSteps: [
+    {
+      href: '/try',
+      kicker: 'Zero-disk alternative',
+      label: 'Try in Local VM or Live USB',
+      note: 'Grab the preinstalled Desktop QCOW2 (2.0 GB) or inspect the 4-tier hypervisor matrix.',
+    },
+    {
+      href: '/install/arch',
+      kicker: 'Already on Arch',
+      label: 'Install via AUR packages',
+      note: 'Layer Hornero Shell, config, greeter, and horneroctl onto your existing Arch setup in 4 steps.',
+    },
+    {
+      href: '/docs/getting-started/install-step-by-step/',
+      kicker: 'Documentation',
+      label: 'Step-by-step installation guide',
+      note: 'Btrfs layout, kernel provider selection, SCX profile, and first-boot checklist.',
+    },
+  ],
 };
 
 export const messages: Record<Locale, Messages> = { es, en };
