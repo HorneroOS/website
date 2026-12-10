@@ -1,6 +1,6 @@
 // Regression guard against stale launch claims.
 //
-// The current published ISO is v0.2.0 (signed, offline-capable Desktop +
+// The current published ISO is v0.3.0 (signed, offline-capable Desktop +
 // Studio + Gaming).
 // These exact phrases claimed the opposite and kept coming back in copy, so
 // the build fails if they reappear in site-authored source. Historical
