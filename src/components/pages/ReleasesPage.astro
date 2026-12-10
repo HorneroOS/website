@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageNextSteps from '../PageNextSteps.astro';
 import SourcePlate from '../../components/SourcePlate.astro';
+import InternalRef from '../../components/InternalRef.astro';
 import {
   candidate,
   commitUrl,
@@ -54,14 +55,14 @@ const filterButtons = [
     <p>
       {m.cadaReleaseCuentaQueCambio}
       <code>horneroctl</code> {m.seCompilaDesdeElMismo}
-      <a href={L('/install')}>{m.instalar}</a> {m.paraElChecksumLaFirma}
+      <InternalRef href={L('/install')}>{m.instalar}</InternalRef> {m.paraElChecksumLaFirma}
     </p>
     <dl class="now">
       {latestReleased && latestReleased !== latestTagged && (
         <div>
           <dt>{m.ultimaPublicada}</dt>
           <dd>
-            <a href={`#${latestReleased.name}`}>{title(latestReleased)}</a>, {latestReleased.date} (
+            <InternalRef href={`#${latestReleased.name}`}>{title(latestReleased)}</InternalRef>, {latestReleased.date} (
             {m.paquetesLaIsoSigueEn(download.version)})
           </dd>
         </div>
@@ -70,7 +71,7 @@ const filterButtons = [
         <div>
           <dt>{m.ultimaEtiquetada}</dt>
           <dd>
-            <a href={`#${latestTagged.name}`}>{title(latestTagged)}</a>, {latestTagged.date}
+            <InternalRef href={`#${latestTagged.name}`}>{title(latestTagged)}</InternalRef>, {latestTagged.date}
           </dd>
         </div>
       )}
@@ -78,7 +79,7 @@ const filterButtons = [
         <div>
           <dt>{m.enPreparacion}</dt>
           <dd>
-            <a href={`#${candidate.name}`}>{title(candidate)}</a> ({m.candidataARelease})
+            <InternalRef href={`#${candidate.name}`}>{title(candidate)}</InternalRef> ({m.candidataARelease})
           </dd>
         </div>
       )}

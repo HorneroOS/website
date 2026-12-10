@@ -7,6 +7,7 @@ import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
 import ModeMatrix from '../ModeMatrix.astro';
 import ReleaseChannelNote from '../ReleaseChannelNote.astro';
+import InternalRef from '../InternalRef.astro';
 import { feature } from '../../data/features';
 import { modes, type Motion, type BarDensity, type DesktopContent } from '../../data/modes';
 import { localizePath, type Locale } from '../../i18n/ui';
@@ -112,7 +113,7 @@ const docs = ledger.evidence[0].href;
         <tbody>
           <tr>
             <th scope="row">
-              <a href={L('/editions')}>{m.edicion}</a>
+              <InternalRef href={L('/editions')}>{m.edicion}</InternalRef>
             </th>
             <td>{m.queSoftwareYCapacidadesHay}</td>
             <td>{m.laInstalacion}</td>
@@ -124,14 +125,14 @@ const docs = ledger.evidence[0].href;
           </tr>
           <tr>
             <th scope="row">
-              <a href={L('/layouts')}>Layout</a>
+              <InternalRef href={L('/layouts')}>Layout</InternalRef>
             </th>
             <td>{m.queBarrasYRielesExisten}</td>
             <td>{m.selectorDeLayouts}</td>
           </tr>
           <tr>
             <th scope="row">
-              <a href={L('/themes')}>{m.tema}</a>
+              <InternalRef href={L('/themes')}>{m.tema}</InternalRef>
             </th>
             <td>{m.coloresYFondo}</td>
             <td>{m.apariencia}</td>
@@ -159,9 +160,7 @@ const docs = ledger.evidence[0].href;
         {m.leeLaDocumentacionDeLos} <span aria-hidden="true">↗</span>
       </a>
       ·{' '}
-      <a class="text-link" href={L('/chromatic')}>
-        Hornero Chromatic
-      </a>
+      <InternalRef href={L('/chromatic')}>Hornero Chromatic</InternalRef>
     </p>
   </section>
 

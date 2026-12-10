@@ -3,6 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageNextSteps from '../PageNextSteps.astro';
 import CaptureFigure from '../../components/CaptureFigure.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
+import InternalRef from '../InternalRef.astro';
 import { greeter, pins, short } from '../../data/product';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/greeter';
@@ -248,7 +249,7 @@ const description = m.laPantallaDeLoginDe;
         <a class="cta primary" href="https://github.com/HorneroOS/greeter">
           {m.codigoDelGreeter} <span aria-hidden="true">↗</span>
         </a>
-        <a href={L('/install')}>{m.consultaElEstadoDeInstalacion}</a>
+        <InternalRef href={L('/install')}>{m.consultaElEstadoDeInstalacion}</InternalRef>
         <a href={`${greeterPin.repo}/blob/${greeterPin.sha}/screens/README.md`}>
           {m.comoSeHicieronLosRenders} <span aria-hidden="true">↗</span>
         </a>

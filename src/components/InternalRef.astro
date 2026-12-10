@@ -1,0 +1,72 @@
+---
+import {
+  classifyInternalRef,
+  formatSectionBadge,
+  getRefIconShapes,
+  shouldShowSectionBadge,
+  type RefIconShape,
+} from '../lib/internal-refs.mjs';
+
+interface Props {
+  href: string;
+  /** Optional plain-text label override when checking whether to show the #section badge. */
+  label?: string;
+  /** Explicitly show or hide the #section fragment badge on cross-page anchored links. */
+  showSection?: boolean;
+  class?: string;
+  title?: string;
+  ariaLabel?: string;
+}
+
+const { href, label, showSection, class: className, title, ariaLabel } = Astro.props;
+const ref = classifyInternalRef(href);
+const slotHtml = Astro.slots.has('default') ? await Astro.slots.render('default') : '';
+const plainText = (label ?? slotHtml.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+const iconShapes: ReadonlyArray<RefIconShape> = ref ? getRefIconShapes(ref.kind) : [];
+const renderSection =
+  ref && ref.type !== 'section' && Boolean(ref.hash)
+    ? (showSection ?? shouldShowSectionBadge(ref, plainText))
+    : false;
+---
+
+{ref ? (
+  <a
+    href={href}
+    class:list={['internal-ref', className]}
+    data-internal-ref={ref.type}
+    data-ref-kind={ref.kind}
+    title={title}
+    aria-label={ariaLabel}
+  >
+    <svg
+      class="internal-ref__icon"
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 16 16"
+      width="14"
+      height="14"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      {iconShapes.map((shape) => {
+        if (shape.tag === 'rect') return <rect {...shape.attrs} />;
+        if (shape.tag === 'circle') return <circle {...shape.attrs} />;
+        return <path {...shape.attrs} />;
+      })}
+    </svg>
+    <span class="internal-ref__label"><Fragment set:html={slotHtml} /></span>
+    {renderSection && (
+      <span class="internal-ref__section" aria-hidden="true">
+        <span class="internal-ref__sep">›</span>
+        <span class="internal-ref__hash">{formatSectionBadge(ref.hash)}</span>
+      </span>
+    )}
+  </a>
+) : (
+  <a href={href} class={className} title={title} aria-label={ariaLabel}>
+    <Fragment set:html={slotHtml} />
+  </a>
+)}

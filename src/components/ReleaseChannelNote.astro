@@ -4,6 +4,7 @@
  * feature stage and src/data/download.json. Pages never type "on main" or
  * "released" themselves.
  */
+import InternalRef from './InternalRef.astro';
 import type { Feature } from '../data/features';
 import { download, packageRelease } from '../data/download';
 import { localizePath, type Locale } from '../i18n/ui';
@@ -24,7 +25,7 @@ const install = localizePath('/install', locale);
 {feature.stage === 'packaged' && packageRelease && (
   <span>
     {m.lanzadoComoPaquetesEnLa(packageRelease.version, carried ? ` (${pkg} ${carried.version})` : '', download.version)}{' '}
-    <a href={`${install}#update`}>{m.comoActualizar}</a>
+    <InternalRef href={`${install}#update`}>{m.comoActualizar}</InternalRef>
   </span>
 )}
 {feature.stage === 'released' && <span>{m.incluidoEnLaIsoActual(download.version)}</span>}

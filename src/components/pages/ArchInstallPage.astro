@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageNextSteps from '../../components/PageNextSteps.astro';
 import ReleaseClarity from '../../components/ReleaseClarity.astro';
+import InternalRef from '../InternalRef.astro';
 import { packageRelease } from '../../data/download';
 
 import { localizePath, type Locale } from '../../i18n/ui';
@@ -243,9 +244,9 @@ horneroctl hardware rollcall
         </div>
         <p class="step-links">
           <span>{m.step4LinksLead}</span>{' '}
-          <a href={L('/docs/applications/post-install-first-steps/')}>{m.step4LinkFirstSteps}</a> ·{' '}
-          <a href={L('/docs/getting-started/install-step-by-step/')}>{m.step4LinkStepByStep}</a> ·{' '}
-          <a href={L('/extensions')}>{m.step4LinkExtensions}</a>
+          <InternalRef href={L('/docs/applications/post-install-first-steps/')}>{m.step4LinkFirstSteps}</InternalRef> ·{' '}
+          <InternalRef href={L('/docs/getting-started/install-step-by-step/')}>{m.step4LinkStepByStep}</InternalRef> ·{' '}
+          <InternalRef href={L('/extensions')}>{m.step4LinkExtensions}</InternalRef>
         </p>
       </li>
     </ol>
@@ -302,9 +303,9 @@ horneroctl hardware rollcall
       <li>{m.packagesAhead(pkg)}</li>
     </ul>
     <p class="scope-links">
-      <a href={L('/why-horneroos#faq')}>{m.linkFaq}</a> ·{' '}
-      <a href={L('/docs/troubleshooting/by-symptom/')}>{m.linkTroubleshooting}</a> ·{' '}
-      <a href={L('/releases')}>{m.linkReleases}</a>
+      <InternalRef href={L('/why-horneroos#faq')}>{m.linkFaq}</InternalRef> ·{' '}
+      <InternalRef href={L('/docs/troubleshooting/by-symptom/')}>{m.linkTroubleshooting}</InternalRef> ·{' '}
+      <InternalRef href={L('/releases')}>{m.linkReleases}</InternalRef>
     </p>
   </section>
 

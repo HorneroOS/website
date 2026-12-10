@@ -14,6 +14,7 @@ import { Picture } from 'astro:assets';
 import CaptureGallery from '../../components/CaptureGallery.astro';
 import ThemePaletteStudy from '../../components/ThemePaletteStudy.astro';
 import AppLogo from '../../components/AppLogo.astro';
+import InternalRef from '../InternalRef.astro';
 import { paletteApplications, themes, wallpapers } from '../../data/product';
 import { messages } from '../../i18n/messages/themes';
 
@@ -239,8 +240,8 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
     </div>
     <p class="themes-empty" data-themes-empty hidden>{m.ningunAspectoCoincide}</p>
     <p class="artwork-note">
-      {m.estasTarjetasMuestranLaEscena} <a href={L('/wallpapers')}>{m.coleccionFotograficaDeFondos}</a>{' '}
-      {m.paraVerLugaresFotografosY} <a href={L('/showroom')}>{m.miraLasCapturasDelEscritorio}</a>.
+      {m.estasTarjetasMuestranLaEscena} <InternalRef href={L('/wallpapers')}>{m.coleccionFotograficaDeFondos}</InternalRef>{' '}
+      {m.paraVerLugaresFotografosY} <InternalRef href={L('/showroom')}>{m.miraLasCapturasDelEscritorio}</InternalRef>.
     </p>
   </section>
 
@@ -326,7 +327,7 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
       {m.elegiUnaTerminalInstaladaEn}
       <strong>{m.ajustesTerminal}</strong> {m.oCon}
       <code>horneroctl config default-apps set terminal ghostty --yes</code>.
-      <a href={L('/docs/applications/terminal')}>{m.leeLaGuiaDeLa}</a> {m.paraVerLaConfiguracionY}
+      <InternalRef href={L('/docs/applications/terminal')}>{m.leeLaGuiaDeLa}</InternalRef> {m.paraVerLaConfiguracionY}
     </p>
     <aside class="native-tool-note" aria-label={m.otrasAplicacionesConTemasDe}>
       <span class="native-tool-label">{m.otrasHerramientas}</span>

@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageNextSteps from '../PageNextSteps.astro';
+import InternalRef from '../InternalRef.astro';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/search';
 
@@ -48,7 +49,7 @@ const L = (path: string) => localizePath(path, locale);
     <noscript>
       <p class="search-noscript">
         {m.laBusquedaNecesitaJavascriptExplora}
-        <a href={L('/docs/')}>{m.documentacion}</a>
+        <InternalRef href={L('/docs/')}>{m.documentacion}</InternalRef>
         {m.enSuLugar}
       </p>
     </noscript>

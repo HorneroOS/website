@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageNextSteps from '../PageNextSteps.astro';
 import StoryTimeline from '../../components/StoryTimeline.astro';
+import InternalRef from '../InternalRef.astro';
 import poster199x from '../../assets/brand/hornero-199x-poster.jpg';
 import { story } from '../../data/story';
 import { pins, releases, themes, short } from '../../data/product';
@@ -59,10 +60,10 @@ const currentRelease = releases.find((release) => release.status === 'tagged');
       <h2 id="identity-title">{m.laEstetica199x}</h2>
       <p>
         {m.hornero199xTomaElementosDe}
-        <a href={L('/wallpapers')}>{m.paginaDeFondos}</a>.
+        <InternalRef href={L('/wallpapers')}>{m.paginaDeFondos}</InternalRef>.
       </p>
       <p>
-        <a href={L('/docs/development/design-language/')}>{m.leeElLenguajeDeDiseno}</a>
+        <InternalRef href={L('/docs/development/design-language/')}>{m.leeElLenguajeDeDiseno}</InternalRef>
       </p>
     </div>
   </section>
@@ -186,7 +187,7 @@ const currentRelease = releases.find((release) => release.status === 'tagged');
           <a href="https://github.com/ulises-jeremias">Ulises Jeremías</a> {m.esElMaintainerPrincipalDe}{' '}
           <a href="https://github.com/PandaFoss">Panda Foss</a> {m.contribuyeAHorneroosYEs}
           <a href="https://gitlab.com/anarchyinstaller/installer">Anarchy Linux</a>. {m.pandaVaALiderarEl}
-          <a href={L('/install')}>{m.calamares}</a> {m.sigueSiendoProvisorioHastaQue}
+          <InternalRef href={L('/install')}>{m.calamares}</InternalRef> {m.sigueSiendoProvisorioHastaQue}
           <a href="https://github.com/HorneroOS">{m.organizacionHorneroos}</a>.
         </p>
       </article>
@@ -208,7 +209,8 @@ const currentRelease = releases.find((release) => release.status === 'tagged');
       {currentRelease && (
         <>
           {' '}
-          {m.eIncluyenLaComposicionEtiquetada} <a href={L(`/releases#${currentRelease.name}`)}>{currentRelease.name}</a>
+          {m.eIncluyenLaComposicionEtiquetada}{' '}
+          <InternalRef href={L(`/releases#${currentRelease.name}`)}>{currentRelease.name}</InternalRef>
         </>
       )}
       .

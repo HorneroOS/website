@@ -6,6 +6,7 @@ import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
 import ReleaseChannelNote from '../ReleaseChannelNote.astro';
 import ChromaticGate from '../ChromaticGate.astro';
+import InternalRef from '../InternalRef.astro';
 import { feature } from '../../data/features';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/chromatic';
@@ -201,9 +202,7 @@ const roles = ['ground', 'panel', 'ink', 'signal', 'cue', 'phosphor', 'alert'];
       ))}
     </ul>
     <p class="section-copy">
-      <a class="text-link" href={L('/themes')}>
-        {m.verTodosLosTemas}
-      </a>
+      <InternalRef href={L('/themes')}>{m.verTodosLosTemas}</InternalRef>
     </p>
   </section>
 

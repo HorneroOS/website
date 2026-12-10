@@ -2246,4 +2246,192 @@ tbody tr:hover {
   }
 }
 
+/* ------------------------------------------- internal reference chips --- */
+
+/* ClickUp/Linear-style inline reference tokens for internal docs, pages,
+   and section anchors inside prose/body copy. Uses Hornero Signal semantic
+   roles exclusively so Night, Day, and High Contrast all meet WCAG AA. */
+a[data-internal-ref] {
+  --ref-accent: var(--cue);
+  --ref-well: var(--cue-well);
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.34em;
+  max-width: 100%;
+  margin-inline: 0.04em;
+  padding: 0.09em 0.5em 0.11em 0.38em;
+  border: 1px solid color-mix(in srgb, var(--ref-accent) 34%, var(--rule));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--panel) 82%, var(--ref-well));
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  font-weight: 500;
+  line-height: 1.32;
+  text-decoration: none;
+  vertical-align: -0.05em;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent);
+  transition:
+    background-color var(--dur-short) var(--ease-standard),
+    border-color var(--dur-short) var(--ease-standard),
+    color var(--dur-short) var(--ease-standard),
+    box-shadow var(--dur-short) var(--ease-standard),
+    transform var(--dur-quick) var(--ease-standard);
+}
+
+a[data-internal-ref][data-ref-kind='install'],
+a[data-internal-ref][data-ref-kind='try'],
+a[data-internal-ref][data-ref-kind='editions'] {
+  --ref-accent: var(--signal);
+  --ref-well: var(--signal-well);
+}
+
+a[data-internal-ref][data-ref-kind='nests'],
+a[data-internal-ref][data-ref-kind='extensions'],
+a[data-internal-ref][data-ref-kind='terminals'],
+a[data-internal-ref][data-ref-kind='stats'],
+a[data-internal-ref][data-ref-kind='releases'] {
+  --ref-accent: var(--phosphor);
+  --ref-well: var(--phosphor-well);
+}
+
+a[data-internal-ref='section'] {
+  --ref-accent: var(--ink-muted);
+  --ref-well: var(--raised);
+  border-style: dashed;
+}
+
+a[data-internal-ref]:hover {
+  border-color: color-mix(in srgb, var(--ref-accent) 72%, var(--rule-strong));
+  background: color-mix(in srgb, var(--raised) 62%, var(--ref-well));
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--shadow) 24%, transparent);
+}
+
+a[data-internal-ref='section']:hover {
+  --ref-accent: var(--cue);
+  --ref-well: var(--cue-well);
+  border-style: solid;
+}
+
+a[data-internal-ref]:active {
+  transform: translateY(0.5px);
+}
+
+a[data-internal-ref]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-color: var(--focus);
+  border-radius: var(--radius);
+}
+
+.internal-ref__icon {
+  flex: none;
+  width: 0.92em;
+  height: 0.92em;
+  color: var(--ref-accent);
+  transition: color var(--dur-short) var(--ease-standard);
+}
+
+.internal-ref__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+a[data-internal-ref] code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.92em;
+}
+
+.internal-ref__section {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  min-width: 0;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.internal-ref__sep {
+  flex: none;
+  color: var(--ink-muted);
+}
+
+.internal-ref__hash {
+  max-width: 16ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+table :is(td, th) a[data-internal-ref] {
+  margin-block: 0.1em;
+  font-size: 0.88em;
+}
+
+.external-link-arrow {
+  display: inline-block;
+  margin-left: 0.16em;
+  font-size: 0.78em;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: 0.08em;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-color-mode='dark']) a[data-internal-ref] {
+    border-color: color-mix(in srgb, var(--ref-accent) 36%, var(--rule));
+    background: color-mix(in srgb, var(--lifted) 72%, var(--ref-well));
+    box-shadow: 0 1px 1px color-mix(in srgb, var(--ink) 5%, transparent);
+  }
+
+  :root:not([data-color-mode='dark']) a[data-internal-ref]:hover {
+    border-color: color-mix(in srgb, var(--ref-accent) 72%, var(--rule-strong));
+    background: color-mix(in srgb, var(--lifted) 42%, var(--ref-well));
+    box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+}
+
+:root[data-color-mode='light'] a[data-internal-ref] {
+  border-color: color-mix(in srgb, var(--ref-accent) 36%, var(--rule));
+  background: color-mix(in srgb, var(--lifted) 72%, var(--ref-well));
+  box-shadow: 0 1px 1px color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+:root[data-color-mode='light'] a[data-internal-ref]:hover {
+  border-color: color-mix(in srgb, var(--ref-accent) 72%, var(--rule-strong));
+  background: color-mix(in srgb, var(--lifted) 42%, var(--ref-well));
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 10%, transparent);
+}
+
+@media (prefers-contrast: more) {
+  a[data-internal-ref] {
+    border-color: var(--ref-accent);
+    background: var(--panel);
+    box-shadow: none;
+  }
+
+  a[data-internal-ref]:hover {
+    border-color: var(--rule-strong);
+    background: var(--raised);
+    text-decoration: underline;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a[data-internal-ref]:active {
+    transform: none;
+  }
+}
+
+
 

@@ -3,6 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import DownloadStatsChip from '../DownloadStatsChip.astro';
 import PageNextSteps from '../../components/PageNextSteps.astro';
 import ReleaseClarity from '../../components/ReleaseClarity.astro';
+import InternalRef from '../InternalRef.astro';
 import { download } from '../../data/download';
 import playgroundData from '../../data/playground.json';
 import { localizePath, type Locale } from '../../i18n/ui';
@@ -74,7 +75,7 @@ const tryStructuredData = {
       <h2 id="try-arch-notice-title">{m.appleSiliconNoticeTitle}</h2>
       <p>{m.appleSiliconNoticeBody}</p>
       <p class="arch-notice-link">
-        <a href={L('/docs/getting-started/public-preview-launch-guide/')}>{m.appleSiliconNoticeLink}</a>
+        <InternalRef href={L('/docs/getting-started/public-preview-launch-guide/')}>{m.appleSiliconNoticeLink}</InternalRef>
       </p>
     </aside>
 
@@ -137,7 +138,7 @@ const tryStructuredData = {
         <ul class="infra-links-list" role="list">
           {m.browserInfraLinks.map((link) => (
             <li>
-              <a href={L(link.href)}>{link.label}</a>
+              <InternalRef href={L(link.href)}>{link.label}</InternalRef>
             </li>
           ))}
         </ul>
@@ -433,7 +434,7 @@ const tryStructuredData = {
         </button>
       </div>
       <p class="card-link-row">
-        <a href={L('/docs/studio/youtube-production-workflow/')}>{m.presenterGuideLabel}</a>
+        <InternalRef href={L('/docs/studio/youtube-production-workflow/')}>{m.presenterGuideLabel}</InternalRef>
       </p>
     </div>
   </section>

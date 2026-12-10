@@ -5,6 +5,7 @@ import MaturityMeter from '../MaturityMeter.astro';
 import StageBadge from '../StageBadge.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
+import InternalRef from '../InternalRef.astro';
 import { feature } from '../../data/features';
 import { appsCatalog, editions, extensionCatalogue, layouts, themes } from '../../data/product';
 import { compositorMatrix } from '../../data/compositors';
@@ -187,9 +188,7 @@ const keys = [
       <h2 id="flow-title">{m.unDiaDeTrabajoCon}</h2>
       <p>
         {m.losAtajosDeLaConfiguracion}{' '}
-        <a class="text-link" href={L('/docs/desktop/shortcuts/')}>
-          {m.todosLosAtajos}
-        </a>
+        <InternalRef href={L('/docs/desktop/shortcuts/')}>{m.todosLosAtajos}</InternalRef>
       </p>
     </div>
     <dl class="desk-keys">
@@ -236,13 +235,11 @@ const keys = [
       ))}
     </ul>
     <p class="desk-copy">
-      <a class="text-link" href={L('/validation/')}>{m.matrizValidacion}</a> ·{' '}
+      <InternalRef href={L('/validation/')}>{m.matrizValidacion}</InternalRef> ·{' '}
       <a class="text-link" href="/validation/compositors.json">{m.matrizJson}</a>
     </p>
     <p class="desk-copy">
-      <a class="text-link" href={L('/docs/desktop/compositors/')}>
-        {m.elegirOResolverProblemasCon}
-      </a>
+      <InternalRef href={L('/docs/desktop/compositors/')}>{m.elegirOResolverProblemasCon}</InternalRef>
     </p>
   </section>
 
