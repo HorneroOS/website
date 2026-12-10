@@ -6,6 +6,7 @@ import PageNextSteps from '../PageNextSteps.astro';
 import CompanionStage from '../CompanionStage.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
+import InternalRef from '../InternalRef.astro';
 import { pins, short } from '../../data/product';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/companion';
@@ -212,9 +213,7 @@ horneroctl assistant ask "what updates are available?"`}</code></pre>
     <h2 id="platform-title">{m.unaPlataformaDeCompanerosVivos}</h2>
     <p>{m.javiEsElPrimerPersonaje}</p>
     <p>
-      <a class="text-link" href={L('/editions')}>
-        {m.verElEstadoDeCada}
-      </a>
+      <InternalRef href={L('/editions')}>{m.verElEstadoDeCada}</InternalRef>
     </p>
   </section>
 
@@ -222,9 +221,7 @@ horneroctl assistant ask "what updates are available?"`}</code></pre>
     <h2 id="agents-title">{m.agentesEdicionPlanificada}</h2>
     <p>{m.laEdicionAgentsFiguraComo}</p>
     <p>
-      <a class="text-link" href={L('/editions')}>
-        {m.verElEstadoDeCada}
-      </a>
+      <InternalRef href={L('/editions')}>{m.verElEstadoDeCada}</InternalRef>
     </p>
   </section>
 

@@ -12,6 +12,7 @@ import FaqList from '../../components/FaqList.astro';
 import PixelArt from '../../components/PixelArt.astro';
 import CyberTerminalDeck from '../../components/CyberTerminalDeck.astro';
 import PersonalityExplorer from '../../components/PersonalityExplorer.astro';
+import InternalRef from '../InternalRef.astro';
 import download from '../../data/download.json';
 import { faqItems } from '../../data/why';
 import { editorialForPage, slotCounts } from '../../data/captures';
@@ -319,9 +320,9 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
         </div>
         <p class="concept-note">
           {m.laDireccionSignalBezelTal}
-          <a href={L('/nests')}>{m.leeElLenguajeVisualSignal}</a>
+          <InternalRef href={L('/nests')}>{m.leeElLenguajeVisualSignal}</InternalRef>
           <span aria-hidden="true"> · </span>
-          <a href={L('/showroom')}>{m.todasLasCapturasSeleccionadas}</a>
+          <InternalRef href={L('/showroom')}>{m.todasLasCapturasSeleccionadas}</InternalRef>
         </p>
       </div>
     </div>
@@ -366,7 +367,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
       ))}
     </ol>
     <p class="editions-foot">
-      {m.plannedNote(planned)} <a href={L('/editions')}>{m.comparaTodasLasEdiciones}</a>
+      {m.plannedNote(planned)} <InternalRef href={L('/editions')}>{m.comparaTodasLasEdiciones}</InternalRef>
     </p>
   </section>
 
@@ -393,9 +394,9 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
       ))}
     </dl>
     <p class="section-foot">
-      <a href={L('/docs/desktop/horneroctl/')}>{m.leeLaGuiaDeHorneroctl}</a>
-      <a href={L('/docs/architecture/updates-delivery/')}>{m.comoSeEntreganLosPaquetes}</a>
-      <a href={L('/why-horneroos#capability-matrix')}>{m.verMatrizComparativa}</a>
+      <InternalRef href={L('/docs/desktop/horneroctl/')}>{m.leeLaGuiaDeHorneroctl}</InternalRef>
+      <InternalRef href={L('/docs/architecture/updates-delivery/')}>{m.comoSeEntreganLosPaquetes}</InternalRef>
+      <InternalRef href={L('/why-horneroos#capability-matrix')}>{m.verMatrizComparativa}</InternalRef>
     </p>
   </section>
 
@@ -512,8 +513,8 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
           ))}
         </ul>
         <div class="profiles-links">
-          <a href={L('/docs/desktop/profiles-snapshots/')}>{m.conocePerfilesYSnapshots}</a>
-          <a href={L('/studio#profiles-title')}>{m.verPerfilesEnStudio}</a>
+          <InternalRef href={L('/docs/desktop/profiles-snapshots/')}>{m.conocePerfilesYSnapshots}</InternalRef>
+          <InternalRef href={L('/studio#profiles-title')}>{m.verPerfilesEnStudio}</InternalRef>
         </div>
       </div>
     </div>
@@ -612,7 +613,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
         <dt>{m.evidencia}</dt>
         <dd>
           {m.elSitioMuestraUnaSeleccion(counts.public)}
-          <a href={L('/showroom#capture-ledger')}>{m.showroom}</a>
+          <InternalRef href={L('/showroom#capture-ledger')}>{m.showroom}</InternalRef>
           {m.muestraLaSeleccionCompleta}
           {m.losDatosDeProductoSalen}
           <a href={`${pins.shell.repo}/commit/${pins.shell.sha}`}>
@@ -646,7 +647,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
       </div>
     </dl>
     <p class="section-foot">
-      <a href={L('/roots')}>{m.leeLaHistoriaCompleta}</a>
+      <InternalRef href={L('/roots')}>{m.leeLaHistoriaCompleta}</InternalRef>
       <a href="https://github.com/HorneroOS">{m.exploraElCodigoFuente}</a>
       <a href="https://github.com/HorneroOS/.github/blob/main/CONTRIBUTING.md">{m.contribui}</a>
     </p>
@@ -656,7 +657,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
     <header class="section-head">
       <h2 id="faq-teaser-title">{m.preguntasFrecuentes}</h2>
       <p>
-        <a href={L('/why-horneroos#faq')}>{m.todasLasPreguntasLaComparacion}</a>.
+        <InternalRef href={L('/why-horneroos#faq')}>{m.todasLasPreguntasLaComparacion}</InternalRef>.
       </p>
     </header>
     <FaqList items={faqItems.slice(0, 3)} locale={locale} />

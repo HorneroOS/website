@@ -1,4 +1,5 @@
 ---
+import InternalRef from './InternalRef.astro';
 import { localizePath, type Locale } from '../i18n/ui';
 import { messages } from '../i18n/messages/release-clarity';
 
@@ -26,7 +27,7 @@ const L = (path: string) => localizePath(path, locale);
   </div>
   <p class="clarity-comp">
     {m.compositorNote}{' '}
-    <a href={L('/validation/')}>{m.compositorLink}</a>
+    <InternalRef href={L('/validation/')}>{m.compositorLink}</InternalRef>
   </p>
 </aside>
 

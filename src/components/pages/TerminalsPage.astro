@@ -5,6 +5,7 @@ import { terminalCatalogue } from '../../data/product';
 import CaptureFigure from '../../components/CaptureFigure.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
 import AppLogo from '../../components/AppLogo.astro';
+import InternalRef from '../InternalRef.astro';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/terminals';
 
@@ -34,9 +35,7 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
         <a class="cta primary" href={L('/docs/applications/terminal/')}>
           {m.leeLaGuiaDeTerminales} <span aria-hidden="true">↗</span>
         </a>
-        <a class="text-link" href={L('/themes')}>
-          {m.exploraLasAparienciasDeHornero}
-        </a>
+        <InternalRef href={L('/themes')}>{m.exploraLasAparienciasDeHornero}</InternalRef>
       </div>
     </div>
     <aside class="terminal-note" aria-label={m.comoFuncionaLaSeleccionDe}>
@@ -82,9 +81,7 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
     <div class="proof-copy">
       <h2 id="terminal-proof-title">{m.kittyConLaPaletaDe}</h2>
       <p>{m.kittyConservaSuConfiguracionNativa}</p>
-      <a class="text-link" href={L('/themes')}>
-        {m.miraComoLasAparienciasSe}
-      </a>
+      <InternalRef href={L('/themes')}>{m.miraComoLasAparienciasSe}</InternalRef>
     </div>
   </section>
 
@@ -301,8 +298,7 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
     color: var(--ink-muted);
     line-height: 1.65;
   }
-  .proof-copy .text-link {
-    display: inline-flex;
+  .proof-copy :global(a[data-internal-ref]) {
     margin-top: 1.1rem;
   }
   .terminal-field {

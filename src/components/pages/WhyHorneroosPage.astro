@@ -6,6 +6,7 @@ import StageBadge from '../StageBadge.astro';
 import CaptureFigure from '../CaptureFigure.astro';
 import CompareTable from '../CompareTable.astro';
 import FaqList from '../FaqList.astro';
+import InternalRef from '../InternalRef.astro';
 import { editionStage, feature } from '../../data/features';
 import { faqItems } from '../../data/why';
 import { slotCounts } from '../../data/captures';
@@ -132,14 +133,14 @@ const faqJsonLd = {
         <h3 id="switching-title">{m.switchingTitle}</h3>
         <p>{m.switchingBody}</p>
         <p class="why-callout-links">
-          <a href={L('/docs/getting-started/')}>{m.switchingGuidesLabel}</a>
-          <a href={L('/docs/getting-started/public-preview-launch-guide/')}>{m.switchingLaunchLabel}</a>
-          <a href={L('/install/arch')}>{m.switchingArchLabel}</a>
+          <InternalRef href={L('/docs/getting-started/')}>{m.switchingGuidesLabel}</InternalRef>
+          <InternalRef href={L('/docs/getting-started/public-preview-launch-guide/')}>{m.switchingLaunchLabel}</InternalRef>
+          <InternalRef href={L('/install/arch')}>{m.switchingArchLabel}</InternalRef>
           {hasWinMacGuide && (
-            <a href={L('/docs/getting-started/migrating-from-macos-windows/')}>{m.switchingWinMacGuideLabel}</a>
+            <InternalRef href={L('/docs/getting-started/migrating-from-macos-windows/')}>{m.switchingWinMacGuideLabel}</InternalRef>
           )}
           {hasLinuxGuide && (
-            <a href={L('/docs/getting-started/migrating-from-linux/')}>{m.switchingLinuxGuideLabel}</a>
+            <InternalRef href={L('/docs/getting-started/migrating-from-linux/')}>{m.switchingLinuxGuideLabel}</InternalRef>
           )}
         </p>
       </div>
@@ -147,7 +148,7 @@ const faqJsonLd = {
         <h3 id="why-orgs-title">{m.orgsTitle}</h3>
         <p>{m.orgsBody}</p>
         <p class="why-callout-links">
-          <a href={L('/organizations')}>{m.orgsLinkLabel}</a>
+          <InternalRef href={L('/organizations')}>{m.orgsLinkLabel}</InternalRef>
         </p>
       </div>
     </div>
@@ -160,11 +161,11 @@ const faqJsonLd = {
     <ul class="why-limits">
       <li>{m.laIsoActualEsLa}</li>
       <li>
-        {m.elSitioMuestraUnaSeleccion(counts.public)} <a href={L('/showroom')}>{m.verElShowroom}</a>
+        {m.elSitioMuestraUnaSeleccion(counts.public)} <InternalRef href={L('/showroom')}>{m.verElShowroom}</InternalRef>
       </li>
       <li>
         {m.horneroosNoPublicaBenchmarksLas}{' '}
-        <a href={L('/docs/architecture/competitive-benchmarks/')}>{m.verBenchmarksBase}</a>
+        <InternalRef href={L('/docs/architecture/competitive-benchmarks/')}>{m.verBenchmarksBase}</InternalRef>
       </li>
       <li>{m.elRollbackDelSistemaEsta}</li>
     </ul>

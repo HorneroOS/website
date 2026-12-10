@@ -5,6 +5,7 @@ import CaptureFigure from '../CaptureFigure.astro';
 import CaptureGallery from '../CaptureGallery.astro';
 import AppLogo from '../../components/AppLogo.astro';
 import MaturityMeter from '../../components/MaturityMeter.astro';
+import InternalRef from '../InternalRef.astro';
 import { editions, gamingCatalogue, pins, short } from '../../data/product';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/gaming';
@@ -298,9 +299,9 @@ const initialCountLabel = m.filterCountTemplate
     </div>
     <p class="section-copy">
       {m.horneroosDesktopStudioYGaming}
-      <a href={L('/install')}>{m.laPaginaDeInstalacion}</a> ·{' '}
-      <a href={L('/apps')}>{m.explorarHorneroApps}</a> ·{' '}
-      <a href={L('/try')}>{m.probarEnPlayground}</a>.
+      <InternalRef href={L('/install')}>{m.laPaginaDeInstalacion}</InternalRef> ·{' '}
+      <InternalRef href={L('/apps')}>{m.explorarHorneroApps}</InternalRef> ·{' '}
+      <InternalRef href={L('/try')}>{m.probarEnPlayground}</InternalRef>.
     </p>
   </section>
 

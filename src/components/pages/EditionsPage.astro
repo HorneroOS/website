@@ -4,6 +4,7 @@ import AppLogo from '../../components/AppLogo.astro';
 import MaturityMeter from '../../components/MaturityMeter.astro';
 import CaptureFigure from '../../components/CaptureFigure.astro';
 import PageNextSteps from '../../components/PageNextSteps.astro';
+import InternalRef from '../InternalRef.astro';
 import {
   editions,
   editionCatalogue,
@@ -111,7 +112,7 @@ const matrix = [
             {row.parent && (
               <p class="extends">
                 {m.seBasaEn}
-                <a href={`#${row.extends}`}>{row.parent}</a>
+                <InternalRef href={`#${row.extends}`}>{row.parent}</InternalRef>
               </p>
             )}
             {row.compositors.length > 0 && (

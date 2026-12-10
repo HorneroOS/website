@@ -8,6 +8,7 @@ import { candidate, editions, latestTagged, releases } from '../../data/product'
 import { download, downloadTag, packageRelease, packageTag } from '../../data/download';
 import { features } from '../../data/features';
 import StageBadge from '../StageBadge.astro';
+import InternalRef from '../InternalRef.astro';
 
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/install';
@@ -96,7 +97,7 @@ const updateCliCmd = `horneroctl config snapshot create --yes\nhorneroctl packag
           </p>
           <p>{m.appleSiliconNoticeBody}</p>
           <p class="arch-notice-link">
-            <a href={L('/try')}>{m.appleSiliconNoticeTryLink}</a>
+            <InternalRef href={L('/try')}>{m.appleSiliconNoticeTryLink}</InternalRef>
           </p>
         </aside>
 
@@ -172,7 +173,7 @@ const updateCliCmd = `horneroctl config snapshot create --yes\nhorneroctl packag
           <span aria-hidden="true">·</span>
           <a href={download.releaseUrl}>{m.paginaDeLaRelease(downloadTag)}</a>
           <span aria-hidden="true">·</span>
-          <a href="#verify">{m.downloadCardVerifyLink}</a>
+          <InternalRef href="#verify">{m.downloadCardVerifyLink}</InternalRef>
         </div>
       </aside>
     </div>
@@ -289,7 +290,7 @@ const updateCliCmd = `horneroctl config snapshot create --yes\nhorneroctl packag
         <p class="inline-links">
           <a href={packageRelease.recordUrl}>{m.registroDeLaRelease}</a> ·{' '}
           <a href={packageRelease.checklistUrl}>{m.checklistYEvidencia}</a> ·{' '}
-          <a href={L(`/releases#${packageTag}`)}>{m.enElHistorialDeReleases}</a>
+          <InternalRef href={L(`/releases#${packageTag}`)}>{m.enElHistorialDeReleases}</InternalRef>
         </p>
       </div>
     )}
@@ -298,11 +299,11 @@ const updateCliCmd = `horneroctl config snapshot create --yes\nhorneroctl packag
       {m.lasReleasesHastaAhoraSon}{' '}
       {latestTagged && (
         <>
-          {m.laUltimaEtiquetadaEs} <a href={L(`/releases#${latestTagged.name}`)}>{latestTagged.version}</a>
+          {m.laUltimaEtiquetadaEs} <InternalRef href={L(`/releases#${latestTagged.name}`)}>{latestTagged.version}</InternalRef>
           {candidate && (
             <>
               {m.y}
-              <a href={L(`/releases#${candidate.name}`)}>{candidate.version}</a> {m.seEstaPreparando}
+              <InternalRef href={L(`/releases#${candidate.name}`)}>{candidate.version}</InternalRef> {m.seEstaPreparando}
             </>
           )}
           .
@@ -359,15 +360,15 @@ const updateCliCmd = `horneroctl config snapshot create --yes\nhorneroctl packag
         </div>
         <p>{m.horneroctlPackageUpgradeCorrePacman}</p>
         <p>
-          <a href={L('/docs/desktop/updates-and-rollback/')}>{m.leeLaGuiaDeActualizaciones}</a>
+          <InternalRef href={L('/docs/desktop/updates-and-rollback/')}>{m.leeLaGuiaDeActualizaciones}</InternalRef>
         </p>
         <p>
           {m.guiasOficiales}
-          <a href={L('/docs/getting-started/install-step-by-step/')}>{m.instalacionPasoAPaso}</a>
+          <InternalRef href={L('/docs/getting-started/install-step-by-step/')}>{m.instalacionPasoAPaso}</InternalRef>
           {', '}
-          <a href={L('/docs/applications/post-install-first-steps/')}>{m.primerosPasosTrasInstalar}</a>
+          <InternalRef href={L('/docs/applications/post-install-first-steps/')}>{m.primerosPasosTrasInstalar}</InternalRef>
           {m.y2}
-          <a href={L('/docs/troubleshooting/by-symptom/')}>{m.problemasPorSintoma}</a>.
+          <InternalRef href={L('/docs/troubleshooting/by-symptom/')}>{m.problemasPorSintoma}</InternalRef>.
         </p>
         {packageRelease && <p>{m.laActualizacionEnElLugar(packageTag)}</p>}
       </li>
@@ -390,8 +391,8 @@ const updateCliCmd = `horneroctl config snapshot create --yes\nhorneroctl packag
         </button>
       </div>
       <p class="windows-hint-links">
-        <a href={L('/docs/getting-started/public-preview-launch-guide/')}>{m.launchGuideLabel}</a> ·{' '}
-        <a href={L('/try#vm')}>{m.tryQcow2Cta}</a>
+        <InternalRef href={L('/docs/getting-started/public-preview-launch-guide/')}>{m.launchGuideLabel}</InternalRef> ·{' '}
+        <InternalRef href={L('/try#vm')}>{m.tryQcow2Cta}</InternalRef>
       </p>
     </div>
 
@@ -484,7 +485,7 @@ const updateCliCmd = `horneroctl config snapshot create --yes\nhorneroctl packag
       {m.desktopEsLaEdicionBase}
       <strong>{statusName.supported}</strong>
       {m.laEvidenciaDeHardwareDe}{' '}
-      <a href={L('/editions')}>{m.comoEncajanLasEdiciones}</a>
+      <InternalRef href={L('/editions')}>{m.comoEncajanLasEdiciones}</InternalRef>
     </p>
   </section>
 
@@ -517,8 +518,8 @@ const updateCliCmd = `horneroctl config snapshot create --yes\nhorneroctl packag
       <p class="inline-links">
         <a href="https://github.com/HorneroOS/installer/issues/new/choose">{m.reportarUnProblemaDeInstalacion}</a> ·{' '}
         <a href={download.releaseUrl}>{m.notasDeLaReleaseY}</a> ·{' '}
-        <a href={L('/docs/development/design-language/')}>{m.lenguajeDeDisenoDeHorneroos}</a> ·{' '}
-        <a href={L('/releases')}>Releases</a> ·{' '}
+        <InternalRef href={L('/docs/development/design-language/')}>{m.lenguajeDeDisenoDeHorneroos}</InternalRef> ·{' '}
+        <InternalRef href={L('/releases')}>Releases</InternalRef> ·{' '}
         <a href="https://github.com/HorneroOS">{m.organizacionHorneroos}</a>
       </p>
     </div>

@@ -5,6 +5,7 @@ import { localizePath, type Locale } from '../../i18n/ui';
 import LayoutDiagram from '../../components/LayoutDiagram.astro';
 import CaptureFigure from '../../components/CaptureFigure.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
+import InternalRef from '../InternalRef.astro';
 import { layouts } from '../../data/product';
 import { messages } from '../../i18n/messages/layouts';
 
@@ -58,9 +59,7 @@ const selected = m.selected;
           <div class="showcase-copy">
             <h2>{layout?.name}</h2>
             <p>{entry.text}</p>
-            <a href={`#catalog-${entry.id}`} class="text-link">
-              {m.detallesDelLayout}
-            </a>
+            <InternalRef href={`#catalog-${entry.id}`}>{m.detallesDelLayout}</InternalRef>
           </div>
         </article>
       );

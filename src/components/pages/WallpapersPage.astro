@@ -5,6 +5,7 @@ import { themes, wallpapers } from '../../data/product';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/wallpapers';
 import WallpaperExplorer from '../WallpaperExplorer.astro';
+import InternalRef from '../InternalRef.astro';
 
 interface Props {
   locale: Locale;
@@ -101,9 +102,9 @@ const filters = m.idAllLabelTodasLas
             <div class="feature-links">
               <a href={featuredWallpaper.sourcePage}>{m.fuente}</a>
               <a href={featuredWallpaper.licenseUrl}>{featuredWallpaper.license}</a>
-              <a href={`${L('/themes')}#${featuredTheme.id}`}>
-                {m.ver} {featuredTheme.name} <span aria-hidden="true">↗</span>
-              </a>
+              <InternalRef href={`${L('/themes')}#${featuredTheme.id}`}>
+                {m.ver} {featuredTheme.name}
+              </InternalRef>
             </div>
           </div>
         </figcaption>
@@ -243,7 +244,7 @@ const filters = m.idAllLabelTodasLas
         <a href="https://github.com/HorneroOS/config/blob/main/profiles/themes/WALLPAPER-CREDITS.md">
           {m.todosLosCreditosYLicencias}
         </a>
-        <a href={L('/themes')}>{m.exploraTodosLosTemas}</a>
+        <InternalRef href={L('/themes')}>{m.exploraTodosLosTemas}</InternalRef>
       </div>
     </section>
 
