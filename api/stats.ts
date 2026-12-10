@@ -1,6 +1,6 @@
 import download from '../src/data/download.json' with { type: 'json' };
 import playground from '../src/data/playground.json' with { type: 'json' };
-import { readDownloadStats } from './_lib/metrics-store.ts';
+import { readDownloadStats } from './_lib/metrics-store.js';
 
 const DISPLAY_THRESHOLD = 100;
 const GITHUB_ORG = 'HorneroOS';
