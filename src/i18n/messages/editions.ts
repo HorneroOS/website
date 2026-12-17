@@ -55,7 +55,7 @@ const es = {
     'HorneroOS es una base con ediciones para cada oficio: Desktop, Studio y Gaming para uso diario desde la misma ISO actual firmada, y Server y Agents planificadas. La madurez sale del catálogo de ediciones fijado.',
   ediciones: 'Ediciones',
   madurezDesdeElCatalogoFijado: 'Madurez desde el catálogo fijado',
-  unaBaseUnOficioPor: 'Una base. Un oficio por edición.',
+  unaBaseUnOficioPor: 'Una base, un oficio por edición',
   desktopStudioYGamingSon:
     'Desktop, Studio y Gaming son perfiles del mismo sistema operativo, no distribuciones separadas. Se instalan desde la misma ISO firmada: elegís la edición, las especializaciones y el compositor durante la instalación.',
   descargaLaIsoActual: 'Descargá la ISO actual',
@@ -148,7 +148,7 @@ const en: Messages = {
     'HorneroOS is one base with editions for each craft: Desktop, Studio and Gaming for everyday use from the same signed current ISO, plus Server and Agents planned. Maturity comes from the pinned edition catalogue.',
   ediciones: 'Editions',
   madurezDesdeElCatalogoFijado: 'Maturity from the pinned catalogue',
-  unaBaseUnOficioPor: 'One base. One craft per edition.',
+  unaBaseUnOficioPor: 'One base, one craft per edition',
   desktopStudioYGamingSon:
     'Desktop, Studio and Gaming are profiles of the same operating system, not separate distributions. They install from the same signed ISO: you pick the edition, the specializations and the compositor during installation.',
   descargaLaIsoActual: 'Download the current ISO',

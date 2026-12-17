@@ -21,7 +21,7 @@ const es = {
     'HorneroOS Studio es una edición para uso diario y trabajo creativo: audio, video, streaming, diseño, foto y 3D. Se instala desde la ISO actual de HorneroOS con especializaciones a elección.',
   edicionStudio: 'Edición Studio',
   estacionDeTrabajoCreativa: 'Estación de trabajo creativa',
-  haceAlgoReal: 'Hacé algo real.',
+  haceAlgoReal: 'Hacé algo real',
   horneroosStudioEsUnaEdicion2:
     'HorneroOS Studio es una edición creativa para uso diario construida sobre Desktop, y hoy se instala desde la ISO actual de HorneroOS. Elegís especializaciones (audio, video, streaming, diseño, fotografía, 3D) y el sistema configura las aplicaciones, la política de audio y el espacio de trabajo para ellas.',
   aplicacionesInsigniaDeStudio: 'Aplicaciones insignia de Studio',
@@ -174,7 +174,7 @@ const en: Messages = {
     'HorneroOS Studio is an everyday-use edition for creative work: audio, video, streaming, design, photo and 3D. It installs from the current HorneroOS ISO with selectable specializations.',
   edicionStudio: 'Studio edition',
   estacionDeTrabajoCreativa: 'Creative workstation',
-  haceAlgoReal: 'Make something real.',
+  haceAlgoReal: 'Make something real',
   horneroosStudioEsUnaEdicion2:
     'HorneroOS Studio is an everyday-use creative edition built on the Desktop, and it installs today from the current HorneroOS ISO. You pick specializations (audio, video, streaming, design, photography, 3D) and the system sets up the applications, audio policy and workspace for them.',
   aplicacionesInsigniaDeStudio: 'Flagship Studio applications',

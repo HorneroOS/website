@@ -2,6 +2,9 @@
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
+import pins from '../../data/product/pins.json';
+
+const aurPkgList = `Shell ${pins.packageVersions.shell}, Config ${pins.packageVersions.config}, horneroctl ${pins.packageVersions.horneroctl}`;
 
 const es = {
   packages: [
@@ -150,10 +153,10 @@ const es = {
     'La build de Calamares pasó la validación UEFI sin cifrado de esta ISO (Desktop, Studio y Gaming), junto a los menús de arranque en vivo UEFI y BIOS; la instalación automatizada en BIOS heredado y LUKS siguen sin validación completa. El instalador a medida de Panda Foss sigue siendo el camino oficial futuro.',
   paquetesDeEscritorio: 'Paquetes de escritorio',
   disponible: 'Disponible',
-  cuatroPaquetesDeAurPara: 'Cuatro paquetes de AUR, para quienes ya corren Arch Linux.',
+  cuatroPaquetesDeAurPara: 'Cuatro paquetes de AUR, para quienes ya corren Arch Linux',
   queExisteHoy: 'Qué existe hoy',
   hoyHorneroosSeInstalaDe:
-    'Hoy HorneroOS se instala de dos maneras: la ISO actual firmada (v0.3.0) o los paquetes actuales del escritorio en el AUR (Shell 2.2.1, Config 0.14.1, horneroctl 0.3.1) sobre un Arch Linux existente. Hyprland es el compositor por defecto (Soportado) y Niri está soportado con alcance acotado; MangoWC, Sway, Scroll, MiracleWM y labwc siguen experimentales sin verificar en sesión viva.',
+    `Hoy HorneroOS se instala de dos maneras: la ISO actual firmada (v0.3.0) o los paquetes actuales del escritorio en el AUR (${aurPkgList}) sobre un Arch Linux existente. Hyprland es el compositor por defecto (Soportado) y Niri está soportado con alcance acotado; MangoWC, Sway, Scroll, MiracleWM y labwc siguen experimentales sin verificar en sesión viva.`,
   elPaqueteDelGreeterEs:
     'Los paquetes del greeter son opcionales: hornero-greeter es el tema Signal para SDDM y hornero-greeter-greetd es la versión nativa para greetd.',
   estadoDeLasEdiciones: 'Estado de las ediciones',
@@ -385,10 +388,10 @@ const en: Messages = {
     "The Calamares build passed unencrypted UEFI validation for this ISO (Desktop, Studio and Gaming), alongside UEFI and Legacy BIOS live boot menus; automated Legacy BIOS disk install and LUKS remain unvalidated paths. Panda Foss's custom installer remains the future official path.",
   paquetesDeEscritorio: 'Desktop packages',
   disponible: 'Available',
-  cuatroPaquetesDeAurPara: 'Four AUR packages, for people who already run Arch Linux.',
+  cuatroPaquetesDeAurPara: 'Four AUR packages, for people who already run Arch Linux',
   queExisteHoy: 'What exists today',
   hoyHorneroosSeInstalaDe:
-    'Today HorneroOS installs two ways: the signed v0.3.0 ISO above, or the latest desktop packages from the AUR (Shell 2.2.1, Config 0.14.1, horneroctl 0.3.1) on an existing Arch Linux system. Hyprland is the default compositor (Supported) and Niri is Supported with bounded capabilities; MangoWC, Sway, Scroll, MiracleWM, and labwc remain Experimental / unverified in live sessions.',
+    `Today HorneroOS installs two ways: the signed v0.3.0 ISO above, or the latest desktop packages from the AUR (${aurPkgList}) on an existing Arch Linux system. Hyprland is the default compositor (Supported) and Niri is Supported with bounded capabilities; MangoWC, Sway, Scroll, MiracleWM, and labwc remain Experimental / unverified in live sessions.`,
   elPaqueteDelGreeterEs:
     'The greeter packages are optional: hornero-greeter themes SDDM and hornero-greeter-greetd provides the same Signal design as a native greetd greeter.',
   estadoDeLasEdiciones: 'Edition readiness',

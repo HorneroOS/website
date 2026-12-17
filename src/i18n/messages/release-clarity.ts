@@ -1,5 +1,8 @@
 // Message catalog for ReleaseClarity.astro (used on /install/, /install/arch/, and /try/).
 import type { Locale } from '../ui';
+import pins from '../../data/product/pins.json';
+
+const pkgSummary = `Shell ${pins.packageVersions.shell} · Config ${pins.packageVersions.config} · horneroctl ${pins.packageVersions.horneroctl}`;
 
 const es = {
   eyebrow: 'Versiones y canales',
@@ -13,7 +16,7 @@ const es = {
     },
     {
       tag: 'Paquetes de escritorio vía AUR',
-      name: 'Shell 2.2.1 · Config 0.14.1 · horneroctl 0.3.1',
+      name: pkgSummary,
       summary:
         'Paquetes actuales del escritorio disponibles en el AUR (Personalidades Visuales, Hornero Nests y correcciones). Instalalos sobre Arch Linux o actualizá con yay -Syu.',
     },
@@ -43,7 +46,7 @@ const en: Messages = {
     },
     {
       tag: 'Current desktop packages via AUR',
-      name: 'Shell 2.2.1 · Config 0.14.1 · horneroctl 0.3.1',
+      name: pkgSummary,
       summary:
         'Latest desktop release on the AUR (Visual Personalities, Hornero Nests, and quality fixes). Install on existing Arch Linux or upgrade with yay -Syu.',
     },

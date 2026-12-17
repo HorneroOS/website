@@ -594,17 +594,39 @@ const experienceActive = experienceGroups.some((g) => linksActive(g.links));
         apply(preference, false);
         applyCrt(document.documentElement.dataset.crt || 'on', false);
 
-        // Enhance section headings with deep-link copy buttons and ensure every code block has copy feedback.
+        // Enhance EVERY section heading across all routes with stable deep-link IDs + copy buttons.
         const copyLabelDefault = document.documentElement.lang.startsWith('es') ? 'Copiar' : 'Copy';
         const copiedLabelDefault = document.body.dataset.copiedLabel || (document.documentElement.lang.startsWith('es') ? 'Copiado' : 'Copied');
         const linkAriaPrefix = document.documentElement.lang.startsWith('es') ? 'Copiar enlace a ' : 'Copy link to ';
+        const usedIds = new Set(Array.from(document.querySelectorAll('[id]')).map((el) => el.id));
+        const slugify = (raw) =>
+          String(raw || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 48);
 
-        document.querySelectorAll('main section[id] > .section-head h2, main h2[id], main h3[id]').forEach((heading) => {
+        document.querySelectorAll('main section h2, main h2[id], main h3[id]').forEach((heading) => {
           if (!(heading instanceof HTMLElement)) return;
           if (heading.classList.contains('visually-hidden') || heading.querySelector('.section-anchor')) return;
-          const anchorTarget = heading.id ? heading : heading.closest('section[id]');
-          const targetId = anchorTarget?.id;
-          if (!targetId) return;
+          const parentSection = heading.closest('section');
+          let targetId = heading.id || parentSection?.id || '';
+          if (!targetId) {
+            const base = slugify(heading.textContent) || 'section';
+            targetId = base;
+            let n = 2;
+            while (usedIds.has(targetId)) {
+              targetId = `${base}-${n++}`;
+            }
+            usedIds.add(targetId);
+            if (parentSection && !parentSection.id) {
+              parentSection.id = targetId;
+            } else {
+              heading.id = targetId;
+            }
+          }
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'section-anchor';
@@ -615,6 +637,13 @@ const experienceActive = experienceGroups.some((g) => linksActive(g.links));
           btn.setAttribute('aria-label', `${linkAriaPrefix}${heading.textContent?.trim() || targetId}`);
           heading.appendChild(btn);
         });
+
+        if (location.hash && location.hash.length > 1) {
+          const hashTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (hashTarget) {
+            hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+          }
+        }
 
         document.querySelectorAll('main pre, main .spec-row dd > code').forEach((block) => {
           if (!(block instanceof HTMLElement)) return;

@@ -11,7 +11,7 @@ const es = {
     'HorneroOS Desktop es la edición base: un escritorio Wayland sobre Arch con Hyprland, shell propio, layouts, temas y extensiones, pensado para trabajar horas sin estorbar.',
   edicionDesktop: 'Edición Desktop',
   laBaseDeLasTres: 'La base de las tres',
-  tuEscritorioATuManera: 'Tu escritorio, a tu manera.',
+  tuEscritorioATuManera: 'Tu escritorio, a tu manera',
   desktopEsElEscritorioSobre:
     'Desktop es el escritorio sobre el que se apoyan Studio y Gaming: shell propio sobre Quickshell, un launcher, un Dashboard, un Centro de control y un compositor Wayland. Todo lo que ves tiene un ajuste, con vista previa y vuelta atrás.',
   descargaLaIsoActual: 'Descargá la ISO actual',
@@ -114,7 +114,7 @@ const en: Messages = {
     'HorneroOS Desktop is the base edition: a Wayland desktop on Arch with Hyprland, its own shell, layouts, themes and extensions, made for working long hours without getting in the way.',
   edicionDesktop: 'Desktop edition',
   laBaseDeLasTres: 'The base of all three',
-  tuEscritorioATuManera: 'Your desktop, your way.',
+  tuEscritorioATuManera: 'Your desktop, your way',
   desktopEsElEscritorioSobre:
     'Desktop is the desktop that Studio and Gaming build on: its own shell on Quickshell, a launcher, a Dashboard, a Control Center and a Wayland compositor. Everything you see has a setting, with a preview and a way back.',
   descargaLaIsoActual: 'Download the current ISO',

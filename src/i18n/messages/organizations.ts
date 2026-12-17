@@ -27,7 +27,7 @@ const es = {
 
   valueEyebrow: 'Propuesta de valor',
   valueSub: 'Por qué equipos y empresas eligen el upstream compartido',
-  valueTitle: 'Estandarizá la base. No clones a las personas.',
+  valueTitle: 'Estandarizá la base, no a las personas',
   valueLede:
     'HorneroOS separa los valores del sistema (/etc/xdg y /usr/share/hornero) de las preferencias personales ($HOME). Tu organización consigue entornos reproducibles, menos deriva de configuración y onboarding rápido sin obligar a cada persona a usar el mismo layout, tema o compositor.',
   valuePoints: [
@@ -59,7 +59,7 @@ const es = {
 
   archetypesEyebrow: 'Para quién es',
   archetypesSub: '7 perfiles reales de equipo',
-  archetypesTitle: 'Diseñado para organizaciones enteras, no solo para programación.',
+  archetypesTitle: 'Pensado para toda la organización, más allá de ingeniería',
   archetypesLede:
     'Cada área trabaja con distintas herramientas pero comparte la misma base operativa, actualizaciones predecibles y soporte de catálogo.',
   archetypes: [
@@ -116,7 +116,7 @@ const es = {
 
   archEyebrow: 'Arquitectura',
   archSub: 'Upstream compartido vs. fork privado',
-  archTitle: 'Qué mantiene HorneroOS y qué vive en tu repositorio de organización.',
+  archTitle: 'Qué mantiene HorneroOS y qué vive en tu repositorio de organización',
   archLede:
     'Bifurcar una distribución Linux obliga a construir ISOs, parchear conflictos y perseguir actualizaciones de seguridad por cuenta propia. Con HorneroOS, la base y la shell siguen en upstream mientras tu organización mantiene únicamente su overlay liviano.',
   archUpstreamTitle: 'HorneroOS Upstream (mantenido por el proyecto)',
@@ -170,7 +170,7 @@ const es = {
 
   provEyebrow: 'Aprovisionamiento y extensiones',
   provSub: 'Comandos reales disponibles hoy en horneroctl y config',
-  provTitle: 'Del repositorio de tu equipo al escritorio listo para trabajar.',
+  provTitle: 'Del repositorio de tu equipo al escritorio listo para trabajar',
   provLede:
     'Cada paso usa comandos verificados en HorneroOS/hornero y HorneroOS/config, con modo --dry-run antes de aplicar cambios y separación limpia entre defaults del sistema y espacio del usuario.',
   copyLabel: 'Copiar',
@@ -239,7 +239,7 @@ const es = {
 
   sponsorEyebrow: 'Colaboración directa y patrocinio',
   sponsorSub: 'GitHub Sponsors · voluntario',
-  sponsorTitle: 'Trabajá directo con quienes construyen y mantienen el sistema operativo.',
+  sponsorTitle: 'Trabajá directo con quienes construyen y mantienen el sistema operativo',
   sponsorLede:
     'HorneroOS es gratuito y de código abierto: nunca hace falta pagar para usarlo en tu organización. Si tu equipo quiere impulsar el proyecto y colaborar de forma directa con los maintainers (sujeto a disponibilidad y alcance acordado en conjunto), podés hacerlo mediante GitHub Sponsors.',
   sponsorNote:
@@ -268,7 +268,7 @@ const es = {
 
   journeyEyebrow: 'Hoja de adopción',
   journeySub: '4 pasos progresivos',
-  journeyTitle: 'De probar en una VM segura al despliegue en equipo.',
+  journeyTitle: 'De probar en una VM segura al despliegue en equipo',
   journeySteps: [
     {
       n: '01',
@@ -303,7 +303,7 @@ const es = {
   ],
 
   faqEyebrow: 'Preguntas frecuentes',
-  faqTitle: 'Dudas prácticas sobre licencias, libertad del equipo y mantenimiento.',
+  faqTitle: 'Dudas prácticas sobre licencias, libertad del equipo y mantenimiento',
   faqs: [
     {
       q: '¿Qué licencia tiene HorneroOS y podemos bifurcarlo si algún día lo necesitamos?',
@@ -379,7 +379,7 @@ const en: Messages = {
 
   valueEyebrow: 'Value proposition',
   valueSub: 'Why teams standardize on shared upstream',
-  valueTitle: 'Standardize the foundation. Never clone the people.',
+  valueTitle: 'Standardize the foundation, not the people',
   valueLede:
     'HorneroOS separates system defaults (/etc/xdg and /usr/share/hornero) from user preferences ($HOME). Organizations get reproducible provisioning, lower configuration drift, and fast onboarding without forcing every employee onto the same layout, theme, or compositor.',
   valuePoints: [
@@ -411,7 +411,7 @@ const en: Messages = {
 
   archetypesEyebrow: 'Who it is for',
   archetypesSub: '7 real team archetypes',
-  archetypesTitle: 'Built for whole organizations, not developers alone.',
+  archetypesTitle: 'Built for the whole organization, beyond engineering',
   archetypesLede:
     'Different teams need different tools, yet all benefit from one coherent operating base, predictable updates, and curated software provenance.',
   archetypes: [
@@ -468,7 +468,7 @@ const en: Messages = {
 
   archEyebrow: 'Architecture',
   archSub: 'Shared upstream vs private downstream fork',
-  archTitle: 'What upstream HorneroOS maintains vs. what your organization owns.',
+  archTitle: 'What upstream HorneroOS maintains vs. what your organization owns',
   archLede:
     'Forking a Linux distribution forces your team to build ISOs, resolve upstream merge conflicts, and track security updates alone. With HorneroOS, the OS layer stays shared upstream while your organization owns a small declarative overlay.',
   archUpstreamTitle: 'HorneroOS Upstream (maintained in public)',
@@ -522,7 +522,7 @@ const en: Messages = {
 
   provEyebrow: 'Provisioning & extensions',
   provSub: 'Real shipped commands in horneroctl and config',
-  provTitle: 'From your team repo to a ready workstation.',
+  provTitle: 'From your team repo to a ready workstation',
   provLede:
     'Every step uses verified commands from HorneroOS/hornero and HorneroOS/config, with --dry-run previews before mutating state and strict separation between read-only system defaults and user configuration.',
   copyLabel: 'Copy',
@@ -591,7 +591,7 @@ const en: Messages = {
 
   sponsorEyebrow: 'Direct collaboration & GitHub Sponsors',
   sponsorSub: 'Voluntary sponsorship',
-  sponsorTitle: 'Collaborate directly with the people building and maintaining the OS.',
+  sponsorTitle: 'Collaborate directly with the people building and maintaining the OS',
   sponsorLede:
     'HorneroOS is free and open source, sponsorship is never required to use it in an organization. Teams that adopt HorneroOS can voluntarily sponsor ongoing development on GitHub Sponsors and collaborate directly with the maintainers, subject to maintainer availability and mutually agreed scope.',
   sponsorNote:
@@ -620,7 +620,7 @@ const en: Messages = {
 
   journeyEyebrow: 'Adoption journey',
   journeySub: '4 progressive steps',
-  journeyTitle: 'From a safe VM evaluation to team-wide rollout.',
+  journeyTitle: 'From a safe VM evaluation to team-wide rollout',
   journeySteps: [
     {
       n: '01',
@@ -655,7 +655,7 @@ const en: Messages = {
   ],
 
   faqEyebrow: 'Frequently asked questions',
-  faqTitle: 'Practical answers on licensing, team freedom, and maintenance.',
+  faqTitle: 'Practical answers on licensing, team freedom, and maintenance',
   faqs: [
     {
       q: 'What license does HorneroOS use, and can we fork it if we ever need to?',
