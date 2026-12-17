@@ -1,4 +1,4 @@
-// Message catalog for TryPage.astro — Rioplatense Spanish source shape + English parity.
+// Message catalog for TryPage.astro, Rioplatense Spanish source shape + English parity.
 import type { Locale } from '../ui';
 import { appsCatalog } from '../../data/product';
 
@@ -10,16 +10,16 @@ const es = {
   eyebrowPlayground: 'Hornero Playground',
   eyebrowRoute: 'horneroos.com/try',
   eyebrowArch: 'x86_64 · KVM + VirGL + Live USB',
-  heroTitle: 'Probá HorneroOS real sin tocar tu disco.',
+  heroTitle: 'Probá HorneroOS real sin tocar tu disco',
   heroLede:
-    'Cada camino de esta página corre HorneroOS v0.3.0 x86_64 real (Hyprland por defecto, Niri acotado) — nunca una simulación en JavaScript. Elegí entre el QCOW2 Desktop preinstalado (2.0 GB), un Live USB con la ISO firmada (3.2 GB) o el laboratorio WebRTC autohospedado.',
+    'Cada camino de esta página corre HorneroOS v0.3.0 x86_64 real (Hyprland por defecto, Niri acotado), nunca una simulación en JavaScript. Elegí entre el QCOW2 Desktop preinstalado (2.0 GB), un Live USB con la ISO firmada (3.2 GB) o el laboratorio WebRTC autohospedado.',
   ctaBrowser: 'En navegador / Self-host',
   ctaVm: 'VM local (60 FPS)',
   ctaQcow2: 'Descargar QCOW2 (v0.3.0)',
   ctaUsb: 'Live USB en hardware',
-  appleSiliconNoticeTitle: 'Solo x86_64 · Aviso para Apple Silicon (Macs M1–M4)',
+  appleSiliconNoticeTitle: 'Solo x86_64 · Aviso para Apple Silicon (Macs M1-M4)',
   appleSiliconNoticeBody:
-    'HorneroOS compila únicamente imágenes x86_64 por ahora. En Macs con Apple Silicon (M1–M4), Hypervisor.framework no virtualiza x86_64 por hardware y UTM cae a emulación CPU QEMU TCG lenta; ARM64 nativo y Parallels FEX no están soportados. Para evaluar a 60 FPS usá una PC x86_64 o auto-hospedá Hornero Playground en Linux con /dev/kvm.',
+    'HorneroOS compila únicamente imágenes x86_64 por ahora. En Macs con Apple Silicon (M1-M4), Hypervisor.framework no virtualiza x86_64 por hardware y UTM cae a emulación CPU QEMU TCG lenta; ARM64 nativo y Parallels FEX no están soportados. Para evaluar a 60 FPS usá una PC x86_64 o auto-hospedá Hornero Playground en Linux con /dev/kvm.',
   appleSiliconNoticeLink: 'Leer guía completa para Mac, Windows y Arch',
   comparisonHeaders: ['Camino', 'Ideal para', 'Gráficos y audio', 'Estado y límite'],
   comparisonRows: [
@@ -152,7 +152,7 @@ zstd -d ${name}
   ],
   vmSizingTitle: 'Recursos recomendados',
   vmSizing: [
-    { k: 'RAM', v: '4 GiB mínimo (6–8 GiB recomendado para Studio o navegadores)' },
+    { k: 'RAM', v: '4 GiB mínimo (6-8 GiB recomendado para Studio o navegadores)' },
     { k: 'CPU', v: '4 vCPUs' },
     { k: 'Disco', v: '32 GiB QCOW2/VDI dinámico (si instalás dentro de la VM)' },
     { k: 'Firmware', v: 'UEFI (OVMF) + verificación SHA-256 y GPG (FCFBEE43925AB5429362278AE59EAB44AA2498DC)' },
@@ -176,7 +176,7 @@ zstd -d ${name}
     vmware: 'Utilizable con svga.enable3d = "TRUE" (vmwgfx). Si Quickshell queda en blanco, usá QSG_RHI_BACKEND=opengl o software.',
     'gnome-boxes': 'Reutiliza libvirt/VirGL de forma simple; ofrece menos controles finos para OVMF o Venus.',
     virtualbox: 'Desactivá Enable 3D Acceleration (VMSVGA 3D provoca pantallas negras) y exportá LIBGL_ALWAYS_SOFTWARE=1 + QT_QUICK_BACKEND=software.',
-    utm: 'Virtualiza bien en Mac Intel; en Apple Silicon (M1–M4) cae a emulación CPU QEMU TCG x86_64 muy lenta.',
+    utm: 'Virtualiza bien en Mac Intel; en Apple Silicon (M1-M4) cae a emulación CPU QEMU TCG x86_64 muy lenta.',
     'hyper-v': 'Las VMs Linux Gen 2 no tienen Mesa Gallium3D nativo y caen a hyperv_fb + llvmpipe por CPU.',
     'arm64-native': 'HorneroOS publica compilaciones x86_64 únicamente por ahora.',
     'parallels-arm64': 'La emulación x86_64 derivada de FEX es lenta y Parallels Tools falla bajo sesiones Wayland puras.',
@@ -266,13 +266,13 @@ export QT_QUICK_BACKEND=software`,
     {
       id: 'utm',
       label: 'macOS UTM (advertencia Apple Silicon)',
-      badge: 'Fallback software · Emulación TCG en M1–M4',
+      badge: 'Fallback software · Emulación TCG en M1-M4',
       summary:
         'HorneroOS compila solo imágenes x86_64 por ahora. En Mac con Intel virtualiza bien; en Apple Silicon no existe KVM para x86_64.',
       command: `./launchers/utm/build-utm-bundle.sh \\
   --image /ruta/a/horneroos.qcow2 \\
   --out ./HorneroOS.utm`,
-      caveat: 'Advertencia honesta: en Macs M1–M4, UTM cae a emulación CPU por software (QEMU TCG). Hyprland, Niri y Quickshell se sienten notablemente lentos; para evaluar fluidez usá una máquina x86_64 o el Playground web cuando haya slots.',
+      caveat: 'Advertencia honesta: en Macs M1-M4, UTM cae a emulación CPU por software (QEMU TCG). Hyprland, Niri y Quickshell se sienten notablemente lentos; para evaluar fluidez usá una máquina x86_64 o el Playground web cuando haya slots.',
     },
   ],
   usbEyebrow: 'Camino 03 · Tu hardware real',
@@ -355,16 +355,16 @@ const en: Messages = {
   eyebrowPlayground: 'Hornero Playground',
   eyebrowRoute: 'horneroos.com/try',
   eyebrowArch: 'x86_64 · KVM + VirGL + Live USB',
-  heroTitle: 'Try real HorneroOS without touching your disk.',
+  heroTitle: 'Try real HorneroOS without touching your disk',
   heroLede:
-    'Every path below boots real x86_64 HorneroOS v0.3.0 (Hyprland default, Niri capability-bounded) — never a JavaScript mock. Choose between the preinstalled Desktop QCOW2 (2.0 GB), a Live USB from the signed ISO (3.2 GB), or a self-hosted WebRTC browser lab.',
+    'Every path below boots real x86_64 HorneroOS v0.3.0 (Hyprland default, Niri capability-bounded), never a JavaScript mock. Choose between the preinstalled Desktop QCOW2 (2.0 GB), a Live USB from the signed ISO (3.2 GB), or a self-hosted WebRTC browser lab.',
   ctaBrowser: 'Browser / Self-host',
   ctaVm: 'Local VM (60 FPS)',
   ctaQcow2: 'Download QCOW2 (v0.3.0)',
   ctaUsb: 'Live USB on hardware',
-  appleSiliconNoticeTitle: 'x86_64 only · Apple Silicon (M1–M4 Macs) notice',
+  appleSiliconNoticeTitle: 'x86_64 only · Apple Silicon (M1-M4 Macs) notice',
   appleSiliconNoticeBody:
-    'HorneroOS builds x86_64 images only right now. On Apple Silicon Macs (M1–M4), Hypervisor.framework cannot hardware-virtualize x86_64, so UTM falls back to slow QEMU TCG CPU emulation; native ARM64 and Parallels FEX are unsupported. For representative 60 FPS evaluation, use an x86_64 PC or self-host Hornero Playground on Linux with /dev/kvm.',
+    'HorneroOS builds x86_64 images only right now. On Apple Silicon Macs (M1-M4), Hypervisor.framework cannot hardware-virtualize x86_64, so UTM falls back to slow QEMU TCG CPU emulation; native ARM64 and Parallels FEX are unsupported. For representative 60 FPS evaluation, use an x86_64 PC or self-host Hornero Playground on Linux with /dev/kvm.',
   appleSiliconNoticeLink: 'Read full Mac, Windows & Arch launch guide',
   comparisonHeaders: ['Path', 'Best for', 'Graphics & audio', 'Status & limits'],
   comparisonRows: [
@@ -497,14 +497,14 @@ zstd -d ${name}
   ],
   vmSizingTitle: 'Recommended VM sizing',
   vmSizing: [
-    { k: 'RAM', v: '4 GiB minimum (6–8 GiB recommended for Studio or browsers)' },
+    { k: 'RAM', v: '4 GiB minimum (6-8 GiB recommended for Studio or browsers)' },
     { k: 'CPU', v: '4 vCPUs' },
     { k: 'Disk', v: '32 GiB dynamic QCOW2/VDI (when installing inside the VM)' },
     { k: 'Firmware', v: 'UEFI (OVMF) + SHA-256 & GPG check (FCFBEE43925AB5429362278AE59EAB44AA2498DC)' },
   ],
   vmMatrixTitle: 'Honest 4-tier VM compatibility matrix',
   vmMatrixIntro:
-    'Every hypervisor tier reflects real behavior with Hyprland (Aquamarine), Niri (Smithay), and Quickshell (Qt 6)—never claiming 3D acceleration where guests fall back to CPU.',
+    'Every hypervisor tier reflects real behavior with Hyprland (Aquamarine), Niri (Smithay), and Quickshell (Qt 6), never claiming 3D acceleration where guests fall back to CPU.',
   vmMatrixHeaders: ['Tier', 'Hypervisor / Host', 'Driver / Backend', 'Acceleration', 'Honest caveat'],
   vmTierLabels: {
     'officially-tested': 'Officially tested',
@@ -521,7 +521,7 @@ zstd -d ${name}
     vmware: 'Usable with svga.enable3d = "TRUE" (vmwgfx). If Quickshell blanks on your GPU, export QSG_RHI_BACKEND=opengl or software.',
     'gnome-boxes': 'Reuses libvirt/VirGL out of the box; exposes fewer custom OVMF or Venus controls.',
     virtualbox: 'Uncheck Enable 3D Acceleration (VMSVGA 3D causes black screens/crashes) and export LIBGL_ALWAYS_SOFTWARE=1 + QT_QUICK_BACKEND=software.',
-    utm: 'Near-native speed on Intel Macs; on Apple Silicon (M1–M4) falls back to slow QEMU TCG x86_64 CPU emulation.',
+    utm: 'Near-native speed on Intel Macs; on Apple Silicon (M1-M4) falls back to slow QEMU TCG x86_64 CPU emulation.',
     'hyper-v': 'Standard Gen 2 Linux VMs lack upstream Mesa Gallium3D drivers and fall back to hyperv_fb + llvmpipe on CPU.',
     'arm64-native': 'HorneroOS publishes x86_64 builds only right now.',
     'parallels-arm64': 'FEX-derived x86_64 emulation is slow and Parallels Tools break under pure Wayland sessions.',
@@ -611,13 +611,13 @@ export QT_QUICK_BACKEND=software`,
     {
       id: 'utm',
       label: 'macOS UTM (Apple Silicon caveat)',
-      badge: 'Software fallback · TCG on M1–M4',
+      badge: 'Software fallback · TCG on M1-M4',
       summary:
         'HorneroOS builds x86_64 images only right now. Intel Macs can hardware-virtualize; Apple Silicon cannot hardware-virtualize x86_64.',
       command: `./launchers/utm/build-utm-bundle.sh \\
   --image /path/to/horneroos.qcow2 \\
   --out ./HorneroOS.utm`,
-      caveat: 'Honest caveat: on Apple Silicon (M1–M4), UTM falls back to QEMU TCG software CPU emulation. Hyprland, Niri, and Quickshell will feel noticeably slow; use an x86_64 host or the hosted Browser Playground once slots open.',
+      caveat: 'Honest caveat: on Apple Silicon (M1-M4), UTM falls back to QEMU TCG software CPU emulation. Hyprland, Niri, and Quickshell will feel noticeably slow; use an x86_64 host or the hosted Browser Playground once slots open.',
     },
   ],
   usbEyebrow: 'Path 03 · Your own hardware',

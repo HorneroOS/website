@@ -1,11 +1,11 @@
-// Message catalog for ThemePaletteStudy.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for ThemePaletteStudy.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
 
 const es = {
   unaPaletaEnContexto: 'Una paleta, en contexto',
-  miraComoTrabajanJuntosLos: 'Mirá cómo trabajan juntos los colores.',
+  miraComoTrabajanJuntosLos: 'Mirá cómo trabajan juntos los colores',
   cambiaEntreLasPaletasSemanticas:
     'Cambiá entre las paletas semánticas catalogadas de Hornero. Este pequeño estudio de color web usa los mismos roles publicados de fondo, superficie, texto y acento; no es una captura de escritorio.',
   elAjusteSistemaClaroY: 'El ajuste Sistema, Claro y Oscuro de la página sigue siendo independiente.',
@@ -32,7 +32,7 @@ export type Messages = typeof es;
 
 const en: Messages = {
   unaPaletaEnContexto: 'A palette, in context',
-  miraComoTrabajanJuntosLos: 'See the colors work together.',
+  miraComoTrabajanJuntosLos: 'See the colors work together',
   cambiaEntreLasPaletasSemanticas:
     'Switch between Hornero’s catalogued semantic palettes. This small web color study uses the same published background, surface, text and accent roles; it is not a desktop screenshot.',
   elAjusteSistemaClaroY: 'The page’s System, Light and Dark setting remains independent.',

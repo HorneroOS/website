@@ -1,4 +1,4 @@
-// Message catalog for GreeterPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for GreeterPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
@@ -12,9 +12,9 @@ const es = {
   disenoSignalEnMainSin: 'Diseño Signal · publicado',
   elGreeterDeHorneroos: 'El greeter de HorneroOS',
   laPantallaDeLoginEs:
-    'La pantalla de login es un greeter Signal con dos sabores —tema de SDDM y programa nativo para greetd— del mismo universo que la pantalla de bloqueo de la shell: un panel de instrumentos sobre Signal Night, con tipografía IBM Plex, el reloj al centro y el saludo de Javi. Debajo va un solo módulo de ingreso donde las cuentas son canales (CH 01, CH 02…) y el selector de sesión lista lo que SDDM ofrece: Desktop, Studio y Gaming, con sesiones alternativas al final.',
+    'La pantalla de login es un greeter Signal con dos sabores -tema de SDDM y programa nativo para greetd- del mismo universo que la pantalla de bloqueo de la shell: un panel de instrumentos sobre Signal Night, con tipografía IBM Plex, el reloj al centro y el saludo de Javi. Debajo va un solo módulo de ingreso donde las cuentas son canales (CH 01, CH 02…) y el selector de sesión lista lo que SDDM ofrece: Desktop, Studio y Gaming, con sesiones alternativas al final.',
   elFondoNoEsUna:
-    'El fondo no es una foto: es un horizonte de la pampa dibujado en código (HorizonField) —un sol a medio salir en franjas, un molino, un alambrado y una escala de instrumento sobre el horizonte— que se pinta una vez y queda quieto salvo el reloj. No se incluye ninguna foto ni video de terceros.',
+    'El fondo no es una foto: es un horizonte de la pampa dibujado en código (HorizonField) -un sol a medio salir en franjas, un molino, un alambrado y una escala de instrumento sobre el horizonte- que se pinta una vez y queda quieto salvo el reloj. No se incluye ninguna foto ni video de terceros.',
   estadoEsteDisenoEstaEn: (v0: string | number | null | undefined): string =>
     `Estado: publicado. El tema Signal salió en hornero-greeter 1.2.0 para SDDM (1.3.0 en la ISO v0.2.0; 1.4.0 en AUR con prioridad de sesión Niri y paridad greetd), y el mismo diseño corre como programa nativo para greetd en hornero-greeter-greetd (pin ${v0}), validado en un asiento real: contraseña incorrecta y correcta, selección de sesión y energía. La captura de arriba corresponde a una máquina virtual UEFI KVM real de HorneroOS v0.2.0.`,
   unGreeterPropioEnSignal: 'Un greeter propio, en Signal',
@@ -123,9 +123,9 @@ const en: Messages = {
   disenoSignalEnMainSin: 'Signal design · shipped',
   elGreeterDeHorneroos: 'The HorneroOS greeter',
   laPantallaDeLoginEs:
-    'The login screen is a Signal greeter in two flavours — an SDDM theme and a native greetd program — from the same universe as the shell lock screen: an instrument panel on Signal Night in IBM Plex type, with the clock in the centre and a greeting from Javi. Below it sits one sign-in module where accounts are channels (CH 01, CH 02…) and the session selector lists what SDDM offers: Desktop, Studio and Gaming, with alternative sessions last.',
+    'The login screen is a Signal greeter in two flavours, an SDDM theme and a native greetd program, from the same universe as the shell lock screen: an instrument panel on Signal Night in IBM Plex type, with the clock in the centre and a greeting from Javi. Below it sits one sign-in module where accounts are channels (CH 01, CH 02…) and the session selector lists what SDDM offers: Desktop, Studio and Gaming, with alternative sessions last.',
   elFondoNoEsUna:
-    'The background is not a photograph: it is a Pampa horizon drawn in code (HorizonField) — a striped half-set sun, a windmill, a wire fence and an instrument scale along the horizon — painted once and still except for the clock. No third-party photo or video is bundled.',
+    'The background is not a photograph: it is a Pampa horizon drawn in code (HorizonField), a striped half-set sun, a windmill, a wire fence and an instrument scale along the horizon, painted once and still except for the clock. No third-party photo or video is bundled.',
   estadoEsteDisenoEstaEn: (v0: string | number | null | undefined): string =>
     `Status: shipped. The Signal theme was released in hornero-greeter 1.2.0 for SDDM (1.3.0 in the v0.2.0 ISO; 1.4.0 in AUR with Niri session priority and greetd parity), and the same design runs as a native greetd program in hornero-greeter-greetd (pin ${v0}), validated on a real seat: wrong and right password, session selection and power. The capture above comes from a real HorneroOS v0.2.0 UEFI KVM boot.`,
   unGreeterPropioEnSignal: 'A greeter of its own, on Signal',

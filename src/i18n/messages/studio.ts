@@ -1,4 +1,4 @@
-// Message catalog for StudioPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for StudioPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
@@ -21,7 +21,7 @@ const es = {
     'HorneroOS Studio es una edición para uso diario y trabajo creativo: audio, video, streaming, diseño, foto y 3D. Se instala desde la ISO actual de HorneroOS con especializaciones a elección.',
   edicionStudio: 'Edición Studio',
   estacionDeTrabajoCreativa: 'Estación de trabajo creativa',
-  haceAlgoReal: 'Hacé algo real.',
+  haceAlgoReal: 'Hacé algo real',
   horneroosStudioEsUnaEdicion2:
     'HorneroOS Studio es una edición creativa para uso diario construida sobre Desktop, y hoy se instala desde la ISO actual de HorneroOS. Elegís especializaciones (audio, video, streaming, diseño, fotografía, 3D) y el sistema configura las aplicaciones, la política de audio y el espacio de trabajo para ellas.',
   aplicacionesInsigniaDeStudio: 'Aplicaciones insignia de Studio',
@@ -57,7 +57,7 @@ const es = {
   modosDeAudioYRendimiento: 'Modos de audio y rendimiento',
   losModosDeAudioDe:
     'Los modos de audio de Studio son reversibles y responden a un solo contrato: Balanced mantiene los valores por defecto del dispositivo; los demás son opciones explícitas, y el estado anterior queda registrado para poder restaurarlo exactamente. Quantum es un período de planificación, no una latencia de ida y vuelta medida, y ningún modo fuerza kernels de tiempo real, ajustes de IRQ ni cambios de privilegios.',
-  predeterminadoTasaYQuantumDel: 'Predeterminado — tasa y quantum del dispositivo.',
+  predeterminadoTasaYQuantumDel: 'Predeterminado, tasa y quantum del dispositivo.',
   optInExplicitoReversible: 'Opt-in explícito, reversible.',
   predeterminado: 'Predeterminado',
   aEleccion: 'A elección',
@@ -174,7 +174,7 @@ const en: Messages = {
     'HorneroOS Studio is an everyday-use edition for creative work: audio, video, streaming, design, photo and 3D. It installs from the current HorneroOS ISO with selectable specializations.',
   edicionStudio: 'Studio edition',
   estacionDeTrabajoCreativa: 'Creative workstation',
-  haceAlgoReal: 'Make something real.',
+  haceAlgoReal: 'Make something real',
   horneroosStudioEsUnaEdicion2:
     'HorneroOS Studio is an everyday-use creative edition built on the Desktop, and it installs today from the current HorneroOS ISO. You pick specializations (audio, video, streaming, design, photography, 3D) and the system sets up the applications, audio policy and workspace for them.',
   aplicacionesInsigniaDeStudio: 'Flagship Studio applications',
@@ -210,7 +210,7 @@ const en: Messages = {
   modosDeAudioYRendimiento: 'Audio and performance modes',
   losModosDeAudioDe:
     'Studio audio modes are reversible and owned by one contract: Balanced keeps device defaults; the others are explicit opt-ins, and the previous state is recorded so it can be restored exactly. Quantum is a scheduling period, not a measured round-trip latency, and no mode forces realtime kernels, IRQ tuning or privilege changes.',
-  predeterminadoTasaYQuantumDel: 'Default — device rate and quantum.',
+  predeterminadoTasaYQuantumDel: 'Default, device rate and quantum.',
   optInExplicitoReversible: 'Explicit opt-in, reversible.',
   predeterminado: 'Default',
   aEleccion: 'Opt-in',
@@ -231,7 +231,7 @@ const en: Messages = {
     'Capture your live desktop state across five domains and switch between setups like Everyday, Guitar + Calls, or Recording with diff preview, 15-second Keep/Revert confirmation, and instant rollback to baseline.',
   cincoDominiosYSnapshotBaseline: '5 composable domains & safety net',
   capturaTuEstadoEnVivo:
-    'horneroctl profile stores user-space configuration only—requiring no root privileges, no custom realtime kernel, and never touching private application databases.',
+    'horneroctl profile stores user-space configuration only, requiring no root privileges, no custom realtime kernel, and never touching private application databases.',
   profileDomains: [
     { name: 'Experience', detail: 'Visual mode, Signal theme variants, Hyprland window layouts, and animation profiles.' },
     { name: 'Audio & PipeWire routing', detail: 'Studio audio mode, PipeWire quantum, default devices with missing-hardware warnings, drop-ins, and per-app stream rules.' },

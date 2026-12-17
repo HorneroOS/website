@@ -97,7 +97,7 @@
         ],
         "crop": "top",
         "caption": {
-          "en": "HorneroOS rolling on Hyprland — the maintainer's machine, shown as an example",
+          "en": "HorneroOS rolling on Hyprland, the maintainer's machine, shown as an example",
           "es": "HorneroOS rolling sobre Hyprland: el equipo del maintainer, a modo de ejemplo"
         }
       }
@@ -335,7 +335,7 @@
           "CAP-CC-07"
         ],
         "caption": {
-          "en": "Install, update, remove — with honest warnings",
+          "en": "Install, update, remove, with honest warnings",
           "es": "Instalá, actualizá, eliminá, con avisos honestos"
         }
       }
@@ -348,7 +348,7 @@
           "CAP-JAVI-08"
         ],
         "caption": {
-          "en": "Ask, approve, review — Javi's workbench (empty state)",
+          "en": "Ask, approve, review, Javi's workbench (empty state)",
           "es": "Preguntá, aprobá, revisá: el taller de Javi (estado vacío)"
         }
       },

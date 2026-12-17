@@ -1,4 +1,4 @@
-// Message catalog for ModesPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for ModesPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
@@ -11,7 +11,7 @@ const es = {
     'Focus, Everyday, Signal, Gaming y Studio: cinco modos que cambian cómo se comporta el escritorio de HorneroOS sin tocar tu layout ni tu tema.',
   atmosferas: 'Atmósferas',
   modosDeExperiencia: 'Modos de experiencia',
-  unEscritorioCincoClimas: 'Un escritorio, cinco climas.',
+  unEscritorioCincoClimas: 'Un escritorio, cinco climas',
   unModoCambiaComoSe:
     'Un modo cambia cómo se comporta el escritorio ahora mismo: cuánto se mueve, qué tan densa es la barra, qué widgets hay y si las notificaciones te interrumpen. Nunca reemplaza tu layout ni tu tema.',
   losCincoModos: 'Los cinco modos',
@@ -78,7 +78,7 @@ const en: Messages = {
     'Focus, Everyday, Signal, Gaming and Studio: five modes that change how the HorneroOS desktop behaves without touching your layout or theme.',
   atmosferas: 'Atmospheres',
   modosDeExperiencia: 'Experience modes',
-  unEscritorioCincoClimas: 'One desktop, five atmospheres.',
+  unEscritorioCincoClimas: 'One desktop, five atmospheres',
   unModoCambiaComoSe:
     'A mode changes how the desktop behaves right now: how much it moves, how dense the bar is, which widgets sit on the desktop and whether notifications interrupt you. It never replaces your layout or your theme.',
   losCincoModos: 'The five modes',

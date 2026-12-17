@@ -9,9 +9,9 @@ const es = {
   eyebrowKicker: 'Hornero Nests',
   eyebrowSpec: 'schemaVersion: 1 · solo datos',
   eyebrowCount: '6 Nests oficiales',
-  heroTitle: 'Hornero Nests: compartí un escritorio completo en un JSON.',
+  heroTitle: 'Hornero Nests: compartí un escritorio completo en un JSON',
   heroLede:
-    'Un Nest reúne personalidad visual, tema, layout, modo de experiencia, cara de workspaces, fondo y extensiones recomendadas en un archivo de solo datos — sin scripts ni código ejecutable. Probá cualquiera en vivo con vista previa y respaldo automático.',
+    'Un Nest reúne personalidad visual, tema, layout, modo de experiencia, cara de workspaces, fondo y extensiones recomendadas en un archivo de solo datos, sin scripts ni código ejecutable. Probá cualquiera en vivo con vista previa y respaldo automático.',
   ctaGallery: 'Explorar los 6 Nests',
   ctaShowroom: 'Ver clips en Showroom',
   ctaContribute: 'Compartir tu Nest',
@@ -89,9 +89,9 @@ const en: Messages = {
   eyebrowKicker: 'Hornero Nests',
   eyebrowSpec: 'schemaVersion: 1 · data-only',
   eyebrowCount: '6 official Nests',
-  heroTitle: 'Hornero Nests: share an entire desktop in one JSON file.',
+  heroTitle: 'Hornero Nests: share an entire desktop in one JSON file',
   heroLede:
-    'A Nest bundles visual personality, theme, layout, experience mode, workspace face, wallpaper, and recommended extensions into a single data-only file — zero scripts, zero arbitrary code execution. Preview any Nest with automatic config snapshot backup.',
+    'A Nest bundles visual personality, theme, layout, experience mode, workspace face, wallpaper, and recommended extensions into a single data-only file, zero scripts, zero arbitrary code execution. Preview any Nest with automatic config snapshot backup.',
   ctaGallery: 'Browse the 6 Nests',
   ctaShowroom: 'Watch motion clips in Showroom',
   ctaContribute: 'Share your Nest',

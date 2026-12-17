@@ -212,11 +212,11 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   }}
 >
-  {/* Band 1 — Flagship Signal Hero & Live Desktop Monitor */}
+  {/* Band 1, Flagship Signal Hero & Live Desktop Monitor */}
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-field" aria-hidden="true"></div>
     <div class="hero-stage">
-      <div class="hero-copy cyber-stagger">
+      <div class="hero-copy">
         <p class="eyebrow">
           <b>HorneroOS</b>
           <span>v{releaseVersion}</span>
@@ -241,7 +241,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
         </p>
       </div>
 
-      <div class="monitor cyber-stagger cyber-stagger-delay-1" aria-labelledby="monitor-title">
+      <div class="monitor" aria-labelledby="monitor-title">
         <h2 id="monitor-title" class="visually-hidden">
           {m.elEscritorioTrabajando}
         </h2>
@@ -277,7 +277,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
     </dl>
   </section>
 
-  {/* Band 2 — Interactive Desktop Experience Showcase + Real Captures */}
+  {/* Band 2, Interactive Desktop Experience Showcase + Real Captures */}
   <PersonalityExplorer locale={locale}>
     <div class="showcase-proof">
       <div class="experience-grid">
@@ -328,8 +328,8 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
     </div>
   </PersonalityExplorer>
 
-  {/* Band 3 — Three Craft Editions */}
-  <section class="section editions" aria-labelledby="editions-title">
+  {/* Band 3, Three Craft Editions */}
+  <section class="section editions" id="editions" aria-labelledby="editions-title">
     <header class="section-head">
       <p class="eyebrow">
         <b>{m.ediciones}</b>
@@ -371,8 +371,8 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
     </p>
   </section>
 
-  {/* Band 4 — Workstation Foundations */}
-  <section class="section system" aria-labelledby="system-title">
+  {/* Band 4, Workstation Foundations */}
+  <section class="section system" id="system" aria-labelledby="system-title">
     <header class="section-head">
       <p class="eyebrow">
         <b>{m.sistema}</b>
@@ -400,8 +400,8 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
     </p>
   </section>
 
-  {/* Band 5 — Complete Ecosystem Highlights */}
-  <section class="section ecosystem" aria-labelledby="ecosystem-title">
+  {/* Band 5, Complete Ecosystem Highlights */}
+  <section class="section ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
     <header class="section-head">
       <p class="eyebrow">
         <b>{m.ecosistemaEyebrow}</b>
@@ -520,7 +520,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
     </div>
   </section>
 
-  {/* Band 6 — Adopt or Try + Organizations */}
+  {/* Band 6, Adopt or Try + Organizations */}
   <section class="section get" aria-labelledby="get-title">
     <header class="section-head">
       <p class="eyebrow">
@@ -597,7 +597,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
     <PixelArt kind="skyline" />
   </div>
 
-  {/* Band 7 — Open Source Lineage, FAQ Teaser & Community */}
+  {/* Band 7, Open Source Lineage, FAQ Teaser & Community */}
   <section class="section open" aria-labelledby="open-title">
     <header class="section-head">
       <p class="eyebrow">
@@ -1047,7 +1047,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
 
   .concept-pair {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1.45fr minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.2rem;
     align-items: start;
   }
@@ -1062,9 +1062,15 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
   /* -------------------------------------------------------- editions --- */
   .channels-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: 1.15rem;
     list-style: none;
+  }
+
+  .channels-grid > .channel-card:first-child {
+    grid-row: span 2;
+    align-content: space-between;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--signal) 5%, var(--surface)) 0%, var(--surface) 42%);
   }
 
   .channel-card {
@@ -1255,7 +1261,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
 
   .world {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: 1.25rem;
     padding: 0;
     margin-top: 1.75rem;
@@ -1347,7 +1353,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
   /* ------------------------------------------------------------- get --- */
   .journey {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr) minmax(0, 1fr);
     margin-bottom: 1.4rem;
     list-style: none;
     border-top: 1px solid var(--rule);
@@ -1397,7 +1403,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
 
   .orgs-bullets {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr) minmax(0, 1fr);
     gap: 0.75rem 1.25rem;
     margin: 0;
     padding: 0;
@@ -1456,6 +1462,10 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
     .modes-profiles-grid,
     .world {
       grid-template-columns: 1fr;
+    }
+
+    .channels-grid > .channel-card:first-child {
+      grid-row: auto;
     }
   }
 

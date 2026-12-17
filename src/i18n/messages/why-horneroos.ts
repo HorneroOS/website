@@ -1,4 +1,4 @@
-// Message catalog for WhyHorneroosPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for WhyHorneroosPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
@@ -46,7 +46,7 @@ const es = {
   orgsLinkLabel: 'HorneroOS para organizaciones',
   orgsTitle: 'Estándar compartido para organizaciones y equipos',
   orgsBody:
-    'Adoptá HorneroOS upstream con un overlay liviano de manifiestos de apps, políticas de store y perfiles por rol — sin mantener un fork privado ni quitarle libertad de personalización a cada persona.',
+    'Adoptá HorneroOS upstream con un overlay liviano de manifiestos de apps, políticas de store y perfiles por rol, sin mantener un fork privado ni quitarle libertad de personalización a cada persona.',
   limitesYEstado: 'Límites y estado',
   laIsoActualEsLa:
     'La versión actual es la v0.3.0 tanto para la ISO instalable offline-capable firmada (3.2 GB) como para el QCOW2 Desktop preinstalado (2.0 GB) y los paquetes AUR, probados en uso diario sobre al menos 3 computadoras físicas y en KVM. Desktop, Studio, Gaming, Hyprland y Niri están soportados; la instalación UEFI sin cifrado y los menús de arranque en vivo UEFI y BIOS están validados, mientras que la instalación automatizada en BIOS heredado y el cifrado LUKS siguen como caminos avanzados sin validación y el rollback atómico de SO sigue planificado.',
@@ -125,7 +125,7 @@ const en: Messages = {
   orgsLinkLabel: 'HorneroOS for Organizations',
   orgsTitle: 'Shared workstation standard for organizations & teams',
   orgsBody:
-    'Adopt upstream HorneroOS with a lightweight overlay of app manifests, store policies, and role profiles — without maintaining a private Linux fork or locking down employee customization.',
+    'Adopt upstream HorneroOS with a lightweight overlay of app manifests, store policies, and role profiles, without maintaining a private Linux fork or locking down employee customization.',
   limitesYEstado: 'Limits and status',
   laIsoActualEsLa:
     'The current release is v0.3.0 across the signed offline-capable installable ISO (3.2 GB), the signed preinstalled Desktop QCOW2 (2.0 GB), and AUR packages, daily-driven and tested on 3+ physical computers and in KVM. Desktop, Studio, Gaming, Hyprland, and Niri are supported; unencrypted UEFI installation and both UEFI and Legacy BIOS live boot menus are validated, while automated Legacy BIOS disk installation and LUKS remain advanced/unvalidated paths and atomic OS rollback is still planned.',

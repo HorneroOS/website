@@ -1,5 +1,8 @@
 // Message catalog for ReleaseClarity.astro (used on /install/, /install/arch/, and /try/).
 import type { Locale } from '../ui';
+import pins from '../../data/product/pins.json';
+
+const pkgSummary = `Shell ${pins.packageVersions.shell} · Config ${pins.packageVersions.config} · horneroctl ${pins.packageVersions.horneroctl}`;
 
 const es = {
   eyebrow: 'Versiones y canales',
@@ -9,11 +12,11 @@ const es = {
       tag: 'Imagen instalable vigente',
       name: 'HorneroOS v0.3.0',
       summary:
-        'ISO Live/Instalador firmada para x86_64 (3.2 GB, con instalador y perfil base) y QCOW2 Desktop preinstalado (2.0 GB) — recomendada para instalación limpia o prueba en VM.',
+        'ISO Live/Instalador firmada para x86_64 (3.2 GB, con instalador y perfil base) y QCOW2 Desktop preinstalado (2.0 GB), recomendada para instalación limpia o prueba en VM.',
     },
     {
       tag: 'Paquetes de escritorio vía AUR',
-      name: 'Shell 2.2.1 · Config 0.14.1 · horneroctl 0.3.1',
+      name: pkgSummary,
       summary:
         'Paquetes actuales del escritorio disponibles en el AUR (Personalidades Visuales, Hornero Nests y correcciones). Instalalos sobre Arch Linux o actualizá con yay -Syu.',
     },
@@ -39,11 +42,11 @@ const en: Messages = {
       tag: 'Current installable image',
       name: 'HorneroOS v0.3.0',
       summary:
-        'Signed x86_64 Live/Installer ISO (3.2 GB) and preinstalled Desktop QCOW2 (2.0 GB) — best for bare-metal installs or local VM evaluation.',
+        'Signed x86_64 Live/Installer ISO (3.2 GB) and preinstalled Desktop QCOW2 (2.0 GB), best for bare-metal installs or local VM evaluation.',
     },
     {
       tag: 'Current desktop packages via AUR',
-      name: 'Shell 2.2.1 · Config 0.14.1 · horneroctl 0.3.1',
+      name: pkgSummary,
       summary:
         'Latest desktop release on the AUR (Visual Personalities, Hornero Nests, and quality fixes). Install on existing Arch Linux or upgrade with yay -Syu.',
     },

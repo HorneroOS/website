@@ -1,4 +1,4 @@
-// Message catalog for GamingPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for GamingPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
@@ -27,7 +27,7 @@ const es = {
     'HorneroOS Gaming es la edición insignia de juego sobre Desktop: kernels multi-proveedor (Arch oficial + CachyOS opt-in), perfiles sched-ext/SCX, diagnóstico Secure Boot / TPM / EAC Linux v2, Steam/Lutris/Heroic/Epic Games Launcher con consentimiento explícito y plugins sin inyección.',
   edicionGaming: 'Edición Gaming',
   escritorioParaJugar: 'Edición insignia para jugar',
-  jugaATuManera: 'Jugá a tu manera.',
+  jugaATuManera: 'Jugá a tu manera',
   horneroosGamingEsLaEdicion:
     'HorneroOS Gaming es la experiencia integrada de juego construida sobre Desktop: el mismo Hornero Shell, Hornero Clipboard y horneroctl, más aislamiento app-games.slice (CPUWeight=200), perfiles sched-ext/SCX (gaming con scx_lavd y competitive-gaming con scx_flash), soporte multi-proveedor de kernel con ruta aislada EAC Linux v2 y una capa de lanzadores a elección (Steam con Proton, Lutris, Heroic y Epic Games Launcher). Se elige en la misma ISO que Desktop y Studio, nada se instala en silencio y la preparación local nunca promete aceptación de servidores externos.',
   aplicacionesInsigniaDeGaming: 'Aplicaciones insignia de Gaming',
@@ -187,7 +187,7 @@ const en: Messages = {
     'HorneroOS Gaming is the flagship gaming workstation built on Desktop: multi-provider kernels (first-class Arch + opt-in CachyOS), sched-ext/SCX profiles, Secure Boot / TPM / EAC Linux v2 diagnostics, explicit-consent Steam/Lutris/Heroic/Epic Games Launcher, and non-injecting plugins.',
   edicionGaming: 'Gaming edition',
   escritorioParaJugar: 'Flagship play edition',
-  jugaATuManera: 'Play on your terms.',
+  jugaATuManera: 'Play on your terms',
   horneroosGamingEsLaEdicion:
     'HorneroOS Gaming is the integrated play experience built on Desktop: the same Hornero Shell, Hornero Clipboard, and horneroctl, plus app-games.slice isolation (CPUWeight=200), sched-ext/SCX profiles (gaming on scx_lavd and competitive-gaming on scx_flash), multi-provider kernel support with an isolated EAC Linux v2 UEFI path, and opt-in launchers (Steam with Proton, Lutris, Heroic, and Epic Games Launcher). You pick it in the same ISO as Desktop and Studio, nothing installs silently, and local readiness never promises upstream server acceptance.',
   aplicacionesInsigniaDeGaming: 'Flagship Gaming applications',

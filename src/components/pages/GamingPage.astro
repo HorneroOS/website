@@ -30,7 +30,7 @@ const heroLineup = ['steam', 'lutris', 'bottles', 'wine', 'obs-studio']
   .map((id) => appById[id])
   .filter((app): app is GamingApp => Boolean(app));
 // Runtime layer named in the lede but not catalogue applications: shown as
-// styled text badges only — no unverified logos are vendored for them.
+// styled text badges only, no unverified logos are vendored for them.
 const runtimeLayer = m.runtimeLayer;
 type GamingApp = NonNullable<typeof gamingCatalogue>['applications'][number];
 const statusTag = (app: GamingApp) => {
@@ -170,11 +170,11 @@ const initialCountLabel = m.filterCountTemplate
             <dl class="app-meta">
               <div>
                 <dt>{m.paquetes}</dt>
-                <dd>{app.packages.length > 0 ? app.packages.join(', ') : '—'}</dd>
+                <dd>{app.packages.length > 0 ? app.packages.join(', ') : '-'}</dd>
               </div>
               <div>
                 <dt>{m.fuente}</dt>
-                <dd>{app.source === 'aur' ? m.aurManualYOpcional : (app.source ?? '—')}</dd>
+                <dd>{app.source === 'aur' ? m.aurManualYOpcional : (app.source ?? '-')}</dd>
               </div>
               <div>
                 <dt>{m.licencia}</dt>

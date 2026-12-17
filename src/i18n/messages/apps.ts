@@ -1,4 +1,4 @@
-// Message catalog for AppsPage.astro — Rioplatense Spanish source shape + English parity.
+// Message catalog for AppsPage.astro, Rioplatense Spanish source shape + English parity.
 import type { Locale } from '../ui';
 
 const es = {
@@ -9,7 +9,7 @@ const es = {
   eyebrowApps: 'Hornero Apps',
   eyebrowCli: 'horneroctl store',
   eyebrowArch: 'x86_64 · Arch + Flatpak + WebApp',
-  heroTitle: 'Un solo lugar para software con procedencia real.',
+  heroTitle: 'Un solo lugar para software con procedencia real',
   heroLede:
     'Hornero Apps unifica repositorios oficiales de Arch, Flathub, canales firmados de proveedores, AppImages, Web Apps aisladas y AUR opt-in detrás de un catálogo declarativo firmado (catalog/apps.v1.json). Viene integrado de fábrica en la ISO offline-capable firmada v0.3.0 (3.2 GB), en el QCOW2 Desktop preinstalado v0.3.0 (2.0 GB) y en los paquetes AUR junto a Hornero Signal y Hornero Welcome.',
   ctaCatalog: 'Explorar el catálogo',
@@ -63,7 +63,7 @@ const es = {
   resultCount: (visible: number, total: number): string => `Mostrando ${visible} de ${total} aplicaciones`,
   showMoreApps: (remaining: number): string => `Mostrar más aplicaciones (${remaining} restantes)`,
   showAllApps: 'Mostrar todas',
-  emptyTitle: 'Ninguna aplicación coincide con esos filtros.',
+  emptyTitle: 'Ninguna aplicación coincide con esos filtros',
   emptyHint: 'Probá limpiando los filtros o buscando por otro término.',
   featuredBadge: 'Destacada',
   openSourceBadge: 'Código abierto',
@@ -190,7 +190,7 @@ const en: Messages = {
   eyebrowApps: 'Hornero Apps',
   eyebrowCli: 'horneroctl store',
   eyebrowArch: 'x86_64 · Arch + Flatpak + WebApp',
-  heroTitle: 'One place for software with clear provenance.',
+  heroTitle: 'One place for software with clear provenance',
   heroLede:
     'Hornero Apps unifies official Arch repositories, Flathub, signed vendor channels, AppImages, isolated Web Apps, and opt-in AUR behind a signed declarative catalog (catalog/apps.v1.json). Built into the signed offline-capable v0.3.0 ISO (3.2 GB), the signed v0.3.0 preinstalled Desktop QCOW2 (2.0 GB), and AUR packages alongside Hornero Signal and Hornero Welcome.',
   ctaCatalog: 'Explore catalog',
@@ -244,7 +244,7 @@ const en: Messages = {
   resultCount: (visible: number, total: number): string => `Showing ${visible} of ${total} applications`,
   showMoreApps: (remaining: number): string => `Show more applications (${remaining} remaining)`,
   showAllApps: 'Show all',
-  emptyTitle: 'No applications match those filters.',
+  emptyTitle: 'No applications match those filters',
   emptyHint: 'Try clearing filters or searching with a broader term.',
   featuredBadge: 'Featured',
   openSourceBadge: 'Open Source',

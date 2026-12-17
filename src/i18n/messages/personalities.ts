@@ -32,15 +32,15 @@ export interface PersonalityExplorerCopy {
 const es = {
   eyebrow: 'Personalidades visuales',
   eyebrowSub: `Shell ${shellVersion} · 6 estilos nativos`,
-  title: 'Un escritorio. Muchas personalidades.',
-  lede: 'Cambiá el carácter del escritorio sin perder tus atajos ni tu layout: geometría, tipografía, medidores, bordes y companion cambian juntos en vivo.',
+  title: 'Un escritorio, seis personalidades',
+  lede: 'Cambiá el carácter del escritorio sin tocar tus atajos ni tu layout: geometría, tipografía, medidores, bordes y companion se adaptan juntos en vivo.',
   date: 'Miércoles, 2 dic',
   playlist: 'Playlist de la tarde',
   nestsCta: 'Explorar Hornero Nests',
   copyLabel: 'Copiar',
   copiedLabel: 'Copiado',
   copyAria: 'Copiar comando de personalidad al portapapeles',
-  note: 'Vista interactiva de los tokens reales de VisualTokens.qml; al lado y debajo ves las capturas reales de Hornero Shell.',
+  note: 'Vista interactiva con los tokens reales de VisualTokens.qml; debajo ves las capturas reales de Hornero Shell',
   personalities: [
     {
       id: 'cozy',
@@ -108,15 +108,15 @@ const es = {
 const en: typeof es = {
   eyebrow: 'Visual Personalities',
   eyebrowSub: `Shell ${shellVersion} · 6 native styles`,
-  title: 'One desktop. Many personalities.',
-  lede: 'Shift the entire desktop mood without rebuilding your workflow — corner geometry, typography, meters, borders, and companion presence adapt together.',
+  title: 'One desktop, six personalities',
+  lede: 'Switch the desktop character without rebuilding your workflow. Corner geometry, typography, meters, borders, and companion presence adapt together.',
   date: 'Wednesday, 2 Dec',
   playlist: 'Evening playlist',
   nestsCta: 'Explore Hornero Nests',
   copyLabel: 'Copy',
   copiedLabel: 'Copied',
   copyAria: 'Copy personality command to clipboard',
-  note: 'Interactive preview driven by VisualTokens.qml rules; real Hornero Shell captures follow right below.',
+  note: 'Interactive preview from VisualTokens.qml rules; real Hornero Shell captures sit right below',
   personalities: [
     {
       id: 'cozy',

@@ -1,4 +1,4 @@
-// Message catalog for IndexPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for IndexPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
@@ -24,9 +24,9 @@ const es = {
   ): string =>
     `La base diaria sobre Hyprland por defecto (Niri ${v0}): Hornero Shell ${shellVersion} con Personalidades Visuales, Centro de control y horneroctl.`,
   workflows: (_layoutsCount: number, _pluginsCount: number) => [
-    { lead: 'Programá', text: 'en kitty, con yazi y btop, en espacios de trabajo por proyecto.' },
-    { lead: 'Elegí tu atmósfera', text: 'entre 6 Personalidades Visuales y layouts intercambiables con vista previa.' },
-    { lead: 'Compartí un Nest', text: 'como JSON solo-datos con horneroctl nest apply, sin scripts ocultos.' },
+    { lead: 'Programá', text: 'en kitty, yazi y btop, con workspaces por proyecto' },
+    { lead: 'Elegí atmósfera', text: 'entre 6 Personalidades Visuales y layouts con vista previa' },
+    { lead: 'Compartí un Nest', text: 'como JSON solo-datos con horneroctl nest apply, sin scripts' },
   ],
   haceAlgoReal: 'Hacé algo real',
   jugaATuManera: 'Jugá a tu manera',
@@ -73,9 +73,9 @@ const es = {
   horneroosUnaEstacionDeTrabajo: 'HorneroOS | Hacé de Linux tu lugar',
   horneroosEsUnaEstacionDe: (v0: string | number | null | undefined): string =>
     `HorneroOS es una estación de trabajo basada en Arch para construir, crear y jugar: ediciones Desktop, Studio y Gaming, Hornero Shell ${shellVersion} y horneroctl, en una ISO firmada (${v0}).`,
-  unaEstacionDeTrabajoPara: 'Hacé de Linux tu lugar.',
+  unaEstacionDeTrabajoPara: 'Hacé de Linux tu lugar',
   horneroosEsUnSistemaOperativo:
-    'Un sistema operativo Linux basado en Arch con ediciones componibles (Desktop, Studio y Gaming). Combina Hornero Signal + Chromatic, agentes aislados con bubblewrap y horneroctl nativo en V.',
+    'Estación de trabajo basada en Arch con ediciones Desktop, Studio y Gaming, Hornero Signal, agentes aislados con bubblewrap y horneroctl nativo en V',
   descargaLaIsoActual: 'Descargar ISO',
   descargaLaIsoVersion: (v0: string): string => `Descargar ISO v${v0}`,
   probarHorneroOS: 'Probar en vivo',
@@ -97,7 +97,7 @@ const es = {
   elEscritorioTrabajando: 'El escritorio trabajando',
   todasLasCapturasSeleccionadas: 'Showroom',
   unaBaseTresOficios: 'Una base, tres oficios',
-  elegiParaQueEsTu: 'Elegí para qué es tu computadora.',
+  elegiParaQueEsTu: 'Elegí para qué es tu computadora',
   lasTresEdicionesCompartenBase:
     'Las tres ediciones comparten base, shell y herramientas, y se arman al instalar desde la misma ISO. La madurez sale del catálogo de ediciones fijado, no de este texto.',
   flujosDeTrabajo: 'Flujos de trabajo',
@@ -111,13 +111,13 @@ const es = {
   leeLaGuiaDeHorneroctl: 'Leé la guía de horneroctl',
   comoSeEntreganLosPaquetes: 'Cómo se entregan los paquetes',
   experiencia: 'Experiencia',
-  unEscritorioPropioQueSe: 'Un escritorio propio, que se adapta a vos.',
+  unEscritorioPropioQueSe: 'Un escritorio propio que se adapta a vos',
   horneroShellEsLaCapa: (
     _v0: string | number | null | undefined,
     _v1: string | number | null | undefined,
     _v2: string | number | null | undefined,
   ): string =>
-    `Hornero Shell ${shellVersion} suma seis Personalidades Visuales (Cozy, Signal, Kawaii, Quiet, Neo y Arcade) sobre cualquier tema, layout y modo — además de Javi, Capi y Bitín. Adaptada de Caelestia Shell (GPL-3.0) con crédito y licencia en el repositorio.`,
+    `Hornero Shell ${shellVersion} suma seis Personalidades Visuales (Cozy, Signal, Kawaii, Quiet, Neo y Arcade) sobre cualquier tema, layout y modo, junto a Javi, Capi y Bitín. Adaptada de Caelestia Shell (GPL-3.0) con crédito y licencia en el repositorio.`,
   laDireccionSignalBezelTal: `Seis composiciones reales de Shell ${shellVersion} listas para aplicar como Hornero Nest. `,
   leeElLenguajeVisualSignal: 'Explorá los 6 Hornero Nests',
   nestsLinkLabel: 'Nests oficiales',
@@ -132,36 +132,36 @@ const es = {
   conocePerfilesYSnapshots: 'Leé la guía de perfiles y snapshots',
   verPerfilesEnStudio: 'Mirá perfiles y ruteo en Studio',
   profileDomains: [
-    { name: 'Experiencia', detail: 'Modo visual, variantes Signal y layouts.' },
-    { name: 'Audio y PipeWire', detail: 'Modo de Studio, quantum, sinks y ruteo por app.' },
-    { name: 'Energía', detail: 'Perfil de energía y reglas de inhibición.' },
-    { name: 'Extensiones', detail: 'Plugins de Hornero y Hyprland habilitados.' },
-    { name: 'Companion Apps', detail: 'Apps activas con lanzamiento opt-in en 1 clic.' },
+    { name: 'Experiencia', detail: 'Modo visual, variantes Signal y layouts' },
+    { name: 'Audio y PipeWire', detail: 'Modo de Studio, quantum, sinks y ruteo por app' },
+    { name: 'Energía', detail: 'Perfil de energía y reglas de inhibición' },
+    { name: 'Extensiones', detail: 'Plugins de Hornero y Hyprland habilitados' },
+    { name: 'Companion Apps', detail: 'Apps activas con lanzamiento opt-in en 1 clic' },
   ],
-  javiElHorneroDelEscritorio: 'Javi, el hornero del escritorio, saludando.',
+  javiElHorneroDelEscritorio: 'Javi, el hornero del escritorio, saludando',
   javiElHorneroDelEscritorio2: 'Javi, el hornero del escritorio',
   extensionesYPluginkit: 'PluginKit 3 y extensiones',
   pluginKitSummary: (count: number): string =>
-    `${count} plugins oficiales con verificación Ed25519/SHA256 por vlib y permisos declarados explícitamente.`,
+    `${count} plugins oficiales con verificación Ed25519/SHA256 y permisos explícitos`,
   ecosistemaEyebrow: 'Ecosistema',
   ecosistemaSub: 'Apps, bienvenida y sistema visual',
-  ecosistemaTitle: 'Todo lo que rodea al escritorio.',
+  ecosistemaTitle: 'Todo lo que rodea al escritorio',
   ecosistemaLede:
     'Catálogo curado de aplicaciones, onboarding Signal Flight, colorimetría adaptativa, compañero de escritorio y extensiones firmadas sobre la misma base.',
   capturesEyebrow: 'Capturas reales',
-  capturesTitle: 'Así se ve Hornero Shell en vivo.',
+  capturesTitle: 'Así se ve Hornero Shell en vivo',
   instalacion: 'Instalación',
-  deLaDescargaAlPrimer: 'De la descarga al primer arranque.',
+  deLaDescargaAlPrimer: 'De la descarga al primer arranque',
   leeLaGuiaDeInicio: 'Leé la guía de inicio',
   codigoAbierto: 'Código abierto',
   evidenciaEHistoria: 'Evidencia e historia',
-  deDotfilesAHorneroosEn: 'De dotfiles a HorneroOS, en público.',
+  deDotfilesAHorneroosEn: 'De dotfiles a HorneroOS, en público',
   horneroEmpezoEn2018Como:
     'Hornero empezó en 2018 como el escritorio diario de una persona, se publicó como dotfiles en 2019 y hoy son proyectos separados con su propio instalador, QA y documentación. Cada paso después del primero enlaza al commit o tag que lo fecha.',
   lineaDeTiempoDeHorneroos: 'Línea de tiempo de HorneroOS, 2018 a 2026',
   evidencia: 'Evidencia',
   elSitioMuestraUnaSeleccion: (v0: string | number | null | undefined): string =>
-    `El sitio muestra una selección curada de ${v0} piezas — renders de Hornero Shell verificados con hornero-qa junto a capturas reales de host y KVM, cada una con su fuente; el `,
+    `El sitio muestra ${v0} capturas curadas: renders de Hornero Shell verificados con hornero-qa junto a capturas reales de host y KVM, cada una con su fuente. El `,
   showroom: 'showroom',
   muestraLaSeleccionCompleta: ' muestra la selección completa',
   losDatosDeProductoSalen: '. Los datos de producto salen de shell ',
@@ -189,7 +189,7 @@ const es = {
     `Es un sistema para uso diario, probado en al menos 3 equipos físicos y en KVM: la instalación UEFI sin cifrado y los menús de arranque UEFI/BIOS están validados; BIOS heredado automático y LUKS siguen como caminos avanzados sin validación y el rollback atómico de SO sigue planificado${candidateVersion ? `; ${candidateVersion} se está preparando` : ''}. Si ya usás Arch, el escritorio también se instala como paquetes.`,
   orgsEyebrow: 'Organizaciones',
   orgsSub: 'Upstream compartido · sin fork privado',
-  orgsTitle: 'HorneroOS para organizaciones y equipos.',
+  orgsTitle: 'HorneroOS para organizaciones y equipos',
   orgsLede:
     'Estandarizá estaciones de trabajo para ingeniería, IA, diseño, audiovisual, audio, ciencia de datos o trabajo general usando el HorneroOS upstream y un repositorio liviano de organización (manifiestos, políticas de origen y perfiles portables), sin obligar a todo el equipo a usar el mismo layout, tema o compositor.',
   orgsBullets: [
@@ -333,9 +333,9 @@ const en: Messages = {
   horneroosUnaEstacionDeTrabajo: 'HorneroOS | Make Linux feel like home',
   horneroosEsUnaEstacionDe: (v0: string | number | null | undefined): string =>
     `HorneroOS is an Arch-based workstation for building, creating and playing: Desktop, Studio and Gaming editions, Hornero Shell ${shellVersion} and horneroctl, on one signed ISO (${v0}).`,
-  unaEstacionDeTrabajoPara: 'Make Linux feel like home.',
+  unaEstacionDeTrabajoPara: 'Make Linux feel like home',
   horneroosEsUnSistemaOperativo:
-    'An Arch-based Linux operating system with composable editions (Desktop, Studio, and Gaming). Built with Hornero Signal + Chromatic design, bubblewrap-sandboxed agents, and native V horneroctl.',
+    'An Arch-based workstation with composable Desktop, Studio, and Gaming editions, Hornero Signal, bubblewrap-sandboxed agents, and native V horneroctl',
   descargaLaIsoActual: 'Download ISO',
   descargaLaIsoVersion: (v0: string): string => `Download v${v0} ISO`,
   probarHorneroOS: 'Try Live',
@@ -357,7 +357,7 @@ const en: Messages = {
   elEscritorioTrabajando: 'The desktop at work',
   todasLasCapturasSeleccionadas: 'Showroom',
   unaBaseTresOficios: 'One base, three crafts',
-  elegiParaQueEsTu: 'Choose what your computer is for.',
+  elegiParaQueEsTu: 'Choose what your computer is for',
   lasTresEdicionesCompartenBase:
     'All three editions share the base, the shell and the tools, and are composed at install time from the same ISO. Maturity comes from the pinned edition catalogue, not from this copy.',
   flujosDeTrabajo: 'Workflows',
@@ -371,13 +371,13 @@ const en: Messages = {
   leeLaGuiaDeHorneroctl: 'Read the horneroctl guide',
   comoSeEntreganLosPaquetes: 'How packages are delivered',
   experiencia: 'Experience',
-  unEscritorioPropioQueSe: 'A desktop of its own, shaped around you.',
+  unEscritorioPropioQueSe: 'A desktop of its own, shaped around you',
   horneroShellEsLaCapa: (
     _v0: string | number | null | undefined,
     _v1: string | number | null | undefined,
     _v2: string | number | null | undefined,
   ): string =>
-    `Hornero Shell ${shellVersion} brings six Visual Personalities (Cozy, Signal, Kawaii, Quiet, Neo, and Arcade) on top of any theme, layout, or mode — plus Javi, Capi, and Bitín. Adapted from Caelestia Shell (GPL-3.0) with credit and licence kept in the repository.`,
+    `Hornero Shell ${shellVersion} brings six Visual Personalities (Cozy, Signal, Kawaii, Quiet, Neo, and Arcade) on top of any theme, layout, or mode, alongside Javi, Capi, and Bitín. Adapted from Caelestia Shell (GPL-3.0) with credit and licence kept in the repository.`,
   laDireccionSignalBezelTal: `Six real Shell ${shellVersion} compositions ready to apply in one command as a Hornero Nest. `,
   leeElLenguajeVisualSignal: 'Explore the 6 Hornero Nests',
   nestsLinkLabel: 'Official Nests',
@@ -392,36 +392,36 @@ const en: Messages = {
   conocePerfilesYSnapshots: 'Read the profiles & snapshots guide',
   verPerfilesEnStudio: 'See profiles & routing on Studio',
   profileDomains: [
-    { name: 'Experience', detail: 'Visual mode, Signal variants, and layouts.' },
-    { name: 'Audio & PipeWire', detail: 'Studio mode, quantum, sinks, and per-app routing.' },
-    { name: 'Power', detail: 'Power profile and idle / keep-awake rules.' },
-    { name: 'Extensions', detail: 'Enabled Hornero and Hyprland plugins.' },
-    { name: 'Companion Apps', detail: 'Detected user apps with 1-click opt-in launch.' },
+    { name: 'Experience', detail: 'Visual mode, Signal variants, and layouts' },
+    { name: 'Audio & PipeWire', detail: 'Studio mode, quantum, sinks, and per-app routing' },
+    { name: 'Power', detail: 'Power profile and idle / keep-awake rules' },
+    { name: 'Extensions', detail: 'Enabled Hornero and Hyprland plugins' },
+    { name: 'Companion Apps', detail: 'Detected user apps with 1-click opt-in launch' },
   ],
-  javiElHorneroDelEscritorio: 'Javi, the desktop hornero, waving hello.',
+  javiElHorneroDelEscritorio: 'Javi, the desktop hornero, waving hello',
   javiElHorneroDelEscritorio2: 'Javi, the desktop hornero',
   extensionesYPluginkit: 'PluginKit 3 & Extensions',
   pluginKitSummary: (count: number): string =>
-    `${count} official plugins verified via vlib Ed25519/SHA256 signatures with explicit permission manifests.`,
+    `${count} official plugins verified via vlib Ed25519/SHA256 signatures with explicit permission manifests`,
   ecosistemaEyebrow: 'Ecosystem',
   ecosistemaSub: 'Apps, onboarding & visual system',
-  ecosistemaTitle: 'Everything built around the desktop.',
+  ecosistemaTitle: 'Everything built around the desktop',
   ecosistemaLede:
-    'A curated app catalogue, Signal Flight arrival, adaptive wallpaper theming, desktop companion, and signed extensions sharing one unified foundation.',
+    'A curated app catalogue, Signal Flight arrival, adaptive wallpaper theming, desktop companion, and signed extensions sharing one foundation.',
   capturesEyebrow: 'Real captures',
-  capturesTitle: 'Hornero Shell in live sessions.',
+  capturesTitle: 'Hornero Shell in live sessions',
   instalacion: 'Install',
-  deLaDescargaAlPrimer: 'From download to first boot.',
+  deLaDescargaAlPrimer: 'From download to first boot',
   leeLaGuiaDeInicio: 'Read the getting-started guide',
   codigoAbierto: 'Open source',
   evidenciaEHistoria: 'Evidence and history',
-  deDotfilesAHorneroosEn: 'From dotfiles to HorneroOS, in public.',
+  deDotfilesAHorneroosEn: 'From dotfiles to HorneroOS, in public',
   horneroEmpezoEn2018Como:
     'Hornero began in 2018 as one person’s daily desktop, went public as dotfiles in 2019 and is now separate projects with their own installer, QA and documentation. Every step after the first links to the commit or tag that dates it.',
   lineaDeTiempoDeHorneroos: 'HorneroOS timeline, 2018 to 2026',
   evidencia: 'Evidence',
   elSitioMuestraUnaSeleccion: (v0: string | number | null | undefined): string =>
-    `The site shows a curated selection of ${v0} captures — Hornero Shell renders verified via hornero-qa alongside real host and KVM captures, each listing its source; the `,
+    `The site shows ${v0} curated captures: Hornero Shell renders verified via hornero-qa alongside real host and KVM captures, each listing its source. The `,
   showroom: 'showroom',
   muestraLaSeleccionCompleta: ' shows the full selection',
   losDatosDeProductoSalen: '. Product data comes from shell ',
@@ -448,9 +448,9 @@ const en: Messages = {
     `It is an everyday-use system tested on 3+ physical computers and in KVM: unencrypted UEFI install and both UEFI and Legacy BIOS live boot menus are validated; automated Legacy BIOS disk install and LUKS remain advanced/unvalidated paths, and atomic OS rollback is still planned${candidateVersion ? `; ${candidateVersion} is in preparation` : ''}. If you already run Arch, the desktop also installs as packages.`,
   orgsEyebrow: 'Organizations',
   orgsSub: 'Shared upstream · zero private fork',
-  orgsTitle: 'HorneroOS for organizations & teams.',
+  orgsTitle: 'HorneroOS for organizations & teams',
   orgsLede:
-    'Standardize workstations across software engineering, AI, creative studios, audiovisual, audio, research, and general roles using upstream HorneroOS plus a lightweight org overlay repo — without forcing identical layouts, themes, or compositors on employees.',
+    'Standardize workstations across engineering, AI, studio, audio, and research teams using upstream HorneroOS plus a lightweight org overlay repo, without forcing identical layouts, themes, or compositors on employees.',
   orgsBullets: [
     'Reproducible provisioning with horneroctl store manifest apply, store policy set, and seed-user.sh',
     'Portable 5-domain workspace profiles and isolated Web Apps with full user freedom in $HOME',

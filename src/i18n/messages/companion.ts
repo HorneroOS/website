@@ -1,4 +1,4 @@
-// Message catalog for CompanionPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for CompanionPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
@@ -17,7 +17,7 @@ const es = {
   elCompanionEnReposo: (v0: string | number | null | undefined): string => `El companion ${v0} en reposo`,
   elCompanionVolando: (v0: string | number | null | undefined): string => `El companion ${v0} volando`,
   cadaPersonajeEsLaMisma:
-    'Cada personaje es la misma pose con su propia paleta y vestimenta — también al volar. Elegilo en Centro de control › Companion, o desde una terminal:',
+    'Cada personaje es la misma pose con su propia paleta y vestimenta, también al volar. Elegilo en Centro de control › Companion, o desde una terminal:',
   comportamiento: 'Comportamiento',
   descansa: 'Descansa',
   respiraTranquiloPestaneaMiraAlrededor:
@@ -57,7 +57,7 @@ const es = {
     'El gateway escucha solo en loopback, detrás de una clave por usuario que la shell no puede leer.',
   unaPlataformaDeCompanerosVivos: 'Una plataforma de compañeros vivos',
   javiEsElPrimerPersonaje:
-    'Javi es el primer personaje de una plataforma extensible: cualquier artista puede empaquetar un compañero solo-datos (arte + JSON, sin código ejecutable) e instalarlo como una extensión más. Capi, un carpincho tranquilo con su montículo de pasto, y Bitín, un CRT retro con expresiones de fósforo y su base de carga, ya vienen en el catálogo oficial. Cada compañero tiene instancias independientes — apariencia, monitor, hábitat, reacciones — y la IA es siempre opcional: un compañero decorativo no consume inferencia.',
+    'Javi es el primer personaje de una plataforma extensible: cualquier artista puede empaquetar un compañero solo-datos (arte + JSON, sin código ejecutable) e instalarlo como una extensión más. Capi, un carpincho tranquilo con su montículo de pasto, y Bitín, un CRT retro con expresiones de fósforo y su base de carga, ya vienen en el catálogo oficial. Cada compañero tiene instancias independientes, apariencia, monitor, hábitat, reacciones, y la IA es siempre opcional: un compañero decorativo no consume inferencia.',
   verElEstadoDeCada: 'Ver el estado de cada edición',
   agentesEdicionPlanificada: 'Agentes: edición planificada',
   laEdicionAgentsFiguraComo:
@@ -114,7 +114,7 @@ const en: Messages = {
   elCompanionEnReposo: (v0: string | number | null | undefined): string => `The ${v0} companion at rest`,
   elCompanionVolando: (v0: string | number | null | undefined): string => `The ${v0} companion flying`,
   cadaPersonajeEsLaMisma:
-    'Every character is the same pose with its own palette and clothing — in flight too. Pick one in Control Center › Companion, or from a terminal:',
+    'Every character is the same pose with its own palette and clothing, in flight too. Pick one in Control Center › Companion, or from a terminal:',
   comportamiento: 'Behavior',
   descansa: 'Rests',
   respiraTranquiloPestaneaMiraAlrededor:
@@ -152,7 +152,7 @@ const en: Messages = {
   elGatewayEscuchaSoloEn: 'The gateway listens on loopback only, behind a per-user key the shell cannot read.',
   unaPlataformaDeCompanerosVivos: 'A living companion platform',
   javiEsElPrimerPersonaje:
-    'Javi is the first character on an extensible platform: any artist can package a data-only companion (artwork + JSON, no executable code) and install it like any other extension. Capi, a calm capybara with a grass-mound habitat, and Bitín, a retro CRT with phosphor expressions and a charging dock, already ship in the official catalogue. Every companion has independent instances — skin, monitor, habitat, reactions — and AI is always optional: a decorative companion uses no inference.',
+    'Javi is the first character on an extensible platform: any artist can package a data-only companion (artwork + JSON, no executable code) and install it like any other extension. Capi, a calm capybara with a grass-mound habitat, and Bitín, a retro CRT with phosphor expressions and a charging dock, already ship in the official catalogue. Every companion has independent instances, skin, monitor, habitat, reactions, and AI is always optional: a decorative companion uses no inference.',
   verElEstadoDeCada: 'See the status of each edition',
   agentesEdicionPlanificada: 'Agents: a planned edition',
   laEdicionAgentsFiguraComo:

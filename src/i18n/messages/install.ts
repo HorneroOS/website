@@ -1,7 +1,10 @@
-// Message catalog for InstallPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for InstallPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
+import pins from '../../data/product/pins.json';
+
+const aurPkgList = `Shell ${pins.packageVersions.shell}, Config ${pins.packageVersions.config}, horneroctl ${pins.packageVersions.horneroctl}`;
 
 const es = {
   packages: [
@@ -25,9 +28,9 @@ const es = {
   descargaHorneroos: 'Descargá HorneroOS',
   unaIsoX8664Instala:
     'Una sola ISO x86_64 firmada (HorneroOS v0.3.0, 3.2 GB con Calamares 3.4.3) instala Desktop, Studio o Gaming. Validada en uso diario sobre 3+ equipos físicos y KVM UEFI (instalación UEFI sin cifrado y menús de arranque UEFI/BIOS validados; BIOS heredado automático y LUKS siguen sin validación).',
-  appleSiliconNoticeTitle: 'Solo x86_64 · Aviso para Apple Silicon (Macs M1–M4)',
+  appleSiliconNoticeTitle: 'Solo x86_64 · Aviso para Apple Silicon (Macs M1-M4)',
   appleSiliconNoticeBody:
-    'Esta ISO de 3.2 GB funciona únicamente en procesadores x86_64. En Macs con Apple Silicon (M1–M4), Hypervisor.framework no virtualiza x86_64 por hardware (UTM cae a emulación CPU QEMU TCG lenta; ARM64 nativo y Parallels FEX no están soportados). Si querés evaluar antes de descargar, mirá las opciones de VM y QCOW2.',
+    'Esta ISO de 3.2 GB funciona únicamente en procesadores x86_64. En Macs con Apple Silicon (M1-M4), Hypervisor.framework no virtualiza x86_64 por hardware (UTM cae a emulación CPU QEMU TCG lenta; ARM64 nativo y Parallels FEX no están soportados). Si querés evaluar antes de descargar, mirá las opciones de VM y QCOW2.',
   appleSiliconNoticeTryLink: 'Ver compatibilidad en Probar HorneroOS (/try)',
   windowsHintTitle: '¿Venís desde Windows? USB, checksum y Secure Boot',
   windowsHintBody:
@@ -150,10 +153,10 @@ const es = {
     'La build de Calamares pasó la validación UEFI sin cifrado de esta ISO (Desktop, Studio y Gaming), junto a los menús de arranque en vivo UEFI y BIOS; la instalación automatizada en BIOS heredado y LUKS siguen sin validación completa. El instalador a medida de Panda Foss sigue siendo el camino oficial futuro.',
   paquetesDeEscritorio: 'Paquetes de escritorio',
   disponible: 'Disponible',
-  cuatroPaquetesDeAurPara: 'Cuatro paquetes de AUR, para quienes ya corren Arch Linux.',
+  cuatroPaquetesDeAurPara: 'Cuatro paquetes de AUR, para quienes ya corren Arch Linux',
   queExisteHoy: 'Qué existe hoy',
   hoyHorneroosSeInstalaDe:
-    'Hoy HorneroOS se instala de dos maneras: la ISO actual firmada (v0.3.0) o los paquetes actuales del escritorio en el AUR (Shell 2.2.1, Config 0.14.1, horneroctl 0.3.1) sobre un Arch Linux existente. Hyprland es el compositor por defecto (Soportado) y Niri está soportado con alcance acotado; MangoWC, Sway, Scroll, MiracleWM y labwc siguen experimentales sin verificar en sesión viva.',
+    `Hoy HorneroOS se instala de dos maneras: la ISO actual firmada (v0.3.0) o los paquetes actuales del escritorio en el AUR (${aurPkgList}) sobre un Arch Linux existente. Hyprland es el compositor por defecto (Soportado) y Niri está soportado con alcance acotado; MangoWC, Sway, Scroll, MiracleWM y labwc siguen experimentales sin verificar en sesión viva.`,
   elPaqueteDelGreeterEs:
     'Los paquetes del greeter son opcionales: hornero-greeter es el tema Signal para SDDM y hornero-greeter-greetd es la versión nativa para greetd.',
   estadoDeLasEdiciones: 'Estado de las ediciones',
@@ -261,9 +264,9 @@ const en: Messages = {
   descargaHorneroos: 'Download HorneroOS',
   unaIsoX8664Instala:
     'One signed x86_64 ISO (HorneroOS v0.3.0, 3.2 GB with Calamares 3.4.3) installs Desktop, Studio, or Gaming. Daily-driven on 3+ physical machines and UEFI KVM (unencrypted UEFI install and UEFI/Legacy BIOS live boot menus validated; automated Legacy BIOS disk install and LUKS remain unvalidated).',
-  appleSiliconNoticeTitle: 'x86_64 only · Apple Silicon (M1–M4 Macs) notice',
+  appleSiliconNoticeTitle: 'x86_64 only · Apple Silicon (M1-M4 Macs) notice',
   appleSiliconNoticeBody:
-    'This 3.2 GB ISO targets x86_64 PCs only. On Apple Silicon Macs (M1–M4), Hypervisor.framework cannot hardware-virtualize x86_64 (UTM falls back to slow QEMU TCG CPU emulation; native ARM64 and Parallels FEX are unsupported). Read the compatibility notes before downloading.',
+    'This 3.2 GB ISO targets x86_64 PCs only. On Apple Silicon Macs (M1-M4), Hypervisor.framework cannot hardware-virtualize x86_64 (UTM falls back to slow QEMU TCG CPU emulation; native ARM64 and Parallels FEX are unsupported). Read the compatibility notes before downloading.',
   appleSiliconNoticeTryLink: 'Check VM compatibility on Try HorneroOS (/try)',
   windowsHintTitle: 'Coming from Windows? USB writer, checksum & Secure Boot',
   windowsHintBody:
@@ -385,10 +388,10 @@ const en: Messages = {
     "The Calamares build passed unencrypted UEFI validation for this ISO (Desktop, Studio and Gaming), alongside UEFI and Legacy BIOS live boot menus; automated Legacy BIOS disk install and LUKS remain unvalidated paths. Panda Foss's custom installer remains the future official path.",
   paquetesDeEscritorio: 'Desktop packages',
   disponible: 'Available',
-  cuatroPaquetesDeAurPara: 'Four AUR packages, for people who already run Arch Linux.',
+  cuatroPaquetesDeAurPara: 'Four AUR packages, for people who already run Arch Linux',
   queExisteHoy: 'What exists today',
   hoyHorneroosSeInstalaDe:
-    'Today HorneroOS installs two ways: the signed v0.3.0 ISO above, or the latest desktop packages from the AUR (Shell 2.2.1, Config 0.14.1, horneroctl 0.3.1) on an existing Arch Linux system. Hyprland is the default compositor (Supported) and Niri is Supported with bounded capabilities; MangoWC, Sway, Scroll, MiracleWM, and labwc remain Experimental / unverified in live sessions.',
+    `Today HorneroOS installs two ways: the signed v0.3.0 ISO above, or the latest desktop packages from the AUR (${aurPkgList}) on an existing Arch Linux system. Hyprland is the default compositor (Supported) and Niri is Supported with bounded capabilities; MangoWC, Sway, Scroll, MiracleWM, and labwc remain Experimental / unverified in live sessions.`,
   elPaqueteDelGreeterEs:
     'The greeter packages are optional: hornero-greeter themes SDDM and hornero-greeter-greetd provides the same Signal design as a native greetd greeter.',
   estadoDeLasEdiciones: 'Edition readiness',

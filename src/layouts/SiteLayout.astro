@@ -594,6 +594,82 @@ const experienceActive = experienceGroups.some((g) => linksActive(g.links));
         apply(preference, false);
         applyCrt(document.documentElement.dataset.crt || 'on', false);
 
+        // Enhance EVERY section heading across all routes with stable deep-link IDs + copy buttons.
+        const copyLabelDefault = document.documentElement.lang.startsWith('es') ? 'Copiar' : 'Copy';
+        const copiedLabelDefault = document.body.dataset.copiedLabel || (document.documentElement.lang.startsWith('es') ? 'Copiado' : 'Copied');
+        const linkAriaPrefix = document.documentElement.lang.startsWith('es') ? 'Copiar enlace a ' : 'Copy link to ';
+        const usedIds = new Set(Array.from(document.querySelectorAll('[id]')).map((el) => el.id));
+        const slugify = (raw) =>
+          String(raw || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .slice(0, 48);
+
+        document.querySelectorAll('main section h2, main h2[id], main h3[id]').forEach((heading) => {
+          if (!(heading instanceof HTMLElement)) return;
+          if (heading.classList.contains('visually-hidden') || heading.querySelector('.section-anchor')) return;
+          const parentSection = heading.closest('section');
+          let targetId = heading.id || parentSection?.id || '';
+          if (!targetId) {
+            const base = slugify(heading.textContent) || 'section';
+            targetId = base;
+            let n = 2;
+            while (usedIds.has(targetId)) {
+              targetId = `${base}-${n++}`;
+            }
+            usedIds.add(targetId);
+            if (parentSection && !parentSection.id) {
+              parentSection.id = targetId;
+            } else {
+              heading.id = targetId;
+            }
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'section-anchor';
+          btn.textContent = '#';
+          btn.dataset.copyText = `${location.origin}${location.pathname}#${targetId}`;
+          btn.dataset.labelCopy = '#';
+          btn.dataset.labelCopied = copiedLabelDefault;
+          btn.setAttribute('aria-label', `${linkAriaPrefix}${heading.textContent?.trim() || targetId}`);
+          heading.appendChild(btn);
+        });
+
+        if (location.hash && location.hash.length > 1) {
+          const hashTarget = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+          if (hashTarget) {
+            hashTarget.scrollIntoView({ behavior: 'auto', block: 'start' });
+          }
+        }
+
+        document.querySelectorAll('main pre, main .spec-row dd > code').forEach((block) => {
+          if (!(block instanceof HTMLElement)) return;
+          const host = block.closest('.cmd-block, .code-box, .cli-box, .cmd-wrap, .nest-cmd-row, .spec-row dd') || block.parentElement;
+          if (!host || host.querySelector('[data-copy-btn], [data-copy-text], .copy-btn')) return;
+          if (block.tagName === 'PRE') {
+            host.classList.add('has-auto-copy');
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'copy-btn auto-copy-btn';
+          btn.dataset.copyBtn = '';
+          btn.dataset.labelCopy = copyLabelDefault;
+          btn.dataset.labelCopied = copiedLabelDefault;
+          btn.textContent = copyLabelDefault;
+          if (block.tagName === 'CODE') {
+            const wrap = document.createElement('span');
+            wrap.className = 'inline-cmd-wrap';
+            block.parentNode?.insertBefore(wrap, block);
+            wrap.appendChild(block);
+            wrap.appendChild(btn);
+          } else {
+            block.insertAdjacentElement('afterend', btn);
+          }
+        });
+
         // Preserve original labels before any per-page listener mutates button text.
         document.querySelectorAll('[data-copy-text], [data-copy-btn]').forEach((btn) => {
           if (btn instanceof HTMLElement && !btn.dataset.copyOrig) {
