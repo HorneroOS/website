@@ -1,4 +1,4 @@
-// Message catalog for CompanionStage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for CompanionStage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
@@ -11,7 +11,7 @@ const es = {
   asistente: 'Asistente',
   nido: 'Nido',
   recreacionEnElNavegadorCon:
-    'Recreación en el navegador con los frames y tiempos propios de la shell — no es una captura de pantalla.',
+    'Recreación en el navegador con los frames y tiempos propios de la shell, no es una captura de pantalla.',
 };
 
 export type Messages = typeof es;
@@ -23,7 +23,7 @@ const en: Messages = {
   estadoDelAsistente: 'Assistant state',
   asistente: 'Assistant',
   nido: 'Nest',
-  recreacionEnElNavegadorCon: 'Browser recreation using the shell’s own frames and timings — not a screenshot.',
+  recreacionEnElNavegadorCon: 'Browser recreation using the shell’s own frames and timings, not a screenshot.',
 };
 
 export const messages: Record<Locale, Messages> = { es, en };

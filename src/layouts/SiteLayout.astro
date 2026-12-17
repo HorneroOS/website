@@ -594,6 +594,53 @@ const experienceActive = experienceGroups.some((g) => linksActive(g.links));
         apply(preference, false);
         applyCrt(document.documentElement.dataset.crt || 'on', false);
 
+        // Enhance section headings with deep-link copy buttons and ensure every code block has copy feedback.
+        const copyLabelDefault = document.documentElement.lang.startsWith('es') ? 'Copiar' : 'Copy';
+        const copiedLabelDefault = document.body.dataset.copiedLabel || (document.documentElement.lang.startsWith('es') ? 'Copiado' : 'Copied');
+        const linkAriaPrefix = document.documentElement.lang.startsWith('es') ? 'Copiar enlace a ' : 'Copy link to ';
+
+        document.querySelectorAll('main section[id] > .section-head h2, main h2[id], main h3[id]').forEach((heading) => {
+          if (!(heading instanceof HTMLElement)) return;
+          if (heading.classList.contains('visually-hidden') || heading.querySelector('.section-anchor')) return;
+          const anchorTarget = heading.id ? heading : heading.closest('section[id]');
+          const targetId = anchorTarget?.id;
+          if (!targetId) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'section-anchor';
+          btn.textContent = '#';
+          btn.dataset.copyText = `${location.origin}${location.pathname}#${targetId}`;
+          btn.dataset.labelCopy = '#';
+          btn.dataset.labelCopied = copiedLabelDefault;
+          btn.setAttribute('aria-label', `${linkAriaPrefix}${heading.textContent?.trim() || targetId}`);
+          heading.appendChild(btn);
+        });
+
+        document.querySelectorAll('main pre, main .spec-row dd > code').forEach((block) => {
+          if (!(block instanceof HTMLElement)) return;
+          const host = block.closest('.cmd-block, .code-box, .cli-box, .cmd-wrap, .nest-cmd-row, .spec-row dd') || block.parentElement;
+          if (!host || host.querySelector('[data-copy-btn], [data-copy-text], .copy-btn')) return;
+          if (block.tagName === 'PRE') {
+            host.classList.add('has-auto-copy');
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'copy-btn auto-copy-btn';
+          btn.dataset.copyBtn = '';
+          btn.dataset.labelCopy = copyLabelDefault;
+          btn.dataset.labelCopied = copiedLabelDefault;
+          btn.textContent = copyLabelDefault;
+          if (block.tagName === 'CODE') {
+            const wrap = document.createElement('span');
+            wrap.className = 'inline-cmd-wrap';
+            block.parentNode?.insertBefore(wrap, block);
+            wrap.appendChild(block);
+            wrap.appendChild(btn);
+          } else {
+            block.insertAdjacentElement('afterend', btn);
+          }
+        });
+
         // Preserve original labels before any per-page listener mutates button text.
         document.querySelectorAll('[data-copy-text], [data-copy-btn]').forEach((btn) => {
           if (btn instanceof HTMLElement && !btn.dataset.copyOrig) {

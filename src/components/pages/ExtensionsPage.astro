@@ -337,10 +337,10 @@ const settingsSummary = (settings: (typeof plugins)[number]['settings']) =>
                               {setting.minimum !== undefined || setting.maximum !== undefined ? (
                                 <span>
                                   {' '}
-                                  · {setting.minimum ?? '…'}–{setting.maximum ?? '…'}
+                                  · {setting.minimum ?? '…'}-{setting.maximum ?? '…'}
                                 </span>
                               ) : null}
-                              {setting.description ? <span> — {setting.description}</span> : null}
+                              {setting.description ? <span>, {setting.description}</span> : null}
                             </li>
                           ))}
                         </ul>

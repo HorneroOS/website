@@ -15,7 +15,7 @@ export interface QuickPathCard {
 
 const es = {
   documentacionDeHorneroOs: (v0: string | number | null | undefined): string =>
-    `${v0} — Documentación de Hornero OS`,
+    `${v0}, Documentación de Hornero OS`,
   documentacionDeHorneroOs2: (v0: string | number | null | undefined): string =>
     `${v0}, documentación de Hornero OS.`,
   documentacion: 'Documentación',
@@ -129,7 +129,7 @@ const es = {
     {
       kicker: '03 · Creación y juego',
       title: 'Studio creativo y Gaming',
-      description: 'Audio de baja latencia con PipeWire, Proton/Gamescope y perfiles de trabajo sin fricción.',
+      description: 'Audio de baja latencia con PipeWire, Proton/Gamescope y perfiles de trabajo reversibles',
       href: '/docs/editions/',
       links: [
         { label: 'Ediciones', href: '/docs/editions/' },
@@ -182,7 +182,7 @@ export type Messages = typeof es;
 
 const en: Messages = {
   documentacionDeHorneroOs: (v0: string | number | null | undefined): string =>
-    `${v0} — Hornero OS docs`,
+    `${v0}, Hornero OS docs`,
   documentacionDeHorneroOs2: (v0: string | number | null | undefined): string =>
     `${v0}, Hornero OS documentation.`,
   documentacion: 'Documentation',

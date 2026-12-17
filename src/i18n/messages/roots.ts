@@ -1,4 +1,4 @@
-// Message catalog for RootsPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for RootsPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
@@ -7,7 +7,7 @@ const es = {
   laLineaDeTiempoDe:
     'La línea de tiempo de HorneroOS de 2018 a 2026, con la etapa de 2018 en trazo discontinuo porque se apoya en el relato del maintainer.',
   raicesHorneroos: 'Raíces | HorneroOS',
-  plateKicker: 'Archivo 2018 — hoy',
+  plateKicker: 'Archivo 2018, hoy',
   plateSub: 'Las raíces del proyecto',
   comoHorneroPasoDeUna:
     'Cómo Hornero pasó de una configuración personal de escritorio a proyectos abiertos separados, con una fuente para cada paso y crédito a su upstream.',
@@ -102,7 +102,7 @@ const en: Messages = {
   laLineaDeTiempoDe:
     "The HorneroOS timeline from 2018 to 2026, with the 2018 stage dashed because it rests on the maintainer's account.",
   raicesHorneroos: 'Roots | HorneroOS',
-  plateKicker: 'Archive 2018 — today',
+  plateKicker: 'Archive 2018, today',
   plateSub: 'Origins of the project',
   comoHorneroPasoDeUna:
     'How Hornero went from a personal desktop configuration to separate open projects, with a source for each step and credit to its upstream.',

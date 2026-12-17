@@ -48,32 +48,32 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
     <div class="stats-grid" data-stats-grid data-loading="true">
       <article class="stat-card accent-signal">
         <p class="stat-label">{m.cardTotalDownloads}</p>
-        <p class="stat-value" data-stat="downloads.total">—</p>
+        <p class="stat-value" data-stat="downloads.total">-</p>
         <p class="stat-sub">{m.cardTotalDownloadsSub}</p>
       </article>
       <article class="stat-card accent-phosphor">
         <p class="stat-label">{m.cardIsoDownloads}</p>
-        <p class="stat-value" data-stat="downloads.iso">—</p>
+        <p class="stat-value" data-stat="downloads.iso">-</p>
         <p class="stat-sub">{m.cardIsoDownloadsSub}</p>
       </article>
       <article class="stat-card accent-phosphor">
         <p class="stat-label">{m.cardVmDownloads}</p>
-        <p class="stat-value" data-stat="downloads.vm">—</p>
+        <p class="stat-value" data-stat="downloads.vm">-</p>
         <p class="stat-sub">{m.cardVmDownloadsSub}</p>
       </article>
       <article class="stat-card accent-signal">
         <p class="stat-label">{m.cardLast30}</p>
-        <p class="stat-value" data-stat="downloads.mediaLast30Days">—</p>
+        <p class="stat-value" data-stat="downloads.mediaLast30Days">-</p>
         <p class="stat-sub">{m.cardLast30Sub}</p>
       </article>
       <article class="stat-card accent-cue">
         <p class="stat-label">{m.cardGithubStars}</p>
-        <p class="stat-value" data-stat="github.stars">—</p>
+        <p class="stat-value" data-stat="github.stars">-</p>
         <p class="stat-sub">{m.cardGithubStarsSub}</p>
       </article>
       <article class="stat-card accent-cue">
         <p class="stat-label">{m.cardPkgstats}</p>
-        <p class="stat-value" data-stat="pkgstats.count">—</p>
+        <p class="stat-value" data-stat="pkgstats.count">-</p>
         <p class="stat-sub">{m.cardPkgstatsSub}</p>
       </article>
     </div>
@@ -97,7 +97,7 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
           {m.sourceRows.map((row) => (
             <tr>
               <th scope="row"><code>{row.source}</code></th>
-              <td><code data-source-value={row.id}>—</code></td>
+              <td><code data-source-value={row.id}>-</code></td>
               <td>{row.what}</td>
               <td>{row.limit}</td>
             </tr>
@@ -180,23 +180,23 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
           setStat('downloads.iso', data.downloads?.iso ?? 0);
           setStat('downloads.vm', data.downloads?.vm ?? 0);
           setStat('downloads.mediaLast30Days', data.downloads?.mediaLast30Days ?? 0);
-          setStat('github.stars', data.github?.available ? data.github.stars : '—');
-          setStat('pkgstats.count', data.pkgstats?.available ? data.pkgstats.count : '—');
+          setStat('github.stars', data.github?.available ? data.github.stars : '-');
+          setStat('pkgstats.count', data.pkgstats?.available ? data.pkgstats.count : '-');
 
           setSource('media-iso', fmt.format(data.downloads?.iso ?? 0));
           setSource('media-vm', fmt.format(data.downloads?.vm ?? 0));
-          setSource('gh-releases', data.github?.available ? fmt.format(data.downloads?.githubReleases ?? 0) : '—');
+          setSource('gh-releases', data.github?.available ? fmt.format(data.downloads?.githubReleases ?? 0) : '-');
           setSource(
             'aur-votes',
             data.aur?.available
               ? `${fmt.format(data.aur.totalVotes)} / ${Number(data.aur.peakPopularity ?? 0).toFixed(2)}`
-              : '—',
+              : '-',
           );
           setSource(
             'arch-pkgstats',
             data.pkgstats?.available
               ? `${fmt.format(data.pkgstats.count)} / ${fmt.format(data.pkgstats.samples)}`
-              : '—',
+              : '-',
           );
 
           const tbody = document.querySelector('[data-aur-tbody]');
@@ -207,7 +207,7 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
               const tr = document.createElement('tr');
               const td = document.createElement('td');
               td.colSpan = 4;
-              td.textContent = tbody.dataset.emptyLabel || '—';
+              td.textContent = tbody.dataset.emptyLabel || '-';
               tr.appendChild(td);
               tbody.appendChild(tr);
             } else {
@@ -246,7 +246,7 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
             const tr = document.createElement('tr');
             const td = document.createElement('td');
             td.colSpan = 4;
-            td.textContent = tbody.dataset.emptyLabel || '—';
+            td.textContent = tbody.dataset.emptyLabel || '-';
             tr.appendChild(td);
             tbody.appendChild(tr);
           }

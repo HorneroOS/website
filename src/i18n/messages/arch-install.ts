@@ -17,7 +17,7 @@ const es = {
   eyebrowInstall: 'Instalación',
   heroTitle: '¿Ya usás Arch? Convertilo en tu workstation HorneroOS',
   heroLede:
-    'La ISO no es la única puerta de entrada. El escritorio completo —shell, defaults, greeter y la CLI del sistema— se publica en el AUR y se instala sobre tu Arch actual, sin reinstalar nada y sin pisar tus dotfiles.',
+    'La ISO no es la única puerta de entrada. El escritorio completo -shell, defaults, greeter y la CLI del sistema- se publica en el AUR y se instala sobre tu Arch actual, sin reinstalar nada y sin pisar tus dotfiles.',
   ctaStartSteps: 'Ir a los pasos',
   ctaPreferIso: 'Prefiero la ISO completa',
 
@@ -221,7 +221,7 @@ const en: Messages = {
   eyebrowInstall: 'Install',
   heroTitle: 'Already run Arch? Make it your HorneroOS workstation',
   heroLede:
-    'The ISO is not the only way in. The complete desktop — shell, defaults, greeter and the system CLI — ships as AUR packages and installs right on top of your current Arch system without touching your dotfiles.',
+    'The ISO is not the only way in. The complete desktop, shell, defaults, greeter and the system CLI, ships as AUR packages and installs right on top of your current Arch system without touching your dotfiles.',
   ctaStartSteps: 'Jump to the steps',
   ctaPreferIso: 'I prefer the full ISO',
 
@@ -313,12 +313,12 @@ const en: Messages = {
   step3CmdSeedLabel: '1. Backup, dry-run preview & safe config seeding',
   step3CmdVerifyLabel: '2. System diagnostics, hardware rollcall & optional services',
   step3SessionNote:
-    'When done, log out and select your Hyprland (or Hornero) session in your display manager — the shell starts automatically. If you are testing the shell only without seeding config, launch it in your current session with:',
+    'When done, log out and select your Hyprland (or Hornero) session in your display manager, the shell starts automatically. If you are testing the shell only without seeding config, launch it in your current session with:',
 
   // Step 04: Power-user extras
   step4Title: 'Power-user extras',
   step4Lead:
-    'Once your desktop is running, unlock the tools that turn your Arch install into a complete workstation:',
+    'Once your desktop is running, add the rest of the HorneroOS workstation tools:',
   extras: [
     {
       title: 'Hornero Chromatic',

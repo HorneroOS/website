@@ -11,9 +11,9 @@ const es = {
   plateKicker: 'Organizaciones',
   plateScope: 'Upstream compartido + overlay liviano',
   plateStack: 'Base Arch · x86_64',
-  heroTitle: 'Un estándar de estación de trabajo compartido, sin mantener un fork propio.',
+  heroTitle: 'Un estándar de estación de trabajo compartido, sin mantener un fork propio',
   heroLede:
-    'Usá el HorneroOS upstream como base para tus equipos —desarrollo, IA, diseño, audiovisual, audio, datos y trabajo general— y mantené solo tus manifiestos de aplicaciones, políticas de origen, perfiles y extensiones internas en un repositorio liviano.',
+    'Usá el HorneroOS upstream como base para tus equipos -desarrollo, IA, diseño, audiovisual, audio, datos y trabajo general- y mantené solo tus manifiestos de aplicaciones, políticas de origen, perfiles y extensiones internas en un repositorio liviano.',
   ctaAdopt: 'Adoptar HorneroOS',
   ctaSponsor: 'Patrocinar en GitHub Sponsors',
   ctaOrgTemplate: 'Explorar org-template',
@@ -363,9 +363,9 @@ const en: Messages = {
   plateKicker: 'Organizations',
   plateScope: 'Shared upstream + lightweight overlay',
   plateStack: 'Arch-based · x86_64',
-  heroTitle: 'A shared workstation standard, without maintaining a private Linux fork.',
+  heroTitle: 'A shared workstation standard, without maintaining a private Linux fork',
   heroLede:
-    'Adopt upstream HorneroOS across engineering, AI, creative, audio, research, and general teams — and keep only your curated app manifests, store policies, profiles, and internal extensions in a lightweight organization repo.',
+    'Adopt upstream HorneroOS across engineering, AI, creative, audio, research, and general teams, and keep only your curated app manifests, store policies, profiles, and internal extensions in a lightweight organization repo.',
   ctaAdopt: 'Adopt HorneroOS',
   ctaSponsor: 'Sponsor HorneroOS',
   ctaOrgTemplate: 'Explore org-template',
@@ -434,7 +434,7 @@ const en: Messages = {
       name: 'Creative studios & agencies',
       edition: 'Studio + Desktop',
       summary:
-        'One shared operating baseline across producers, designers, and developers — portable profiles for apps and hardware setups without maintaining separate OS stacks.',
+        'One shared operating baseline across producers, designers, and developers, portable profiles for apps and hardware setups without maintaining separate OS stacks.',
     },
     {
       id: '04',
@@ -514,7 +514,7 @@ const en: Messages = {
       fork: 'Often locked down or overwritten whenever central scripts re-run.',
     },
     {
-      dim: 'Community & upstream leverage',
+      dim: 'Community & upstream alignment',
       shared: 'Fixes and improvements you sponsor or contribute stay maintained upstream.',
       fork: 'Fixes remain siloed in a private fork and increase long-term debt.',
     },
@@ -593,7 +593,7 @@ const en: Messages = {
   sponsorSub: 'Voluntary sponsorship',
   sponsorTitle: 'Collaborate directly with the people building and maintaining the OS.',
   sponsorLede:
-    'HorneroOS is free and open source — sponsorship is never required to use it in an organization. Teams that adopt HorneroOS can voluntarily sponsor ongoing development on GitHub Sponsors and collaborate directly with the maintainers, subject to maintainer availability and mutually agreed scope.',
+    'HorneroOS is free and open source, sponsorship is never required to use it in an organization. Teams that adopt HorneroOS can voluntarily sponsor ongoing development on GitHub Sponsors and collaborate directly with the maintainers, subject to maintainer availability and mutually agreed scope.',
   sponsorNote:
     'Sponsorship is strictly voluntary. We do not fabricate or imply commercial SLAs, guaranteed response times, certifications, or contractual commitments.',
   sponsorAreasTitle: 'Areas where sponsoring organizations can collaborate with maintainers',
@@ -671,7 +671,7 @@ const en: Messages = {
     },
     {
       q: 'Do we have to sponsor on GitHub Sponsors to use HorneroOS commercially?',
-      a: 'No. HorneroOS is free to use for individuals and organizations alike. Sponsorship via GitHub Sponsors is completely voluntary — it sustains open-source development and supports direct collaboration with maintainers subject to availability and mutually agreed scope.',
+      a: 'No. HorneroOS is free to use for individuals and organizations alike. Sponsorship via GitHub Sponsors is completely voluntary, it sustains open-source development and supports direct collaboration with maintainers subject to availability and mutually agreed scope.',
     },
     {
       q: 'How do updates, security, and OS rollback work today?',

@@ -9,7 +9,7 @@ const es = {
       tag: 'Imagen instalable vigente',
       name: 'HorneroOS v0.3.0',
       summary:
-        'ISO Live/Instalador firmada para x86_64 (3.2 GB, con instalador y perfil base) y QCOW2 Desktop preinstalado (2.0 GB) — recomendada para instalación limpia o prueba en VM.',
+        'ISO Live/Instalador firmada para x86_64 (3.2 GB, con instalador y perfil base) y QCOW2 Desktop preinstalado (2.0 GB), recomendada para instalación limpia o prueba en VM.',
     },
     {
       tag: 'Paquetes de escritorio vía AUR',
@@ -39,7 +39,7 @@ const en: Messages = {
       tag: 'Current installable image',
       name: 'HorneroOS v0.3.0',
       summary:
-        'Signed x86_64 Live/Installer ISO (3.2 GB) and preinstalled Desktop QCOW2 (2.0 GB) — best for bare-metal installs or local VM evaluation.',
+        'Signed x86_64 Live/Installer ISO (3.2 GB) and preinstalled Desktop QCOW2 (2.0 GB), best for bare-metal installs or local VM evaluation.',
     },
     {
       tag: 'Current desktop packages via AUR',

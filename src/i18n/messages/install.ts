@@ -1,4 +1,4 @@
-// Message catalog for InstallPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for InstallPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
@@ -25,9 +25,9 @@ const es = {
   descargaHorneroos: 'Descargá HorneroOS',
   unaIsoX8664Instala:
     'Una sola ISO x86_64 firmada (HorneroOS v0.3.0, 3.2 GB con Calamares 3.4.3) instala Desktop, Studio o Gaming. Validada en uso diario sobre 3+ equipos físicos y KVM UEFI (instalación UEFI sin cifrado y menús de arranque UEFI/BIOS validados; BIOS heredado automático y LUKS siguen sin validación).',
-  appleSiliconNoticeTitle: 'Solo x86_64 · Aviso para Apple Silicon (Macs M1–M4)',
+  appleSiliconNoticeTitle: 'Solo x86_64 · Aviso para Apple Silicon (Macs M1-M4)',
   appleSiliconNoticeBody:
-    'Esta ISO de 3.2 GB funciona únicamente en procesadores x86_64. En Macs con Apple Silicon (M1–M4), Hypervisor.framework no virtualiza x86_64 por hardware (UTM cae a emulación CPU QEMU TCG lenta; ARM64 nativo y Parallels FEX no están soportados). Si querés evaluar antes de descargar, mirá las opciones de VM y QCOW2.',
+    'Esta ISO de 3.2 GB funciona únicamente en procesadores x86_64. En Macs con Apple Silicon (M1-M4), Hypervisor.framework no virtualiza x86_64 por hardware (UTM cae a emulación CPU QEMU TCG lenta; ARM64 nativo y Parallels FEX no están soportados). Si querés evaluar antes de descargar, mirá las opciones de VM y QCOW2.',
   appleSiliconNoticeTryLink: 'Ver compatibilidad en Probar HorneroOS (/try)',
   windowsHintTitle: '¿Venís desde Windows? USB, checksum y Secure Boot',
   windowsHintBody:
@@ -261,9 +261,9 @@ const en: Messages = {
   descargaHorneroos: 'Download HorneroOS',
   unaIsoX8664Instala:
     'One signed x86_64 ISO (HorneroOS v0.3.0, 3.2 GB with Calamares 3.4.3) installs Desktop, Studio, or Gaming. Daily-driven on 3+ physical machines and UEFI KVM (unencrypted UEFI install and UEFI/Legacy BIOS live boot menus validated; automated Legacy BIOS disk install and LUKS remain unvalidated).',
-  appleSiliconNoticeTitle: 'x86_64 only · Apple Silicon (M1–M4 Macs) notice',
+  appleSiliconNoticeTitle: 'x86_64 only · Apple Silicon (M1-M4 Macs) notice',
   appleSiliconNoticeBody:
-    'This 3.2 GB ISO targets x86_64 PCs only. On Apple Silicon Macs (M1–M4), Hypervisor.framework cannot hardware-virtualize x86_64 (UTM falls back to slow QEMU TCG CPU emulation; native ARM64 and Parallels FEX are unsupported). Read the compatibility notes before downloading.',
+    'This 3.2 GB ISO targets x86_64 PCs only. On Apple Silicon Macs (M1-M4), Hypervisor.framework cannot hardware-virtualize x86_64 (UTM falls back to slow QEMU TCG CPU emulation; native ARM64 and Parallels FEX are unsupported). Read the compatibility notes before downloading.',
   appleSiliconNoticeTryLink: 'Check VM compatibility on Try HorneroOS (/try)',
   windowsHintTitle: 'Coming from Windows? USB writer, checksum & Secure Boot',
   windowsHintBody:

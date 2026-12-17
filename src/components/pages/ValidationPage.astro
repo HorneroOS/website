@@ -101,7 +101,7 @@ const archivedSlots = captureSlots.filter((s) => s.status === 'archived');
             <tr>
               <th scope="row"><code>{slot.id}</code></th>
               <td><code>{slot.status}</code></td>
-              <td><code>{slot.pins?.shell ?? '—'}</code></td>
+              <td><code>{slot.pins?.shell ?? '-'}</code></td>
               <td>{slot.description[locale]}</td>
             </tr>
           ))}

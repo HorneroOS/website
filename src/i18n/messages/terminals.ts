@@ -1,10 +1,10 @@
-// Message catalog for TerminalsPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for TerminalsPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
 
 const es = {
-  terminalesHorneroos: (v0: string | number | null | undefined): string => `Terminales — ${v0} | HorneroOS`,
+  terminalesHorneroos: (v0: string | number | null | undefined): string => `Terminales, ${v0} | HorneroOS`,
   elegiEntreEnAjustesDe: (v0: string | number | null | undefined): string =>
     `Elegí entre ${v0} en Ajustes de Hornero. Cada terminal recibe la paleta de Hornero en su propio formato nativo.`,
   terminales: 'Terminales',
@@ -79,7 +79,7 @@ const es = {
 export type Messages = typeof es;
 
 const en: Messages = {
-  terminalesHorneroos: (v0: string | number | null | undefined): string => `Terminals — ${v0} | HorneroOS`,
+  terminalesHorneroos: (v0: string | number | null | undefined): string => `Terminals, ${v0} | HorneroOS`,
   elegiEntreEnAjustesDe: (v0: string | number | null | undefined): string =>
     `Choose among ${v0} in Hornero Settings. Each terminal receives the Hornero palette in its own native format.`,
   terminales: 'Terminals',

@@ -4,7 +4,7 @@ import type { Locale } from '../ui';
 const es = {
   pageTitle: 'Métricas abiertas | HorneroOS',
   pageDescription:
-    'Descargas verificadas de ISO y VM QCOW2, releases de GitHub, señales de AUR y Arch pkgstats de HorneroOS — sin telemetría en el sistema, sin cookies y sin guardar direcciones IP.',
+    'Descargas verificadas de ISO y VM QCOW2, releases de GitHub, señales de AUR y Arch pkgstats de HorneroOS, sin telemetría en el sistema, sin cookies y sin guardar direcciones IP.',
   eyebrowKicker: 'Métricas abiertas',
   eyebrowRoute: '/stats/',
   eyebrowNote: 'Cero telemetría · cero cookies · JSON público',
@@ -21,7 +21,7 @@ const es = {
     'Datos cacheados 5 minutos en el edge. Las descargas directas deduplican reintentos y gestores multihilo por ventana de 24 horas usando un hash diario efímero.',
   statusLoading: 'Consultando /api/stats…',
   statusReady: 'Actualizado',
-  statusUnavailable: 'Vista estática local — el endpoint /api/stats se sirve en producción.',
+  statusUnavailable: 'Vista estática local, el endpoint /api/stats se sirve en producción.',
   cardTotalDownloads: 'Descargas acumuladas',
   cardTotalDownloadsSub: 'ISO + VM QCOW2 + assets de GitHub Releases',
   cardIsoDownloads: 'Descargas de ISO',
@@ -36,7 +36,7 @@ const es = {
   cardPkgstatsSub: 'Instalaciones opt-in reportadas de hornero-shell',
   sourcesTitle: 'Desglose por fuente pública',
   sourcesIntro:
-    'Cada fila indica qué mide exactamente y qué límites tiene — sin inflar números ni inferir usuarios activos donde solo hay descargas.',
+    'Cada fila indica qué mide exactamente y qué límites tiene, sin inflar números ni inferir usuarios activos donde solo hay descargas.',
   sourcesHeaders: ['Fuente', 'Valor actual', 'Qué mide', 'Límite honesto'],
   sourceRows: [
     {
@@ -129,7 +129,7 @@ export type Messages = typeof es;
 const en: Messages = {
   pageTitle: 'Open Metrics | HorneroOS',
   pageDescription:
-    'Verified ISO and QCOW2 VM downloads, GitHub Releases, AUR signals, and Arch pkgstats for HorneroOS — zero OS telemetry, zero cookies, and no stored IP addresses.',
+    'Verified ISO and QCOW2 VM downloads, GitHub Releases, AUR signals, and Arch pkgstats for HorneroOS, zero OS telemetry, zero cookies, and no stored IP addresses.',
   eyebrowKicker: 'Open Metrics',
   eyebrowRoute: '/en/stats/',
   eyebrowNote: 'Zero telemetry · zero cookies · open JSON',
@@ -146,7 +146,7 @@ const en: Messages = {
     'Edge-cached for 5 minutes. Direct media downloads deduplicate retries and multi-connection download managers over a 24-hour window using a rotating daily hash.',
   statusLoading: 'Fetching /api/stats…',
   statusReady: 'Updated',
-  statusUnavailable: 'Local static preview — the /api/stats endpoint is served in production.',
+  statusUnavailable: 'Local static preview, the /api/stats endpoint is served in production.',
   cardTotalDownloads: 'Total downloads',
   cardTotalDownloadsSub: 'ISO + QCOW2 VM + GitHub Release assets',
   cardIsoDownloads: 'ISO downloads',
@@ -161,7 +161,7 @@ const en: Messages = {
   cardPkgstatsSub: 'Opt-in reported hornero-shell installs',
   sourcesTitle: 'Breakdown by public source',
   sourcesIntro:
-    'Each row states exactly what is measured and its honest boundary — no inflated claims and no conflating one-time downloads with active installs.',
+    'Each row states exactly what is measured and its honest boundary, no inflated claims and no conflating one-time downloads with active installs.',
   sourcesHeaders: ['Source', 'Current value', 'What it measures', 'Honest caveat'],
   sourceRows: [
     {

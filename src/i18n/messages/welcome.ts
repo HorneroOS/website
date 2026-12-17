@@ -1,4 +1,4 @@
-// Message catalog for WelcomePage.astro — Rioplatense Spanish source shape + English parity.
+// Message catalog for WelcomePage.astro, Rioplatense Spanish source shape + English parity.
 import type { Locale } from '../ui';
 
 const es = {
@@ -9,7 +9,7 @@ const es = {
   eyebrowWelcome: 'Hornero Welcome',
   eyebrowFlight: 'Signal Flight',
   eyebrowCli: 'horneroctl welcome',
-  heroTitle: 'Tu estación de partida, del primer vuelo al uso diario.',
+  heroTitle: 'Tu estación de partida, del primer vuelo al uso diario',
   heroLede:
     'Hornero Welcome reúne tres modos en una sola ventana serena de 1080×680: First Flight para el primer inicio, Explore Hornero como guía permanente de funciones y atajos, y What’s New tras cada actualización. Viene integrado de fábrica en la ISO offline-capable firmada v0.3.0 (3.2 GB), en el QCOW2 Desktop preinstalado v0.3.0 (2.0 GB) y en los paquetes AUR junto a Hornero Signal y Hornero Apps.',
   ctaWalkthrough: 'Ver recorrido en video',
@@ -135,7 +135,7 @@ const es = {
     },
     {
       title: 'Rendimiento medido y cero wakeups en reposo',
-      body: 'Consumo medido de 142–199 MB RSS. Bajo Reduce motion, las transiciones bajan a crossfades <= 90 ms, Javi queda quieto en frame 0 (holdStill) y las animaciones pausan cuando la ventana se oculta.',
+      body: 'Consumo medido de 142-199 MB RSS. Bajo Reduce motion, las transiciones bajan a crossfades <= 90 ms, Javi queda quieto en frame 0 (holdStill) y las animaciones pausan cuando la ventana se oculta.',
     },
     {
       title: 'Accesibilidad Signal y privacidad absoluta',
@@ -187,7 +187,7 @@ const en: Messages = {
   eyebrowWelcome: 'Hornero Welcome',
   eyebrowFlight: 'Signal Flight',
   eyebrowCli: 'horneroctl welcome',
-  heroTitle: 'Your starting deck, from first flight to everyday use.',
+  heroTitle: 'Your starting deck, from first flight to everyday use',
   heroLede:
     'Hornero Welcome brings three modes together in a calm 1080×680 window: First Flight for initial arrival, Explore Hornero as a permanent feature and shortcut hub, and What’s New after upgrades. Built into the signed offline-capable v0.3.0 ISO (3.2 GB), the signed v0.3.0 preinstalled Desktop QCOW2 (2.0 GB), and AUR packages alongside Hornero Signal and Hornero Apps.',
   ctaWalkthrough: 'Watch walkthrough clip',
@@ -217,7 +217,7 @@ const en: Messages = {
   modesEyebrow: 'Three modes, one window',
   modesTitle: 'Guides you once without replaying first-run screens',
   modesIntro:
-    'Welcome decouples first-run completion (firstRunCompleted) from release tracking (lastSeenReleaseVersion). If you turn off showOnLogin, it never auto-opens again—even after major upgrades.',
+    'Welcome decouples first-run completion (firstRunCompleted) from release tracking (lastSeenReleaseVersion). If you turn off showOnLogin, it never auto-opens again, even after major upgrades.',
   modesList: [
     {
       id: 'first-flight',
@@ -313,7 +313,7 @@ const en: Messages = {
     },
     {
       title: 'Measured performance & zero idle wakeups',
-      body: 'Measured 142–199 MB RSS footprint. Under Reduce motion, transitions cap at <= 90 ms crossfades, Javi holds still on frame 0 (holdStill), and ambient animations pause whenever Welcome is hidden.',
+      body: 'Measured 142-199 MB RSS footprint. Under Reduce motion, transitions cap at <= 90 ms crossfades, Javi holds still on frame 0 (holdStill), and ambient animations pause whenever Welcome is hidden.',
     },
     {
       title: 'Signal accessibility & zero accounts',

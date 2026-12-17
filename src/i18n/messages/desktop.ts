@@ -1,4 +1,4 @@
-// Message catalog for DesktopPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for DesktopPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
@@ -48,7 +48,7 @@ const es = {
   systemIntegrationItems: [
     {
       title: 'Hornero Clipboard',
-      text: 'Gestor de portapapeles 100 % nativo en Signal Bezel con texto, vistas previas de imágenes PNG, muestras de color, enlaces, fijado persistente y pausa de privacidad — reemplaza a CopyQ. El launcher también resuelve matemática en línea.',
+      text: 'Gestor de portapapeles 100 % nativo en Signal Bezel con texto, vistas previas de imágenes PNG, muestras de color, enlaces, fijado persistente y pausa de privacidad, reemplaza a CopyQ. El launcher también resuelve matemática en línea.',
     },
     {
       title: 'Polkit nativo',
@@ -152,7 +152,7 @@ const en: Messages = {
   systemIntegrationItems: [
     {
       title: 'Hornero Clipboard',
-      text: '100% native Signal Bezel clipboard manager with text, PNG image previews, colour swatches, links, persistent pinning, and privacy pause — replacing CopyQ. The launcher also evaluates inline math.',
+      text: '100% native Signal Bezel clipboard manager with text, PNG image previews, colour swatches, links, persistent pinning, and privacy pause, replacing CopyQ. The launcher also evaluates inline math.',
     },
     {
       title: 'Native Polkit',

@@ -1,4 +1,4 @@
-// Message catalog for ModesPage.astro — extracted by scripts/i18n-codemod.mjs.
+// Message catalog for ModesPage.astro, extracted by scripts/i18n-codemod.mjs.
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
