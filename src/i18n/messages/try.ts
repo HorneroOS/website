@@ -234,8 +234,9 @@ quickemu --vm horneroos.conf`,
       command: `./launchers/libvirt/hornero-libvirt-import.sh \\
   --name horneroos \\
   --image /var/lib/libvirt/images/horneroos.qcow2 \\
-  --gpu virgl`,
-      caveat: 'Asegurate de seleccionar firmware UEFI (OVMF_CODE.4m.fd) y display Spice/GTK con OpenGL habilitado.',
+  --gpu virgl \\
+  --define`,
+      caveat: 'Asegurate de seleccionar firmware UEFI (OVMF_CODE.4m.fd) y display Spice/GTK con OpenGL habilitado. Credenciales iniciales del QCOW2: usuario hornero / clave hornero.',
     },
     {
       id: 'vmware',
@@ -245,7 +246,7 @@ quickemu --vm horneroos.conf`,
         'VMware Workstation Pro y Fusion son gratuitos para uso personal y exponen vmwgfx, mucho más estable que VirtualBox bajo Wayland.',
       command: `./launchers/vmware/hornero-vmware-convert.sh \\
   --image /ruta/a/horneroos.qcow2 \\
-  --out ./horneroos-vmware.ova`,
+  --out-dir ./horneroos-vmware`,
       caveat: 'Habilitá "Accelerate 3D graphics" (svga.enable3d = "TRUE"). Si Quickshell muestra pantalla en blanco en tu GPU anfitriona, probá QSG_RHI_BACKEND=opengl o software.',
     },
     {
@@ -578,8 +579,9 @@ quickemu --vm horneroos.conf`,
       command: `./launchers/libvirt/hornero-libvirt-import.sh \\
   --name horneroos \\
   --image /var/lib/libvirt/images/horneroos.qcow2 \\
-  --gpu virgl`,
-      caveat: 'Use UEFI firmware (OVMF_CODE.4m.fd) and a Spice/GTK OpenGL-enabled display.',
+  --gpu virgl \\
+  --define`,
+      caveat: 'Use UEFI firmware (OVMF_CODE.4m.fd) and a Spice/GTK OpenGL-enabled display. Default QCOW2 login: user hornero / password hornero.',
     },
     {
       id: 'vmware',
@@ -589,7 +591,7 @@ quickemu --vm horneroos.conf`,
         'VMware Workstation Pro and Fusion are free for personal use and expose the upstream vmwgfx driver, handling Wayland much better than VirtualBox.',
       command: `./launchers/vmware/hornero-vmware-convert.sh \\
   --image /path/to/horneroos.qcow2 \\
-  --out ./horneroos-vmware.ova`,
+  --out-dir ./horneroos-vmware`,
       caveat: 'Enable "Accelerate 3D graphics" (svga.enable3d = "TRUE"). If Quickshell renders blank on your host GPU, test QSG_RHI_BACKEND=opengl or software.',
     },
     {

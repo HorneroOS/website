@@ -64,7 +64,9 @@ const socialAltValue = socialImageAlt ?? defaultAlt;
     try {
       const path = location.pathname;
       const inEn = path === '/en' || path.startsWith('/en/');
-      const current = inEn ? 'en' : 'es';
+      // Never override an explicit /en/... link with a saved Spanish preference.
+      if (inEn) return;
+      const current = 'es';
       const saved = localStorage.getItem('hornero-lang');
       let preferred = saved === 'es' || saved === 'en' ? saved : null;
       if (!preferred && !inEn && !navigator.webdriver) {
