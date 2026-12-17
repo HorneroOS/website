@@ -118,7 +118,7 @@ const es = {
     {
       title: 'Políticas de fuentes y licencias',
       body: 'Bloqueá AUR o Flathub sin verificar antes de que arranque cualquier transacción (también restringe lo que proponen los asistentes de IA).',
-      command: 'horneroctl store policy set --mode verified-only --yes',
+      command: 'horneroctl store policy set --verified-only true --yes',
     },
     {
       title: 'Manifiestos reproducibles',
@@ -299,7 +299,7 @@ const en: Messages = {
     {
       title: 'Source and license policies',
       body: 'Block AUR or unverified Flathub entries before any transaction begins (also constrains what local AI assistants can propose).',
-      command: 'horneroctl store policy set --mode verified-only --yes',
+      command: 'horneroctl store policy set --verified-only true --yes',
     },
     {
       title: 'Reproducible manifests',
