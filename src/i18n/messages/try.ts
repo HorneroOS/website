@@ -172,7 +172,7 @@ zstd -d ${name}
   vmEntryNotes: {
     'qemu-kvm': 'Camino principal a 60 FPS con virtio-vga-gl, OVMF UEFI y overlays efímeros CoW mediante hornero-vm-run.sh.',
     libvirt: '60 FPS vía VirtIO 3D (virgl) en virt-manager con firmware UEFI (OVMF_CODE.4m.fd) y OpenGL habilitado.',
-    quickemu: 'Arranque en un comando con horneroos.conf (boot="efi", gl="on") y 60 FPS nativos en Linux.',
+    quickemu: 'Soporte nativo upstream vía quickget horneroos latest (boot="efi", gl="on") y 60 FPS en Linux.',
     vmware: 'Utilizable con svga.enable3d = "TRUE" (vmwgfx). Si Quickshell queda en blanco, usá QSG_RHI_BACKEND=opengl o software.',
     'gnome-boxes': 'Reutiliza libvirt/VirGL de forma simple; ofrece menos controles finos para OVMF o Venus.',
     virtualbox: 'Desactivá Enable 3D Acceleration (VMSVGA 3D provoca pantallas negras) y exportá LIBGL_ALWAYS_SOFTWARE=1 + QT_QUICK_BACKEND=software.',
@@ -204,10 +204,15 @@ zstd -d ${name}
     {
       id: 'quickemu',
       label: 'Quickemu',
-      badge: 'Probado oficialmente · 1 archivo',
+      badge: 'Soporte oficial en quickget · 2 comandos',
       summary:
-        'Usá Quickemu con horneroos.conf junto a tu imagen QCOW2 o ISO oficial.',
-      command: `cat <<'EOF' > horneroos.conf
+        'HorneroOS está integrado upstream en Quickemu (quickget descarga y verifica la ISO oficial por SHA-256 automáticamente).',
+      command: `# Descargá, verificá y arrancá la ISO oficial con Quickemu upstream:
+quickget horneroos latest
+quickemu --vm horneroos-latest.conf
+
+# O usá la imagen Desktop QCOW2 preinstalada con horneroos.conf:
+cat <<'EOF' > horneroos.conf
 guest_os="linux"
 disk_img="horneroos/disk.qcow2"
 disk_size="32G"
@@ -216,12 +221,9 @@ cpu_cores="4"
 boot="efi"
 gl="on"
 preallocation="metadata"
-# Si booteás la ISO viva en lugar de un disco preinstalado:
-# iso="horneroos/horneroos-0.3.0-x86_64.iso"
 EOF
-
 quickemu --vm horneroos.conf`,
-      caveat: 'Mantiene soporte EFI y OpenGL (gl="on") listo para compositores Wayland.',
+      caveat: 'Soporte oficial en quickemu-project/quickemu (quickget horneroos latest). Mantiene EFI y OpenGL (gl="on") listo para Wayland.',
     },
     {
       id: 'libvirt',
@@ -514,7 +516,7 @@ zstd -d ${name}
   vmEntryNotes: {
     'qemu-kvm': 'Primary 60 FPS path using virtio-vga-gl, OVMF UEFI, and ephemeral CoW overlays via hornero-vm-run.sh.',
     libvirt: '60 FPS via VirtIO 3D (virgl) in virt-manager with UEFI firmware (OVMF_CODE.4m.fd) and OpenGL display enabled.',
-    quickemu: 'Single-command 60 FPS launch with horneroos.conf (boot="efi", gl="on") on Linux hosts.',
+    quickemu: 'Native upstream support via quickget horneroos latest (boot="efi", gl="on") and 60 FPS on Linux hosts.',
     vmware: 'Usable with svga.enable3d = "TRUE" (vmwgfx). If Quickshell blanks on your GPU, export QSG_RHI_BACKEND=opengl or software.',
     'gnome-boxes': 'Reuses libvirt/VirGL out of the box; exposes fewer custom OVMF or Venus controls.',
     virtualbox: 'Uncheck Enable 3D Acceleration (VMSVGA 3D causes black screens/crashes) and export LIBGL_ALWAYS_SOFTWARE=1 + QT_QUICK_BACKEND=software.',
@@ -546,10 +548,15 @@ zstd -d ${name}
     {
       id: 'quickemu',
       label: 'Quickemu',
-      badge: 'Officially tested · 1 file',
+      badge: 'Official quickget support · 2 commands',
       summary:
-        'Drop horneroos.conf beside your QCOW2 image or verified ISO and boot in one command.',
-      command: `cat <<'EOF' > horneroos.conf
+        'HorneroOS is supported upstream in Quickemu (quickget downloads and SHA-256 verifies the official ISO automatically).',
+      command: `# Download, verify, and boot the official ISO via upstream Quickemu:
+quickget horneroos latest
+quickemu --vm horneroos-latest.conf
+
+# Or boot the preinstalled Desktop QCOW2 with horneroos.conf:
+cat <<'EOF' > horneroos.conf
 guest_os="linux"
 disk_img="horneroos/disk.qcow2"
 disk_size="32G"
@@ -558,12 +565,9 @@ cpu_cores="4"
 boot="efi"
 gl="on"
 preallocation="metadata"
-# If booting the Live ISO instead of a prebuilt disk:
-# iso="horneroos/horneroos-0.3.0-x86_64.iso"
 EOF
-
 quickemu --vm horneroos.conf`,
-      caveat: 'Enables EFI and OpenGL (gl="on") cleanly for Wayland compositors.',
+      caveat: 'Officially supported upstream in quickemu-project/quickemu (quickget horneroos latest), with EFI and OpenGL (gl="on") ready for Wayland.',
     },
     {
       id: 'libvirt',
