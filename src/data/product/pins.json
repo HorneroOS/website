@@ -11,11 +11,11 @@
     },
     "hornero": {
       "repo": "https://github.com/HorneroOS/hornero",
-      "sha": "5f86df5b5e9bf6e621ca35a18bd414f050fba8b3"
+      "sha": "18abb50ee6c0c2ed894300604373957b9342ee68"
     },
     "docs": {
       "repo": "https://github.com/HorneroOS/docs",
-      "sha": "9c171a3fe177e9c3666c4b68cf7bef772d7fa155"
+      "sha": "8f30e7f32b91971c1a49946f09437b12fec36bb0"
     },
     "greeter": {
       "repo": "https://github.com/HorneroOS/greeter",
@@ -50,7 +50,7 @@
   "packageVersions": {
     "shell": "2.3.2",
     "config": "0.16.0",
-    "horneroctl": "0.4.0",
+    "horneroctl": "0.4.1",
     "greeter": "1.6.0"
   }
 }
