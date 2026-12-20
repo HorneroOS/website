@@ -105,6 +105,94 @@ const appsStructuredData = {
     </dl>
   </section>
 
+  <section class="section featured-spotlight" id="featured-veasel" aria-labelledby="featured-veasel-title">
+    <header class="section-head-compact">
+      <p class="eyebrow">
+        <b>{m.featuredVeasel.eyebrow}</b>
+        <span>{m.featuredVeasel.eyebrowMeta}</span>
+      </p>
+      <h2 id="featured-veasel-title">{m.featuredVeasel.title}</h2>
+      <p class="muted-copy">{m.featuredVeasel.subtitle}</p>
+    </header>
+
+    <div class="featured-bento">
+      <article class="featured-lead">
+        <div class="featured-badges">
+          <span class="prov-pill">{m.featuredVeasel.badgeFeatured}</span>
+          <span class="meta-pill meta-sandbox">{m.featuredVeasel.badgeRuntime}</span>
+          <span class="meta-pill">{m.featuredVeasel.badgePackages}</span>
+        </div>
+
+        <p class="featured-overview">{m.featuredVeasel.overview}</p>
+
+        <div class="featured-commands">
+          <div class="featured-cmd-item">
+            <span class="featured-cmd-label">{m.featuredVeasel.installAurLabel}</span>
+            <div class="cmd-wrap">
+              <code tabindex="0">{m.featuredVeasel.installAurCmd}</code>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-text={m.featuredVeasel.installAurCmd}
+                data-label-copy={m.copyLabel}
+                data-label-copied={m.copiedLabel}
+                aria-label={m.copyAria(m.featuredVeasel.installAurLabel)}
+              >
+                {m.copyLabel}
+              </button>
+            </div>
+          </div>
+
+          <div class="featured-cmd-item">
+            <span class="featured-cmd-label">{m.featuredVeasel.installStoreLabel}</span>
+            <div class="cmd-wrap">
+              <code tabindex="0">{m.featuredVeasel.installStoreCmd}</code>
+              <button
+                type="button"
+                class="copy-btn"
+                data-copy-text={m.featuredVeasel.installStoreCmd}
+                data-label-copy={m.copyLabel}
+                data-label-copied={m.copiedLabel}
+                aria-label={m.copyAria(m.featuredVeasel.installStoreLabel)}
+              >
+                {m.copyLabel}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="featured-actions">
+          <a
+            class="cta primary"
+            href="https://www.veasel.dev"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {m.featuredVeasel.ctaSite} <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="cta secondary"
+            href="https://github.com/veasel-labs/veasel"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {m.featuredVeasel.ctaRepo} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <div class="featured-cards">
+        {m.featuredVeasel.highlights.map((item) => (
+          <article class="featured-card">
+            <span class="featured-card-tag">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="gallery-title">
     <header class="section-head-compact">
       <p class="eyebrow">
@@ -587,6 +675,107 @@ const appsStructuredData = {
   .muted-copy {
     max-width: 72ch;
     color: var(--ink-muted);
+  }
+
+  .featured-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .featured-lead,
+  .featured-card,
+  .featured-cards,
+  .featured-commands,
+  .featured-cmd-item {
+    min-width: 0;
+  }
+
+  .featured-lead {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--rule-strong);
+    border-top: 2px solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .featured-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .featured-overview {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.96rem;
+    line-height: 1.55;
+  }
+
+  .featured-commands {
+    display: grid;
+    gap: 0.65rem;
+    margin-top: auto;
+  }
+
+  .featured-cmd-item {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .featured-cmd-label {
+    color: var(--ink-muted);
+    font: 600 0.7rem var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .featured-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    padding-top: 0.35rem;
+  }
+
+  .featured-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .featured-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1rem 1.05rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .featured-card-tag {
+    color: var(--cue);
+    font: 600 0.7rem var(--font-mono);
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+  }
+
+  .featured-card h3 {
+    margin: 0;
+    font-size: var(--step-0);
+    line-height: 1.25;
+  }
+
+  .featured-card p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
   }
 
   .capture-grid {
@@ -1080,6 +1269,7 @@ const appsStructuredData = {
   }
 
   @media (max-width: 960px) {
+    .featured-bento,
     .capture-grid,
     .controls-top {
       grid-template-columns: 1fr;
@@ -1103,6 +1293,16 @@ const appsStructuredData = {
 
     .apps-stats > div:nth-child(n + 3) {
       border-top: 1px solid var(--rule);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .featured-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-lead {
+      padding: 1rem;
     }
   }
 </style>

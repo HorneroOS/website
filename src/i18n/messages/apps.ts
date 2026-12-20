@@ -20,6 +20,45 @@ const es = {
   statCollections: 'Colecciones',
   statProfiles: 'Perfiles opcionales',
   statBackends: 'Backends integrados',
+  featuredVeasel: {
+    eyebrow: 'Aplicación destacada',
+    eyebrowMeta: 'Veasel Labs · MIT · Local-first',
+    title: 'Veasel Code y Veasel Desktop',
+    subtitle: 'Espacio de trabajo y agente de programación nativo en V con integración directa en HorneroOS',
+    badgeFeatured: 'Destacada en HorneroOS',
+    badgeRuntime: 'V-native · 127.0.0.1:4097',
+    badgePackages: 'veasel-labs/aur-package',
+    overview:
+      'Veasel corre un runtime nativo en V escuchando en 127.0.0.1:4097, guarda todo el estado en SQLite local y exige revisión antes de aplicar efectos en el sistema. Se distribuye mediante paquetes AUR oficiales (veasel-desktop-bin y veasel-code-bin) publicados desde veasel-labs/aur-package y se integra con el escritorio Hornero Signal de fábrica.',
+    installAurLabel: 'Arch / AUR',
+    installAurCmd: 'yay -S veasel-desktop-bin veasel-code-bin',
+    installStoreLabel: 'Hornero Apps CLI',
+    installStoreCmd: 'horneroctl store install veasel-desktop veasel-code',
+    ctaSite: 'Visitar veasel.dev',
+    ctaRepo: 'Ver en GitHub',
+    highlights: [
+      {
+        tag: '127.0.0.1:4097 · SQLite',
+        title: 'Runtime en V y seguridad local-first',
+        body: 'El daemon nativo en V mantiene sesiones y contexto en SQLite local con modelo review-before-effect antes de ejecutar comandos o modificar archivos.',
+      },
+      {
+        tag: 'hornero-signal · Super+A',
+        title: 'Tema Signal y atajos Hyprland / Niri',
+        body: 'Sincroniza su paleta con hornero-signal (Signal Night y Signal Day) y se abre con Super+A o Super+Shift+A en Hyprland y Niri.',
+      },
+      {
+        tag: 'hornero-ai-usage',
+        title: 'Telemetría en vivo en Agent Deck',
+        body: 'Publica sesiones activas, estado del runtime y consumo de agentes directamente en el panel hornero-ai-usage del shell.',
+      },
+      {
+        tag: 'Javi · AUR oficial',
+        title: 'Vínculo con Companion y paquetes oficiales',
+        body: 'Conecta eventos de sesión con Hornero Companion (Javi) y se instala desde veasel-labs/aur-package mediante veasel-desktop-bin y veasel-code-bin.',
+      },
+    ],
+  },
   galleryEyebrow: 'Capturas reales',
   galleryTitle: 'Hornero Apps corriendo en Signal Night y Signal Day',
   galleryNote:
@@ -201,6 +240,45 @@ const en: Messages = {
   statCollections: 'Collections',
   statProfiles: 'Optional profiles',
   statBackends: 'Integrated backends',
+  featuredVeasel: {
+    eyebrow: 'Featured App',
+    eyebrowMeta: 'Veasel Labs · MIT · Local-first',
+    title: 'Veasel Code & Veasel Desktop',
+    subtitle: 'V-native coding agent and local-first desktop workspace built to integrate with HorneroOS',
+    badgeFeatured: 'Featured on HorneroOS',
+    badgeRuntime: 'V-native · 127.0.0.1:4097',
+    badgePackages: 'veasel-labs/aur-package',
+    overview:
+      'Veasel runs a V-native daemon on 127.0.0.1:4097, stores state in local SQLite, and enforces review-before-effect security before touching files or running commands. Official AUR packages (veasel-desktop-bin and veasel-code-bin) publish from veasel-labs/aur-package and wire straight into the Hornero Signal desktop.',
+    installAurLabel: 'Arch / AUR',
+    installAurCmd: 'yay -S veasel-desktop-bin veasel-code-bin',
+    installStoreLabel: 'Hornero Apps CLI',
+    installStoreCmd: 'horneroctl store install veasel-desktop veasel-code',
+    ctaSite: 'Visit veasel.dev',
+    ctaRepo: 'View on GitHub',
+    highlights: [
+      {
+        tag: '127.0.0.1:4097 · SQLite',
+        title: 'V-native runtime and local-first security',
+        body: 'The V-native backend persists sessions in local SQLite and gates file edits and shell execution behind review-before-effect checks.',
+      },
+      {
+        tag: 'hornero-signal · Super+A',
+        title: 'Signal theme sync and compositor bindings',
+        body: 'Follows hornero-signal palettes in Signal Night and Signal Day, with Super+A and Super+Shift+A bindings on Hyprland and Niri.',
+      },
+      {
+        tag: 'hornero-ai-usage',
+        title: 'Live Agent Deck telemetry',
+        body: 'Streams active sessions, runtime health, and agent usage straight into the hornero-ai-usage Agent Deck panel.',
+      },
+      {
+        tag: 'Javi · Official AUR',
+        title: 'Companion binding and official AUR builds',
+        body: 'Binds session cues to Hornero Companion (Javi) and ships official AUR packages (veasel-desktop-bin and veasel-code-bin) from veasel-labs/aur-package.',
+      },
+    ],
+  },
   galleryEyebrow: 'Real captures',
   galleryTitle: 'Hornero Apps running in Signal Night and Signal Day',
   galleryNote:
