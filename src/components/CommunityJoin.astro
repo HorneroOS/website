@@ -11,6 +11,8 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const githubStar = 'https://github.com/HorneroOS/hornero';
+const githubOrg = 'https://github.com/HorneroOS';
 const bugReport = 'https://github.com/HorneroOS/hornero/issues/new/choose';
 
 const points = [
@@ -38,13 +40,22 @@ const points = [
       ))}
     </ul>
     <div class="cta-row">
-      <a href={discordInvite} class="cta primary" rel="noopener">
-        {t(locale, 'discordJoin')}
+      <a href={githubStar} class="cta primary" rel="noopener noreferrer" target="_blank">
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="15" height="15" fill="currentColor">
+          <path d="M8 .6 10.2 5l4.9.7-3.55 3.45.84 4.88L8 11.72 3.61 14.03l.84-4.88L.9 5.7 5.8 5 8 .6Z" />
+        </svg>
+        <span>{t(locale, 'starOnGitHub')}</span>
       </a>
-      <a href={bugReport} class="cta secondary">
-        {t(locale, 'communityJoinBug')}
+      <a href={githubOrg} class="cta secondary" rel="noopener noreferrer" target="_blank">
+        <span>{t(locale, 'followOrg')}</span>
+      </a>
+      <a href={discordInvite} class="cta secondary" rel="noopener noreferrer" target="_blank">
+        <span>{t(locale, 'discordJoin')}</span>
       </a>
     </div>
+    <p class="join-footnote">
+      <a href={bugReport} rel="noopener noreferrer" target="_blank">{t(locale, 'communityJoinBug')} →</a>
+    </p>
   </div>
 </section>
 
@@ -94,6 +105,24 @@ const points = [
   }
   .join-plate .cta-row {
     margin-top: 0.25rem;
+    flex-wrap: wrap;
+  }
+  .join-plate .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .join-footnote {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+  .join-footnote a {
+    color: var(--ink-muted);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .join-footnote a:hover {
+    color: var(--ink);
   }
   @media (max-width: 40rem) {
     .join-plate .cta-row {
