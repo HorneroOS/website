@@ -58,6 +58,8 @@ const community = {
   siteIssue: 'https://github.com/HorneroOS/website/issues/new/choose',
   discord: discordInvite,
 };
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = normalizedPath === '/' || normalizedPath === '/en';
 
 const editionsLinks: NavLink[] = [
   { href: L('/editions'), label: t(locale, 'footerAllEditions'), description: t(locale, 'navEditionsOverviewDesc') },
@@ -302,6 +304,34 @@ const experienceActive = experienceGroups.some((g) => linksActive(g.links));
           </label>
         </fieldset>
 
+        <div class="nav-community-quick" aria-label={t(locale, 'communityLabel')}>
+          <a
+            href={community.star}
+            class="nav-community-btn"
+            rel="noopener noreferrer"
+            target="_blank"
+            aria-label={t(locale, 'starAria')}
+            title={t(locale, 'starAria')}
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+              <path d="M8 .6 10.2 5l4.9.7-3.55 3.45.84 4.88L8 11.72 3.61 14.03l.84-4.88L.9 5.7 5.8 5 8 .6Z" />
+            </svg>
+            <span>{t(locale, 'starShort')}</span>
+          </a>
+          <a
+            href={community.discord}
+            class="nav-community-btn nav-community-icon"
+            rel="noopener noreferrer"
+            target="_blank"
+            aria-label={t(locale, 'discordJoinAria')}
+            title={t(locale, 'discordJoinAria')}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+              <path d="M20.32 4.37a19.8 19.8 0 0 0-4.9-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.26a18.27 18.27 0 0 0-5.46 0 12.6 12.6 0 0 0-.62-1.26.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.9 1.52.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z" />
+            </svg>
+          </a>
+        </div>
+
         <a href={L('/install')} class="nav-install" aria-current={isCurrent(L('/install')) ? 'page' : undefined}>
           {t(locale, 'navDownload')}
         </a>
@@ -325,6 +355,17 @@ const experienceActive = experienceGroups.some((g) => linksActive(g.links));
               <a href={L('/install')} class="nav-install" aria-current={isCurrent(L('/install')) ? 'page' : undefined}>
                 {t(locale, 'navDownload')}
               </a>
+            </div>
+
+            <div class="mobile-community-quick" aria-label={t(locale, 'communityLabel')}>
+              <a href={community.star} rel="noopener noreferrer" target="_blank">
+                <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="currentColor">
+                  <path d="M8 .6 10.2 5l4.9.7-3.55 3.45.84 4.88L8 11.72 3.61 14.03l.84-4.88L.9 5.7 5.8 5 8 .6Z" />
+                </svg>
+                <span>{t(locale, 'starShort')}</span>
+              </a>
+              <a href={community.org} rel="noopener noreferrer" target="_blank">{t(locale, 'followOrg')}</a>
+              <a href={community.discord} rel="noopener noreferrer" target="_blank">{t(locale, 'discordLabel')}</a>
             </div>
 
             <div class="mobile-sections">
@@ -393,6 +434,31 @@ const experienceActive = experienceGroups.some((g) => linksActive(g.links));
     <main id="main" class="app" tabindex="-1" data-pagefind-body={noindex ? undefined : ''}>
       <slot />
     </main>
+
+    {!isHome && (
+      <aside class="community-ribbon" aria-label={t(locale, 'communityLabel')}>
+        <div class="community-ribbon-inner">
+          <div class="community-ribbon-copy">
+            <strong>{t(locale, 'communityStripTitle')}</strong>
+            <span>{t(locale, 'communityStripText')}</span>
+          </div>
+          <div class="community-ribbon-actions">
+            <a href={community.star} class="ribbon-btn ribbon-star" rel="noopener noreferrer" target="_blank">
+              <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
+                <path d="M8 .6 10.2 5l4.9.7-3.55 3.45.84 4.88L8 11.72 3.61 14.03l.84-4.88L.9 5.7 5.8 5 8 .6Z" />
+              </svg>
+              <span>{t(locale, 'starOnGitHub')}</span>
+            </a>
+            <a href={community.org} class="ribbon-btn" rel="noopener noreferrer" target="_blank">
+              <span>{t(locale, 'followOrg')}</span>
+            </a>
+            <a href={community.discord} class="ribbon-btn" rel="noopener noreferrer" target="_blank">
+              <span>{t(locale, 'discordJoin')}</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+    )}
 
     <footer class="site-footer">
       <div class="footer-grid">

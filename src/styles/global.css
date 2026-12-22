@@ -1011,9 +1011,234 @@ hr {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.45rem;
+  margin-bottom: 0.55rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Header quick community actions (Star + Discord), crisp 1px buttons */
+.nav-community-quick {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.nav-community-btn {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-small);
+  background: var(--sunken);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-short) var(--ease-standard),
+    background-color var(--dur-short) var(--ease-standard),
+    color var(--dur-short) var(--ease-standard);
+}
+
+.nav-community-btn svg {
+  color: var(--signal);
+  flex: none;
+}
+
+.nav-community-btn.nav-community-icon {
+  min-width: 2.25rem;
+  padding: 0 0.5rem;
+}
+
+.nav-community-btn.nav-community-icon svg {
+  color: var(--ink-muted);
+}
+
+.nav-community-btn:hover {
+  border-color: var(--signal);
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.nav-community-btn.nav-community-icon:hover svg {
+  color: var(--signal);
+}
+
+.mobile-community-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
   margin-bottom: 0.75rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--rule);
+}
+
+.mobile-community-quick a {
+  display: inline-flex;
+  flex: 1 1 auto;
+  min-height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-small);
+  background: var(--sunken);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mobile-community-quick a svg {
+  color: var(--signal);
+}
+
+.mobile-community-quick a:hover {
+  border-color: var(--signal);
+  background: var(--raised);
+}
+
+.hero-community-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.hero-community-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2rem;
+  padding: 0 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-small);
+  background: color-mix(in oklab, var(--panel) 84%, transparent);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-short) var(--ease-standard),
+    color var(--dur-short) var(--ease-standard),
+    background-color var(--dur-short) var(--ease-standard);
+}
+
+.hero-community-links a svg {
+  color: var(--signal);
+  flex: none;
+}
+
+.hero-community-links a:hover {
+  border-color: var(--signal);
+  background: var(--raised);
+  color: var(--ink);
+}
+
+/* Global pre-footer community ribbon on non-home pages */
+.community-ribbon {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.community-ribbon-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-small);
+  background: var(--panel);
+}
+
+.community-ribbon-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  min-width: 0;
+}
+
+.community-ribbon-copy strong {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.community-ribbon-copy span {
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.community-ribbon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ribbon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  min-height: 2.2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-small);
+  background: var(--sunken);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color var(--dur-short) var(--ease-standard),
+    background-color var(--dur-short) var(--ease-standard);
+}
+
+.ribbon-btn:hover {
+  border-color: var(--signal);
+  background: var(--raised);
+}
+
+.ribbon-btn.ribbon-star {
+  border-color: color-mix(in oklab, var(--signal) 55%, var(--rule-strong));
+}
+
+.ribbon-btn.ribbon-star svg {
+  color: var(--signal);
+}
+
+@media (max-width: 72rem) {
+  .nav-community-quick {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .community-ribbon-actions {
+    width: 100%;
+  }
+  .ribbon-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
 }
 
 .mobile-search-link {

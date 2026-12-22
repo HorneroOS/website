@@ -19,6 +19,7 @@ import { editorialForPage, slotCounts } from '../../data/captures';
 import { feature } from '../../data/features';
 import { modes } from '../../data/modes';
 import { featuredStory } from '../../data/story';
+import { discordInvite } from '../../data/community';
 import {
   appsCatalog,
   candidate,
@@ -35,7 +36,7 @@ import {
   themes,
   type Maturity,
 } from '../../data/product';
-import { localizePath, type Locale } from '../../i18n/ui';
+import { localizePath, t, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/index';
 
 interface Props {
@@ -239,6 +240,20 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
           <span aria-hidden="true">·</span>
           <a href={L('/editions')}>{m.elegiTuEdicion}</a>
         </p>
+        <div class="hero-community-links" aria-label={t(locale, 'communityLabel')}>
+          <a href="https://github.com/HorneroOS/hornero" rel="noopener noreferrer" target="_blank">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="currentColor">
+              <path d="M8 .6 10.2 5l4.9.7-3.55 3.45.84 4.88L8 11.72 3.61 14.03l.84-4.88L.9 5.7 5.8 5 8 .6Z" />
+            </svg>
+            <span>{t(locale, 'starOnGitHub')}</span>
+          </a>
+          <a href="https://github.com/HorneroOS" rel="noopener noreferrer" target="_blank">
+            <span>{t(locale, 'followOrgShort')}</span>
+          </a>
+          <a href={discordInvite} rel="noopener noreferrer" target="_blank">
+            <span>{t(locale, 'discordJoin')}</span>
+          </a>
+        </div>
       </div>
 
       <div class="monitor" aria-labelledby="monitor-title">
