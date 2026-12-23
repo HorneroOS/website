@@ -322,6 +322,29 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
           </button>
         </div>
       </article>
+      <article class="terminal-card">
+        <div class="terminal-card-heading">
+          <span class="terminal-card-name">
+            <AppLogo id="witty" />
+            <h3>Witty</h3>
+          </span>
+          <span>{m.opcional}</span>
+        </div>
+        <p>{m.elNombreDeTemaEstable}</p>
+        <div class="cmd-block">
+          <pre tabindex="0"><code>theme = Hornero Dynamic</code></pre>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-text="theme = Hornero Dynamic"
+            data-label-copy={m.copiar}
+            data-label-copied={m.copiado}
+            aria-label={m.copiarSnippet('Witty')}
+          >
+            {m.copiar}
+          </button>
+        </div>
+      </article>
     </div>
     <p class="terminal-note">
       {m.elegiUnaTerminalInstaladaEn}
@@ -790,7 +813,7 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
   }
   .terminal-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.9rem;
   }
   .terminal-card {

@@ -23,7 +23,7 @@ const es = {
   o: ' o ',
   kittyConLaPaletaDe: 'Kitty con la paleta de Hornero',
   kittyConservaSuConfiguracionNativa:
-    'Kitty conserva su configuración nativa y recibe los colores generados por Hornero en el formato propio de Kitty. El mismo motor de apariencia escribe la salida correspondiente para Alacritty y Ghostty cuando están instalados.',
+    'Kitty conserva su configuración nativa y recibe los colores generados por Hornero en el formato propio de Kitty. El mismo motor de apariencia escribe la salida correspondiente para Alacritty, Ghostty y Witty cuando están instalados.',
   miraComoLasAparienciasSe: 'Mirá cómo las apariencias se trasladan a todo el escritorio',
   terminalesSoportadas: 'terminales soportadas',
   horneroRespetaLasConvencionesPropias:
@@ -32,6 +32,7 @@ const es = {
   alternativaSoportada: 'Alternativa soportada',
   ejemploDeConfiguracionDe: (v0: string | number | null | undefined): string => `Ejemplo de configuración de ${v0}`,
   instalaDesdeLosRepositoriosDe: 'Instalá desde los repositorios de Arch',
+  instalaDesdeElAur: 'Instalá desde el AUR',
   configuracionDeFabrica: 'Configuración de fábrica',
   archivoDeConfiguracion: 'Archivo de configuración',
   paletaGenerada: 'Paleta generada',
@@ -50,7 +51,7 @@ const es = {
   horneroEscribePaletasNativasNuevas: (v0: string | number | null | undefined): string =>
     `Hornero escribe paletas nativas nuevas para las ${v0} integraciones; la terminal activa lee su propio archivo.`,
   estaPaginaDescribeLaIntegracion:
-    'Esta página describe la integración actual con paquetes de Arch. Los paquetes de terminales son independientes de Hornero Shell, así que instalar Hornero no requiere todos los emuladores.',
+    'Esta página describe la integración actual con paquetes de Arch y AUR. Los paquetes de terminales son independientes de Hornero Shell, así que instalar Hornero no requiere todos los emuladores.',
   copiar: 'Copiar',
   copiado: 'Copiado',
   copiarComando: (v0: string): string => `Copiar comando para ${v0}`,
@@ -59,7 +60,7 @@ const es = {
       href: '/themes',
       meta: 'Paletas',
       label: 'Temas y paletas',
-      description: 'Las 25 apariencias que se exportan al formato nativo de Kitty, Alacritty y Ghostty.',
+      description: 'Las 25 apariencias que se exportan al formato nativo de Kitty, Alacritty, Ghostty y Witty.',
     },
     {
       href: '/desktop',
@@ -98,7 +99,7 @@ const en: Messages = {
   o: ' or ',
   kittyConLaPaletaDe: 'Kitty with the Hornero palette',
   kittyConservaSuConfiguracionNativa:
-    'Kitty keeps its native configuration and receives Hornero’s generated colors in Kitty’s own format. The same appearance engine writes the matching output for Alacritty and Ghostty when they are installed.',
+    'Kitty keeps its native configuration and receives Hornero’s generated colors in Kitty’s own format. The same appearance engine writes the matching output for Alacritty, Ghostty, and Witty when they are installed.',
   miraComoLasAparienciasSe: 'See how appearances carry across the desktop',
   terminalesSoportadas: 'supported terminals',
   horneroRespetaLasConvencionesPropias:
@@ -107,6 +108,7 @@ const en: Messages = {
   alternativaSoportada: 'Supported alternative',
   ejemploDeConfiguracionDe: (v0: string | number | null | undefined): string => `${v0} configuration example`,
   instalaDesdeLosRepositoriosDe: 'Install from the Arch repositories',
+  instalaDesdeElAur: 'Install from the AUR',
   configuracionDeFabrica: 'Factory config',
   archivoDeConfiguracion: 'Config file',
   paletaGenerada: 'Generated palette',
@@ -125,7 +127,7 @@ const en: Messages = {
   horneroEscribePaletasNativasNuevas: (v0: string | number | null | undefined): string =>
     `Hornero writes fresh native palettes for all ${v0} integrations; the active terminal reads its own file.`,
   estaPaginaDescribeLaIntegracion:
-    'This page describes the current Arch package integration. Terminal packages are separate from Hornero Shell, so installing Hornero does not require every emulator.',
+    'This page describes the current Arch and AUR package integration. Terminal packages are separate from Hornero Shell, so installing Hornero does not require every emulator.',
   copiar: 'Copy',
   copiado: 'Copied',
   copiarComando: (v0: string): string => `Copy command for ${v0}`,
@@ -134,7 +136,7 @@ const en: Messages = {
       href: '/themes',
       meta: 'Palettes',
       label: 'Themes & palettes',
-      description: 'All 25 looks that export natively to Kitty, Alacritty, and Ghostty.',
+      description: 'All 25 looks that export natively to Kitty, Alacritty, Ghostty, and Witty.',
     },
     {
       href: '/desktop',
