@@ -4,7 +4,8 @@ import { readDownloadStats } from './_lib/metrics-store.js';
 
 const DISPLAY_THRESHOLD = 100;
 const GITHUB_ORG = 'HorneroOS';
-const RELEASE_REPOS = ['hornero', 'installer', 'horneroctl', 'shell'];
+const RELEASE_REPOS = ['hornero', 'installer', 'shell', 'config', 'greeter', 'plugins'];
+const MAX_RELEASE_PAGES = 3;
 const AUR_PACKAGES = [
   'hornero-shell',
   'hornero-config',
@@ -51,6 +52,35 @@ function githubHeaders(): Record<string, string> {
   return headers;
 }
 
+async function fetchRepoReleaseDownloads(
+  repo: string,
+  headers: Record<string, string>,
+): Promise<{ ok: boolean; downloads: number }> {
+  let ok = false;
+  let downloads = 0;
+
+  for (let page = 1; page <= MAX_RELEASE_PAGES; page += 1) {
+    const res = await fetch(
+      `https://api.github.com/repos/${GITHUB_ORG}/${repo}/releases?per_page=100&page=${page}`,
+      {
+        headers,
+        signal: AbortSignal.timeout(4000),
+      },
+    );
+    if (!res.ok) break;
+    ok = true;
+    const releases = (await res.json()) as GitHubRelease[];
+    for (const rel of releases) {
+      for (const asset of rel.assets ?? []) {
+        downloads += Number(asset.download_count ?? 0);
+      }
+    }
+    if (releases.length < 100) break;
+  }
+
+  return { ok, downloads };
+}
+
 async function fetchGitHubStats(): Promise<{
   available: boolean;
   stars: number;
@@ -65,12 +95,7 @@ async function fetchGitHubStats(): Promise<{
       headers,
       signal: AbortSignal.timeout(4000),
     }),
-    ...RELEASE_REPOS.map((repo) =>
-      fetch(`https://api.github.com/repos/${GITHUB_ORG}/${repo}/releases?per_page=50`, {
-        headers,
-        signal: AbortSignal.timeout(4000),
-      }),
-    ),
+    ...RELEASE_REPOS.map((repo) => fetchRepoReleaseDownloads(repo, headers)),
   ]);
 
   let available = false;
@@ -93,12 +118,7 @@ async function fetchGitHubStats(): Promise<{
   for (const res of releaseResponses) {
     if (res.status === 'fulfilled' && res.value.ok) {
       available = true;
-      const releases = (await res.value.json()) as GitHubRelease[];
-      for (const rel of releases) {
-        for (const asset of rel.assets ?? []) {
-          releaseDownloads += Number(asset.download_count ?? 0);
-        }
-      }
+      releaseDownloads += res.value.downloads;
     }
   }
 
