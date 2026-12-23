@@ -1,7 +1,7 @@
 {
   "version": 1,
   "verified_at": "2026-12-03",
-  "total_apps": 289,
+  "total_apps": 290,
   "categories": [
     {
       "id": "ai-assistants",
@@ -149,7 +149,9 @@
         "google-antigravity-ide",
         "hermes-agent",
         "open-webui",
-        "alpaca"
+        "alpaca",
+        "veasel-code",
+        "veasel-desktop"
       ]
     },
     {
@@ -166,6 +168,7 @@
         "cursor",
         "opencode",
         "veasel-code",
+        "veasel-desktop",
         "agent-toolkit",
         "neovim",
         "lazygit",
@@ -392,6 +395,7 @@
         "lazygit",
         "opencode",
         "veasel-code",
+        "veasel-desktop",
         "agent-toolkit",
         "podman-desktop",
         "dbeaver",
@@ -418,6 +422,7 @@
         "hermes-agent",
         "agent-toolkit",
         "veasel-code",
+        "veasel-desktop",
         "zed"
       ],
       "proprietaryOptIn": [
@@ -12846,7 +12851,8 @@
         "open-source"
       ],
       "collections": [
-        "start-coding"
+        "start-coding",
+        "ai-workstation"
       ],
       "profiles": [
         "software-development",
@@ -12879,8 +12885,8 @@
           "remote": "aur",
           "verified": false,
           "sandboxed": false,
-          "recommended_reason": "Community-maintained AUR package (veasel-code-bin); inspect PKGBUILD before building.",
-          "recommended_reason_es": "Paquete comunitario de AUR (veasel-code-bin); revisá el PKGBUILD antes de compilar."
+          "recommended_reason": "Official upstream AUR package (veasel-code-bin) maintained by Veasel Labs in veasel-labs/aur-package; inspect PKGBUILD before building.",
+          "recommended_reason_es": "Paquete oficial de AUR (veasel-code-bin) mantenido por Veasel Labs en veasel-labs/aur-package; revisá el PKGBUILD antes de compilar."
         }
       ],
       "known_limitations": "",
@@ -12899,9 +12905,15 @@
         "ai-coding-ide",
         "open-source"
       ],
-      "collections": [],
-      "profiles": [],
-      "featured": false,
+      "collections": [
+        "start-coding",
+        "ai-workstation"
+      ],
+      "profiles": [
+        "software-development",
+        "ai-native-workstation"
+      ],
+      "featured": true,
       "license": "MIT",
       "is_open_source": true,
       "pricing": "free",
@@ -12928,8 +12940,8 @@
           "remote": "aur",
           "verified": false,
           "sandboxed": false,
-          "recommended_reason": "Community-maintained AUR package (veasel-desktop-bin); inspect PKGBUILD before building.",
-          "recommended_reason_es": "Paquete comunitario de AUR (veasel-desktop-bin); revisá el PKGBUILD antes de compilar."
+          "recommended_reason": "Official upstream AUR package (veasel-desktop-bin) maintained by Veasel Labs in veasel-labs/aur-package; inspect PKGBUILD before building.",
+          "recommended_reason_es": "Paquete oficial de AUR (veasel-desktop-bin) mantenido por Veasel Labs en veasel-labs/aur-package; revisá el PKGBUILD antes de compilar."
         }
       ],
       "known_limitations": "Active pre-release cadence; updates are shipped via GitHub Releases and AUR.",
@@ -13498,6 +13510,45 @@
       ],
       "known_limitations": "",
       "homepage": "https://www.wireshark.org"
+    },
+    {
+      "id": "witty",
+      "name": "Witty",
+      "publisher": "Witty Terminal",
+      "summary": "Fast GPU-accelerated terminal emulator written in V",
+      "summary_es": "Emulador de terminal rápido acelerado por GPU escrito en V",
+      "category": "development",
+      "tags": [
+        "terminal",
+        "gpu",
+        "development",
+        "open-source"
+      ],
+      "collections": [],
+      "profiles": [],
+      "featured": false,
+      "license": "MIT",
+      "is_open_source": true,
+      "pricing": "free",
+      "requires_account": false,
+      "wayland_support": "xwayland",
+      "maturity": "stable",
+      "status": "pending_verification",
+      "recommended_source": "aur",
+      "sources": [
+        {
+          "backend": "aur",
+          "provenance": "community_package",
+          "package_id": "witty-bin",
+          "remote": "aur",
+          "verified": false,
+          "sandboxed": false,
+          "recommended_reason": "AUR prebuilt package (witty-bin) from witty-terminal/aur-package; pending live AUR verification.",
+          "recommended_reason_es": "Paquete precompilado de AUR (witty-bin) de witty-terminal/aur-package; pendiente de verificación en AUR."
+        }
+      ],
+      "known_limitations": "Pending verification on aur.archlinux.org (witty-bin); runs via XWayland on Wayland compositors.",
+      "homepage": "https://witty-terminal.github.io/witty/"
     },
     {
       "id": "xournalpp",

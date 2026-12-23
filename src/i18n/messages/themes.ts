@@ -58,7 +58,7 @@ const es = {
   miraLasCapturasDelEscritorio: 'Mirá las capturas del escritorio en el Showroom',
   terminales: 'Terminales',
   horneroEscribeLaPaletaActiva:
-    'Hornero escribe la paleta activa del fondo en el formato nativo de cada terminal. Kitty es la que viene por defecto; Alacritty y Ghostty son alternativas opcionales.',
+    'Hornero escribe la paleta activa del fondo en el formato nativo de cada terminal. Kitty es la que viene por defecto; Alacritty, Ghostty y Witty son alternativas opcionales.',
   incluidaPorDefecto: 'Incluida por defecto',
   laConfigEmpaquetadaIncluyeLa: 'La config empaquetada incluye la paleta generada para tu apariencia actual.',
   opcional: 'Opcional',
@@ -204,7 +204,7 @@ const en: Messages = {
   miraLasCapturasDelEscritorio: 'See desktop captures in the Showroom',
   terminales: 'Terminals',
   horneroEscribeLaPaletaActiva:
-    'Hornero writes the active wallpaper palette in each terminal’s native format. Kitty is the included default; Alacritty and Ghostty are optional alternatives.',
+    'Hornero writes the active wallpaper palette in each terminal’s native format. Kitty is the included default; Alacritty, Ghostty, and Witty are optional alternatives.',
   incluidaPorDefecto: 'Included default',
   laConfigEmpaquetadaIncluyeLa: 'The packaged config includes the palette generated for your current appearance.',
   opcional: 'Optional',

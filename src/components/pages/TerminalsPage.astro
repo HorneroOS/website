@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageNextSteps from '../PageNextSteps.astro';
-import { terminalCatalogue } from '../../data/product';
+import { appsCatalog, terminalCatalogue } from '../../data/product';
 import CaptureFigure from '../../components/CaptureFigure.astro';
 import CaptureGallery from '../../components/CaptureGallery.astro';
 import AppLogo from '../../components/AppLogo.astro';
@@ -24,6 +24,23 @@ const alternativeTerminalIds = terminals
   .map((terminal) => terminal.id);
 const terminalNames = terminals.map((terminal) => terminal.name).join(', ');
 const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').replaceAll('{cache}', '~/.cache');
+const installInfo = (terminal: (typeof terminals)[number]) => {
+  const entry = appsCatalog.apps.find((app) => app.id === terminal.id);
+  const aurSource =
+    entry?.recommended_source === 'aur' ? entry.sources.find((src) => src.backend === 'aur') : undefined;
+  if (aurSource) {
+    return {
+      label: m.instalaDesdeElAur,
+      command: `yay -S --needed ${aurSource.package_id}`,
+      ariaLabel: m.copiarComando(`${terminal.name} AUR`),
+    };
+  }
+  return {
+    label: m.instalaDesdeLosRepositoriosDe,
+    command: `sudo pacman -S --needed ${terminal.package}`,
+    ariaLabel: m.copiarComando(`${terminal.name} pacman`),
+  };
+};
 ---
 
 <SiteLayout title={m.terminalesHorneroos(terminalNames)} description={m.elegiEntreEnAjustesDe(terminalNames)}>
@@ -95,7 +112,9 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
       <p>{m.horneroRespetaLasConvencionesPropias}</p>
     </div>
     <div class="terminal-list">
-      {terminals.map((terminal) => (
+      {terminals.map((terminal) => {
+        const install = installInfo(terminal);
+        return (
         <article class="terminal-entry" id={terminal.id}>
           <div class="terminal-entry-heading">
             <AppLogo id={terminal.id} />
@@ -109,16 +128,16 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
           <p>{terminal.detail}</p>
           <div class="terminal-config" role="group" aria-label={m.ejemploDeConfiguracionDe(terminal.name)}>
             <div class="terminal-package">
-              <span class="config-label">{m.instalaDesdeLosRepositoriosDe}</span>
+              <span class="config-label">{install.label}</span>
               <div class="cmd-block">
-                <pre tabindex="0"><code>{`sudo pacman -S --needed ${terminal.package}`}</code></pre>
+                <pre tabindex="0"><code>{install.command}</code></pre>
                 <button
                   type="button"
                   class="copy-btn"
-                  data-copy-text={`sudo pacman -S --needed ${terminal.package}`}
+                  data-copy-text={install.command}
                   data-label-copy={m.copiar}
                   data-label-copied={m.copiado}
-                  aria-label={m.copiarComando(`${terminal.name} pacman`)}
+                  aria-label={install.ariaLabel}
                 >
                   {m.copiar}
                 </button>
@@ -163,7 +182,8 @@ const displayPath = (path: string) => path.replaceAll('{config}', '~/.config').r
           </dl>
           <p class="terminal-footnote">{terminal.note}</p>
         </article>
-      ))}
+        );
+      })}
     </div>
     <aside class="preview-strip" aria-label={m.previsualizacionesDeImagenesConYazi}>
       <AppLogo id="yazi" />

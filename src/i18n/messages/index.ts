@@ -51,7 +51,7 @@ const es = {
     'Sandbox horneroctl agent run --sandbox (bubblewrap + política ABAC), aislamiento systemd (app-models.slice, app-agents.slice, app-studio.slice, app-games.slice), kernels Arch/CachyOS opt-in con 7 perfiles sched-ext/SCX, diagnóstico Secure Boot / TPM / EAC Linux v2 y atribución AI AGENT en Polkit.',
   ecosistemaYChromatic: `${officialPluginsCount} plugins firmados y Hornero Chromatic`,
   ecosistemaYChromaticDesc:
-    `${officialPluginsCount} plugins PluginKit firmados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y temas unificados Hornero Chromatic (OKLab) en Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.`,
+    `${officialPluginsCount} plugins PluginKit firmados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y temas unificados Hornero Chromatic (OKLab) en Kitty, Alacritty, Ghostty, Witty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.`,
   verMatrizComparativa: 'Comparar contra Omarchy, CachyOS, Ryoku, Bazzite y Pop!_OS',
   actualizaciones: 'Actualizaciones',
   lasConsultasDeActualizacionSolo:
@@ -311,7 +311,7 @@ const en: Messages = {
     'Sandboxed horneroctl agent run --sandbox (bubblewrap + ABAC policy), systemd cgroup slices (app-models.slice, app-agents.slice, app-studio.slice, app-games.slice), opt-in Arch/CachyOS kernels with 7 sched-ext/SCX profiles, read-only Secure Boot / TPM / EAC Linux v2 diagnostics, and AI AGENT Polkit attribution.',
   ecosistemaYChromatic: `${officialPluginsCount} signed plugins & Hornero Chromatic`,
   ecosistemaYChromaticDesc:
-    `${officialPluginsCount} signed PluginKit plugins (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and unified Hornero Chromatic (OKLab) theming across Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt.`,
+    `${officialPluginsCount} signed PluginKit plugins (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and unified Hornero Chromatic (OKLab) theming across Kitty, Alacritty, Ghostty, Witty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt.`,
   verMatrizComparativa: 'Compare against Omarchy, CachyOS, Ryoku, Bazzite & Pop!_OS',
   actualizaciones: 'Updates',
   lasConsultasDeActualizacionSolo:

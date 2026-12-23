@@ -4,7 +4,7 @@
 // (SDDM, Calamares, Waybar, PipeWire, CLI backends and similar) carry no
 // chip by policy, see docs/DESIGN_SYSTEM_SIGNAL.md, "Artwork provenance".
 // Ids resolve through src/components/AppLogo.astro; keep to at most
-// three chips per page.
+// four chips per page.
 export const docsApps: Record<string, { id: string; name: string }[]> = {
   'desktop/compositors': [
     { id: 'hyprland', name: 'Hyprland' },
@@ -18,16 +18,19 @@ export const docsApps: Record<string, { id: string; name: string }[]> = {
     { id: 'kitty', name: 'Kitty' },
     { id: 'alacritty', name: 'Alacritty' },
     { id: 'ghostty', name: 'Ghostty' },
+    { id: 'witty', name: 'Witty' },
   ],
   'applications/default-apps': [
     { id: 'kitty', name: 'Kitty' },
     { id: 'alacritty', name: 'Alacritty' },
     { id: 'ghostty', name: 'Ghostty' },
+    { id: 'witty', name: 'Witty' },
   ],
   'desktop/appearance': [
     { id: 'kitty', name: 'Kitty' },
     { id: 'alacritty', name: 'Alacritty' },
     { id: 'ghostty', name: 'Ghostty' },
+    { id: 'witty', name: 'Witty' },
   ],
   'applications/files': [
     { id: 'yazi', name: 'Yazi' },

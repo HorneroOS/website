@@ -158,8 +158,8 @@ page, captioned as an AI-assisted illustration, never as a screenshot.
 
 The application logos in `src/assets/apps/` are the official upstream
 icons, vendored unmodified from their projects for nominative
-identification only: `kitty.png`, `alacritty.svg` and `ghostty.png` from
-the Kitty, Alacritty and Ghostty projects; `btop.svg` from btop;
+identification only: `kitty.png`, `alacritty.svg`, `ghostty.png`, and
+`witty.png` from the Kitty, Alacritty, Ghostty, and Witty projects; `btop.svg` from btop;
 `yazi.png` from Yazi (downscaled from the 1254 px upstream original);
 `niri.svg` from Niri (CC BY-SA 4.0, per the project's Name-and-Logo
 page); and `hyprland.svg`, the Hyprland droplet mark extracted from the
@@ -192,7 +192,7 @@ They remain the trademarks of their respective projects and are not
 HorneroOS artwork. `thunar.svg` (XFCE Thunar) and `copyq.svg` (CopyQ)
 follow the same rule for the docs featured-tools chips. They render
 through `src/components/AppLogo.astro`, always beside the visible
-application name. Docs pages show at most three chips, mapped per slug
+application name. Docs pages show at most four chips, mapped per slug
 in `src/data/docs-apps.ts`, only for tools Hornero actually configures
 or integrates on that page. Cava ships no official logo
 upstream, so `AppLogo` draws a generic audio-visualizer glyph for it

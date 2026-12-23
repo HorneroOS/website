@@ -24,6 +24,7 @@
 import kittyLogo from '../assets/apps/kitty.png';
 import alacrittyLogo from '../assets/apps/alacritty.svg';
 import ghosttyLogo from '../assets/apps/ghostty.png';
+import wittyLogo from '../assets/apps/witty.png';
 import btopLogo from '../assets/apps/btop.svg';
 import hyprlandLogo from '../assets/apps/hyprland.svg';
 import niriLogo from '../assets/apps/niri.svg';
@@ -56,6 +57,7 @@ const logos: Record<string, { src: string; width: number; height: number }> = {
   kitty: kittyLogo,
   alacritty: alacrittyLogo,
   ghostty: ghosttyLogo,
+  witty: wittyLogo,
   btop: btopLogo,
   hyprland: hyprlandLogo,
   niri: niriLogo,
@@ -103,7 +105,7 @@ const initials = (words.length > 1
 ).toUpperCase();
 // Glyph-style marks that lose their silhouette on one of the two site
 // surfaces get a site plate (never a recolor of the upstream file).
-const PLATE_IDS = new Set(['audacity', 'guitarix', 'inkscape', 'kitty', 'ghostty', 'obs-studio', 'carla', 'steam', 'darktable', 'btop', 'niri', 'alacritty', 'thunar']);
+const PLATE_IDS = new Set(['audacity', 'guitarix', 'inkscape', 'kitty', 'ghostty', 'witty', 'obs-studio', 'carla', 'steam', 'darktable', 'btop', 'niri', 'alacritty', 'thunar']);
 const plate = id === 'copyq' ? 'dark' : PLATE_IDS.has(id) ? 'std' : undefined;
 ---
 

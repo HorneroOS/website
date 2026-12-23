@@ -36,6 +36,18 @@
       "palette": "Hornero Dynamic",
       "palettePath": "{config}/ghostty/themes/",
       "note": "A packaged system fallback (Signal Night) is available before Hornero writes the user-level theme palette."
+    },
+    {
+      "id": "witty",
+      "name": "Witty",
+      "role": "optional",
+      "package": "witty",
+      "detail": "A native Witty theme with a stable name that Hornero refreshes when a theme is applied.",
+      "configExample": "theme = Hornero Dynamic",
+      "configPath": "{config}/witty/config.witty",
+      "palette": "Hornero Dynamic",
+      "palettePath": "{config}/witty/themes/",
+      "note": "A packaged system fallback (Signal Night) is available before Hornero writes the user-level theme palette."
     }
   ]
 }
