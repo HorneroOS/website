@@ -33,7 +33,15 @@ const es = {
   cardGithubStars: 'Estrellas en GitHub',
   cardGithubStarsSub: 'Repositorios públicos de HorneroOS',
   cardPkgstats: 'Arch pkgstats (mensual)',
-  cardPkgstatsSub: 'Instalaciones opt-in reportadas de hornero-shell',
+  cardPkgstatsSub: 'Equipos opt-in con hornero-shell',
+  cardPkgstatsSubMonth: 'Equipos opt-in con hornero-shell ({month})',
+  cardPkgstatsZeroSub: 'Sin reportes opt-in en {month} (mes cerrado; pkgstats no viene preinstalado)',
+  cardPkgstatsZeroSubNoMonth: 'Sin reportes opt-in todavía (pkgstats no viene preinstalado)',
+  cardPkgstatsOptInCta: 'Cómo sumarte con pkgstats',
+  pkgstatsCommand: 'sudo pacman -S pkgstats && sudo systemctl enable --now pkgstats.timer',
+  pkgstatsCopyLabel: 'Copiar',
+  pkgstatsCommandNote:
+    'Arch pkgstats publica solo meses calendario cerrados, así que los reportes enviados este mes aparecen al mes siguiente.',
   sourcesTitle: 'Desglose por fuente pública',
   sourcesIntro:
     'Cada fila indica qué mide exactamente y qué límites tiene, sin inflar números ni inferir usuarios activos donde solo hay descargas.',
@@ -54,7 +62,7 @@ const es = {
     {
       id: 'gh-releases',
       source: 'GitHub Releases API',
-      what: 'Descargas de assets publicados en hornero, installer, horneroctl y shell',
+      what: 'Descargas de assets publicados en hornero, installer, shell, config, greeter y plugins',
       limit: 'Conteo crudo reportado por GitHub; incluye CI y espejos automatizados.',
     },
     {
@@ -67,7 +75,7 @@ const es = {
       id: 'arch-pkgstats',
       source: 'Arch Linux pkgstats',
       what: 'Equipos reales que reportan hornero-shell en la encuesta mensual anónima de Arch',
-      limit: 'Muestra voluntaria opt-in (~33k sistemas/mes); sirve como piso conservador de instalaciones activas.',
+      limit: 'Muestra voluntaria opt-in (~33k sistemas/mes) sobre el último mes cerrado; pkgstats no viene preinstalado en HorneroOS ni en Arch.',
     },
   ],
   aurTitle: 'Paquetes oficiales en AUR',
@@ -158,7 +166,15 @@ const en: Messages = {
   cardGithubStars: 'GitHub stars',
   cardGithubStarsSub: 'Public HorneroOS repositories',
   cardPkgstats: 'Arch pkgstats (monthly)',
-  cardPkgstatsSub: 'Opt-in reported hornero-shell installs',
+  cardPkgstatsSub: 'Opt-in systems with hornero-shell',
+  cardPkgstatsSubMonth: 'Opt-in systems with hornero-shell ({month})',
+  cardPkgstatsZeroSub: 'No opt-in reports in {month} (closed month; pkgstats is not preinstalled)',
+  cardPkgstatsZeroSubNoMonth: 'No opt-in reports yet (pkgstats is not preinstalled)',
+  cardPkgstatsOptInCta: 'How to opt in with pkgstats',
+  pkgstatsCommand: 'sudo pacman -S pkgstats && sudo systemctl enable --now pkgstats.timer',
+  pkgstatsCopyLabel: 'Copy',
+  pkgstatsCommandNote:
+    'Arch pkgstats publishes completed calendar months only, so submissions made this month appear next month.',
   sourcesTitle: 'Breakdown by public source',
   sourcesIntro:
     'Each row states exactly what is measured and its honest boundary, no inflated claims and no conflating one-time downloads with active installs.',
@@ -179,7 +195,7 @@ const en: Messages = {
     {
       id: 'gh-releases',
       source: 'GitHub Releases API',
-      what: 'Release asset downloads across hornero, installer, horneroctl, and shell',
+      what: 'Release asset downloads across hornero, installer, shell, config, greeter, and plugins',
       limit: 'Raw count reported by GitHub; includes automated CI and mirror fetches.',
     },
     {
@@ -192,7 +208,7 @@ const en: Messages = {
       id: 'arch-pkgstats',
       source: 'Arch Linux pkgstats',
       what: 'Real machines reporting hornero-shell in Arch’s monthly anonymous survey',
-      limit: 'Voluntary opt-in sample (~33k systems/month); serves as a conservative floor for active installs.',
+      limit: 'Voluntary opt-in sample (~33k systems/month) from the latest closed month; pkgstats is not preinstalled on HorneroOS or Arch.',
     },
   ],
   aurTitle: 'Official AUR packages',

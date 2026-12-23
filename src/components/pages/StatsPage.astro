@@ -71,10 +71,19 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
         <p class="stat-value" data-stat="github.stars">-</p>
         <p class="stat-sub">{m.cardGithubStarsSub}</p>
       </article>
-      <article class="stat-card accent-cue">
+      <article class="stat-card accent-cue" data-pkgstats-card>
         <p class="stat-label">{m.cardPkgstats}</p>
         <p class="stat-value" data-stat="pkgstats.count">-</p>
-        <p class="stat-sub">{m.cardPkgstatsSub}</p>
+        <p
+          class="stat-sub"
+          data-pkgstats-sub
+          data-sub-month={m.cardPkgstatsSubMonth}
+          data-sub-zero={m.cardPkgstatsZeroSub}
+          data-sub-zero-nomonth={m.cardPkgstatsZeroSubNoMonth}
+        >
+          {m.cardPkgstatsSub}
+        </p>
+        <a class="stat-link" href="#stats-pkgstats-optin">{m.cardPkgstatsOptInCta}</a>
       </article>
     </div>
   </section>
@@ -135,15 +144,37 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
       <h2 id="stats-privacy-title">{m.privacyTitle}</h2>
     </header>
     <dl class="stats-ledger">
-      {m.privacyRows.map((row) => (
-        <div class="stats-row">
-          <dt>
-            <strong>{row.scope}</strong>
-            <span class="stats-badge">{row.status}</span>
-          </dt>
-          <dd>{row.detail}</dd>
-        </div>
-      ))}
+      {m.privacyRows.map((row, idx) => {
+        const isPkgstats = idx === m.privacyRows.length - 1;
+        return (
+          <div class="stats-row" id={isPkgstats ? 'stats-pkgstats-optin' : undefined}>
+            <dt>
+              <strong>{row.scope}</strong>
+              <span class="stats-badge">{row.status}</span>
+            </dt>
+            <dd>
+              <p class="stats-row-copy">{row.detail}</p>
+              {isPkgstats && (
+                <>
+                  <div class="stats-cmd">
+                    <code>{m.pkgstatsCommand}</code>
+                    <button
+                      type="button"
+                      class="copy-btn"
+                      data-copy-btn
+                      data-copy-text={m.pkgstatsCommand}
+                      data-label-copy={m.pkgstatsCopyLabel}
+                    >
+                      {m.pkgstatsCopyLabel}
+                    </button>
+                  </div>
+                  <p class="stats-cmd-note">{m.pkgstatsCommandNote}</p>
+                </>
+              )}
+            </dd>
+          </div>
+        );
+      })}
     </dl>
   </section>
 
@@ -164,6 +195,11 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
         const el = document.querySelector(`[data-source-value="${id}"]`);
         if (el) el.textContent = val;
       };
+      const formatMonth = (month) => {
+        if (typeof month !== 'number' || !Number.isInteger(month)) return '';
+        const raw = String(month);
+        return raw.length === 6 ? `${raw.slice(0, 4)}-${raw.slice(4, 6)}` : raw;
+      };
       const clearLoading = (state) => {
         if (gridEl) gridEl.setAttribute('data-loading', 'false');
         statusEl.setAttribute('data-state', state);
@@ -176,12 +212,30 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
         })
         .then((data) => {
           clearLoading('ready');
+          const pkgAvailable = Boolean(data.pkgstats?.available);
+          const pkgCount = Number(data.pkgstats?.count ?? 0);
+          const pkgMonth = formatMonth(data.pkgstats?.month);
+
           setStat('downloads.total', data.downloads?.total ?? 0);
           setStat('downloads.iso', data.downloads?.iso ?? 0);
           setStat('downloads.vm', data.downloads?.vm ?? 0);
           setStat('downloads.mediaLast30Days', data.downloads?.mediaLast30Days ?? 0);
           setStat('github.stars', data.github?.available ? data.github.stars : '-');
-          setStat('pkgstats.count', data.pkgstats?.available ? data.pkgstats.count : '-');
+          setStat('pkgstats.count', pkgAvailable ? pkgCount : '-');
+
+          const pkgCard = document.querySelector('[data-pkgstats-card]');
+          const pkgSub = document.querySelector('[data-pkgstats-sub]');
+          if (pkgCard && pkgAvailable) {
+            pkgCard.setAttribute('data-state', pkgCount === 0 ? 'zero' : 'active');
+          }
+          if (pkgSub && pkgAvailable) {
+            if (pkgCount === 0) {
+              const tpl = pkgMonth ? pkgSub.dataset.subZero : pkgSub.dataset.subZeroNomonth;
+              if (tpl) pkgSub.textContent = pkgMonth ? tpl.replace('{month}', pkgMonth) : tpl;
+            } else if (pkgMonth && pkgSub.dataset.subMonth) {
+              pkgSub.textContent = pkgSub.dataset.subMonth.replace('{month}', pkgMonth);
+            }
+          }
 
           setSource('media-iso', fmt.format(data.downloads?.iso ?? 0));
           setSource('media-vm', fmt.format(data.downloads?.vm ?? 0));
@@ -194,8 +248,8 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
           );
           setSource(
             'arch-pkgstats',
-            data.pkgstats?.available
-              ? `${fmt.format(data.pkgstats.count)} / ${fmt.format(data.pkgstats.samples)}`
+            pkgAvailable
+              ? `${fmt.format(pkgCount)} / ${fmt.format(data.pkgstats.samples)}${pkgMonth ? ` (${pkgMonth})` : ''}`
               : '-',
           );
 
@@ -280,8 +334,20 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
 
   .stats-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   .stat-card {
@@ -361,6 +427,23 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
     line-height: 1.45;
   }
 
+  .stat-card[data-state='zero'] .stat-value {
+    color: var(--ink-muted);
+  }
+
+  .stat-link {
+    justify-self: start;
+    margin-top: 0.2rem;
+    color: var(--cue);
+    font: 500 0.78rem var(--font-mono);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .stat-link:hover {
+    color: var(--ink);
+  }
+
   .stats-ledger {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -377,6 +460,8 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
     border-left: 3px solid var(--phosphor);
     border-radius: var(--radius);
     background: var(--panel);
+    scroll-margin-top: 5.5rem;
+    min-width: 0;
   }
 
   .stats-row dt {
@@ -399,10 +484,51 @@ const numberLocale = locale === 'es' ? 'es-AR' : 'en-US';
   }
 
   .stats-row dd {
+    display: grid;
+    gap: 0.55rem;
     margin: 0;
     color: var(--ink-muted);
     max-width: var(--measure);
+    min-width: 0;
     line-height: 1.55;
+  }
+
+  .stats-row-copy {
+    margin: 0;
+  }
+
+  .stats-cmd {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.65rem;
+    min-width: 0;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+  }
+
+  .stats-cmd code {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font: 500 0.78rem/1.45 var(--font-mono);
+  }
+
+  .stats-cmd .copy-btn {
+    flex-shrink: 0;
+  }
+
+  .stats-cmd-note {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    line-height: 1.45;
   }
 
   @media (max-width: 820px) {
