@@ -256,10 +256,33 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
       <article class="terminal-card">
         <div class="terminal-card-heading">
           <span class="terminal-card-name">
+            <AppLogo id="witty" />
+            <h3>Witty</h3>
+          </span>
+          <span>{m.incluidaPorDefecto}</span>
+        </div>
+        <p>{m.elNombreDeTemaEstable}</p>
+        <div class="cmd-block">
+          <pre tabindex="0"><code>theme = Hornero Dynamic</code></pre>
+          <button
+            type="button"
+            class="copy-btn"
+            data-copy-text="theme = Hornero Dynamic"
+            data-label-copy={m.copiar}
+            data-label-copied={m.copiado}
+            aria-label={m.copiarSnippet('Witty')}
+          >
+            {m.copiar}
+          </button>
+        </div>
+      </article>
+      <article class="terminal-card">
+        <div class="terminal-card-heading">
+          <span class="terminal-card-name">
             <AppLogo id="kitty" />
             <h3>Kitty</h3>
           </span>
-          <span>{m.incluidaPorDefecto}</span>
+          <span>{m.opcional}</span>
         </div>
         <p>{m.laConfigEmpaquetadaIncluyeLa}</p>
         <div class="cmd-block">
@@ -317,29 +340,6 @@ if (!buenosAires) throw new Error('Buenos Aires Original is missing from the pin
             data-label-copy={m.copiar}
             data-label-copied={m.copiado}
             aria-label={m.copiarSnippet('Ghostty')}
-          >
-            {m.copiar}
-          </button>
-        </div>
-      </article>
-      <article class="terminal-card">
-        <div class="terminal-card-heading">
-          <span class="terminal-card-name">
-            <AppLogo id="witty" />
-            <h3>Witty</h3>
-          </span>
-          <span>{m.opcional}</span>
-        </div>
-        <p>{m.elNombreDeTemaEstable}</p>
-        <div class="cmd-block">
-          <pre tabindex="0"><code>theme = Hornero Dynamic</code></pre>
-          <button
-            type="button"
-            class="copy-btn"
-            data-copy-text="theme = Hornero Dynamic"
-            data-label-copy={m.copiar}
-            data-label-copied={m.copiado}
-            aria-label={m.copiarSnippet('Witty')}
           >
             {m.copiar}
           </button>

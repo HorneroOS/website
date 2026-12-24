@@ -68,7 +68,7 @@ const es = {
       name: 'Equipos de ingeniería de software',
       edition: 'Desktop · Hyprland / Niri',
       summary:
-        'Terminales sincronizadas (Kitty, Alacritty, Ghostty, Witty, WezTerm), tmux/Zellij, lazygit, Contenedores en PluginKit, y manifiestos reproducibles para alinear toolchains sin perder libertad de editor.',
+        'Terminales sincronizadas (Witty, Kitty, Alacritty, Ghostty, WezTerm), tmux/Zellij, lazygit, Contenedores en PluginKit, y manifiestos reproducibles para alinear toolchains sin perder libertad de editor.',
     },
     {
       id: '02',
@@ -420,7 +420,7 @@ const en: Messages = {
       name: 'Software engineering teams',
       edition: 'Desktop · Hyprland / Niri',
       summary:
-        'Synchronized terminals (Kitty, Alacritty, Ghostty, Witty, WezTerm), tmux/Zellij, lazygit, PluginKit containers widget, and reproducible manifests across dev workstations.',
+        'Synchronized terminals (Witty, Kitty, Alacritty, Ghostty, WezTerm), tmux/Zellij, lazygit, PluginKit containers widget, and reproducible manifests across dev workstations.',
     },
     {
       id: '02',

@@ -144,7 +144,7 @@ cd yay && makepkg -si</code></pre>
         <p class="cmd-label">{m.step2CmdPrimaryLabel}</p>
         <div class="cmd-block">
           <pre tabindex="0"><code>yay -Syu hornero-shell hornero-config hornero-greeter horneroctl-bin
-yay -S --needed hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk kitty dex hypridle cliphist wl-clipboard</code></pre>
+yay -S --needed hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk dex hypridle cliphist wl-clipboard</code></pre>
           <button
             type="button"
             class="copy-btn"
@@ -167,7 +167,7 @@ yay -S --needed hyprland xdg-desktop-portal-hyprland xdg-desktop-portal-gtk kitt
         <p class="step-lead">{m.step3Lead}</p>
         <p class="cmd-label">{m.step3CmdSeedLabel}</p>
         <div class="cmd-block">
-          <pre tabindex="0"><code>tar -czf ~/hornero-pre-adopt-$(date +%F).tar.gz ~/.config/hypr ~/.config/kitty ~/.config/ghostty ~/.config/environment.d 2&gt;/dev/null
+          <pre tabindex="0"><code>tar -czf ~/hornero-pre-adopt-$(date +%F).tar.gz ~/.config/hypr ~/.config/witty ~/.config/kitty ~/.config/ghostty ~/.config/environment.d 2&gt;/dev/null
 /usr/share/hornero/seed-user.sh --dest "$HOME" --dry-run
 /usr/share/hornero/seed-user.sh --dest "$HOME"</code></pre>
           <button
