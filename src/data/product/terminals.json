@@ -1,12 +1,24 @@
 {
-  "default": "kitty",
+  "default": "witty",
   "integrations": [
+    {
+      "id": "witty",
+      "name": "Witty",
+      "role": "default",
+      "package": "witty",
+      "detail": "Independent GPU-accelerated terminal emulator written in V with a native Hornero Dynamic theme, Kitty graphics protocol support, and SIGUSR2 live reload.",
+      "configExample": "theme = Hornero Dynamic",
+      "configPath": "{config}/witty/config.witty",
+      "palette": "Hornero Dynamic",
+      "palettePath": "{config}/witty/themes/",
+      "note": "A packaged system fallback (Signal Night) is available before Hornero writes the user-level theme palette."
+    },
     {
       "id": "kitty",
       "name": "Kitty",
-      "role": "default",
+      "role": "optional",
       "package": "kitty",
-      "detail": "GPU-accelerated, with the Kitty graphics protocol used by Yazi previews.",
+      "detail": "Optional GPU-accelerated terminal with the Kitty graphics protocol used by Yazi previews.",
       "configExample": "include hornero-signal-night.conf",
       "configPath": "{config}/kitty/kitty.conf",
       "palette": "hornero-signal-night.conf",
@@ -35,18 +47,6 @@
       "configPath": "{config}/ghostty/config.ghostty",
       "palette": "Hornero Dynamic",
       "palettePath": "{config}/ghostty/themes/",
-      "note": "A packaged system fallback (Signal Night) is available before Hornero writes the user-level theme palette."
-    },
-    {
-      "id": "witty",
-      "name": "Witty",
-      "role": "optional",
-      "package": "witty",
-      "detail": "A native Witty theme with a stable name that Hornero refreshes when a theme is applied.",
-      "configExample": "theme = Hornero Dynamic",
-      "configPath": "{config}/witty/config.witty",
-      "palette": "Hornero Dynamic",
-      "palettePath": "{config}/witty/themes/",
       "note": "A packaged system fallback (Signal Night) is available before Hornero writes the user-level theme palette."
     }
   ]

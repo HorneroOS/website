@@ -21,9 +21,9 @@ const es = {
   reemplaza: 'Reemplazá',
   por: 'por',
   o: ' o ',
-  kittyConLaPaletaDe: 'Kitty con la paleta de Hornero',
+  kittyConLaPaletaDe: 'Witty y el motor de paletas de Hornero',
   kittyConservaSuConfiguracionNativa:
-    'Kitty conserva su configuración nativa y recibe los colores generados por Hornero en el formato propio de Kitty. El mismo motor de apariencia escribe la salida correspondiente para Alacritty, Ghostty y Witty cuando están instalados.',
+    'Witty es la terminal predeterminada de HorneroOS (emulador independiente acelerado por GPU escrito en V) y recibe la paleta de Hornero mediante Hornero Dynamic con recarga en vivo por SIGUSR2. El mismo motor de apariencia escribe las paletas nativas para Kitty, Alacritty y Ghostty cuando están instalados.',
   miraComoLasAparienciasSe: 'Mirá cómo las apariencias se trasladan a todo el escritorio',
   terminalesSoportadas: 'terminales soportadas',
   horneroRespetaLasConvencionesPropias:
@@ -60,7 +60,7 @@ const es = {
       href: '/themes',
       meta: 'Paletas',
       label: 'Temas y paletas',
-      description: 'Las 25 apariencias que se exportan al formato nativo de Kitty, Alacritty, Ghostty y Witty.',
+      description: 'Las 25 apariencias que se exportan al formato nativo de Witty, Kitty, Alacritty y Ghostty.',
     },
     {
       href: '/desktop',
@@ -97,9 +97,9 @@ const en: Messages = {
   reemplaza: 'Replace',
   por: 'with',
   o: ' or ',
-  kittyConLaPaletaDe: 'Kitty with the Hornero palette',
+  kittyConLaPaletaDe: 'Witty and the Hornero palette engine',
   kittyConservaSuConfiguracionNativa:
-    'Kitty keeps its native configuration and receives Hornero’s generated colors in Kitty’s own format. The same appearance engine writes the matching output for Alacritty, Ghostty, and Witty when they are installed.',
+    'Witty is the default HorneroOS terminal (an independent, GPU-accelerated terminal emulator written in V) and receives Hornero palettes through Hornero Dynamic with SIGUSR2 live reload. The same appearance engine writes native palettes for Kitty, Alacritty, and Ghostty when installed.',
   miraComoLasAparienciasSe: 'See how appearances carry across the desktop',
   terminalesSoportadas: 'supported terminals',
   horneroRespetaLasConvencionesPropias:
@@ -136,7 +136,7 @@ const en: Messages = {
       href: '/themes',
       meta: 'Palettes',
       label: 'Themes & palettes',
-      description: 'All 25 looks that export natively to Kitty, Alacritty, Ghostty, and Witty.',
+      description: 'All 25 looks that export natively to Witty, Kitty, Alacritty, and Ghostty.',
     },
     {
       href: '/desktop',

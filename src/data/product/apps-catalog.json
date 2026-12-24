@@ -7081,8 +7081,8 @@
           "remote": "extra",
           "verified": true,
           "sandboxed": false,
-          "recommended_reason": "Official Arch extra package and default HorneroOS Desktop terminal.",
-          "recommended_reason_es": "Paquete oficial en Arch extra y terminal predeterminada de HorneroOS Desktop."
+          "recommended_reason": "Official Arch extra package and supported optional HorneroOS terminal.",
+          "recommended_reason_es": "Paquete oficial en Arch extra y terminal opcional soportada en HorneroOS."
         }
       ],
       "known_limitations": "",
@@ -13526,7 +13526,7 @@
       ],
       "collections": [],
       "profiles": [],
-      "featured": false,
+      "featured": true,
       "license": "MIT",
       "is_open_source": true,
       "pricing": "free",
@@ -13548,7 +13548,7 @@
         }
       ],
       "known_limitations": "Pending verification on aur.archlinux.org (witty-bin); runs via XWayland on Wayland compositors.",
-      "homepage": "https://witty-terminal.github.io/witty/"
+      "homepage": "https://witty-terminal.github.io/"
     },
     {
       "id": "xournalpp",

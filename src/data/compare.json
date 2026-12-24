@@ -124,8 +124,8 @@
         "en": "Theming"
       },
       "horneroos": {
-        "es": "Hornero Signal + 6 Personalidades Visuales + 5 Modos de Experiencia + Hornero Chromatic (OKLab) sincronizado en Kitty, Alacritty, Ghostty, Witty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.",
-        "en": "Hornero Signal + 6 Visual Personalities + 5 Experience Modes + Hornero Chromatic (OKLab) synced across Kitty, Alacritty, Ghostty, Witty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt."
+        "es": "Hornero Signal + 6 Personalidades Visuales + 5 Modos de Experiencia + Hornero Chromatic (OKLab) sincronizado en Witty, Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.",
+        "en": "Hornero Signal + 6 Visual Personalities + 5 Experience Modes + Hornero Chromatic (OKLab) synced across Witty, Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt."
       },
       "omarchy": {
         "es": "Selector de temas curados para terminal, editor y barra.",

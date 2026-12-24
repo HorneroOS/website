@@ -24,7 +24,7 @@ const es = {
   ): string =>
     `La base diaria sobre Hyprland por defecto (Niri ${v0}): Hornero Shell ${shellVersion} con Personalidades Visuales, Centro de control y horneroctl.`,
   workflows: (_layoutsCount: number, _pluginsCount: number) => [
-    { lead: 'Programá', text: 'en kitty, yazi y btop, con workspaces por proyecto' },
+    { lead: 'Programá', text: 'en Witty, yazi y btop, con workspaces por proyecto' },
     { lead: 'Elegí atmósfera', text: 'entre 6 Personalidades Visuales y layouts con vista previa' },
     { lead: 'Compartí un Nest', text: 'como JSON solo-datos con horneroctl nest apply, sin scripts' },
   ],
@@ -51,7 +51,7 @@ const es = {
     'Sandbox horneroctl agent run --sandbox (bubblewrap + política ABAC), aislamiento systemd (app-models.slice, app-agents.slice, app-studio.slice, app-games.slice), kernels Arch/CachyOS opt-in con 7 perfiles sched-ext/SCX, diagnóstico Secure Boot / TPM / EAC Linux v2 y atribución AI AGENT en Polkit.',
   ecosistemaYChromatic: `${officialPluginsCount} plugins firmados y Hornero Chromatic`,
   ecosistemaYChromaticDesc:
-    `${officialPluginsCount} plugins PluginKit firmados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y temas unificados Hornero Chromatic (OKLab) en Kitty, Alacritty, Ghostty, Witty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.`,
+    `${officialPluginsCount} plugins PluginKit firmados (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) y temas unificados Hornero Chromatic (OKLab) en Witty, Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi y GTK/Qt.`,
   verMatrizComparativa: 'Comparar contra Omarchy, CachyOS, Ryoku, Bazzite y Pop!_OS',
   actualizaciones: 'Actualizaciones',
   lasConsultasDeActualizacionSolo:
@@ -231,7 +231,7 @@ const es = {
           { tone: 'cue', text: 'HORNEROCTL // MANAGED WEBAPPS & TUIS' },
           { tone: 'phosphor', text: '  ● linear       webapp   isolated profile   [ACTIVE]' },
           { tone: 'phosphor', text: '  ● excalidraw   webapp   chromeless window  [ACTIVE]' },
-          { tone: 'phosphor', text: '  ● lazygit      tui      kitty --class tui  [READY]' },
+          { tone: 'phosphor', text: '  ● lazygit      tui      witty --class tui  [READY]' },
           { tone: 'signal', text: '  ● btop         tui      app-monitor.slice  [READY]' },
           { tone: 'muted', text: '  4 entries · horneroctl apps webapp add <url> --name <id>' },
         ],
@@ -287,7 +287,7 @@ const en: Messages = {
   ): string =>
     `The daily base on Hyprland by default (Niri ${v0}): Hornero Shell ${shellVersion} with Visual Personalities, Control Center, and horneroctl.`,
   workflows: (_layoutsCount: number, _pluginsCount: number) => [
-    { lead: 'Code', text: 'in kitty, with yazi and btop, in a workspace per project.' },
+    { lead: 'Code', text: 'in Witty, with yazi and btop, in a workspace per project.' },
     { lead: 'Pick your mood', text: 'from 6 Visual Personalities and swappable layouts with live preview.' },
     { lead: 'Share a Nest', text: 'as data-only JSON with horneroctl nest apply, with zero hidden scripts.' },
   ],
@@ -311,7 +311,7 @@ const en: Messages = {
     'Sandboxed horneroctl agent run --sandbox (bubblewrap + ABAC policy), systemd cgroup slices (app-models.slice, app-agents.slice, app-studio.slice, app-games.slice), opt-in Arch/CachyOS kernels with 7 sched-ext/SCX profiles, read-only Secure Boot / TPM / EAC Linux v2 diagnostics, and AI AGENT Polkit attribution.',
   ecosistemaYChromatic: `${officialPluginsCount} signed plugins & Hornero Chromatic`,
   ecosistemaYChromaticDesc:
-    `${officialPluginsCount} signed PluginKit plugins (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and unified Hornero Chromatic (OKLab) theming across Kitty, Alacritty, Ghostty, Witty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt.`,
+    `${officialPluginsCount} signed PluginKit plugins (hornero-tailscale, hornero-elsewhen, hornero-containers, hornero-ai-usage, hornero-github-stats) and unified Hornero Chromatic (OKLab) theming across Witty, Kitty, Alacritty, Ghostty, WezTerm, tmux, Zellij, VS Code, Firefox, btop, Starship, Rofi, and GTK/Qt.`,
   verMatrizComparativa: 'Compare against Omarchy, CachyOS, Ryoku, Bazzite & Pop!_OS',
   actualizaciones: 'Updates',
   lasConsultasDeActualizacionSolo:
@@ -490,7 +490,7 @@ const en: Messages = {
           { tone: 'cue', text: 'HORNEROCTL // MANAGED WEBAPPS & TUIS' },
           { tone: 'phosphor', text: '  ● linear       webapp   isolated profile   [ACTIVE]' },
           { tone: 'phosphor', text: '  ● excalidraw   webapp   chromeless window  [ACTIVE]' },
-          { tone: 'phosphor', text: '  ● lazygit      tui      kitty --class tui  [READY]' },
+          { tone: 'phosphor', text: '  ● lazygit      tui      witty --class tui  [READY]' },
           { tone: 'signal', text: '  ● btop         tui      app-monitor.slice  [READY]' },
           { tone: 'muted', text: '  4 entries · horneroctl apps webapp add <url> --name <id>' },
         ],

@@ -15,22 +15,22 @@ export const docsApps: Record<string, { id: string; name: string }[]> = {
     { id: 'niri', name: 'Niri' },
   ],
   'applications/terminal': [
+    { id: 'witty', name: 'Witty' },
     { id: 'kitty', name: 'Kitty' },
     { id: 'alacritty', name: 'Alacritty' },
     { id: 'ghostty', name: 'Ghostty' },
-    { id: 'witty', name: 'Witty' },
   ],
   'applications/default-apps': [
+    { id: 'witty', name: 'Witty' },
     { id: 'kitty', name: 'Kitty' },
     { id: 'alacritty', name: 'Alacritty' },
     { id: 'ghostty', name: 'Ghostty' },
-    { id: 'witty', name: 'Witty' },
   ],
   'desktop/appearance': [
+    { id: 'witty', name: 'Witty' },
     { id: 'kitty', name: 'Kitty' },
     { id: 'alacritty', name: 'Alacritty' },
     { id: 'ghostty', name: 'Ghostty' },
-    { id: 'witty', name: 'Witty' },
   ],
   'applications/files': [
     { id: 'yazi', name: 'Yazi' },
@@ -62,7 +62,7 @@ export const docsApps: Record<string, { id: string; name: string }[]> = {
     { id: 'blender', name: 'Blender' },
   ],
   'applications/catalogue': [
-    { id: 'kitty', name: 'Kitty' },
+    { id: 'witty', name: 'Witty' },
     { id: 'btop', name: 'btop' },
     { id: 'cava', name: 'Cava' },
   ],
