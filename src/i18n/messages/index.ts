@@ -17,6 +17,14 @@ const es = {
   },
   usoDiario: `Uso diario · Shell ${shellVersion}`,
   construiTuMundo: 'Construí tu mundo',
+  desktopVisualNightLabel: 'Signal Night',
+  desktopVisualDayLabel: 'Signal Day',
+  desktopVisualNightAlt:
+    'Captura real en vivo 1920x1080 UEFI KVM Wayland del escritorio HorneroOS v0.2.0 en Signal Night',
+  desktopVisualDayAlt:
+    'Captura real en vivo 1920x1080 UEFI KVM Wayland del escritorio HorneroOS v0.2.0 en Signal Day',
+  desktopVisualCaption:
+    'Captura real en VM · sigue el tema activo del sitio (Signal Night / Signal Day)',
   laBaseDeTodasLas: (
     v0: string | number | null | undefined,
     _v1: string | number | null | undefined,
@@ -326,6 +334,14 @@ const en: Messages = {
   },
   usoDiario: `Everyday use · Shell ${shellVersion}`,
   construiTuMundo: 'Build your world',
+  desktopVisualNightLabel: 'Signal Night',
+  desktopVisualDayLabel: 'Signal Day',
+  desktopVisualNightAlt:
+    'Real live 1920x1080 UEFI KVM Wayland capture of the HorneroOS v0.2.0 desktop in Signal Night',
+  desktopVisualDayAlt:
+    'Real live 1920x1080 UEFI KVM Wayland capture of the HorneroOS v0.2.0 desktop in Signal Day',
+  desktopVisualCaption:
+    'Real VM capture · follows the active site theme (Signal Night / Signal Day)',
   laBaseDeTodasLas: (
     v0: string | number | null | undefined,
     _v1: string | number | null | undefined,

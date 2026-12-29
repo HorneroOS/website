@@ -74,6 +74,22 @@ const MOCK_STATS_PAYLOAD = JSON.stringify({
     popularity: 0.19,
     month: 202611,
   },
+  history: {
+    mediaDaily: Array.from({ length: 30 }, (_, i) => {
+      const d = new Date(Date.UTC(2026, 11, 10) - (29 - i) * 86400000).toISOString().slice(0, 10);
+      const iso = i % 5 === 0 ? 3 : i % 3 === 0 ? 1 : 0;
+      const vm = i % 4 === 0 ? 2 : i % 7 === 0 ? 1 : 0;
+      return { date: d, iso, vm, total: iso + vm };
+    }),
+    releasesTimeline: [
+      { date: '2026-09-14', total: 89, byRepo: { greeter: 89 }, releases: 1 },
+      { date: '2026-09-15', total: 15, byRepo: { hornero: 15 }, releases: 1 },
+      { date: '2026-10-04', total: 42, byRepo: { hornero: 42 }, releases: 3 },
+      { date: '2026-11-19', total: 18, byRepo: { hornero: 18 }, releases: 2 },
+      { date: '2026-12-03', total: 46, byRepo: { hornero: 46 }, releases: 2 },
+    ],
+    releasesByRepo: { hornero: 121, greeter: 89, shell: 0, config: 0, installer: 0, plugins: 0 },
+  },
   privacy: {
     cookies: false,
     clientAnalytics: false,

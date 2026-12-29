@@ -3,11 +3,19 @@ import { list, put } from '@vercel/blob';
 
 export type DownloadBucket = 'iso' | 'vm';
 
+export interface MediaDailyPoint {
+  date: string;
+  iso: number;
+  vm: number;
+  total: number;
+}
+
 export interface MediaDownloadStats {
   iso: number;
   vm: number;
   total: number;
   last30Days: number;
+  daily: MediaDailyPoint[];
   store: 'upstash' | 'vercel-blob' | 'unconfigured';
 }
 
@@ -126,7 +134,7 @@ export async function recordDownload(bucket: DownloadBucket, request: Request): 
           [
             ['INCR', `hornero:dl:total:${bucket}`],
             ['INCR', `hornero:dl:day:${day}:${bucket}`],
-            ['EXPIRE', `hornero:dl:day:${day}:${bucket}`, 60 * 60 * 24 * 45],
+            ['EXPIRE', `hornero:dl:day:${day}:${bucket}`, 60 * 60 * 24 * 180],
           ],
           1500,
         );
@@ -160,9 +168,9 @@ export async function recordDownload(bucket: DownloadBucket, request: Request): 
 
 export async function readDownloadStats(): Promise<MediaDownloadStats> {
   const now = new Date();
-  const recentDays: string[] = [];
-  for (let i = 0; i < 30; i += 1) {
-    recentDays.push(utcDayString(new Date(now.getTime() - i * DAY_MS)));
+  const chronologicalDays: string[] = [];
+  for (let i = 29; i >= 0; i -= 1) {
+    chronologicalDays.push(utcDayString(new Date(now.getTime() - i * DAY_MS)));
   }
 
   const upstash = getUpstashConfig();
@@ -172,7 +180,7 @@ export async function readDownloadStats(): Promise<MediaDownloadStats> {
         ['GET', 'hornero:dl:total:iso'],
         ['GET', 'hornero:dl:total:vm'],
       ];
-      for (const day of recentDays) {
+      for (const day of chronologicalDays) {
         commands.push(['GET', `hornero:dl:day:${day}:iso`]);
         commands.push(['GET', `hornero:dl:day:${day}:vm`]);
       }
@@ -180,18 +188,25 @@ export async function readDownloadStats(): Promise<MediaDownloadStats> {
       const iso = Number(results[0]?.result ?? 0) || 0;
       const vm = Number(results[1]?.result ?? 0) || 0;
       let last30Days = 0;
-      for (let i = 2; i < results.length; i += 1) {
-        last30Days += Number(results[i]?.result ?? 0) || 0;
-      }
-      return { iso, vm, total: iso + vm, last30Days, store: 'upstash' };
+      const daily: MediaDailyPoint[] = chronologicalDays.map((date, idx) => {
+        const dayIso = Number(results[2 + idx * 2]?.result ?? 0) || 0;
+        const dayVm = Number(results[2 + idx * 2 + 1]?.result ?? 0) || 0;
+        const dayTotal = dayIso + dayVm;
+        last30Days += dayTotal;
+        return { date, iso: dayIso, vm: dayVm, total: dayTotal };
+      });
+      return { iso, vm, total: iso + vm, last30Days, daily, store: 'upstash' };
     } catch {
-      return { iso: 0, vm: 0, total: 0, last30Days: 0, store: 'upstash' };
+      return { iso: 0, vm: 0, total: 0, last30Days: 0, daily: [], store: 'upstash' };
     }
   }
 
   if (process.env.BLOB_READ_WRITE_TOKEN) {
     try {
-      const recentSet = new Set(recentDays);
+      const dailyMap = new Map<string, { iso: number; vm: number }>();
+      for (const day of chronologicalDays) {
+        dailyMap.set(day, { iso: 0, vm: 0 });
+      }
       let iso = 0;
       let vm = 0;
       let last30Days = 0;
@@ -207,21 +222,33 @@ export async function readDownloadStats(): Promise<MediaDownloadStats> {
           const day = parts[3];
           if (bucket === 'iso') {
             iso += 1;
-            if (day && recentSet.has(day)) last30Days += 1;
+            const entry = day ? dailyMap.get(day) : undefined;
+            if (entry) {
+              entry.iso += 1;
+              last30Days += 1;
+            }
           } else if (bucket === 'vm') {
             vm += 1;
-            if (day && recentSet.has(day)) last30Days += 1;
+            const entry = day ? dailyMap.get(day) : undefined;
+            if (entry) {
+              entry.vm += 1;
+              last30Days += 1;
+            }
           }
         }
         cursor = page.hasMore ? page.cursor : undefined;
         pages += 1;
       } while (cursor && pages < 50);
 
-      return { iso, vm, total: iso + vm, last30Days, store: 'vercel-blob' };
+      const daily: MediaDailyPoint[] = chronologicalDays.map((date) => {
+        const entry = dailyMap.get(date) ?? { iso: 0, vm: 0 };
+        return { date, iso: entry.iso, vm: entry.vm, total: entry.iso + entry.vm };
+      });
+      return { iso, vm, total: iso + vm, last30Days, daily, store: 'vercel-blob' };
     } catch {
-      return { iso: 0, vm: 0, total: 0, last30Days: 0, store: 'vercel-blob' };
+      return { iso: 0, vm: 0, total: 0, last30Days: 0, daily: [], store: 'vercel-blob' };
     }
   }
 
-  return { iso: 0, vm: 0, total: 0, last30Days: 0, store: 'unconfigured' };
+  return { iso: 0, vm: 0, total: 0, last30Days: 0, daily: [], store: 'unconfigured' };
 }

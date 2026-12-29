@@ -366,6 +366,43 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
             <MaturityMeter maturity={item.maturity} locale={locale} />
           </div>
           <p class="channel-summary">{item.summary}</p>
+          {item.id === 'desktop' && (
+            <figure class="channel-stage">
+              <div class="channel-stage-strip">
+                <span class="monitor-leds" aria-hidden="true">
+                  <i class="led-amber"></i>
+                  <i class="led-celeste"></i>
+                  <i class="led-gold"></i>
+                </span>
+                <span class="channel-stage-id">
+                  CH 01 // HYPRLAND<span class="strip-detail"> · 1080P KVM</span>
+                </span>
+                <span class="channel-stage-mode desktop-shot-dark">{m.desktopVisualNightLabel}</span>
+                <span class="channel-stage-mode desktop-shot-light">{m.desktopVisualDayLabel}</span>
+              </div>
+              <div class="channel-stage-frame">
+                <img
+                  class="desktop-shot-dark"
+                  src="/captures/showcase/vm-desktop-night-1080p.webp"
+                  alt={m.desktopVisualNightAlt}
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  class="desktop-shot-light"
+                  src="/captures/showcase/vm-desktop-day-1080p.webp"
+                  alt={m.desktopVisualDayAlt}
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption class="channel-stage-caption">{m.desktopVisualCaption}</figcaption>
+            </figure>
+          )}
           <div class="channel-work">
             <h4>{m.flujosDeTrabajo}</h4>
             <ul role="list">
@@ -1142,8 +1179,104 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
 
   .channels-grid > .channel-card:first-child {
     grid-row: span 2;
-    align-content: space-between;
-    background: linear-gradient(180deg, color-mix(in srgb, var(--signal) 5%, var(--surface)) 0%, var(--surface) 42%);
+    grid-template-rows: auto auto 1fr auto;
+    align-content: start;
+    background: var(--panel);
+  }
+
+  .channel-stage {
+    display: grid;
+    align-self: center;
+    gap: 0.45rem;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .channel-stage-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.4rem 0.65rem;
+    padding: 0.42rem 0.7rem;
+    border: 1px solid var(--rule-strong);
+    border-bottom: 0;
+    border-radius: var(--radius-small) var(--radius-small) 0 0;
+    background: var(--sunken);
+    color: var(--ink-muted);
+    font: 500 0.68rem var(--font-mono);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .channel-stage-id {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--ink);
+  }
+
+  .channel-stage-mode {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--cue);
+  }
+
+  .channel-stage-frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    margin-top: -0.45rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 0 0 var(--radius-small) var(--radius-small);
+    background: var(--sunken);
+    overflow: hidden;
+  }
+
+  .channel-stage-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .channel-stage-caption {
+    color: var(--ink-muted);
+    font: 500 0.72rem/1.4 var(--font-mono);
+  }
+
+  .desktop-shot-dark {
+    display: block;
+  }
+
+  .desktop-shot-light {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-color-mode='dark'])) .desktop-shot-dark {
+      display: none;
+    }
+
+    :global(:root:not([data-color-mode='dark'])) .desktop-shot-light {
+      display: block;
+    }
+  }
+
+  :global(:root[data-color-mode='light']) .desktop-shot-dark {
+    display: none;
+  }
+
+  :global(:root[data-color-mode='light']) .desktop-shot-light {
+    display: block;
+  }
+
+  @media (max-width: 480px) {
+    .channel-stage-strip {
+      font-size: 0.64rem;
+      padding-inline: 0.55rem;
+    }
+
+    .strip-detail {
+      display: none;
+    }
   }
 
   .channel-card {
@@ -1596,6 +1729,7 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
 
     .channels-grid > .channel-card:first-child {
       grid-row: auto;
+      grid-template-rows: auto;
     }
   }
 
