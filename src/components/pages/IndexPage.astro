@@ -12,6 +12,7 @@ import FaqList from '../../components/FaqList.astro';
 import PixelArt from '../../components/PixelArt.astro';
 import CyberTerminalDeck from '../../components/CyberTerminalDeck.astro';
 import PersonalityExplorer from '../../components/PersonalityExplorer.astro';
+import AppLogo from '../../components/AppLogo.astro';
 import InternalRef from '../InternalRef.astro';
 import download from '../../data/download.json';
 import { faqItems } from '../../data/why';
@@ -533,6 +534,63 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
         </div>
       </div>
     </div>
+  </section>
+
+  {/* Band 5b, Featured Projects of HorneroOS */}
+  <section class="section featured-projects" id="featured-projects" aria-labelledby="featured-projects-title">
+    <header class="section-head">
+      <p class="eyebrow">
+        <b>{m.featuredProjects.eyebrow}</b>
+        <span>{m.featuredProjects.eyebrowSub}</span>
+      </p>
+      <h2 id="featured-projects-title">{m.featuredProjects.title}</h2>
+      <p>{m.featuredProjects.lede}</p>
+    </header>
+
+    <div class="featured-bento">
+      {m.featuredProjects.items.map((item) => (
+        <article class="featured-bento-card cyber-bezel" id={`home-${item.id}`}>
+          <div class="featured-bento-head">
+            <AppLogo id={item.logoId} name={item.name} />
+            <div class="featured-bento-title">
+              <p class="eyebrow">
+                <b>{item.channel}</b>
+                <span>{item.meta}</span>
+              </p>
+              <h3>{item.title}</h3>
+            </div>
+          </div>
+          <p class="featured-bento-summary">{item.summary}</p>
+          <div class="cmd-block featured-bento-cmd">
+            <pre tabindex="0"><code>{item.installCmd}</code></pre>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-text={item.installCmd}
+              data-label-copy={m.terminalDeck.copyLabel}
+              data-label-copied={m.terminalDeck.copiedLabel}
+              aria-label={item.copyAria}
+            >
+              {m.terminalDeck.copyLabel}
+            </button>
+          </div>
+          <div class="featured-bento-actions">
+            <a class="cta primary" href={item.siteUrl} rel="noopener noreferrer" target="_blank">
+              {item.ctaSite} <span aria-hidden="true">↗</span>
+            </a>
+            <a class="cta secondary" href={item.repoUrl} rel="noopener noreferrer" target="_blank">
+              {item.ctaRepo} <span aria-hidden="true">↗</span>
+            </a>
+            <InternalRef href={L(item.detailHref)}>{item.detailLabel}</InternalRef>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="section-foot">
+      <InternalRef href={L('/apps#featured-projects')}>{m.featuredProjects.ctaCatalog}</InternalRef>
+      <InternalRef href={L('/terminals#featured-witty')}>{m.featuredProjects.ctaTerminals}</InternalRef>
+    </p>
   </section>
 
   {/* Band 6, Adopt or Try + Organizations */}
@@ -1365,6 +1423,62 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
     gap: 0.5rem 1.35rem;
   }
 
+  /* ------------------------------------------------ featured projects --- */
+  .featured-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: stretch;
+  }
+
+  .featured-bento-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+    padding: clamp(1rem, 2vw, 1.35rem);
+    border: 1px solid var(--rule-strong);
+    border-top: 2px solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .featured-bento-head {
+    --app-logo-size: 2.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .featured-bento-title {
+    display: grid;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .featured-bento-title h3 {
+    font-size: var(--step-2);
+  }
+
+  .featured-bento-summary {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .featured-bento-cmd {
+    margin-top: auto;
+  }
+
+  .featured-bento-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
   /* ------------------------------------------------------------- get --- */
   .journey {
     display: grid;
@@ -1475,7 +1589,8 @@ const description = m.horneroosEsUnaEstacionDe(releaseVersion);
   @media (max-width: 960px) {
     .channels-grid,
     .modes-profiles-grid,
-    .world {
+    .world,
+    .featured-bento {
       grid-template-columns: 1fr;
     }
 
