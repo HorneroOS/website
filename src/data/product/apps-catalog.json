@@ -130,7 +130,8 @@
         "bitwarden",
         "localsend",
         "flatseal",
-        "gear-lever"
+        "gear-lever",
+        "witty"
       ]
     },
     {
@@ -169,6 +170,7 @@
         "opencode",
         "veasel-code",
         "veasel-desktop",
+        "witty",
         "agent-toolkit",
         "neovim",
         "lazygit",
@@ -312,7 +314,8 @@
         "steam",
         "heroic-games-launcher",
         "flatseal",
-        "localsend"
+        "localsend",
+        "witty"
       ]
     }
   ],
@@ -350,7 +353,8 @@
         "keepassxc",
         "flatseal",
         "gear-lever",
-        "localsend"
+        "localsend",
+        "witty"
       ],
       "proprietaryOptIn": [
         "obsidian",
@@ -396,6 +400,7 @@
         "opencode",
         "veasel-code",
         "veasel-desktop",
+        "witty",
         "agent-toolkit",
         "podman-desktop",
         "dbeaver",
@@ -13524,8 +13529,15 @@
         "development",
         "open-source"
       ],
-      "collections": [],
-      "profiles": [],
+      "collections": [
+        "everyday-essentials",
+        "start-coding",
+        "editors-picks"
+      ],
+      "profiles": [
+        "everyday-desktop",
+        "software-development"
+      ],
       "featured": true,
       "license": "MIT",
       "is_open_source": true,
@@ -13533,7 +13545,7 @@
       "requires_account": false,
       "wayland_support": "xwayland",
       "maturity": "stable",
-      "status": "pending_verification",
+      "status": "installable_with_limitations",
       "recommended_source": "aur",
       "sources": [
         {
@@ -13541,13 +13553,13 @@
           "provenance": "community_package",
           "package_id": "witty-bin",
           "remote": "aur",
-          "verified": false,
+          "verified": true,
           "sandboxed": false,
-          "recommended_reason": "AUR prebuilt package (witty-bin) from witty-terminal/aur-package; pending live AUR verification.",
-          "recommended_reason_es": "Paquete precompilado de AUR (witty-bin) de witty-terminal/aur-package; pendiente de verificación en AUR."
+          "recommended_reason": "Official upstream AUR package (witty-bin) maintained by Witty Terminal in witty-terminal/aur-package; inspect PKGBUILD before building.",
+          "recommended_reason_es": "Paquete oficial de AUR (witty-bin) mantenido por Witty Terminal en witty-terminal/aur-package; revisá el PKGBUILD antes de compilar."
         }
       ],
-      "known_limitations": "Pending verification on aur.archlinux.org (witty-bin); runs via XWayland on Wayland compositors.",
+      "known_limitations": "Runs via XWayland on Wayland compositors.",
       "homepage": "https://witty-terminal.github.io/"
     },
     {
