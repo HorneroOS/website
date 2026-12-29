@@ -11,7 +11,7 @@
  * prefers-reduced-motion pass. No screenshots, no invented metrics.
  *
  * Usage: npm run build && node scripts/verify-ui.mjs [--routes /,/en/]
- * Chromium: CHROME=/usr/bin/chromium (same convention as build-og.mjs).
+ * Use Puppeteer's browser by default. Set CHROME to override the executable.
  */
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -105,7 +105,7 @@ await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const base = `http://127.0.0.1:${server.address().port}`;
 
 const browser = await puppeteer.launch({
-  executablePath: process.env.CHROME || '/usr/bin/chromium',
+  executablePath: process.env.CHROME || undefined,
   args: ['--no-sandbox', '--disable-dev-shm-usage'],
 });
 
