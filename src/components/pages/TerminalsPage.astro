@@ -102,6 +102,85 @@ const installInfo = (terminal: (typeof terminals)[number]) => {
     </div>
   </section>
 
+  <section class="terminal-featured section" id="featured-witty" aria-labelledby="featured-witty-title">
+    <div class="featured-witty-card">
+      <div class="featured-witty-head">
+        <AppLogo id="witty" name="Witty" />
+        <div class="featured-witty-heading">
+          <p class="eyebrow">
+            <b>{m.featuredWitty.eyebrow}</b>
+            <span>{m.featuredWitty.eyebrowMeta}</span>
+          </p>
+          <h2 id="featured-witty-title">{m.featuredWitty.title}</h2>
+          <p class="featured-witty-sub">{m.featuredWitty.subtitle}</p>
+        </div>
+      </div>
+
+      <div class="featured-witty-badges">
+        <span class="witty-pill witty-pill-default">{m.featuredWitty.badgeDefault}</span>
+        <span class="witty-pill witty-pill-cue">{m.featuredWitty.badgeRuntime}</span>
+        <span class="witty-pill">{m.featuredWitty.badgeLicense}</span>
+      </div>
+
+      <p class="featured-witty-overview">{m.featuredWitty.overview}</p>
+
+      <div class="featured-witty-commands">
+        <div>
+          <span class="config-label">{m.featuredWitty.installAurLabel}</span>
+          <div class="cmd-block">
+            <pre tabindex="0"><code>{m.featuredWitty.installAurCmd}</code></pre>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-text={m.featuredWitty.installAurCmd}
+              data-label-copy={m.copiar}
+              data-label-copied={m.copiado}
+              aria-label={m.copiarComando(m.featuredWitty.installAurLabel)}
+            >
+              {m.copiar}
+            </button>
+          </div>
+        </div>
+        <div>
+          <span class="config-label">{m.featuredWitty.installStoreLabel}</span>
+          <div class="cmd-block">
+            <pre tabindex="0"><code>{m.featuredWitty.installStoreCmd}</code></pre>
+            <button
+              type="button"
+              class="copy-btn"
+              data-copy-text={m.featuredWitty.installStoreCmd}
+              data-label-copy={m.copiar}
+              data-label-copied={m.copiado}
+              aria-label={m.copiarComando(m.featuredWitty.installStoreLabel)}
+            >
+              {m.copiar}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="featured-witty-actions">
+        <a
+          class="cta primary"
+          href="https://witty-terminal.github.io"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {m.featuredWitty.ctaSite} <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          class="cta secondary"
+          href="https://github.com/witty-terminal/witty"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {m.featuredWitty.ctaRepo} <span aria-hidden="true">↗</span>
+        </a>
+        <InternalRef href={L('/apps#featured-witty')}>{m.featuredWitty.ctaApps}</InternalRef>
+      </div>
+    </div>
+  </section>
+
   <section class="terminal-field section" aria-labelledby="terminal-field-title">
     <div class="field-heading">
       <div>
@@ -123,6 +202,17 @@ const installInfo = (terminal: (typeof terminals)[number]) => {
               <span class="terminal-role">
                 {terminal.role === 'default' ? m.eleccionDeFabrica : m.alternativaSoportada}
               </span>
+              {terminal.id === 'witty' && (
+                <p class="terminal-external-links">
+                  <a href="https://witty-terminal.github.io" rel="noopener noreferrer" target="_blank">
+                    {m.featuredWitty.siteLinkLabel} <span aria-hidden="true">↗</span>
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a href="https://github.com/witty-terminal/witty" rel="noopener noreferrer" target="_blank">
+                    {m.featuredWitty.repoLinkLabel} <span aria-hidden="true">↗</span>
+                  </a>
+                </p>
+              )}
             </div>
           </div>
           <p>{terminal.detail}</p>
@@ -321,6 +411,91 @@ const installInfo = (terminal: (typeof terminals)[number]) => {
   .proof-copy :global(a[data-internal-ref]) {
     margin-top: 1.1rem;
   }
+  .terminal-featured {
+    padding-block: 0 clamp(2rem, 4vw, 3.25rem);
+  }
+  .featured-witty-card {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.1rem, 2.2vw, 1.5rem);
+    border: 1px solid var(--rule-strong);
+    border-top: 2px solid var(--signal);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .featured-witty-head {
+    --app-logo-size: 3rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    min-width: 0;
+  }
+  .featured-witty-heading {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .featured-witty-heading h2 {
+    margin: 0;
+    font-size: var(--step-2);
+  }
+  .featured-witty-sub {
+    margin: 0;
+    max-width: 68ch;
+    color: var(--ink-muted);
+  }
+  .featured-witty-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .witty-pill {
+    padding: 0.18rem 0.52rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius-small);
+    background: var(--sunken);
+    color: var(--ink-muted);
+    font: 600 0.72rem var(--font-mono);
+  }
+  .witty-pill-default {
+    border-color: var(--phosphor);
+    background: var(--phosphor-well);
+    color: var(--on-phosphor-well);
+  }
+  .witty-pill-cue {
+    border-color: var(--cue);
+    background: var(--cue-well);
+    color: var(--on-cue-well);
+  }
+  .featured-witty-overview {
+    margin: 0;
+    max-width: 78ch;
+    color: var(--ink);
+    line-height: 1.58;
+  }
+  .featured-witty-commands {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .featured-witty-commands > div {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .featured-witty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+  }
+  .terminal-external-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
+    font: 500 0.76rem var(--font-mono);
+  }
   .terminal-field {
     padding-block: clamp(2rem, 6vw, 5rem);
     border-block: 1px solid var(--rule);
@@ -489,6 +664,9 @@ const installInfo = (terminal: (typeof terminals)[number]) => {
     font-size: 0.78rem;
   }
   @media (max-width: 800px) {
+    .featured-witty-commands {
+      grid-template-columns: 1fr;
+    }
     .terminal-intro {
       grid-template-columns: 1fr;
       align-items: start;

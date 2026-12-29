@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageNextSteps from '../../components/PageNextSteps.astro';
+import AppLogo from '../../components/AppLogo.astro';
 import { appsCatalog, pins, short } from '../../data/product';
 import { localizePath, type Locale } from '../../i18n/ui';
 import { messages } from '../../i18n/messages/apps';
@@ -105,91 +106,75 @@ const appsStructuredData = {
     </dl>
   </section>
 
-  <section class="section featured-spotlight" id="featured-veasel" aria-labelledby="featured-veasel-title">
+  <section class="section featured-spotlight" id="featured-projects" aria-labelledby="featured-projects-title">
     <header class="section-head-compact">
       <p class="eyebrow">
-        <b>{m.featuredVeasel.eyebrow}</b>
-        <span>{m.featuredVeasel.eyebrowMeta}</span>
+        <b>{m.featuredProjects.eyebrow}</b>
+        <span>{m.featuredProjects.eyebrowMeta}</span>
       </p>
-      <h2 id="featured-veasel-title">{m.featuredVeasel.title}</h2>
-      <p class="muted-copy">{m.featuredVeasel.subtitle}</p>
+      <h2 id="featured-projects-title">{m.featuredProjects.title}</h2>
+      <p class="muted-copy">{m.featuredProjects.subtitle}</p>
     </header>
 
-    <div class="featured-bento">
-      <article class="featured-lead">
-        <div class="featured-badges">
-          <span class="prov-pill">{m.featuredVeasel.badgeFeatured}</span>
-          <span class="meta-pill meta-sandbox">{m.featuredVeasel.badgeRuntime}</span>
-          <span class="meta-pill">{m.featuredVeasel.badgePackages}</span>
-        </div>
-
-        <p class="featured-overview">{m.featuredVeasel.overview}</p>
-
-        <div class="featured-commands">
-          <div class="featured-cmd-item">
-            <span class="featured-cmd-label">{m.featuredVeasel.installAurLabel}</span>
-            <div class="cmd-wrap">
-              <code tabindex="0">{m.featuredVeasel.installAurCmd}</code>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy-text={m.featuredVeasel.installAurCmd}
-                data-label-copy={m.copyLabel}
-                data-label-copied={m.copiedLabel}
-                aria-label={m.copyAria(m.featuredVeasel.installAurLabel)}
-              >
-                {m.copyLabel}
-              </button>
+    <div class="featured-projects-grid">
+      {m.featuredProjects.projects.map((project) => (
+        <article class="featured-project-card" id={project.id} aria-labelledby={project.headingId}>
+          <header class="featured-project-head">
+            <AppLogo id={project.logoId} name={project.logoName} />
+            <div class="featured-project-title">
+              <p class="featured-project-kicker">{project.kicker}</p>
+              <h3 id={project.headingId}>{project.title}</h3>
             </div>
+          </header>
+
+          <div class="featured-badges">
+            <span class="prov-pill">{project.badgePrimary}</span>
+            <span class="meta-pill meta-cue">{project.badgeSecondary}</span>
+            <span class="meta-pill">{project.badgeTertiary}</span>
           </div>
 
-          <div class="featured-cmd-item">
-            <span class="featured-cmd-label">{m.featuredVeasel.installStoreLabel}</span>
-            <div class="cmd-wrap">
-              <code tabindex="0">{m.featuredVeasel.installStoreCmd}</code>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy-text={m.featuredVeasel.installStoreCmd}
-                data-label-copy={m.copyLabel}
-                data-label-copied={m.copiedLabel}
-                aria-label={m.copyAria(m.featuredVeasel.installStoreLabel)}
-              >
-                {m.copyLabel}
-              </button>
-            </div>
+          <p class="featured-overview">{project.overview}</p>
+
+          <dl class="featured-specs">
+            {project.specs.map((spec) => (
+              <div class="featured-spec-row">
+                <dt>{spec.label}</dt>
+                <dd>{spec.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div class="featured-commands">
+            {project.commands.map((cmd) => (
+              <div class="featured-cmd-item">
+                <span class="featured-cmd-label">{cmd.label}</span>
+                <div class="cmd-wrap">
+                  <code tabindex="0">{cmd.command}</code>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy-text={cmd.command}
+                    data-label-copy={m.copyLabel}
+                    data-label-copied={m.copiedLabel}
+                    aria-label={m.copyAria(cmd.ariaTarget)}
+                  >
+                    {m.copyLabel}
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
 
-        <div class="featured-actions">
-          <a
-            class="cta primary"
-            href="https://www.veasel.dev"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {m.featuredVeasel.ctaSite} <span aria-hidden="true">↗</span>
-          </a>
-          <a
-            class="cta secondary"
-            href="https://github.com/veasel-labs/veasel"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            {m.featuredVeasel.ctaRepo} <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </article>
-
-      <div class="featured-cards">
-        {m.featuredVeasel.highlights.map((item) => (
-          <article class="featured-card">
-            <span class="featured-card-tag">{item.tag}</span>
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
-          </article>
-        ))}
-      </div>
+          <div class="featured-actions">
+            <a class="cta primary" href={project.siteUrl} rel="noopener noreferrer" target="_blank">
+              {project.ctaSite} <span aria-hidden="true">↗</span>
+            </a>
+            <a class="cta secondary" href={project.repoUrl} rel="noopener noreferrer" target="_blank">
+              {project.ctaRepo} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
@@ -677,30 +662,58 @@ const appsStructuredData = {
     color: var(--ink-muted);
   }
 
-  .featured-bento {
+  .featured-projects-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.15rem;
     align-items: stretch;
   }
 
-  .featured-lead,
-  .featured-card,
-  .featured-cards,
+  .featured-project-card,
+  .featured-project-title,
+  .featured-specs,
+  .featured-spec-row,
   .featured-commands,
   .featured-cmd-item {
     min-width: 0;
   }
 
-  .featured-lead {
+  .featured-project-card {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.95rem;
     padding: 1.25rem;
     border: 1px solid var(--rule-strong);
     border-top: 2px solid var(--signal);
     border-radius: var(--radius);
     background: var(--panel);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .featured-project-head {
+    --app-logo-size: 2.85rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .featured-project-title {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .featured-project-kicker {
+    margin: 0;
+    color: var(--ink-muted);
+    font: 500 0.72rem var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .featured-project-title h3 {
+    margin: 0;
+    font-size: var(--step-1);
+    line-height: 1.15;
   }
 
   .featured-badges {
@@ -710,11 +723,48 @@ const appsStructuredData = {
     align-items: center;
   }
 
+  .meta-cue {
+    border-color: var(--cue);
+    background: var(--cue-well);
+    color: var(--on-cue-well);
+  }
+
   .featured-overview {
     margin: 0;
     color: var(--ink);
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     line-height: 1.55;
+  }
+
+  .featured-specs {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .featured-spec-row {
+    display: grid;
+    grid-template-columns: minmax(6.2rem, auto) minmax(0, 1fr);
+    gap: 0.35rem 0.9rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.85rem;
+  }
+
+  .featured-spec-row dt {
+    color: var(--ink-muted);
+    font: 600 0.72rem var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    align-self: baseline;
+  }
+
+  .featured-spec-row dd {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
   }
 
   .featured-commands {
@@ -740,42 +790,6 @@ const appsStructuredData = {
     flex-wrap: wrap;
     gap: 0.65rem;
     padding-top: 0.35rem;
-  }
-
-  .featured-cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.85rem;
-  }
-
-  .featured-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    padding: 1rem 1.05rem;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    background: var(--panel);
-  }
-
-  .featured-card-tag {
-    color: var(--cue);
-    font: 600 0.7rem var(--font-mono);
-    letter-spacing: 0.04em;
-    overflow-wrap: anywhere;
-  }
-
-  .featured-card h3 {
-    margin: 0;
-    font-size: var(--step-0);
-    line-height: 1.25;
-  }
-
-  .featured-card p {
-    margin: 0;
-    color: var(--ink-muted);
-    font-size: 0.88rem;
-    line-height: 1.5;
   }
 
   .capture-grid {
@@ -1269,7 +1283,7 @@ const appsStructuredData = {
   }
 
   @media (max-width: 960px) {
-    .featured-bento,
+    .featured-projects-grid,
     .capture-grid,
     .controls-top {
       grid-template-columns: 1fr;
@@ -1297,12 +1311,13 @@ const appsStructuredData = {
   }
 
   @media (max-width: 600px) {
-    .featured-cards {
-      grid-template-columns: 1fr;
+    .featured-project-card {
+      padding: 1rem;
     }
 
-    .featured-lead {
-      padding: 1rem;
+    .featured-spec-row {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
     }
   }
 </style>

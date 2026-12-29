@@ -506,6 +506,32 @@ const experienceActive = experienceGroups.some((g) => linksActive(g.links));
             {footerExploreLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
           </ul>
         </nav>
+        <nav aria-labelledby="footer-featured">
+          <h2 id="footer-featured">{t(locale, 'footerFeatured')}</h2>
+          <ul>
+            <li>
+              <a href="https://veasel.dev" rel="noopener noreferrer" target="_blank">
+                Veasel <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://witty-terminal.github.io" rel="noopener noreferrer" target="_blank">
+                Witty Terminal <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/veasel-labs/veasel" rel="noopener noreferrer" target="_blank">
+                {t(locale, 'footerVeaselRepo')} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/witty-terminal/witty" rel="noopener noreferrer" target="_blank">
+                {t(locale, 'footerWittyRepo')} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li><a href={L('/apps#featured-projects')}>{t(locale, 'footerFeaturedShowcase')}</a></li>
+          </ul>
+        </nav>
         <nav aria-labelledby="footer-community">
           <h2 id="footer-community">{t(locale, 'footerCommunity')}</h2>
           <ul>

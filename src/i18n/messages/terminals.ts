@@ -55,6 +55,27 @@ const es = {
   copiar: 'Copiar',
   copiado: 'Copiado',
   copiarComando: (v0: string): string => `Copiar comando para ${v0}`,
+  featuredWitty: {
+    eyebrow: 'Proyecto destacado · Terminal por defecto',
+    eyebrowMeta: 'V-native · GPU + SIMD VT · MIT',
+    title: 'Witty Terminal',
+    subtitle:
+      'Emulador de terminal predeterminado de HorneroOS escrito en V con aceleración por GPU, parser VT SIMD y protocolo gráfico de Kitty',
+    overview:
+      'Witty sincroniza su apariencia en vivo mediante Hornero Dynamic: escribe las paletas en ~/.config/witty/themes/ y recarga los colores por SIGUSR2 sin reiniciar sesiones. Se distribuye bajo licencia MIT en el paquete AUR oficial witty-bin.',
+    badgeDefault: 'Terminal por defecto',
+    badgeRuntime: 'V-native · SIMD VT · GPU',
+    badgeLicense: 'MIT · Kitty graphics',
+    installAurLabel: 'Arch / AUR',
+    installAurCmd: 'yay -S witty-bin',
+    installStoreLabel: 'Hornero Apps CLI',
+    installStoreCmd: 'horneroctl store install witty',
+    ctaSite: 'Visitar witty-terminal.github.io',
+    ctaRepo: 'Ver en GitHub',
+    ctaApps: 'Ver ficha en Hornero Apps',
+    siteLinkLabel: 'witty-terminal.github.io',
+    repoLinkLabel: 'GitHub',
+  },
   nextSteps: [
     {
       href: '/themes',
@@ -131,6 +152,27 @@ const en: Messages = {
   copiar: 'Copy',
   copiado: 'Copied',
   copiarComando: (v0: string): string => `Copy command for ${v0}`,
+  featuredWitty: {
+    eyebrow: 'Featured project · Default terminal',
+    eyebrowMeta: 'V-native · GPU + SIMD VT · MIT',
+    title: 'Witty Terminal',
+    subtitle:
+      'Default HorneroOS terminal emulator written in V with GPU acceleration, SIMD VT parsing, and Kitty graphics protocol',
+    overview:
+      'Witty integrates directly with Hornero Dynamic: palettes are written to ~/.config/witty/themes/ and reloaded live via SIGUSR2 without restarting sessions. Distributed under the MIT license via the official AUR package witty-bin.',
+    badgeDefault: 'Default terminal',
+    badgeRuntime: 'V-native · SIMD VT · GPU',
+    badgeLicense: 'MIT · Kitty graphics',
+    installAurLabel: 'Arch / AUR',
+    installAurCmd: 'yay -S witty-bin',
+    installStoreLabel: 'Hornero Apps CLI',
+    installStoreCmd: 'horneroctl store install witty',
+    ctaSite: 'Visit witty-terminal.github.io',
+    ctaRepo: 'View on GitHub',
+    ctaApps: 'Details in Hornero Apps',
+    siteLinkLabel: 'witty-terminal.github.io',
+    repoLinkLabel: 'GitHub',
+  },
   nextSteps: [
     {
       href: '/themes',
