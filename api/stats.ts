@@ -1,6 +1,14 @@
 import download from '../src/data/download.json' with { type: 'json' };
 import playground from '../src/data/playground.json' with { type: 'json' };
 import { readDownloadStats } from './_lib/metrics-store.js';
+import {
+  buildReleasesTimeline,
+  extractReleaseDate,
+  sumReleaseDownloads,
+  type GitHubRelease,
+  type ReleaseEntry,
+  type ReleaseTimelinePoint,
+} from './_lib/stats-history.js';
 
 const DISPLAY_THRESHOLD = 100;
 const GITHUB_ORG = 'HorneroOS';
@@ -18,10 +26,6 @@ interface GitHubRepo {
   archived?: boolean;
   stargazers_count?: number;
   forks_count?: number;
-}
-
-interface GitHubRelease {
-  assets?: Array<{ download_count?: number }>;
 }
 
 interface AurPackageInfo {
@@ -55,9 +59,10 @@ function githubHeaders(): Record<string, string> {
 async function fetchRepoReleaseDownloads(
   repo: string,
   headers: Record<string, string>,
-): Promise<{ ok: boolean; downloads: number }> {
+): Promise<{ ok: boolean; downloads: number; entries: ReleaseEntry[] }> {
   let ok = false;
   let downloads = 0;
+  const entries: ReleaseEntry[] = [];
 
   for (let page = 1; page <= MAX_RELEASE_PAGES; page += 1) {
     const res = await fetch(
@@ -71,14 +76,18 @@ async function fetchRepoReleaseDownloads(
     ok = true;
     const releases = (await res.json()) as GitHubRelease[];
     for (const rel of releases) {
-      for (const asset of rel.assets ?? []) {
-        downloads += Number(asset.download_count ?? 0);
+      if (rel.draft) continue;
+      const relDownloads = sumReleaseDownloads(rel);
+      downloads += relDownloads;
+      const date = extractReleaseDate(rel);
+      if (date) {
+        entries.push({ date, downloads: relDownloads });
       }
     }
     if (releases.length < 100) break;
   }
 
-  return { ok, downloads };
+  return { ok, downloads, entries };
 }
 
 async function fetchGitHubStats(): Promise<{
@@ -87,6 +96,8 @@ async function fetchGitHubStats(): Promise<{
   forks: number;
   repositories: number;
   releaseDownloads: number;
+  releasesTimeline: ReleaseTimelinePoint[];
+  releasesByRepo: Record<string, number>;
 }> {
   const headers = githubHeaders();
 
@@ -103,6 +114,7 @@ async function fetchGitHubStats(): Promise<{
   let forks = 0;
   let repositories = 0;
   let releaseDownloads = 0;
+  const perRepo: Record<string, ReleaseEntry[]> = {};
 
   if (reposRes.status === 'fulfilled' && reposRes.value.ok) {
     const repos = (await reposRes.value.json()) as GitHubRepo[];
@@ -115,14 +127,27 @@ async function fetchGitHubStats(): Promise<{
     }
   }
 
-  for (const res of releaseResponses) {
-    if (res.status === 'fulfilled' && res.value.ok) {
+  for (let i = 0; i < releaseResponses.length; i += 1) {
+    const res = releaseResponses[i];
+    const repo = RELEASE_REPOS[i];
+    if (repo && res && res.status === 'fulfilled' && res.value.ok) {
       available = true;
       releaseDownloads += res.value.downloads;
+      perRepo[repo] = res.value.entries;
     }
   }
 
-  return { available, stars, forks, repositories, releaseDownloads };
+  const { releasesTimeline, releasesByRepo } = buildReleasesTimeline(RELEASE_REPOS, perRepo);
+
+  return {
+    available,
+    stars,
+    forks,
+    repositories,
+    releaseDownloads,
+    releasesTimeline,
+    releasesByRepo,
+  };
 }
 
 async function fetchAurStats(): Promise<{
@@ -195,11 +220,19 @@ export async function GET(): Promise<Response> {
   const media =
     mediaRes.status === 'fulfilled'
       ? mediaRes.value
-      : { iso: 0, vm: 0, total: 0, last30Days: 0, store: 'unconfigured' as const };
+      : { iso: 0, vm: 0, total: 0, last30Days: 0, daily: [], store: 'unconfigured' as const };
   const github =
     githubRes.status === 'fulfilled'
       ? githubRes.value
-      : { available: false, stars: 0, forks: 0, repositories: 0, releaseDownloads: 0 };
+      : {
+          available: false,
+          stars: 0,
+          forks: 0,
+          repositories: 0,
+          releaseDownloads: 0,
+          releasesTimeline: [],
+          releasesByRepo: {},
+        };
   const aur =
     aurRes.status === 'fulfilled'
       ? aurRes.value
@@ -236,6 +269,11 @@ export async function GET(): Promise<Response> {
     },
     aur,
     pkgstats,
+    history: {
+      mediaDaily: media.daily,
+      releasesTimeline: github.releasesTimeline,
+      releasesByRepo: github.releasesByRepo,
+    },
     privacy: {
       cookies: false,
       clientAnalytics: false,
