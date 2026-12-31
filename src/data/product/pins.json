@@ -3,7 +3,7 @@
   "sources": {
     "shell": {
       "repo": "https://github.com/HorneroOS/shell",
-      "sha": "71a9cecd582e6baf70c4a4d7170b5d82941c6db5"
+      "sha": "e4298b2ffe9079097407bd69549a27f684126f04"
     },
     "config": {
       "repo": "https://github.com/HorneroOS/config",
@@ -48,7 +48,7 @@
     "v0.3.0"
   ],
   "packageVersions": {
-    "shell": "2.8.0",
+    "shell": "2.9.0",
     "config": "0.22.0",
     "horneroctl": "0.7.0",
     "greeter": "1.7.0"
