@@ -85,6 +85,39 @@ test('htmlToMarkdown strips chrome, scripts, SVGs, and AgentDocsBar while preser
   assert.doesNotMatch(md, EM_EN_DASH_RE);
 });
 
+test('htmlToMarkdown preserves angle-bracket placeholders, content buttons, blockquote links, nested lists, and code indentation', () => {
+  const html = `
+    <main>
+      <p>Run <code>sudo pacman -S &lt;pkg&gt;</code> carefully.</p>
+      <table>
+        <tr><th>Mode</th><th>Command</th></tr>
+        <tr><th><button type="button" data-mm-mode="focus">CH 01 · Focus</button></th><td><code>horneroctl store install &lt;pkg&gt;</code></td></tr>
+      </table>
+      <blockquote>
+        <p>Start with <a href="/install/arch/">AUR guide</a> or <a href="/try/">VM guide</a>.</p>
+      </blockquote>
+      <ul>
+        <li>Parent
+          <ul>
+            <li>Child</li>
+          </ul>
+        </li>
+      </ul>
+      <pre data-language="text"><code>  - 10 (indented)\n    + 5 (nested)</code></pre>
+      <button type="button" class="copy-btn" data-copy-btn>Copy</button>
+    </main>
+  `;
+
+  const md = htmlToMarkdown(html, { route: '/modes/', mdPath: '/modes.md' });
+  assert.match(md, /`sudo pacman -S <pkg>`/);
+  assert.match(md, /\| CH 01 · Focus \| `horneroctl store install <pkg>` \|/);
+  assert.match(md, /> Start with \[AUR guide\]\(https:\/\/www\.horneroos\.com\/install\/arch\/\) or \[VM guide\]\(https:\/\/www\.horneroos\.com\/try\/\)\./);
+  assert.match(md, /- Parent\n  - Child/);
+  assert.match(md, /```text\n  - 10 \(indented\)\n    \+ 5 \(nested\)\n```/);
+  assert.doesNotMatch(md, /^Copy$/m);
+  assert.doesNotMatch(md, /@@(?:BC|IC)_/);
+});
+
 test('buildLlmsTxt emits strict llmstxt.org v2.1 format with canonical URLs and zero em/en dashes', () => {
   const samplePages = [
     { route: '/', mdPath: '/index.md', title: 'HorneroOS', description: 'Workstation home' },

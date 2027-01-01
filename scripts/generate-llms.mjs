@@ -168,37 +168,44 @@ function resolveHref(href) {
   return href;
 }
 
-function inlineToMd(html) {
+function protectInlineCode(html, inlineCodes) {
+  return String(html).replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (_, inner) => {
+    const code = decodeEntities(inner.replace(/<[^>]+>/g, '')).trim();
+    if (!code) return '';
+    const idx = inlineCodes.length;
+    inlineCodes.push(`\`${code}\``);
+    return `@@IC_${idx}@@`;
+  });
+}
+
+function inlineToMd(html, inlineCodes) {
   let s = String(html);
   s = s.replace(/<a\b[^>]*class="[^"]*anchor-link[^"]*"[^>]*>[\s\S]*?<\/a>/gi, '');
-  s = s.replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, (_, inner) => {
-    const code = decodeEntities(inner.replace(/<[^>]+>/g, '')).trim();
-    return code ? `\`${code}\`` : '';
-  });
+  s = protectInlineCode(s, inlineCodes);
   s = s.replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, __, inner) => {
-    const txt = stripTags(inner);
+    const txt = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     return txt ? `**${txt}**` : '';
   });
   s = s.replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, __, inner) => {
-    const txt = stripTags(inner);
+    const txt = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     return txt ? `*${txt}*` : '';
   });
   s = s.replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
-    const label = stripTags(inner);
+    const label = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     if (!label) return '';
     if (href.startsWith('#')) return label;
     return `[${label}](${resolveHref(href)})`;
   });
   s = s.replace(/<[^>]+>/g, '');
-  return decodeEntities(s).replace(/[ \t]+/g, ' ').trim();
+  return s.replace(/[ \t]+/g, ' ').trim();
 }
 
-function tableToMarkdown(tableHtml) {
+function tableToMarkdown(tableHtml, inlineCodes) {
   const rows = [];
   for (const trMatch of tableHtml.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
     const cells = [];
     for (const cMatch of trMatch[1].matchAll(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
-      const cell = inlineToMd(cMatch[2]).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+      const cell = inlineToMd(cMatch[2], inlineCodes).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
       cells.push(cell);
     }
     if (cells.length > 0) rows.push(cells);
@@ -215,6 +222,95 @@ function tableToMarkdown(tableHtml) {
     lines.push(padRow(rows[i]));
   }
   return `\n\n${lines.join('\n')}\n\n`;
+}
+
+function convertLists(html, inlineCodes) {
+  const tokenRe = /<(\/?)(ul|ol|li)\b[^>]*>/gi;
+  let out = '';
+  let lastIdx = 0;
+  const listDepthStack = [];
+  let inLi = false;
+  let liBuf = '';
+
+  const flushLiText = (rawText) => {
+    const trimmed = inlineToMd(rawText, inlineCodes);
+    if (!trimmed) return;
+    const depth = Math.max(1, listDepthStack.length);
+    const indent = '  '.repeat(depth - 1);
+    out += `\n${indent}- ${trimmed}`;
+  };
+
+  for (const match of html.matchAll(tokenRe)) {
+    const segment = html.slice(lastIdx, match.index);
+    const isClose = match[1] === '/';
+    const tag = match[2].toLowerCase();
+    lastIdx = match.index + match[0].length;
+
+    if (tag === 'ul' || tag === 'ol') {
+      if (!isClose) {
+        if (inLi) {
+          flushLiText(liBuf + segment);
+          liBuf = '';
+          inLi = false;
+        } else if (listDepthStack.length === 0 || segment.trim()) {
+          out += segment;
+        }
+        listDepthStack.push(tag);
+      } else {
+        if (inLi) {
+          flushLiText(liBuf + segment);
+          liBuf = '';
+          inLi = false;
+        } else if (listDepthStack.length === 0 || segment.trim()) {
+          out += segment;
+        }
+        listDepthStack.pop();
+        if (listDepthStack.length === 0) out += '\n\n';
+      }
+    } else if (tag === 'li') {
+      if (!isClose) {
+        if (inLi) {
+          flushLiText(liBuf + segment);
+        } else if (listDepthStack.length === 0 || segment.trim()) {
+          out += segment;
+        }
+        inLi = true;
+        liBuf = '';
+      } else {
+        if (inLi) {
+          flushLiText(liBuf + segment);
+          liBuf = '';
+          inLi = false;
+        } else {
+          out += segment;
+        }
+      }
+    }
+  }
+
+  const tail = html.slice(lastIdx);
+  if (inLi) flushLiText(liBuf + tail);
+  else out += tail;
+
+  return out;
+}
+
+function convertBlockquotes(html, inlineCodes) {
+  return html.replace(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi, (_, inner) => {
+    let q = inner;
+    q = convertLists(q, inlineCodes);
+    q = q.replace(/<p\b[^>]*>([\s\S]*?)<\/p>/gi, (__, pInner) => {
+      const md = inlineToMd(pInner, inlineCodes);
+      return md ? `${md}\n\n` : '';
+    });
+    q = inlineToMd(q.replace(/<br\s*\/?>/gi, '\n'), inlineCodes);
+    const lines = q
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l, i, arr) => !(l === '' && (i === 0 || i === arr.length - 1 || arr[i - 1] === '')));
+    if (lines.length === 0) return '';
+    return `\n\n${lines.map((l) => (l ? `> ${l}` : '>')).join('\n')}\n\n`;
+  });
 }
 
 function stripElementByMarker(html, markerPattern) {
@@ -292,13 +388,20 @@ export function htmlToMarkdown(fullHtml, pageMeta) {
     body = stripElementByMarker(body, marker);
   }
 
-  body = body.replace(/<button\b[^>]*>[\s\S]*?<\/button>/gi, '');
+  // Strip utility copy/anchor buttons, but unwrap content buttons (e.g. ModeMatrix row labels).
+  body = body.replace(
+    /<button\b([^>]*(?:data-copy-btn|data-copy-text|copy-btn|section-anchor)[^>]*)>[\s\S]*?<\/button>/gi,
+    '',
+  );
+  body = body.replace(/<\/?button\b[^>]*>/gi, '');
   body = body.replace(/<select\b[^>]*>[\s\S]*?<\/select>/gi, '');
   body = body.replace(/<input\b[^>]*>/gi, '');
   body = body.replace(/<label\b[^>]*>[\s\S]*?<\/label>/gi, '');
 
+  const blockCodes = [];
+  const inlineCodes = [];
+
   // Protect <pre><code> and bare <pre> blocks with language detection
-  const codeBlocks = [];
   body = body.replace(/<pre\b([^>]*)>\s*<code\b([^>]*)>([\s\S]*?)<\/code>\s*<\/pre>/gi, (_, preAttrs, codeAttrs, inner) => {
     const langMatch =
       preAttrs.match(/data-language="([a-z0-9_+-]+)"/i) ||
@@ -306,96 +409,95 @@ export function htmlToMarkdown(fullHtml, pageMeta) {
     const lang = langMatch ? langMatch[1] : '';
     const code = decodeEntities(inner.replace(/<[^>]+>/g, '')).replace(/\n$/, '');
     if (!code.trim()) return '';
-    const idx = codeBlocks.length;
-    codeBlocks.push(`\n\n\`\`\`${lang}\n${code}\n\`\`\`\n\n`);
-    return `@@CODEBLOCK_${idx}@@`;
+    const idx = blockCodes.length;
+    blockCodes.push(`\n\n\`\`\`${lang}\n${code}\n\`\`\`\n\n`);
+    return `@@BC_${idx}@@`;
   });
   body = body.replace(/<pre\b([^>]*)>([\s\S]*?)<\/pre>/gi, (_, preAttrs, inner) => {
     const langMatch = preAttrs.match(/data-language="([a-z0-9_+-]+)"/i);
     const lang = langMatch ? langMatch[1] : '';
     const code = decodeEntities(inner.replace(/<[^>]+>/g, '')).replace(/\n$/, '');
     if (!code.trim()) return '';
-    const idx = codeBlocks.length;
-    codeBlocks.push(`\n\n\`\`\`${lang}\n${code}\n\`\`\`\n\n`);
-    return `@@CODEBLOCK_${idx}@@`;
+    const idx = blockCodes.length;
+    blockCodes.push(`\n\n\`\`\`${lang}\n${code}\n\`\`\`\n\n`);
+    return `@@BC_${idx}@@`;
   });
 
-  // Protect tables
-  body = body.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (tbl) => {
-    const mdTbl = tableToMarkdown(tbl);
+  // Protect tables (inline code inside cells becomes @@IC_N@@)
+  body = body.replace(/<table\b[^>]*>([\s\S]*?)<\/table>/gi, (tbl) => {
+    const mdTbl = tableToMarkdown(tbl, inlineCodes);
     if (!mdTbl) return '';
-    const idx = codeBlocks.length;
-    codeBlocks.push(mdTbl);
-    return `@@CODEBLOCK_${idx}@@`;
+    const idx = blockCodes.length;
+    blockCodes.push(mdTbl);
+    return `@@BC_${idx}@@`;
   });
 
-  // Convert headings
+  // Convert blockquotes while preserving links, inline code, and nested lists
+  body = convertBlockquotes(body, inlineCodes);
+
+  // Convert headings (protecting any inline code inside headings)
   body = body.replace(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi, (_, inner) => {
-    const txt = stripTags(inner);
+    const txt = inlineToMd(inner, inlineCodes);
     return txt ? `\n\n# ${txt}\n\n` : '';
   });
   body = body.replace(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi, (_, inner) => {
-    const txt = stripTags(inner);
+    const txt = inlineToMd(inner, inlineCodes);
     return txt ? `\n\n## ${txt}\n\n` : '';
   });
   body = body.replace(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi, (_, inner) => {
-    const txt = stripTags(inner);
+    const txt = inlineToMd(inner, inlineCodes);
     return txt ? `\n\n### ${txt}\n\n` : '';
   });
   body = body.replace(/<h4\b[^>]*>([\s\S]*?)<\/h4>/gi, (_, inner) => {
-    const txt = stripTags(inner);
+    const txt = inlineToMd(inner, inlineCodes);
     return txt ? `\n\n#### ${txt}\n\n` : '';
   });
 
-  // Convert lists, blockquotes, paragraphs, and definition lists
-  body = body.replace(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote>/gi, (_, inner) => {
-    const md = stripTags(inner);
-    return md ? `\n\n> ${md}\n\n` : '';
-  });
-  body = body.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (_, inner) => {
-    const md = inlineToMd(inner);
-    return md ? `\n- ${md}` : '';
-  });
-  body = body.replace(/<\/(?:ul|ol)>/gi, '\n\n');
+  // Convert nested lists without consuming child list items
+  body = convertLists(body, inlineCodes);
+
+  // Convert paragraphs and definition lists
   body = body.replace(/<p\b[^>]*>([\s\S]*?)<\/p>/gi, (_, inner) => {
-    const md = inlineToMd(inner);
+    const md = inlineToMd(inner, inlineCodes);
     return md ? `\n\n${md}\n\n` : '';
   });
   body = body.replace(/<dt\b[^>]*>([\s\S]*?)<\/dt>/gi, (_, inner) => {
-    const md = inlineToMd(inner);
+    const md = inlineToMd(inner, inlineCodes);
     return md ? `\n\n**${md}**` : '';
   });
   body = body.replace(/<dd\b[^>]*>([\s\S]*?)<\/dd>/gi, (_, inner) => {
-    const md = inlineToMd(inner);
+    const md = inlineToMd(inner, inlineCodes);
     return md ? `\n${md}\n` : '';
   });
   body = body.replace(/<br\s*\/?>/gi, '\n');
 
-  // Preserve standalone links that were not inside <p>/<li>
+  // Protect remaining inline <code> tags before stripping remaining HTML tags
+  body = protectInlineCode(body, inlineCodes);
+
+  // Preserve standalone links that were not inside <p>/<li>/<blockquote>
   body = body.replace(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href, inner) => {
-    const label = stripTags(inner);
+    const label = inner.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
     if (!label || href.startsWith('#')) return label ? ` ${label} ` : '';
     return ` [${label}](${resolveHref(href)}) `;
   });
 
-  // Strip remaining HTML tags
+  // Strip remaining HTML tags FIRST, then decode entities in prose
   body = body.replace(/<[^>]+>/g, '\n');
   body = decodeEntities(body);
 
-  // Restore code blocks and tables
-  body = body.replace(/@@CODEBLOCK_(\d+)@@/g, (_, idx) => codeBlocks[Number(idx)] || '');
-
+  // Clean whitespace BEFORE restoring protected code blocks & tables so indentation stays intact
   const cleanedLines = body
     .split('\n')
-    .map((line) => line.replace(/[ \t]+$/g, '').replace(/^ {2,}(?=[-#|])/g, ''))
+    .map((line) => line.replace(/[ \t]+$/g, '').replace(/^ {2,}(?=[#|])/g, ''))
     .filter((line, i, arr) => !(line === '' && arr[i - 1] === ''));
 
-  const normalized = normalizeDashes(
-    cleanedLines
-      .join('\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .trim(),
-  );
+  let restored = cleanedLines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+
+  // Restore block placeholders (fenced code blocks & tables), then inline code placeholders
+  restored = restored.replace(/@@BC_(\d+)@@/g, (_, idx) => blockCodes[Number(idx)] || '');
+  restored = restored.replace(/@@IC_(\d+)@@/g, (_, idx) => inlineCodes[Number(idx)] || '');
+  restored = restored.replace(/^[ \t]+$/gm, '');
+  restored = normalizeDashes(restored.replace(/\n{3,}/g, '\n\n').trim());
 
   const mdPath = pageMeta.mdPath || routeToMarkdownPath(pageMeta.route);
   const headerLines = [
@@ -404,7 +506,7 @@ export function htmlToMarkdown(fullHtml, pageMeta) {
     `Index: ${SITE_URL}/llms.txt`,
   ];
 
-  return normalizeDashes(`${headerLines.join('\n')}\n\n${normalized}\n`);
+  return normalizeDashes(`${headerLines.join('\n')}\n\n${restored}\n`);
 }
 
 function loadDownloadMeta() {

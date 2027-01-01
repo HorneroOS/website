@@ -147,17 +147,20 @@ const metaTemplate = m.previewMeta(0, '0.0').replace('0', '{lines}').replace('0.
     const humansBtn = root.querySelector('[data-agent-mode="humans"]');
     const agentsBtn = root.querySelector('[data-agent-mode="agents"]');
 
-    const msgCopiedMd = root.getAttribute('data-msg-copied-md') || 'Copied .md';
-    const msgCopied = root.getAttribute('data-msg-copied') || 'Copied';
-    const msgCopyFailed = root.getAttribute('data-msg-copy-failed') || 'Copy failed';
-    const msgOpenFallback = root.getAttribute('data-msg-open-fallback') || 'Open .md';
-    const msgStatusMd = root.getAttribute('data-msg-status-md') || 'Copied page Markdown';
-    const msgStatusText = root.getAttribute('data-msg-status-text') || 'Copied to clipboard';
-    const msgMeta = root.getAttribute('data-msg-meta') || '{lines} lines · {kib} KiB';
-    const msgUnavailable = root.getAttribute('data-msg-unavailable') || 'Unavailable';
-    const msgError = root.getAttribute('data-msg-error') || `Unable to load ${mdPath}.`;
+    const msgCopiedMd = root.getAttribute('data-msg-copied-md') ?? '';
+    const msgCopied = root.getAttribute('data-msg-copied') ?? '';
+    const msgCopyFailed = root.getAttribute('data-msg-copy-failed') ?? '';
+    const msgOpenFallback = root.getAttribute('data-msg-open-fallback') ?? '';
+    const msgStatusMd = root.getAttribute('data-msg-status-md') ?? '';
+    const msgStatusText = root.getAttribute('data-msg-status-text') ?? '';
+    const msgMeta = root.getAttribute('data-msg-meta') ?? '';
+    const msgUnavailable = root.getAttribute('data-msg-unavailable') ?? '';
+    const msgError = root.getAttribute('data-msg-error') ?? '';
 
     let cachedMarkdown = null;
+    let markdownPromise = null;
+    let activeMode = 'humans';
+    let modeRequestId = 0;
 
     const announce = (text) => {
       if (statusEl) statusEl.textContent = text;
@@ -188,15 +191,28 @@ const metaTemplate = m.previewMeta(0, '0.0').replace('0', '{lines}').replace('0.
       }
     };
 
-    const loadMarkdown = async () => {
-      if (cachedMarkdown !== null) return cachedMarkdown;
-      const resp = await fetch(mdPath, { headers: { Accept: 'text/markdown, text/plain' } });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      cachedMarkdown = await resp.text();
-      return cachedMarkdown;
+    const loadMarkdown = () => {
+      if (cachedMarkdown !== null) return Promise.resolve(cachedMarkdown);
+      if (markdownPromise !== null) return markdownPromise;
+      markdownPromise = fetch(mdPath, { headers: { Accept: 'text/markdown, text/plain' } })
+        .then((resp) => {
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          return resp.text();
+        })
+        .then((text) => {
+          cachedMarkdown = text;
+          return text;
+        })
+        .catch((err) => {
+          markdownPromise = null;
+          throw err;
+        });
+      return markdownPromise;
     };
 
     const setMode = async (mode) => {
+      const requestId = ++modeRequestId;
+      activeMode = mode;
       const isAgents = mode === 'agents';
       if (humansBtn) {
         humansBtn.classList.toggle('is-active', !isAgents);
@@ -212,6 +228,7 @@ const metaTemplate = m.previewMeta(0, '0.0').replace('0', '{lines}').replace('0.
       if (isAgents && preview) {
         try {
           const text = await loadMarkdown();
+          if (requestId !== modeRequestId || activeMode !== 'agents') return;
           preview.textContent = text;
           if (previewMeta) {
             const lines = text.split('\n').length;
@@ -219,6 +236,7 @@ const metaTemplate = m.previewMeta(0, '0.0').replace('0', '{lines}').replace('0.
             previewMeta.textContent = msgMeta.replace('{lines}', String(lines)).replace('{kib}', kib);
           }
         } catch {
+          if (requestId !== modeRequestId || activeMode !== 'agents') return;
           preview.textContent = msgError;
           if (previewMeta) previewMeta.textContent = msgUnavailable;
         }
@@ -237,11 +255,34 @@ const metaTemplate = m.previewMeta(0, '0.0').replace('0', '{lines}').replace('0.
       }, 1800);
     };
 
+    const copyMarkdownFromGesture = async () => {
+      if (cachedMarkdown !== null) {
+        return writeClipboard(cachedMarkdown);
+      }
+      if (
+        typeof ClipboardItem !== 'undefined' &&
+        navigator.clipboard &&
+        typeof navigator.clipboard.write === 'function' &&
+        window.isSecureContext
+      ) {
+        try {
+          const item = new ClipboardItem({
+            'text/plain': loadMarkdown().then((text) => new Blob([text], { type: 'text/plain' })),
+          });
+          await navigator.clipboard.write([item]);
+          return true;
+        } catch {
+          // Fall through to standard async writeText / execCommand fallback.
+        }
+      }
+      const text = await loadMarkdown();
+      return writeClipboard(text);
+    };
+
     root.querySelectorAll('[data-copy-md]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         try {
-          const text = await loadMarkdown();
-          const ok = await writeClipboard(text);
+          const ok = await copyMarkdownFromGesture();
           flashButton(btn, ok ? msgCopiedMd : msgOpenFallback);
           if (ok) announce(msgStatusMd);
         } catch {
