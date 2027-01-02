@@ -148,7 +148,7 @@ const es = {
   ],
   javiElHorneroDelEscritorio: 'Javi, el hornero del escritorio, saludando',
   javiElHorneroDelEscritorio2: 'Javi, el hornero del escritorio',
-  extensionesYPluginkit: 'PluginKit 3 y extensiones',
+  extensionesYPluginkit: 'PluginKit 8 y extensiones',
   pluginKitSummary: (count: number): string =>
     `${count} plugins oficiales con verificación Ed25519/SHA256 y permisos explícitos`,
   ecosistemaEyebrow: 'Ecosistema',
@@ -462,7 +462,7 @@ const en: Messages = {
   ],
   javiElHorneroDelEscritorio: 'Javi, the desktop hornero, waving hello',
   javiElHorneroDelEscritorio2: 'Javi, the desktop hornero',
-  extensionesYPluginkit: 'PluginKit 3 & Extensions',
+  extensionesYPluginkit: 'PluginKit 8 & Extensions',
   pluginKitSummary: (count: number): string =>
     `${count} official plugins verified via vlib Ed25519/SHA256 signatures with explicit permission manifests`,
   ecosistemaEyebrow: 'Ecosystem',

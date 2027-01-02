@@ -79,7 +79,7 @@ const es = {
   nextSteps: [
     {
       href: '/extensions',
-      meta: 'PluginKit 3',
+      meta: 'PluginKit 8',
       label: 'Extensiones oficiales',
       description: 'Capi, Bitín y más compañeros y widgets empaquetados como datos declarativos.',
     },
@@ -174,7 +174,7 @@ const en: Messages = {
   nextSteps: [
     {
       href: '/extensions',
-      meta: 'PluginKit 3',
+      meta: 'PluginKit 8',
       label: 'Official extensions',
       description: 'Capi, Bitín, and more companions and widgets packaged as declarative data.',
     },

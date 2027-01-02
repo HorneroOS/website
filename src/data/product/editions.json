@@ -560,7 +560,7 @@
         ],
         "licenseClass": "open-source",
         "optional": false,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "guitarix",
@@ -579,7 +579,7 @@
         ],
         "licenseClass": "open-source",
         "optional": false,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "carla",
@@ -596,7 +596,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "audacity",
@@ -613,7 +613,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "reaper",
@@ -630,7 +630,7 @@
         ],
         "licenseClass": "proprietary",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "yabridge",
@@ -648,7 +648,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "obs-studio",
@@ -666,7 +666,7 @@
         ],
         "licenseClass": "open-source",
         "optional": false,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "kdenlive",
@@ -684,7 +684,7 @@
         ],
         "licenseClass": "open-source",
         "optional": false,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "blender",
@@ -709,7 +709,7 @@
         ],
         "licenseClass": "open-source",
         "optional": false,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "krita",
@@ -726,7 +726,7 @@
         ],
         "licenseClass": "open-source",
         "optional": false,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "gimp",
@@ -743,7 +743,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "inkscape",
@@ -761,7 +761,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "darktable",
@@ -778,7 +778,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "rawtherapee",
@@ -795,7 +795,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "penpot",
@@ -825,7 +825,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "freecad",
@@ -842,7 +842,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "godot",
@@ -859,7 +859,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "artcraft-launcher",
@@ -978,7 +978,7 @@
         ],
         "licenseClass": "proprietary",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "lutris",
@@ -995,7 +995,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "bottles",
@@ -1029,7 +1029,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "vkbasalt",
@@ -1064,7 +1064,7 @@
         ],
         "licenseClass": "open-source",
         "optional": true,
-        "support": "planned"
+        "support": "supported"
       },
       {
         "id": "heroic-games-launcher",

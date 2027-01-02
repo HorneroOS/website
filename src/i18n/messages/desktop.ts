@@ -2,6 +2,7 @@
 // Spanish is the source shape; every other locale must satisfy it exactly
 // (Record<Locale, Messages>), so adding a locale is a compile-time checklist.
 import type { Locale } from '../ui';
+import pins from '../../data/product/pins.json';
 
 const es = {
   desktopLaBaseDeHorneroos: 'Desktop: la base de HorneroOS | HorneroOS',
@@ -27,7 +28,7 @@ const es = {
   todosLosAtajos: 'Todos los atajos',
   cambiaLaFormaNoEl: 'Cambiá la forma, no el sistema',
   elSelectorDeLayoutsReordena:
-    'El selector de layouts reordena barras y rieles sin tocar tus aplicaciones ni tu tema. Además, en la candidata v0.2.1 (hornero-shell 2.0.0 en AUR), el indicador de espacios de trabajo ofrece 5 caras seleccionables (Plate, Morph, Trace, Cockpit y Minimal) en el Centro de control.',
+    `El selector de layouts reordena barras y rieles sin tocar tus aplicaciones ni tu tema. Además, desde HorneroOS v0.3.0 (y en el paquete actual hornero-shell ${pins.packageVersions.shell} en AUR), el indicador de espacios de trabajo ofrece 5 caras seleccionables (Plate, Morph, Trace, Cockpit y Minimal) en el Centro de control.`,
   compositores: 'Compositores',
   matrizCompositores:
     'La garantía pública de HorneroOS se limita estrictamente a Hyprland (por defecto) y Niri (soportado con alcance acotado). MangoWC, Sway, Scroll, MiracleWM y labwc figuran como experimentales sin verificar en sesión viva.',
@@ -130,7 +131,7 @@ const en: Messages = {
   todosLosAtajos: 'All shortcuts',
   cambiaLaFormaNoEl: 'Change the shape, not the system',
   elSelectorDeLayoutsReordena:
-    'The layout picker rearranges bars and rails without touching your applications or theme. In addition, in the v0.2.1 candidate (hornero-shell 2.0.0 on AUR), the workspace indicator offers 5 selectable Workspace Faces (Plate, Morph, Trace, Cockpit, and Minimal) in Control Center.',
+    `The layout picker rearranges bars and rails without touching your applications or theme. In addition, starting with HorneroOS v0.3.0 (and in the current hornero-shell ${pins.packageVersions.shell} AUR package), the workspace indicator offers 5 selectable Workspace Faces (Plate, Morph, Trace, Cockpit, and Minimal) in Control Center.`,
   compositores: 'Compositors',
   matrizCompositores:
     'Public support guarantees are strictly limited to Hyprland (default, Supported) and Niri (Supported, capability-bounded). MangoWC, Sway, Scroll, MiracleWM, and labwc are Experimental / unverified in live sessions.',

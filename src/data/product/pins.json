@@ -3,19 +3,19 @@
   "sources": {
     "shell": {
       "repo": "https://github.com/HorneroOS/shell",
-      "sha": "e4298b2ffe9079097407bd69549a27f684126f04"
+      "sha": "30f3faff8a3793481749dd820f5dc5b4f09c7f73"
     },
     "config": {
       "repo": "https://github.com/HorneroOS/config",
-      "sha": "b1a5ce97c19197db01c3e8f065c1dfd0ff90a6d1"
+      "sha": "9e8cf6280213a4791ea248963fbc511387aa4035"
     },
     "hornero": {
       "repo": "https://github.com/HorneroOS/hornero",
-      "sha": "a2c0b22ceca5b9e3704ea0e445cd00dbf3c3e8d9"
+      "sha": "464473802e46ae6e3df8fc0077187694c94a4208"
     },
     "docs": {
       "repo": "https://github.com/HorneroOS/docs",
-      "sha": "5e5579991f217b314d761cf4a5770cfb56a6481c"
+      "sha": "56f42038cca219b08206a0523c3f27f305e4656a"
     },
     "greeter": {
       "repo": "https://github.com/HorneroOS/greeter",

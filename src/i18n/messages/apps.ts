@@ -232,7 +232,7 @@ const es = {
     },
     {
       href: '/extensions',
-      meta: 'PluginKit 3',
+      meta: 'PluginKit 8',
       label: 'Extensiones del shell',
       description: 'Widgets y paneles oficiales con permisos declarados y verificación SHA-256.',
     },
@@ -478,7 +478,7 @@ const en: Messages = {
     },
     {
       href: '/extensions',
-      meta: 'PluginKit 3',
+      meta: 'PluginKit 8',
       label: 'Shell extensions',
       description: 'Official widgets and panels with declared capabilities and SHA-256 verification.',
     },
