@@ -10,6 +10,7 @@ import '@fontsource/ibm-plex-sans-condensed/latin-500.css';
 import '@fontsource/ibm-plex-sans-condensed/latin-600.css';
 import '@fontsource/ibm-plex-sans-condensed/latin-700.css';
 import BaseHead from '../components/BaseHead.astro';
+import AgentDocsBar from '../components/AgentDocsBar.astro';
 import PixelArt from '../components/PixelArt.astro';
 // Bird marks: HorneroOS/config assets/brand (MIT). logo-dark.svg @5df8300,
 // logo-light.svg @39c2bd8. Dark surfaces get the cream bird, light ones the adobe bird.
@@ -17,7 +18,8 @@ import LogoDark from '../assets/brand/logo-dark.svg';
 import LogoLight from '../assets/brand/logo-light.svg';
 import '../styles/global.css';
 import { story } from '../data/story';
-import { localeFromPath, localizePath, t, type Locale } from '../i18n/ui';
+import { delocalizePath, localeFromPath, localizePath, t, type Locale } from '../i18n/ui';
+import { routeToMarkdownPath } from '../lib/llms-paths.mjs';
 import { discordInvite } from '../data/community';
 
 const firstPublicCommit = story.find((entry) => entry.id === 'dotfiles')?.source?.href;
@@ -59,7 +61,11 @@ const community = {
   discord: discordInvite,
 };
 const normalizedPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const basePath = delocalizePath(Astro.url.pathname);
 const isHome = normalizedPath === '/' || normalizedPath === '/en';
+const showAgentDocsBar = !noindex && basePath !== '/404';
+const markdownPath = routeToMarkdownPath(Astro.url.pathname);
+const siteOrigin = (Astro.site ?? new URL(Astro.url.origin)).toString().replace(/\/$/, '');
 
 const editionsLinks: NavLink[] = [
   { href: L('/editions'), label: t(locale, 'footerAllEditions'), description: t(locale, 'navEditionsOverviewDesc') },
@@ -431,6 +437,16 @@ const experienceActive = experienceGroups.some((g) => linksActive(g.links));
       </div>
     </header>
 
+    {showAgentDocsBar && (
+      <AgentDocsBar
+        locale={locale}
+        pageTitle={title}
+        routePath={Astro.url.pathname}
+        markdownPath={markdownPath}
+        siteUrl={siteOrigin}
+      />
+    )}
+
     <main id="main" class="app" tabindex="-1" data-pagefind-body={noindex ? undefined : ''}>
       <slot />
     </main>
@@ -536,6 +552,8 @@ const experienceActive = experienceGroups.some((g) => linksActive(g.links));
           <h2 id="footer-community">{t(locale, 'footerCommunity')}</h2>
           <ul>
             <li><a href={L('/docs/')}>{t(locale, 'footerDocsFull')}</a></li>
+            <li><a href="/llms.txt">{t(locale, 'footerLlmsTxt')}</a></li>
+            <li><a href="/llms-full.txt">{t(locale, 'footerLlmsFull')}</a></li>
             <li><a href={L('/docs/development/design-language/')}>{t(locale, 'footerDesignLanguage')}</a></li>
             {communityLinks.filter((l) => !l.external).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
             <li><a href={searchHref}>{t(locale, 'searchLabel')}</a></li>

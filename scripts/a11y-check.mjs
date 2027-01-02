@@ -36,6 +36,7 @@ const mime = {
   ".webp": "image/webp",
   ".woff2": "font/woff2",
   ".txt": "text/plain",
+  ".md": "text/markdown; charset=utf-8",
   ".ico": "image/x-icon",
 };
 

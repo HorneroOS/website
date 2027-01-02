@@ -1,63 +1,52 @@
 # HorneroOS
 
-> HorneroOS is an Arch-based workstation for building, creating and playing: Desktop, Studio and Gaming editions, the horneroctl system tool and Hornero Shell. Both Hyprland (default) and Niri are supported Wayland compositors. Its design language is Hornero Signal.
+> HorneroOS is an Arch-based workstation for building, creating, and playing: Desktop, Studio, and Gaming editions, the horneroctl system tool, and Hornero Shell. Both Hyprland (default) and Niri are supported Wayland compositors. Its design language is Hornero Signal.
 
 ## Status
 
-HorneroOS is an operating system for everyday use: used and maintained daily, with concrete, declared limitations. Desktop, Studio and Gaming (Supported maturity) install from the signed v0.3.0 ISO (`horneroos-0.3.0-x86_64.iso`, 3.2 GB, Calamares 3.4.3, Arch snapshot 2026/12/09; ships `hornero-shell 2.2.1-2`, `hornero-config 0.14.1-1`, `horneroctl-bin 1:0.3.1-1`, `hornero-greeter 1.6.0-1`, and `hornero-greeter-greetd 0.5.0-1`; unencrypted UEFI install and both UEFI and Legacy BIOS live boot menus are validated, automated Legacy BIOS disk install and LUKS remain advanced/unvalidated paths, hardware is not qualified as a whole, and atomic OS rollback is still planned; see https://www.horneroos.com/install). A signed v0.3.0 Preinstalled Desktop QCOW2 (`horneroos-0.3.0-desktop-qemu-x86_64.qcow2.zst`, 2.0 GB) is also published on https://www.horneroos.com/try, and Desktop is available as Arch AUR packages for existing Arch systems. Server and Agents are defined as composable editions with planned maturity and no installable image.
+HorneroOS is an operating system for everyday use: used and maintained daily, with concrete, declared limitations. Desktop, Studio, and Gaming (Supported maturity) install from the signed v0.3.0 ISO (`horneroos-0.3.0-x86_64.iso`, 3.2 GB, Calamares 3.4.3, Arch snapshot 2026/12/09; ships `hornero-shell 2.2.1-2`, `hornero-config 0.14.1-1`, `horneroctl-bin 1:0.3.1-1`, `hornero-greeter 1.6.0-1`, and `hornero-greeter-greetd 0.5.0-1`; unencrypted UEFI install and both UEFI and Legacy BIOS live boot menus are validated, automated Legacy BIOS disk install and LUKS remain advanced/unvalidated paths, hardware is not qualified as a whole, and atomic OS rollback is still planned; see https://www.horneroos.com/install). A signed v0.3.0 Preinstalled Desktop QCOW2 (`horneroos-0.3.0-desktop-qemu-x86_64.qcow2.zst`, 2.0 GB) is also published on https://www.horneroos.com/try, and Desktop is available as Arch AUR packages for existing Arch systems. Server and Agents are defined as composable editions with planned maturity and no installable image.
 
-The default language is Spanish (Argentina); English lives under /en/.
+The default language is Spanish (Argentina); English lives under /en/. Clean per-page `.md` mirrors and `/llms-full.txt` are generated at build time by `scripts/generate-llms.mjs`.
 
-- Official site: https://www.horneroos.com
-- Organizations (shared upstream + org overlay, team provisioning & voluntary sponsorship): https://www.horneroos.com/organizations/ (EN: https://www.horneroos.com/en/organizations/)
-- Organizations handbook: https://www.horneroos.com/docs/organizations/ (EN: https://www.horneroos.com/en/docs/organizations/)
-- Why HorneroOS (comparison and FAQ): https://www.horneroos.com/en/why-horneroos
-- Editions: https://www.horneroos.com/editions
-- Studio: https://www.horneroos.com/studio
-- Gaming: https://www.horneroos.com/gaming
-- Releases: https://www.horneroos.com/releases
-- Themes: https://www.horneroos.com/themes
-- Layouts: https://www.horneroos.com/layouts
-- Showroom: https://www.horneroos.com/showroom
-- Getting-started handbook: https://www.horneroos.com/docs/getting-started/
-- Hardware compatibility handbook: https://www.horneroos.com/docs/hardware/
-- Application and workflow handbook: https://www.horneroos.com/docs/applications/
-- Search: https://www.horneroos.com/search/
-- Docs: https://github.com/HorneroOS/docs
-- Composition: https://github.com/HorneroOS/hornero
-- Shell: https://github.com/HorneroOS/shell
-- Installer contract: https://github.com/HorneroOS/installer
-- Organization overlay template: https://github.com/HorneroOS/org-template
-- Voluntary GitHub Sponsors: https://github.com/sponsors/ulises-jeremias
-- Community (Discord): https://discord.gg/bR5VyATgka
+- Full single-file context: [llms-full.txt](https://www.horneroos.com/llms-full.txt)
+- Home (ES): [HorneroOS Home](https://www.horneroos.com/index.md)
+- Home (EN): [HorneroOS Home (EN)](https://www.horneroos.com/en/index.md)
 
 ## Pages
 
-- `/` — what Hornero OS is
-- `/organizations/` (and `/en/organizations/`) — HorneroOS for Organizations: shared upstream + lightweight overlay, 7 team archetypes, reproducible provisioning, and direct maintainer collaboration via voluntary GitHub Sponsors
-- `/why-horneroos` — what it does, comparison with other operating systems
-  and shells, limits and FAQ
-- `/install` — download the signed ISO, browser & OS verification, and requirements
-- `/install/arch` — install the HorneroOS desktop as AUR packages on an existing Arch system
-- `/try` — Hornero Playground: self-hostable KVM + WebRTC browser stack, local VM launchers, and Live USB
-- `/apps` — Hornero Apps: 287 verified applications, 12 categories, 10 collections, 9 profiles, and trust policies
-- `/welcome` — Hornero Welcome (Signal Flight): First Flight, Explore Hornero, and What's New
-- `/editions` — Desktop, Studio and Gaming for everyday use (Supported); Server and Agents planned
-- `/desktop` — the Desktop edition and its settings
-- `/studio` — creative workflows and applications
-- `/gaming` — gaming capabilities and tools
-- `/releases` — release history (previewNN names are published artifact names) and verification links
-- `/modes` — the five experience modes
-- `/chromatic` — optional dynamic colour
-- `/themes` — the coordinated look catalogue and palette generation
-- `/layouts` — bar, dock, island, and rail arrangements
-- `/extensions` — the official extension catalogue
-- `/terminals` — terminal presets and tools
-- `/wallpapers` — wallpaper gallery with licences
-- `/companion` — Javi, the desktop companion
-- `/roots` — where each piece comes from
-- `/showroom` — real desktop captures with provenance
-- `/docs/` — the user and contributor handbook
-- `/docs/organizations/` (and `/en/docs/organizations/`) — HorneroOS for Organizations handbook
-- `/docs/getting-started/` — installation, launch, and migration handbook
-- `/docs/hardware/` — tested hardware, hybrid NVIDIA, and Studio audio compatibility
+- [HorneroOS Home](https://www.horneroos.com/index.md): What HorneroOS is
+- [Organizations](https://www.horneroos.com/organizations.md): Shared upstream with lightweight overlay, team provisioning, and maintainer collaboration
+- [Why HorneroOS](https://www.horneroos.com/en/why-horneroos.md): Comparison with other operating systems and shells, declared limits, and FAQ
+- [Install HorneroOS](https://www.horneroos.com/install.md): Download the signed ISO, browser and OS verification, and requirements
+- [Install on Arch](https://www.horneroos.com/install/arch.md): Install the HorneroOS desktop as AUR packages on an existing Arch system
+- [Try HorneroOS](https://www.horneroos.com/try.md): Hornero Playground (KVM + WebRTC), local VM launchers, and Live USB
+- [Hornero Apps](https://www.horneroos.com/apps.md): Verified applications, categories, collections, profiles, and trust policies
+- [Hornero Welcome](https://www.horneroos.com/welcome.md): Signal Flight onboarding hub
+- [Editions](https://www.horneroos.com/editions.md): Desktop, Studio, and Gaming (Supported); Server and Agents (Planned)
+- [Desktop](https://www.horneroos.com/desktop.md): Desktop edition and settings
+- [Studio](https://www.horneroos.com/studio.md): Creative workflows and applications
+- [Gaming](https://www.horneroos.com/gaming.md): Gaming capabilities and tools
+- [Releases](https://www.horneroos.com/releases.md): Release history and verification links
+- [Modes](https://www.horneroos.com/modes.md): Experience modes
+- [Chromatic](https://www.horneroos.com/chromatic.md): Optional dynamic color
+- [Themes](https://www.horneroos.com/themes.md): Coordinated look catalogue and palette generation
+- [Layouts](https://www.horneroos.com/layouts.md): Bar, dock, island, and rail arrangements
+- [Extensions](https://www.horneroos.com/extensions.md): Official extension catalogue
+- [Terminals](https://www.horneroos.com/terminals.md): Terminal presets and tools
+- [Wallpapers](https://www.horneroos.com/wallpapers.md): Wallpaper gallery with licenses
+- [Companion](https://www.horneroos.com/companion.md): Javi, the desktop companion
+- [Roots](https://www.horneroos.com/roots.md): Where each piece comes from
+- [Showroom](https://www.horneroos.com/showroom.md): Real desktop captures with provenance
+- [Docs](https://www.horneroos.com/docs.md): User and contributor handbook
+
+## Optional
+
+- [HorneroOS GitHub Organization](https://github.com/HorneroOS): All public repositories, issues, and releases
+- [HorneroOS/hornero](https://github.com/HorneroOS/hornero): OS composition manifests, editions, and horneroctl CLI
+- [HorneroOS/shell](https://github.com/HorneroOS/shell): Hornero Shell built on Quickshell
+- [HorneroOS/config](https://github.com/HorneroOS/config): Default configuration, themes, and wallpapers
+- [HorneroOS/installer](https://github.com/HorneroOS/installer): ISO builder and Calamares contract
+- [HorneroOS/docs](https://github.com/HorneroOS/docs): Handbook source repository
+- [HorneroOS/org-template](https://github.com/HorneroOS/org-template): Organization overlay template
+- [GitHub Sponsors](https://github.com/sponsors/ulises-jeremias): Voluntary sponsorship
+- [Discord Community](https://discord.gg/bR5VyATgka): Community chat

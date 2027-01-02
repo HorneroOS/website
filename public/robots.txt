@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# AI agent / LLM index (llmstxt.org v2.1):
+# https://www.horneroos.com/llms.txt
+# https://www.horneroos.com/llms-full.txt
+
 Sitemap: https://www.horneroos.com/sitemap-index.xml
