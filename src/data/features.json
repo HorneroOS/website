@@ -70,14 +70,14 @@
     {
       "id": "pluginkit",
       "stage": "shipping",
-      "releasedIn": "0.3.0",
+      "releasedIn": "0.2.0-preview33",
       "title": {
-        "es": "PluginKit 8",
-        "en": "PluginKit 8"
+        "es": "PluginKit",
+        "en": "PluginKit"
       },
       "summary": {
-        "es": "Superficies de contribución para barra, escritorio y Dashboard, con manifiesto PluginKit 8 y catálogo oficial.",
-        "en": "Contribution surfaces for the bar, desktop and Dashboard, with the PluginKit 8 manifest contract and an official catalogue."
+        "es": "Superficies de contribución para barra, escritorio y Dashboard con catálogo oficial (API 6 en la ISO v0.3.0; PluginKit 8 en los paquetes actuales de AUR).",
+        "en": "Contribution surfaces for the bar, desktop and Dashboard with an official catalogue (API 6 in the v0.3.0 ISO; PluginKit 8 in current AUR packages)."
       },
       "evidence": [
         {
