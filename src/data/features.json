@@ -70,14 +70,14 @@
     {
       "id": "pluginkit",
       "stage": "shipping",
-      "releasedIn": "0.2.0-preview33",
+      "releasedIn": "0.3.0",
       "title": {
-        "es": "PluginKit 3",
-        "en": "PluginKit 3"
+        "es": "PluginKit 8",
+        "en": "PluginKit 8"
       },
       "summary": {
-        "es": "Superficies de contribución para barra, escritorio y Dashboard, con manifiesto v3 y catálogo oficial.",
-        "en": "Contribution surfaces for the bar, desktop and Dashboard, with a v3 manifest and an official catalogue."
+        "es": "Superficies de contribución para barra, escritorio y Dashboard, con manifiesto PluginKit 8 y catálogo oficial.",
+        "en": "Contribution surfaces for the bar, desktop and Dashboard, with the PluginKit 8 manifest contract and an official catalogue."
       },
       "evidence": [
         {

@@ -37,7 +37,7 @@ const es = {
     agents: {
       channel: 'CH 05',
       tagline: 'Alojamiento de agentes',
-      body: 'Basado en Server, con identidades aisladas, servicios restringidos y ciclos de vida de agentes inspeccionables.',
+      body: 'Edición headless planificada basada en Server (todavía sin imagen booteable), orientada a Podman rootless, Quadlets de usuario, identidades aisladas y ciclos de vida de agentes inspeccionables.',
       href: 'https://github.com/HorneroOS/hornero/tree/main/editions',
       link: 'Leé el modelo de composición',
     },
@@ -70,6 +70,8 @@ const es = {
   comoSeRelacionanLasEdiciones: 'Cómo se relacionan las ediciones',
   studioYGamingSeBasan:
     'Studio y Gaming se basan en Desktop; Agents se basa en Server. El compositor es una elección de backend de Desktop: tanto Hyprland como Niri están soportados y probados en uso diario sobre equipos físicos.',
+  agentsDistinction:
+    'La edición HorneroOS Agents (planificada sobre Server, sin imagen booteable) es distinta del stack de IA y Agentes que ya funciona hoy en Desktop, Studio y Gaming: AgentCenterPane en el Centro de control, la categoría AI & Agents en Hornero Apps, la extensión hornero-ai-usage (Agent Deck) y el slice app-agents.slice.',
   losEstadosDeEstaPagina:
     'Los estados de esta página vienen del catálogo de composición fijado de Hornero, el mismo modelo que usan la CLI, el instalador y las herramientas de aceptación. La ISO actual se instala mediante el camino provisorio con Calamares; el instalador a medida de Panda Foss sigue siendo el camino oficial futuro.',
   nextSteps: [
@@ -130,7 +132,7 @@ const en: Messages = {
     agents: {
       channel: 'CH 05',
       tagline: 'Agent hosting',
-      body: 'Built on Server, with isolated identities, constrained services and inspectable agent lifecycles.',
+      body: 'Planned headless edition built on Server (no bootable image yet), targeting rootless Podman, user Quadlets, isolated identities, and inspectable agent lifecycles.',
       href: 'https://github.com/HorneroOS/hornero/tree/main/editions',
       link: 'Read the composition model',
     },
@@ -163,6 +165,8 @@ const en: Messages = {
   comoSeRelacionanLasEdiciones: 'How the editions relate',
   studioYGamingSeBasan:
     'Studio and Gaming build on Desktop; Agents builds on Server. The compositor is a Desktop backend choice: both Hyprland and Niri are supported and daily-driven on physical hardware.',
+  agentsDistinction:
+    'The planned HorneroOS Agents OS edition (built on Server, with no bootable image yet) is distinct from the Desktop AI & Agents stack shipping today on Desktop, Studio, and Gaming: AgentCenterPane in Control Center, the AI & Agents category in Hornero Apps, the hornero-ai-usage (Agent Deck) extension, and the app-agents.slice systemd slice.',
   losEstadosDeEstaPagina:
     'The states on this page come from the pinned Hornero composition catalogue, the same model used by the CLI, the installer and acceptance tooling. The current ISO installs via the provisional Calamares path; Panda Foss’s custom installer remains the future official path.',
   nextSteps: [

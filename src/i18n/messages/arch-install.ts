@@ -127,7 +127,7 @@ const es = {
       cmd: 'horneroctl apps webapp',
     },
     {
-      title: `${officialPluginsCount} plugins con PluginKit 3`,
+      title: `${officialPluginsCount} plugins con PluginKit 8`,
       desc: 'Sumá integraciones oficiales desde el catálogo del Centro de control, como hornero-tailscale para tu red mesh o hornero-elsewhen para zonas horarias.',
       cmd: 'horneroctl plugin list',
     },
@@ -331,7 +331,7 @@ const en: Messages = {
       cmd: 'horneroctl apps webapp',
     },
     {
-      title: `${officialPluginsCount} PluginKit 3 plugins`,
+      title: `${officialPluginsCount} PluginKit 8 plugins`,
       desc: 'Add official integrations from the Control Center catalogue, including hornero-tailscale for your mesh network and hornero-elsewhen for time zones.',
       cmd: 'horneroctl plugin list',
     },
